@@ -1,0 +1,98 @@
+// Joga partidas completas pela interface, com toque, em tela de celular. Uso: npm run e2e [pasta-de-prints]
+import { createRequire } from 'node:module';
+import { createServer } from 'node:http';
+import { readFileSync, mkdirSync } from 'node:fs';
+import assert from 'node:assert/strict';
+const { chromium } = createRequire(import.meta.url)('playwright');
+const prints = process.argv[2]; if (prints) mkdirSync(prints, { recursive: true });
+const tipos = { html: 'text/html', js: 'text/javascript', png: 'image/png', webmanifest: 'application/manifest+json' };
+const srv = createServer((q, r) => { const f = q.url === '/' ? 'index.html' : q.url.slice(1).split('?')[0]; try { const b = readFileSync(new URL(`../dist/${f}`, import.meta.url)); r.setHeader('content-type', tipos[f.split('.').at(-1)] || 'text/plain'); r.end(b); } catch { r.statusCode = 404; r.end(); } }).listen(0);
+const url = `http://localhost:${srv.address().port}/`;
+const nav = await chromium.launch();
+
+async function pagina(w, hgt) {
+  const cx = await nav.newContext({ viewport: { width: w, height: hgt }, hasTouch: true, isMobile: true, deviceScaleFactor: 1 }), p = await cx.newPage();
+  p.erros = []; p.on('pageerror', (e) => p.erros.push(e.message)); p.on('console', (m) => m.type() === 'error' && p.erros.push(m.text()));
+  await p.goto(url); return p;
+}
+const estado = (p) => p.evaluate(() => JSON.parse(localStorage.getItem('fingidos:v1')).jogo);
+const vistos = new Set();
+async function confere(p, nome) {
+  const r = await p.evaluate(() => ({
+    larg: document.documentElement.scrollWidth - innerWidth,
+    peq: [...document.querySelectorAll('button,select,summary')].filter((b) => b.offsetParent).map((b) => [b.textContent.slice(0, 20), b.getBoundingClientRect()]).filter(([, r]) => r.height < 44 || r.width < 40).map(([t, r]) => `${t} ${r.width | 0}x${r.height | 0}`),
+    corta: [...document.querySelectorAll('h1,h2,.t,.bt,.grade span,.tag')].filter((e) => e.scrollWidth > e.clientWidth + 1 && getComputedStyle(e).display !== 'inline').map((e) => e.textContent.slice(0, 30)),
+  }));
+  assert.ok(r.larg <= 0, `${nome}: passa da largura em ${r.larg}px`); assert.deepEqual(r.peq, [], `${nome}: alvo pequeno`); assert.deepEqual(r.corta, [], `${nome}: texto cortado`);
+  if (prints && !vistos.has(nome)) { vistos.add(nome); await p.screenshot({ path: `${prints}/${nome}.png` }); }
+}
+const clica = (p, a) => p.locator(`[data-a="${a}"]`).first().click();
+async function abrir(p) {
+  const b = await p.locator('#segure').boundingBox();
+  await p.mouse.move(b.x + b.width / 2, b.y + b.height / 2); await p.mouse.down(); await p.waitForTimeout(760); await p.mouse.up();
+}
+async function comecar(p, modo, nomes) {
+  await p.locator(`[data-a=modo][data-v=${modo}]`).click();
+  while (await p.locator('.gente li').count() < nomes.length) await clica(p, 'mais1');
+  while (await p.locator('.gente li').count() > nomes.length) await p.locator('[data-a=tira]').last().click();
+  for (const [i, n] of nomes.entries()) await p.fill(`#n-${i}`, n);
+  await confere(p, `${modo}-config`); await clica(p, 'comecar');
+}
+
+async function noite(w, hgt, nomes, rapido) {
+  const p = await pagina(w, hgt); await confere(p, 'inicio'); await comecar(p, 'noite', nomes);
+  let s, recarregou = false;
+  for (let i = 0; i < 900; i++) {
+    s = await estado(p); await confere(p, `noite-${s.no}`);
+    const priv = ['cartao', 'poder', 'mira', 'bilhete'].includes(s.no);
+    if (priv) { // nada na tela pode entregar papel de outra pessoa nem o fato de ser Louco
+      const t = await p.locator('#app').innerText(), eu = s.jogadores[s.vez];
+      if (eu.louco && !(s.no === 'mira' && eu.papel === 'feiticeiro')) assert.ok(!/louco/i.test(t), `Louco avisado em ${s.no}: ${t}`);
+      if (s.no === 'cartao') assert.ok((await p.locator('.carta h2').innerText()) !== 'Louco');
+      const cores = await p.evaluate(() => getComputedStyle(document.body).backgroundColor); assert.equal(cores, 'rgb(23, 21, 28)');
+    }
+    if (s.no === 'poder' && !recarregou) { recarregou = true; await p.reload(); assert.equal((await estado(p)).no, 'passar', 'recarregar no segredo deve cobrir'); continue; }
+    if (s.no === 'fim') break;
+    if (['passar', 'bilhete_passar'].includes(s.no)) { if (rapido && i === 0) { await clica(p, 'toque'); } if (rapido) await clica(p, 'abrir'); else await abrir(p); }
+    else if (['poder', 'mira'].includes(s.no)) {
+      const eu = s.jogadores[s.vez], ok = s.jogadores.filter((x) => x.vivo && x.id !== s.vez && !(eu.time === 'impostor' && x.time === 'impostor'));
+      const palp = await p.locator('.grade.txt').count(), a = ok[(i * 7) % ok.length].id;
+      await p.locator(palp ? '[data-a=alvo]' : `[data-a=alvo][data-v="${a}"]`).first().click(); await clica(p, 'escolher');
+    } else if (s.no === 'votacao') {
+      const v = s.jogadores.filter((x) => x.vivo), alvo = v[i % v.length].id;
+      for (let k = 0; k < v.length; k++) await p.locator(`[data-a=maisv][data-v="${alvo}"]`).click();
+      await clica(p, 'votar');
+    } else await clica(p, 'SEGUIR');
+  }
+  assert.equal(s.no, 'fim'); await p.locator('details summary').click(); await confere(p, 'noite-fim-aberto');
+  await clica(p, 'copiar'); await p.waitForTimeout(100);
+  assert.deepEqual(p.erros, []); await p.context().close(); return s.noite;
+}
+async function outro(modo, w, hgt, nomes) {
+  const p = await pagina(w, hgt); await comecar(p, modo, nomes); let s, rodadas = 0;
+  await clica(p, 'toque');
+  for (let i = 0; i < 300; i++) {
+    s = await estado(p); await confere(p, `${modo}-${s.no}`);
+    if (s.no === 'passar') await clica(p, 'abrir');
+    else if (s.no === 'desenhar') {
+      const b = await p.locator('#tela').boundingBox(), n = s.tracos.length, f = (x) => 0.5 + 0.35 * Math.cos(x);
+      await p.mouse.move(b.x + b.width * f(n), b.y + b.height * f(n + 1.5)); await p.mouse.down();
+      for (let k = 1; k <= 8; k++) await p.mouse.move(b.x + b.width * f(n + k / 5), b.y + b.height * f(n + 1.5 + k / 5)); await p.mouse.up(); await clica(p, 'traco');
+    } else if (s.no === 'acusar') { await p.locator('[data-a=alvo]').nth(rodadas ? 0 : s.jogadores.find((x) => x.time === 'impostor').id).click(); await clica(p, 'acusar'); }
+    else if (s.no === 'chute') await clica(p, 'errou');
+    else if (s.no === 'placar') { if (++rodadas === 2) break; await clica(p, 'REVANCHE'); }
+    else await clica(p, 'SEGUIR');
+  }
+  assert.equal(rodadas, 2); assert.deepEqual(p.erros, []); await p.context().close();
+}
+async function offline() {
+  const p = await pagina(390, 844); await p.evaluate(() => navigator.serviceWorker.ready); await p.reload();
+  await p.waitForFunction(() => navigator.serviceWorker.controller); await p.context().setOffline(true); await p.reload();
+  assert.equal(await p.locator('h1').innerText(), 'Fingidos'); await p.context().close();
+}
+const doze = ['Maximiliano 14', 'Bia', 'Caio', 'Duda', 'Enrico', 'Fê', 'Gabi', 'Hugo', 'Isa', 'João Guilherme', 'Karol', 'Léo'];
+const r = await Promise.allSettled([noite(390, 844, doze.slice(0, 5), false), noite(360, 640, doze, true), outro('palavra', 320, 568, doze.slice(0, 7)), outro('desenho', 390, 844, doze.slice(0, 4)), offline()]);
+await nav.close(); srv.close();
+const nomes = ['noite 5 pessoas 390px', 'noite 12 pessoas 360px', 'palavra 7 pessoas 320px', 'desenho 4 pessoas 390px', 'offline'];
+r.forEach((x, i) => console.log(x.status === 'fulfilled' ? 'ok   ' : 'FALHA', nomes[i], x.reason?.message ?? ''));
+process.exit(r.some((x) => x.status === 'rejected') ? 1 : 0);

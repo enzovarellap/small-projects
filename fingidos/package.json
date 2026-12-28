@@ -1,0 +1,13 @@
+{
+  "name": "fingidos",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "build": "node build.mjs",
+    "simular": "node tools/simular.mjs",
+    "grafo": "node tools/grafo.mjs",
+    "e2e": "node build.mjs && node test/e2e.mjs"
+  }
+}

@@ -1,0 +1,103 @@
+// O jogo É este grafo. Nada muda de tela fora de uma aresta declarada aqui.
+// tipo do nó:
+//   cobertura = tela segura, sem segredo, para passar o celular
+//   privado   = só uma pessoa pode ver
+//   publico   = a mesa toda vê
+//   sistema   = sem tela, decide sozinho para onde ir
+// `se` = guarda, `faz` = efeito, `valida` = checagem da jogada (nomes de funções em motor.js)
+
+export const GRAFOS = {
+  noite: {
+    inicio: 'passar',
+    fim: ['fim'],
+    nos: {
+      passar: { tipo: 'cobertura', faz: 'Mostra de quem é a vez' },
+      cartao: { tipo: 'privado', faz: 'Papel, time e parceiros' },
+      poder: { tipo: 'privado', faz: 'Escolhe o alvo do poder' },
+      mira: { tipo: 'privado', faz: 'Impostor escolhe a vítima, o resto dá um palpite' },
+      fila: { tipo: 'sistema', faz: 'Falta alguém vivo?' },
+      resolver: { tipo: 'sistema', faz: 'Resolve a noite em ordem fixa' },
+      mesa: { tipo: 'cobertura', faz: 'Celular volta ao centro' },
+      noticias: { tipo: 'publico', faz: 'Mortes e revelações' },
+      juiz_manha: { tipo: 'sistema', faz: 'Alguém venceu?' },
+      bilhete_passar: { tipo: 'cobertura', faz: 'Mostra de quem é o bilhete' },
+      bilhete: { tipo: 'privado', faz: 'O que o poder descobriu' },
+      bilhete_fila: { tipo: 'sistema', faz: 'Falta alguém ler?' },
+      debate: { tipo: 'publico', faz: 'Conversa com tempo' },
+      votacao: { tipo: 'publico', faz: 'Conta os dedos apontados' },
+      veredito: { tipo: 'publico', faz: 'Quem saiu e o que era' },
+      juiz_tarde: { tipo: 'sistema', faz: 'Alguém venceu?' },
+      fim: { tipo: 'publico', faz: 'Vencedores, papéis e história' },
+    },
+    arestas: [
+      { de: 'passar', evento: 'REVELAR', para: 'cartao' },
+      { de: 'cartao', evento: 'SEGUIR', para: 'poder' },
+      { de: 'cartao', evento: 'COBRIR', para: 'passar' },
+      { de: 'poder', evento: 'ESCOLHER', para: 'mira', valida: 'poderValido', faz: 'guardarPoder' },
+      { de: 'poder', evento: 'COBRIR', para: 'passar' },
+      { de: 'mira', evento: 'ESCOLHER', para: 'fila', valida: 'miraValida', faz: 'guardarMira' },
+      { de: 'mira', evento: 'COBRIR', para: 'passar' },
+      { de: 'fila', evento: 'AUTO', para: 'passar', se: 'temProximo', faz: 'avancarVez' },
+      { de: 'fila', evento: 'AUTO', para: 'resolver' },
+      { de: 'resolver', evento: 'AUTO', para: 'mesa', faz: 'resolverNoite' },
+      { de: 'mesa', evento: 'SEGUIR', para: 'noticias' },
+      { de: 'noticias', evento: 'SEGUIR', para: 'juiz_manha' },
+      { de: 'juiz_manha', evento: 'AUTO', para: 'fim', se: 'acabou', faz: 'encerrar' },
+      { de: 'juiz_manha', evento: 'AUTO', para: 'bilhete_passar', faz: 'primeiraVez' },
+      { de: 'bilhete_passar', evento: 'REVELAR', para: 'bilhete' },
+      { de: 'bilhete', evento: 'SEGUIR', para: 'bilhete_fila' },
+      { de: 'bilhete', evento: 'COBRIR', para: 'bilhete_passar' },
+      { de: 'bilhete_fila', evento: 'AUTO', para: 'bilhete_passar', se: 'temProximo', faz: 'avancarVez' },
+      { de: 'bilhete_fila', evento: 'AUTO', para: 'debate' },
+      { de: 'debate', evento: 'SEGUIR', para: 'votacao' },
+      { de: 'votacao', evento: 'VOLTAR', para: 'debate' },
+      { de: 'votacao', evento: 'VOTAR', para: 'veredito', valida: 'votosValidos', faz: 'apurarVotos' },
+      { de: 'veredito', evento: 'SEGUIR', para: 'juiz_tarde' },
+      { de: 'juiz_tarde', evento: 'AUTO', para: 'fim', se: 'acabou', faz: 'encerrar' },
+      { de: 'juiz_tarde', evento: 'AUTO', para: 'passar', faz: 'novaNoite' },
+    ],
+  },
+
+  // Palavra e Desenho dividem o mesmo grafo. Só muda o miolo: dicas faladas ou traços.
+  palavra: {
+    inicio: 'passar',
+    fim: ['placar'],
+    nos: {
+      passar: { tipo: 'cobertura', faz: 'Mostra de quem é a vez' },
+      palavra: { tipo: 'privado', faz: 'Palavra secreta ou aviso de Impostor' },
+      fila: { tipo: 'sistema', faz: 'Falta alguém ver?' },
+      mesa: { tipo: 'cobertura', faz: 'Celular volta ao centro' },
+      bifurca: { tipo: 'sistema', faz: 'Palavra ou Desenho?' },
+      dicas: { tipo: 'publico', faz: 'Cada um fala uma palavra' },
+      desenhar: { tipo: 'publico', faz: 'Um traço por vez, tela única' },
+      fila_traco: { tipo: 'sistema', faz: 'Faltam traços?' },
+      debate: { tipo: 'publico', faz: 'Conversa com tempo' },
+      acusar: { tipo: 'publico', faz: 'A mesa aponta uma pessoa' },
+      apurar: { tipo: 'sistema', faz: 'Pegaram o Impostor?' },
+      chute: { tipo: 'publico', faz: 'Impostor tenta adivinhar a palavra' },
+      placar: { tipo: 'publico', faz: 'Revela tudo e soma pontos' },
+    },
+    arestas: [
+      { de: 'passar', evento: 'REVELAR', para: 'palavra' },
+      { de: 'palavra', evento: 'SEGUIR', para: 'fila' },
+      { de: 'palavra', evento: 'COBRIR', para: 'passar' },
+      { de: 'fila', evento: 'AUTO', para: 'passar', se: 'temProximo', faz: 'avancarVez' },
+      { de: 'fila', evento: 'AUTO', para: 'mesa', faz: 'vezDeQuemComeca' },
+      { de: 'mesa', evento: 'SEGUIR', para: 'bifurca' },
+      { de: 'bifurca', evento: 'AUTO', para: 'desenhar', se: 'ehDesenho' },
+      { de: 'bifurca', evento: 'AUTO', para: 'dicas' },
+      { de: 'dicas', evento: 'SEGUIR', para: 'debate' },
+      { de: 'desenhar', evento: 'TRACO', para: 'fila_traco', valida: 'tracoValido', faz: 'guardarTraco' },
+      { de: 'fila_traco', evento: 'AUTO', para: 'desenhar', se: 'faltaTraco' },
+      { de: 'fila_traco', evento: 'AUTO', para: 'debate' },
+      { de: 'debate', evento: 'SEGUIR', para: 'acusar' },
+      { de: 'acusar', evento: 'VOLTAR', para: 'debate' },
+      { de: 'acusar', evento: 'ACUSAR', para: 'apurar', valida: 'acusadoValido', faz: 'guardarAcusado' },
+      { de: 'apurar', evento: 'AUTO', para: 'chute', se: 'pegouImpostor' },
+      { de: 'apurar', evento: 'AUTO', para: 'placar', faz: 'pontuar' },
+      { de: 'chute', evento: 'CHUTE', para: 'placar', faz: 'pontuar' },
+      { de: 'placar', evento: 'REVANCHE', para: 'passar', faz: 'novaRodada' },
+    ],
+  },
+};
+export const grafoDe = (modo) => GRAFOS[modo === 'desenho' ? 'palavra' : modo];
