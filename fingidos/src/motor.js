@@ -22,8 +22,8 @@ function sorteio(s) {
 
 export const LIMITES = { noite: [4, 12], palavra: [3, 12], desenho: [3, 12] };
 export const cfgPadrao = (modo, n) => modo === 'noite'
-  ? { ...sugestao(n), louco: 'sempre', noiteCalma: true, minutos: 3, papeis: Object.keys(PAPEIS) }
-  : { impostores: n >= 7 ? 2 : 1, louco: n >= 5 ? 'sempre' : 'nunca', minutos: 2, voltas: 2, categoria: modo === 'desenho' ? 'Desenháveis' : 'Todas' };
+  ? { ...sugestao(n), louco: 'sempre', noiteCalma: true, voto: 'secreto', minutos: 3, papeis: Object.keys(PAPEIS) }
+  : { impostores: n >= 7 ? 2 : 1, louco: n >= 5 ? 'sempre' : 'nunca', minutos: 2, voltas: 2, voto: 'aberto', categoria: modo === 'desenho' ? 'Desenháveis' : 'Todas' };
 
 export function problemaCfg(modo, n, cfg) {
   const [min, max] = LIMITES[modo];
@@ -93,13 +93,16 @@ function distribuirPalavra(s, rng) {
     p.louco = p.id === louco;
     p.carta = p.time === 'impostor' ? null : p.louco ? parecida : palavra;
   }
-  Object.assign(s, { rodada: (s.rodada || 0) + 1, categoria: cat, palavra, parecida: louco === null ? null : parecida, comeca: rng.escolher(ordem), tracos: [], acusado: null, resultado: null, vez: 0 });
+  Object.assign(s, { rodada: (s.rodada || 0) + 1, categoria: cat, palavra, parecida: louco === null ? null : parecida, comeca: rng.escolher(ordem), tracos: [], acusado: null, apuracao: null, resultado: null, vez: 0 });
 }
 
 export const eu = (s) => s.jogadores[s.vez];
 export const vivos = (s) => s.jogadores.filter((p) => p.vivo);
 export const parceiros = (s) => vivos(s).filter((p) => p.time === 'impostor' && p.id !== s.vez);
 const proximo = (s) => s.jogadores.find((p) => p.vivo && p.id > s.vez);
+
+// Vota quem está vivo e quem saiu mas ainda guarda o voto de fantasma
+const votante = (s, depois) => s.jogadores.find((p) => p.id > depois && (p.vivo || p.fantasma));
 
 // Quem venceu agora? null = segue o jogo
 export function vencedor(s) {
@@ -116,6 +119,8 @@ export function vencedor(s) {
 const GUARDAS = {
   temProximo: (s) => !!proximo(s),
   acabou: (s) => !!vencedor(s),
+  votoSecreto: (s) => ['secreto', 'revelado'].includes(s.cfg.voto),
+  temVotante: (s) => !!votante(s, s.vez),
   ehDesenho: (s) => s.modo === 'desenho',
   faltaTraco: (s) => s.tracos.length < s.jogadores.length * s.cfg.voltas,
   pegouImpostor: (s) => s.acusado !== null && s.jogadores[s.acusado].time === 'impostor',
@@ -145,6 +150,11 @@ const VALIDAS = {
     if (total > vivos(s).length + fantasmas.length) return 'Tem mais voto do que gente.';
     return null;
   },
+  votoValido(s, { alvo }) {
+    if (alvo === null) return null;
+    if (!existeVivo(s, alvo)) return 'Escolha alguém vivo.';
+    return alvo === s.vez ? 'Você não pode votar em você.' : null;
+  },
   acusadoValido: (s, { alvo }) => (alvo === null || s.jogadores[alvo] ? null : 'Escolha uma pessoa.'),
   tracoValido: (s, { pontos }) => (pontos?.length >= 2 ? null : 'Faça um traço primeiro.'),
 };
@@ -154,6 +164,25 @@ const FAZ = {
   guardarMira: (s, { alvo = null, palpite = null }) => { Object.assign(s.acoes[s.vez], { mira: alvo, palpite }); },
   avancarVez: (s) => { s.vez = proximo(s).id; },
   primeiraVez: (s) => { s.vez = vivos(s)[0].id; },
+  abrirUrna: (s) => { s.urna = {}; s.vez = votante(s, -1).id; },
+  avancarVotante: (s) => { s.vez = votante(s, s.vez).id; },
+  guardarVoto: (s, { alvo }) => { s.urna[s.vez] = alvo; },
+  apurarUrna(s) {
+    const votos = {}, deu = Object.entries(s.urna).filter(([, a]) => a !== null).map(([de, para]) => ({ de: +de, para }));
+    for (const v of deu) votos[v.para] = (votos[v.para] || 0) + 1;
+    // Urna secreta: quem votou em quem é apagado aqui e não volta nem no fim da partida.
+    const cedulas = s.cfg.voto === 'revelado' ? deu : null, brancos = Object.entries(s.urna).filter(([id, a]) => a === null && s.jogadores[id].vivo).length;
+    delete s.urna;
+    if (s.modo === 'noite') {
+      const fantasmas = deu.map((v) => v.de).filter((id) => !s.jogadores[id].vivo);
+      FAZ.apurarVotos(s, { votos, fantasmas });
+      Object.assign(s.veredito, { cedulas, brancos });
+    } else {
+      const placar = Object.entries(votos).map(([id, q]) => ({ id: +id, q })).sort((a, b) => b.q - a.q);
+      s.acusado = placar.length && placar[0].q > (placar[1]?.q || 0) ? placar[0].id : null;
+      s.apuracao = { placar, cedulas, brancos };
+    }
+  },
   resolverNoite: (s, _, rng) => resolverNoite(s, rng),
   apurarVotos(s, { votos, fantasmas = [] }) {
     for (const f of fantasmas) s.jogadores[f].fantasma = false;

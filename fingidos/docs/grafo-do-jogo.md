@@ -21,6 +21,10 @@ flowchart TD
   bilhete("bilhete<br/>O que o poder descobriu"):::privado
   bilhete_fila{"bilhete_fila<br/>Falta alguém ler?"}:::sistema
   debate["debate<br/>Conversa com tempo"]:::publico
+  urna_passar[["urna_passar<br/>Mostra de quem é a vez de votar"]]:::cobertura
+  urna("urna<br/>Voto secreto"):::privado
+  urna_fila{"urna_fila<br/>Falta alguém votar?"}:::sistema
+  urna_mesa[["urna_mesa<br/>Celular volta ao centro"]]:::cobertura
   votacao["votacao<br/>Conta os dedos apontados"]:::publico
   veredito["veredito<br/>Quem saiu e o que era"]:::publico
   juiz_tarde{"juiz_tarde<br/>Alguém venceu?"}:::sistema
@@ -44,7 +48,14 @@ flowchart TD
   bilhete -->|"COBRIR"| bilhete_passar
   bilhete_fila -->|"se temProximo"| bilhete_passar
   bilhete_fila -->|"senão"| debate
+  debate -->|"SEGUIR"| urna_passar
   debate -->|"SEGUIR"| votacao
+  urna_passar -->|"REVELAR"| urna
+  urna -->|"COBRIR"| urna_passar
+  urna -->|"ESCOLHER"| urna_fila
+  urna_fila -->|"se temVotante"| urna_passar
+  urna_fila -->|"senão"| urna_mesa
+  urna_mesa -->|"SEGUIR"| veredito
   votacao -->|"VOLTAR"| debate
   votacao -->|"VOTAR"| veredito
   veredito -->|"SEGUIR"| juiz_tarde
@@ -77,7 +88,14 @@ flowchart TD
 | bilhete | COBRIR |  |  |  | bilhete_passar |
 | bilhete_fila | AUTO | temProximo |  | avancarVez | bilhete_passar |
 | bilhete_fila | AUTO |  |  |  | debate |
+| debate | SEGUIR | votoSecreto |  | abrirUrna | urna_passar |
 | debate | SEGUIR |  |  |  | votacao |
+| urna_passar | REVELAR |  |  |  | urna |
+| urna | COBRIR |  |  |  | urna_passar |
+| urna | ESCOLHER |  | votoValido | guardarVoto | urna_fila |
+| urna_fila | AUTO | temVotante |  | avancarVotante | urna_passar |
+| urna_fila | AUTO |  |  |  | urna_mesa |
+| urna_mesa | SEGUIR |  |  | apurarUrna | veredito |
 | votacao | VOLTAR |  |  |  | debate |
 | votacao | VOTAR |  | votosValidos | apurarVotos | veredito |
 | veredito | SEGUIR |  |  |  | juiz_tarde |
@@ -97,6 +115,10 @@ flowchart TD
   desenhar["desenhar<br/>Um traço por vez, tela única"]:::publico
   fila_traco{"fila_traco<br/>Faltam traços?"}:::sistema
   debate["debate<br/>Conversa com tempo"]:::publico
+  urna_passar[["urna_passar<br/>Mostra de quem é a vez de votar"]]:::cobertura
+  urna("urna<br/>Voto secreto"):::privado
+  urna_fila{"urna_fila<br/>Falta alguém votar?"}:::sistema
+  urna_mesa[["urna_mesa<br/>Celular volta ao centro"]]:::cobertura
   acusar["acusar<br/>A mesa aponta uma pessoa"]:::publico
   apurar{"apurar<br/>Pegaram o Impostor?"}:::sistema
   chute["chute<br/>Impostor tenta adivinhar a palavra"]:::publico
@@ -113,7 +135,14 @@ flowchart TD
   desenhar -->|"TRACO"| fila_traco
   fila_traco -->|"se faltaTraco"| desenhar
   fila_traco -->|"senão"| debate
+  debate -->|"SEGUIR"| urna_passar
   debate -->|"SEGUIR"| acusar
+  urna_passar -->|"REVELAR"| urna
+  urna -->|"COBRIR"| urna_passar
+  urna -->|"ESCOLHER"| urna_fila
+  urna_fila -->|"se temVotante"| urna_passar
+  urna_fila -->|"senão"| urna_mesa
+  urna_mesa -->|"SEGUIR"| apurar
   acusar -->|"VOLTAR"| debate
   acusar -->|"ACUSAR"| apurar
   apurar -->|"se pegouImpostor"| chute
@@ -140,7 +169,14 @@ flowchart TD
 | desenhar | TRACO |  | tracoValido | guardarTraco | fila_traco |
 | fila_traco | AUTO | faltaTraco |  |  | desenhar |
 | fila_traco | AUTO |  |  |  | debate |
+| debate | SEGUIR | votoSecreto |  | abrirUrna | urna_passar |
 | debate | SEGUIR |  |  |  | acusar |
+| urna_passar | REVELAR |  |  |  | urna |
+| urna | COBRIR |  |  |  | urna_passar |
+| urna | ESCOLHER |  | votoValido | guardarVoto | urna_fila |
+| urna_fila | AUTO | temVotante |  | avancarVotante | urna_passar |
+| urna_fila | AUTO |  |  |  | urna_mesa |
+| urna_mesa | SEGUIR |  |  | apurarUrna | apurar |
 | acusar | VOLTAR |  |  |  | debate |
 | acusar | ACUSAR |  | acusadoValido | guardarAcusado | apurar |
 | apurar | AUTO | pegouImpostor |  |  | chute |

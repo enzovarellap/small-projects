@@ -75,6 +75,16 @@ Simulação com 1.000 partidas por linha, na composição sugerida. "Lucidez 2x"
 
 **Limite:** o robô escolhe alvos ao acaso e não mente. Isso mede a estrutura, não a diversão. Só partida real responde.
 
+## Votação
+
+**No Feign:** não achei fonte que diga se dá para ver quem votou em quem. Li o guia oficial, o [guia em português](https://steamcommunity.com/sharedfiles/filedetails/?id=3706516691), três guias de site e as listas de discussão na Steam. O que elas confirmam: a duração do voto é ajustável e o Provocador começa a votação com 2 votos no alvo. Um resumo de busca da NamuWiki diz que sem maioria ninguém sai e que quem não vota conta como "pular"; não consegui abrir a página.
+
+**No Among Us:** o voto anônimo é [uma opção desde 2020](https://www.pcgamesn.com/among-us/update-meeting). Com ela, não dá para descobrir quem votou em quem.
+
+**Aqui são três opções:** urna secreta (padrão na Noite), urna que revela os nomes depois, e apontar o dedo (padrão em Palavra e Desenho). Na secreta, o jogo apaga quem votou em quem ao abrir a urna.
+
+**Custo da urna:** mais uma volta do celular por dia. **Efeito:** esconder o voto tira uma pista dos Inocentes. O simulador não mede isso.
+
 ## UI e UX
 
 | Achado | Decisão |
@@ -96,4 +106,5 @@ Regras de segredo que criei:
 
 - A segunda tela do Feiticeiro lista papéis em vez de nomes.
 - O Médico Louco percebe se a pessoa protegida morrer. O Dedo-duro e o Provocador Loucos também percebem, porque nada acontece em público. No Feign é assim.
+- Na urna secreta, o placar pode entregar o voto por dedução. Exemplo: todos votaram na mesma pessoa.
 - Quem lê devagar pode levantar suspeita. O jogo não controla isso.

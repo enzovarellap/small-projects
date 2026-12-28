@@ -8,7 +8,7 @@ export function mulberry(a) { return () => { a = (a + 0x6d2b79f5) | 0; let t = M
 
 export function jogarNoite(n, cfg, semente, lucidez = 1.5, aoPassar = () => {}) {
   const r = mulberry(semente ^ 0x5bd1e995), pick = (a) => a[Math.floor(r() * a.length)];
-  let s = criar('noite', Array.from({ length: n }, (_, i) => `J${i}`), cfg, semente);
+  let combinado = null, s = criar('noite', Array.from({ length: n }, (_, i) => `J${i}`), { voto: 'aberto', ...cfg }, semente);
   const vai = (ev, d) => { const x = enviar(s, ev, d); if (x.erro) throw new Error(`${s.no}/${ev}: ${x.erro}`); s = x.estado; aoPassar(s); };
   aoPassar(s);
   for (let i = 0; i < 5000 && s.no !== 'fim'; i++) {
@@ -20,12 +20,16 @@ export function jogarNoite(n, cfg, semente, lucidez = 1.5, aoPassar = () => {}) 
     } else if (s.no === 'mira') {
       if (pedePalpite(s)) vai('ESCOLHER', { palpite: pick(Object.keys(PAPEIS)) });
       else vai('ESCOLHER', { alvo: pick(p.time === 'impostor' ? outros.filter((o) => o.time !== 'impostor') : outros).id });
-    } else if (s.no === 'votacao') {
+    } else if (s.no === 'votacao' || (s.no === 'urna' && p.id === s.jogadores.find((x) => x.vivo || x.fantasma).id)) {
+      // a mesa inteira combina um alvo; na urna, cada um repete esse alvo
       const v = vivos(s), peso = (x) => x.time === 'inocente' ? 1 : lucidez;
       let t = r() * v.reduce((a, x) => a + peso(x), 0), alvo = v.at(-1);
       for (const x of v) if ((t -= peso(x)) <= 0) { alvo = x; break; }
-      vai('VOTAR', { votos: r() < 0.1 ? {} : { [alvo.id]: v.length } });
-    } else if (['passar', 'bilhete_passar'].includes(s.no)) vai('REVELAR');
+      combinado = r() < 0.1 ? null : alvo.id;
+      if (s.no === 'urna') vai('ESCOLHER', { alvo: combinado === s.vez ? null : combinado });
+      else vai('VOTAR', { votos: combinado === null ? {} : { [combinado]: v.length } });
+    } else if (s.no === 'urna') vai('ESCOLHER', { alvo: !p.vivo || combinado === s.vez ? null : combinado });
+    else if (['passar', 'bilhete_passar', 'urna_passar'].includes(s.no)) vai('REVELAR');
     else vai('SEGUIR');
   }
   return s;

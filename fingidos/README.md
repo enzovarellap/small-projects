@@ -26,8 +26,10 @@ npm run -s grafo > docs/grafo-do-jogo.md
 | Ordem das telas | `src/grafo.js` |
 | O que acontece à noite | `src/noite.js` |
 | Voto, vitória, pontos | `src/motor.js` |
+| Temas (cor, letra, vocabulário) | `src/temas.js`, capas em `src/arte.js` |
+| Como jogar e fichas das funções | `src/guia.js` |
 | Telas | `src/tela.js`, `src/estilo.css`, `src/arte.js` |
 
 Docs: [pesquisa](docs/pesquisa.md), [processo](docs/processo.md), [grafo do jogo](docs/grafo-do-jogo.md).
 
-Fontes Alfa Slab One e Atkinson Hyperlegible, licença OFL em `assets/OFL.txt`. Arte própria. Sem vínculo com o Feign.
+Fontes Alfa Slab One e Atkinson Hyperlegible, e as dos temas, com licenças em `assets/LICENCAS-FONTES.txt`. Arte própria. Sem vínculo com o Feign.

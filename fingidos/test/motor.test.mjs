@@ -208,9 +208,62 @@ test('configuração inválida é explicada', () => {
   assert.match(problemaCfg('noite', 6, { ...cfgPadrao('noite', 6), impostores: 3 }), /demais/);
 });
 
-test('toda cor de papel tem contraste de pelo menos 4,5:1 com o preto dos textos', async () => {
-  const { PAPEL_COR } = await import('../src/arte.js');
+test('todo tema: cor de papel e textos têm contraste de pelo menos 4,5:1 com o preto dos textos', async () => {
+  const { TEMAS } = await import('../src/temas.js');
   const lum = (c) => [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16) / 255).map((v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4)).reduce((a, v, i) => a + v * [0.2126, 0.7152, 0.0722][i], 0);
-  assert.equal(new Set(PAPEL_COR).size, 12);
-  for (const c of PAPEL_COR) assert.ok((lum(c) + 0.05) / (lum('#17151c') + 0.05) >= 4.5, c);
+  const cr = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((m, n) => n - m); return (x + 0.05) / (y + 0.05); };
+  assert.equal(Object.keys(TEMAS).length, 4);
+  for (const [n, t] of Object.entries(TEMAS)) {
+    assert.equal(new Set(t.papeis).size, 12, n);
+    for (const c of [...t.papeis, t.acento, t.ink]) assert.ok(cr(c, t.k) >= 4.5, `${n} ${c}`);
+    for (const [a, b] of [[t.ink, t.bg], [t.ink, t.chao], [t.fraco, t.bg], [t.fraco, t.chao], [t.acento, t.bg]]) assert.ok(cr(a, b) >= 4.5, `${n} ${a} em ${b}`);
+  }
+});
+
+// ---------- urna ----------
+function urna(s, votos) {
+  s = enviar({ ...s, no: 'debate' }, 'SEGUIR').estado;
+  while (s.no === 'urna_passar') { s = enviar(s, 'REVELAR').estado; const r = enviar(s, 'ESCOLHER', { alvo: votos[s.vez] ?? null }); assert.equal(r.erro, null, r.erro); s = r.estado; }
+  assert.equal(s.no, 'urna_mesa'); return s;
+}
+const comVoto = (voto, spec = ['medico', 'culpador', 'vigia', 'policia', 'rastreador']) => { const s = mesa(spec); s.cfg.voto = voto; return s; };
+test('urna secreta: apura certo e não guarda quem votou em quem em lugar nenhum', () => {
+  const s = enviar(urna(comVoto('secreto'), { 0: 1, 1: 0, 2: 1, 3: 1 }), 'SEGUIR').estado;
+  assert.equal(s.no, 'veredito'); assert.equal(s.veredito.id, 1); assert.equal(s.veredito.brancos, 1);
+  assert.equal(s.urna, undefined); assert.equal(s.veredito.cedulas, null);
+  assert.ok(!/votou/.test(JSON.stringify(s.historia)));
+});
+test('urna revelada guarda as cédulas', () => {
+  const s = enviar(urna(comVoto('revelado'), { 0: 1, 1: 0 }), 'SEGUIR').estado;
+  assert.deepEqual(s.veredito.cedulas, [{ de: 0, para: 1 }, { de: 1, para: 0 }]); assert.equal(s.veredito.id, null);
+});
+test('urna: fantasma vota uma vez, guardar não gasta, provocador soma, ninguém vota em si', () => {
+  const b = comVoto('secreto'); Object.assign(b.jogadores[4], { vivo: false }); b.votosExtra = { 2: 2 };
+  let s = enviar(urna(b, { 0: 1 }), 'SEGUIR').estado; assert.equal(s.jogadores[4].fantasma, true); assert.equal(s.veredito.id, 2);
+  s = enviar(urna(b, { 0: 1, 2: 1, 4: 1 }), 'SEGUIR').estado; assert.equal(s.jogadores[4].fantasma, false); assert.equal(s.veredito.id, 1);
+  s = { ...b, jogadores: s.jogadores.map((p) => ({ ...p, vivo: p.id < 4 })) };
+  s = enviar({ ...s, no: 'debate' }, 'SEGUIR').estado; s = enviar(s, 'REVELAR').estado;
+  assert.match(enviar(s, 'ESCOLHER', { alvo: 0 }).erro, /em você/);
+});
+test('urna no modo palavra: maioria acusa, empate solta', () => {
+  const b = criar('palavra', [...'ABCDE'], { voto: 'secreto' }, 5), imp = b.jogadores.find((p) => p.time === 'impostor').id;
+  const todos = Object.fromEntries([0, 1, 2, 3, 4].map((i) => [i, i === imp ? null : imp]));
+  assert.equal(enviar(urna(b, todos), 'SEGUIR').estado.no, 'chute');
+  assert.equal(enviar(urna(b, {}), 'SEGUIR').estado.no, 'placar');
+});
+
+// ---------- guia ----------
+test('guia: toda função tem ficha completa e a mesma promessa das regras', async () => {
+  const { FICHAS, PASSOS } = await import('../src/guia.js');
+  assert.deepEqual(Object.keys(FICHAS).sort(), [...Object.keys(PAPEIS), 'louco'].sort());
+  for (const [k, f] of Object.entries(FICHAS)) for (const c of ['como', 'bilhete', 'dica']) assert.ok(f[c]?.length > 10, `${k}.${c}`);
+  assert.deepEqual(Object.keys(PASSOS).sort(), Object.keys(LIMITES).sort());
+});
+test('guia: Polícia e outro Armadilheiro atravessam armadilha; Médico não', () => {
+  const s = noite(mesa(['armadilheiro', 'culpador', 'policia', 'armadilheiro', 'medico', 'vigia']), { 0: [5], 2: [5], 3: [5], 4: [5] });
+  assert.match(N(s, 2), /trancou F/); assert.match(N(s, 3), /Sua armadilha/); assert.match(N(s, 4), /caiu numa armadilha/);
+});
+test('guia: ladrão que rouba a vida de um Louco não é avisado', () => {
+  const s = noite(mesa(['ladrao', 'culpador', 'vigia!', 'medico', 'policia']), { 0: [2] });
+  assert.equal(s.jogadores[0].louco, true); assert.match(N(s, 0), /Agora você é Vigia/); assert.ok(!/ouco/.test(N(s, 0)));
 });
