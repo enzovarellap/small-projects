@@ -1,0 +1,30 @@
+<main id="painel" hidden tabindex="-1" aria-labelledby="pn-h1">
+  <button type="button" class="pn-pula" data-ir="pn-h-lista">Pular para os gastos</button>
+  <header class="pn-topo">
+    <div class="pn-marca"><p class="pn-nome">Caixa do Enzo</p><p class="pn-lido" id="pn-lido"></p></div>
+    <nav class="pn-links" id="pn-links" aria-label="Outras páginas"></nav>
+    <div class="pn-passo" role="group" aria-label="Mês">
+      <button type="button" id="pn-antes" aria-label="Mês anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <span class="pn-sel"><select id="pn-mes" aria-label="Escolher mês"></select><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5"/></svg></span>
+      <button type="button" id="pn-depois" aria-label="Próximo mês"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+    </div>
+  </header>
+  <div class="pn-filtros">
+    <div class="pn-abas" id="pn-abas" role="group" aria-label="Mês"></div>
+    <div class="pn-quem" id="pn-quem" role="group" aria-label="De quem é o gasto"></div>
+  </div>
+  <p class="pn-so" id="pn-fala" role="status" aria-live="polite"></p>
+  <div class="pn-corpo">
+    <section class="pn-achado" id="pn-achado" aria-labelledby="pn-h1"></section>
+    <section class="pn-demais" id="pn-demais" aria-labelledby="pn-h-demais"></section>
+    <section class="pn-lista" id="pn-lista" aria-labelledby="pn-h-lista"></section>
+    <section class="pn-detalhe" id="pn-detalhe" aria-labelledby="pn-h-det" hidden></section>
+    <section class="pn-vem" id="pn-vem" aria-labelledby="pn-h-vem"></section>
+    <section class="pn-meses" id="pn-meses" aria-labelledby="pn-h-meses"></section>
+    <section class="pn-parc" id="pn-parc" aria-labelledby="pn-h-parc"></section>
+    <nav class="pn-mais" id="pn-mais" aria-labelledby="pn-h-mais"></nav>
+  </div>
+  <div class="pn-dica" id="pn-dica" role="dialog" aria-labelledby="pn-dica-t" tabindex="-1" hidden></div>
+  <nav class="pn-pe" id="pn-pe" aria-label="Principal"></nav>
+  <dialog class="pn-folha" id="pn-folha" aria-labelledby="pn-h-folha"></dialog>
+</main>
