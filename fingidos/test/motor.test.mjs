@@ -267,3 +267,14 @@ test('guia: ladrão que rouba a vida de um Louco não é avisado', () => {
   const s = noite(mesa(['ladrao', 'culpador', 'vigia!', 'medico', 'policia']), { 0: [2] });
   assert.equal(s.jogadores[0].louco, true); assert.match(N(s, 0), /Agora você é Vigia/); assert.ok(!/ouco/.test(N(s, 0)));
 });
+
+// ---------- achados do guarda-segredo ----------
+test('Assombrador culpado sai como Impostor sem aviso de vela, mas a vela ainda mata', () => {
+  let s = noite(mesa(['assombrador', 'culpador', 'vigia', 'medico', 'policia', 'rastreador', 'provocador']), { 0: [2], 1: [0] });
+  s.no = 'votacao'; s = enviar(s, 'VOTAR', { votos: { 0: 5 } }).estado;
+  assert.equal(s.jogadores[0].exibido.time, 'impostor'); assert.equal(s.veredito.maldicao, false); assert.equal(s.maldicao, 2);
+});
+test('Feiticeiro que desiste não lê que o raio acertou', () => {
+  const s = noite(mesa(['feiticeiro', 'culpador', 'vigia', 'medico', 'policia']), { 0: [2] });
+  assert.ok(s.jogadores[2].vivo); assert.match(N(s, 0), /segurou o raio/);
+});

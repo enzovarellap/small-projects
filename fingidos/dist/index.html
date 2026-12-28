@@ -52,7 +52,7 @@ details summary{min-height:48px;display:flex;align-items:center;cursor:pointer;f
 .papel .fim{background:none;width:100%;margin-top:0}.papel :focus-visible{outline-color:var(--k)}
 .segure{position:relative;overflow:hidden;min-height:76px;border:0;border-radius:var(--r);background:var(--k);color:#fff;font-weight:700;font-size:20px;width:100%;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:none}
 .segure i{position:absolute;inset:0;background:var(--p);opacity:.45;transform:scaleX(0);transform-origin:left}.segure.on i{transform:scaleX(1);transition:transform .7s linear}.segure span{position:relative}
-.papel .lk{color:var(--k)}
+.segure[disabled]{color:#fff}.papel .lk{color:var(--k)}
 /* privado: mesmo cinza para todo mundo, sem cor de time */
 .carta{background:var(--ink);color:var(--k);border-radius:var(--r);padding:22px 20px;display:grid;gap:12px}
 .carta h2{font-size:30px;overflow-wrap:anywhere}.carta hr{border:0;border-top:2px solid var(--k);width:100%;margin:0}
@@ -421,7 +421,7 @@ function resolverNoite(s, rng) {
     else if (PAPEIS[r].ataca) nota(p.id, calma ? 'A primeira noite é calma. Ninguém ataca.' : mortes.has(a) ? `Você atacou ${A}.` : `Você atacou ${A}, mas a pessoa escapou.`);
     else if (r === 'bombardeiro') nota(p.id, a === p.id ? (calma ? 'A primeira noite é calma. Nada explode.' : 'Você detonou tudo.') : `Dinamite plantada na casa de ${A}. Total: ${s.bombas.length}.`);
     else if (r === 'assombrador') nota(p.id, `A vela está na casa de ${A}.`);
-    else if (r === 'feiticeiro') nota(p.id, calma ? 'A primeira noite é calma. O raio não caiu.' : `O raio acertou ${A}. Acertos: ${p.acertos} de 2.`);
+    else if (r === 'feiticeiro') nota(p.id, !s.acoes[p.id].palpite ? 'Você segurou o raio.' : calma ? 'A primeira noite é calma. O raio não caiu.' : `O raio acertou ${A}. Acertos: ${p.acertos} de 2.`);
   }
 
   // 8. História para o fim da partida
@@ -605,7 +605,7 @@ const VALIDAS = {
     return null;
   },
   miraValida(s, { alvo, palpite }) {
-    if (pedePalpite(s)) return palpite === null || PAPEIS[palpite] || palpite === 'louco' ? null : 'Escolha um papel.';
+    if (pedePalpite(s)) return palpite == null || PAPEIS[palpite] || palpite === 'louco' ? null : 'Escolha um papel.';
     if (alvo === null) return null;
     if (!existeVivo(s, alvo)) return 'Escolha alguém vivo.';
     if (alvo === s.vez) return 'Você não pode escolher você.';
@@ -662,7 +662,7 @@ const FAZ = {
     if (saiu) {
       saiu.vivo = false; saiu.saiu = { quando: `dia ${s.noite}`, causa: 'voto' }; saiu.exibido = exibicao(s, saiu);
       linhas.push(`${saiu.nome} saiu no voto.`);
-      if (saiu.papel === 'assombrador' && saiu.time === 'neutro') { saiu.assombrou = true; s.maldicao = saiu.vela; s.veredito.maldicao = saiu.vela !== null; }
+      if (saiu.papel === 'assombrador' && saiu.time === 'neutro') { saiu.assombrou = true; s.maldicao = saiu.vela; s.veredito.maldicao = saiu.vela !== null && !s.culpados[saiu.id]; } // culpado: avisar da vela entregaria o papel real
     } else linhas.push('Ninguém saiu.');
     s.historia.push({ titulo: `Dia ${s.noite}`, linhas });
   },
@@ -748,7 +748,7 @@ const PASSOS = {
       ['Votação', 'O mais votado sai. Em empate, ninguém sai. O voto é na urna secreta, na urna que revela os nomes ou apontando o dedo.'],
       ['Quem saiu', 'Fica calado até o fim, mas guarda 1 voto de fantasma para usar em qualquer votação.'],
     ],
-    saber: ['Na primeira noite ninguém morre, a não ser que vocês desliguem isso.', 'Usar o poder conta como visita. Impostor usa o poder de longe, mas quem vai atacar visita a vítima.', 'Se os Impostores escolhem vítimas diferentes, vale a maioria. No empate, vale a última escolha.', 'Seu bilhete pode ser falso: talvez você seja o Louco.'],
+    saber: ['Na primeira noite ninguém morre, a não ser que vocês desliguem isso.', 'Usar o poder em alguém conta como visita, menos para Feiticeiro e Sobrevivente. Impostor usa o poder de longe, mas quem vai atacar visita a vítima.', 'Se os Impostores escolhem vítimas diferentes, vale a maioria. No empate, vale a última escolha.', 'Seu bilhete pode ser falso: talvez você seja o Louco.'],
   },
   palavra: {
     meta: 'Todos recebem a mesma palavra, menos o Impostor. Descubram quem está inventando.',
@@ -777,10 +777,10 @@ const PASSOS = {
 // como = regra completa. bilhete = o que chega de manhã. dica = um jeito de jogar.
 const FICHAS = {
   medico: { como: 'Escolha uma pessoa. Se atacarem ela com faca, ela sobrevive. Não segura raio, explosão nem maldição, e não pode se proteger.', bilhete: 'Diz se você salvou alguém ou se a noite foi tranquila.', dica: 'Salvou alguém? Essa pessoa quase sempre é confiável.' },
-  policia: { como: 'A pessoa trancada não usa poder e não ataca. Você nunca é trancado nem cai em armadilha.', bilhete: 'Confirma quem você trancou. A pessoa também é avisada, sem saber por quem.', dica: 'Trancou alguém e ninguém morreu? Guarde esse nome.' },
+  policia: { como: 'A pessoa trancada não usa poder e não ataca. Você nunca é trancado nem cai em armadilha, a não ser que seja Impostor e vá atacar.', bilhete: 'Confirma quem você trancou. A pessoa também é avisada, sem saber por quem.', dica: 'Trancou alguém e ninguém morreu? Guarde esse nome.' },
   vigia: { como: 'Conta quantas pessoas visitaram a casa, sem contar você. Não mostra os nomes.', bilhete: 'O número de visitas.', dica: 'Vigie quem pode ser atacado. Uma visita a uma casa com morte é pista forte.' },
   investigador: { como: 'Recebe dois papéis sobre a pessoa. Um deles é o verdadeiro, o outro é sorteado do lado oposto.', bilhete: 'Uma frase como "Bia é Médico ou Faxineiro".', dica: 'Pergunte o papel da pessoa antes de contar o que leu.' },
-  armadilheiro: { como: 'Quem visitar a casa armada fica preso e falha, até quem foi atacar. Polícia e outro Armadilheiro passam.', bilhete: 'Diz se a armadilha pegou alguém, sem o nome.', dica: 'Uma armadilha também atrapalha o Médico. Escolha com calma.' },
+  armadilheiro: { como: 'Quem visitar a casa armada fica preso e falha, até quem foi atacar. Polícia e outro Armadilheiro passam, a não ser quando atacam.', bilhete: 'Diz se a armadilha pegou alguém, sem o nome.', dica: 'Uma armadilha também atrapalha o Médico. Escolha com calma.' },
   rastreador: { como: 'Descobre qual casa a pessoa visitou. Impostor que não atacou aparece como quem não saiu.', bilhete: 'A casa visitada, ou que ela não saiu de casa.', dica: 'Se a pessoa visitou quem morreu, ela tem que explicar.' },
   dedoduro: { como: 'O papel da pessoa aparece para a mesa toda de manhã. Só funciona uma vez, e não aparece se ela morrer na mesma noite.', bilhete: 'Confirma quem você dedurou.', dica: 'Espere ter uma suspeita. Você só tem um tiro.' },
   provocador: { como: 'A pessoa começa a próxima votação com 2 votos. Só funciona uma vez.', bilhete: 'Confirma de quem você falou.', dica: 'Vale mais no fim, quando 2 votos decidem.' },
@@ -1045,7 +1045,7 @@ const ABAS = { noite: 'Noite', palavra: 'Palavra', desenho: 'Desenho', funcoes: 
 let aba = 'noite';
 const ficha = (id) => {
   const r = PAPEIS[id] || LOUCO, f = FICHAS[id];
-  const uso = id === 'louco' ? 'Parece funcionar toda noite. Nunca funciona.' : r.usos ? `${pl(r.usos, 'vez', 'vezes')} por partida.` : id === 'ladrao' ? 'Toda noite, até roubar alguém.' : 'Toda noite.';
+  const uso = id === 'louco' ? 'Igual ao do papel que você acha que tem. Nunca funciona.' : r.usos ? `${pl(r.usos, 'vez', 'vezes')} por partida.` : id === 'ladrao' ? 'Toda noite, até roubar alguém.' : 'Toda noite.';
   return `<details class="ficha" id="f-${id}"><summary><h3>${r.nome}</h3><p>${fala(r.resumo)}</p></summary><dl><div><dt>Como funciona</dt><dd>${fala(f.como)}</dd></div><div><dt>Quando</dt><dd>${uso}</dd></div><div><dt>Bilhete da manhã</dt><dd>${fala(f.bilhete)}</dd></div><div><dt>Dica</dt><dd>${fala(f.dica)}</dd></div>${r.variante ? '<div><dd><small>Um Impostor também pode ter esse poder. Dizer o papel não prova inocência.</small></dd></div>' : ''}</dl></details>`;
 };
 function guia() {
@@ -1106,13 +1106,20 @@ function ligaSegure() {
 // Tela secreta esquecida aberta se fecha sozinha
 function vigiaOcio() { clearTimeout(ocioso); if (tipoNo() === 'privado' && ui.tela === 'jogo') ocioso = setTimeout(() => { if (cobrir()) desenhar(); }, 45000); }
 
+// Toque duplo na tela anterior não pode abrir a próxima: a cobertura nasce travada por meio segundo
+function travaCobertura() {
+  if (ui.tela !== 'jogo' || tipoNo() !== 'cobertura') return;
+  for (const b of app.querySelectorAll('[data-a=abrir],[data-a=SEGUIR]')) { b.disabled = true; setTimeout(() => { b.disabled = false; }, 500); }
+}
 let anterior = '';
 function desenhar() {
   const chave = ui.tela === 'jogo' && jogo ? `${jogo.no}/${jogo.vez}/${jogo.noite ?? jogo.rodada}/${jogo.tracos?.length ?? ''}` : ui.tela;
   const aberto = document.getElementById('papeis')?.open;
   app.innerHTML = ui.tela === 'jogo' && jogo ? NOS[jogo.no]() : (TELAS[ui.tela] || TELAS.inicio)();
   if (aberto && document.getElementById('papeis')) document.getElementById('papeis').open = true;
-  if (chave !== anterior) { scrollTo(0, 0); anterior = chave; ligaRelogio(); const t = app.querySelector('h1,h2'); if (t) { t.tabIndex = -1; t.style.outline = 'none'; t.focus({ preventScroll: true }); } } else if (jogo?.no === 'debate') pintaRelogio();
+  const nova = chave !== anterior;
+  if (nova) { scrollTo(0, 0); anterior = chave; ligaRelogio(); const t = app.querySelector('h1,h2'); if (t) { t.tabIndex = -1; t.style.outline = 'none'; t.focus({ preventScroll: true }); } } else if (jogo?.no === 'debate') pintaRelogio();
+  if (nova) travaCobertura();
   ligaSegure(); ligaCanvas(); vigiaOcio(); telaAcesa(); salvar();
 }
 // redesenha mantendo o foco no mesmo controle

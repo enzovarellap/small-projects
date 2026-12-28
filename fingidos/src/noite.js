@@ -128,7 +128,7 @@ export function resolverNoite(s, rng) {
     else if (PAPEIS[r].ataca) nota(p.id, calma ? 'A primeira noite é calma. Ninguém ataca.' : mortes.has(a) ? `Você atacou ${A}.` : `Você atacou ${A}, mas a pessoa escapou.`);
     else if (r === 'bombardeiro') nota(p.id, a === p.id ? (calma ? 'A primeira noite é calma. Nada explode.' : 'Você detonou tudo.') : `Dinamite plantada na casa de ${A}. Total: ${s.bombas.length}.`);
     else if (r === 'assombrador') nota(p.id, `A vela está na casa de ${A}.`);
-    else if (r === 'feiticeiro') nota(p.id, calma ? 'A primeira noite é calma. O raio não caiu.' : `O raio acertou ${A}. Acertos: ${p.acertos} de 2.`);
+    else if (r === 'feiticeiro') nota(p.id, !s.acoes[p.id].palpite ? 'Você segurou o raio.' : calma ? 'A primeira noite é calma. O raio não caiu.' : `O raio acertou ${A}. Acertos: ${p.acertos} de 2.`);
   }
 
   // 8. História para o fim da partida

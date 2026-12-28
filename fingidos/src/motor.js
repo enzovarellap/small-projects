@@ -136,7 +136,7 @@ const VALIDAS = {
     return null;
   },
   miraValida(s, { alvo, palpite }) {
-    if (pedePalpite(s)) return palpite === null || PAPEIS[palpite] || palpite === 'louco' ? null : 'Escolha um papel.';
+    if (pedePalpite(s)) return palpite == null || PAPEIS[palpite] || palpite === 'louco' ? null : 'Escolha um papel.';
     if (alvo === null) return null;
     if (!existeVivo(s, alvo)) return 'Escolha alguém vivo.';
     if (alvo === s.vez) return 'Você não pode escolher você.';
@@ -193,7 +193,7 @@ const FAZ = {
     if (saiu) {
       saiu.vivo = false; saiu.saiu = { quando: `dia ${s.noite}`, causa: 'voto' }; saiu.exibido = exibicao(s, saiu);
       linhas.push(`${saiu.nome} saiu no voto.`);
-      if (saiu.papel === 'assombrador' && saiu.time === 'neutro') { saiu.assombrou = true; s.maldicao = saiu.vela; s.veredito.maldicao = saiu.vela !== null; }
+      if (saiu.papel === 'assombrador' && saiu.time === 'neutro') { saiu.assombrou = true; s.maldicao = saiu.vela; s.veredito.maldicao = saiu.vela !== null && !s.culpados[saiu.id]; } // culpado: avisar da vela entregaria o papel real
     } else linhas.push('Ninguém saiu.');
     s.historia.push({ titulo: `Dia ${s.noite}`, linhas });
   },

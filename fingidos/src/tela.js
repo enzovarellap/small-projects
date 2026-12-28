@@ -168,7 +168,7 @@ const ABAS = { noite: 'Noite', palavra: 'Palavra', desenho: 'Desenho', funcoes: 
 let aba = 'noite';
 const ficha = (id) => {
   const r = PAPEIS[id] || LOUCO, f = FICHAS[id];
-  const uso = id === 'louco' ? 'Parece funcionar toda noite. Nunca funciona.' : r.usos ? `${pl(r.usos, 'vez', 'vezes')} por partida.` : id === 'ladrao' ? 'Toda noite, até roubar alguém.' : 'Toda noite.';
+  const uso = id === 'louco' ? 'Igual ao do papel que você acha que tem. Nunca funciona.' : r.usos ? `${pl(r.usos, 'vez', 'vezes')} por partida.` : id === 'ladrao' ? 'Toda noite, até roubar alguém.' : 'Toda noite.';
   return `<details class="ficha" id="f-${id}"><summary><h3>${r.nome}</h3><p>${fala(r.resumo)}</p></summary><dl><div><dt>Como funciona</dt><dd>${fala(f.como)}</dd></div><div><dt>Quando</dt><dd>${uso}</dd></div><div><dt>Bilhete da manhã</dt><dd>${fala(f.bilhete)}</dd></div><div><dt>Dica</dt><dd>${fala(f.dica)}</dd></div>${r.variante ? '<div><dd><small>Um Impostor também pode ter esse poder. Dizer o papel não prova inocência.</small></dd></div>' : ''}</dl></details>`;
 };
 function guia() {
@@ -229,13 +229,20 @@ function ligaSegure() {
 // Tela secreta esquecida aberta se fecha sozinha
 function vigiaOcio() { clearTimeout(ocioso); if (tipoNo() === 'privado' && ui.tela === 'jogo') ocioso = setTimeout(() => { if (cobrir()) desenhar(); }, 45000); }
 
+// Toque duplo na tela anterior não pode abrir a próxima: a cobertura nasce travada por meio segundo
+function travaCobertura() {
+  if (ui.tela !== 'jogo' || tipoNo() !== 'cobertura') return;
+  for (const b of app.querySelectorAll('[data-a=abrir],[data-a=SEGUIR]')) { b.disabled = true; setTimeout(() => { b.disabled = false; }, 500); }
+}
 let anterior = '';
 function desenhar() {
   const chave = ui.tela === 'jogo' && jogo ? `${jogo.no}/${jogo.vez}/${jogo.noite ?? jogo.rodada}/${jogo.tracos?.length ?? ''}` : ui.tela;
   const aberto = document.getElementById('papeis')?.open;
   app.innerHTML = ui.tela === 'jogo' && jogo ? NOS[jogo.no]() : (TELAS[ui.tela] || TELAS.inicio)();
   if (aberto && document.getElementById('papeis')) document.getElementById('papeis').open = true;
-  if (chave !== anterior) { scrollTo(0, 0); anterior = chave; ligaRelogio(); const t = app.querySelector('h1,h2'); if (t) { t.tabIndex = -1; t.style.outline = 'none'; t.focus({ preventScroll: true }); } } else if (jogo?.no === 'debate') pintaRelogio();
+  const nova = chave !== anterior;
+  if (nova) { scrollTo(0, 0); anterior = chave; ligaRelogio(); const t = app.querySelector('h1,h2'); if (t) { t.tabIndex = -1; t.style.outline = 'none'; t.focus({ preventScroll: true }); } } else if (jogo?.no === 'debate') pintaRelogio();
+  if (nova) travaCobertura();
   ligaSegure(); ligaCanvas(); vigiaOcio(); telaAcesa(); salvar();
 }
 // redesenha mantendo o foco no mesmo controle

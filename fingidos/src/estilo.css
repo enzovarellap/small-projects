@@ -40,7 +40,7 @@ details summary{min-height:48px;display:flex;align-items:center;cursor:pointer;f
 .papel .fim{background:none;width:100%;margin-top:0}.papel :focus-visible{outline-color:var(--k)}
 .segure{position:relative;overflow:hidden;min-height:76px;border:0;border-radius:var(--r);background:var(--k);color:#fff;font-weight:700;font-size:20px;width:100%;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:none}
 .segure i{position:absolute;inset:0;background:var(--p);opacity:.45;transform:scaleX(0);transform-origin:left}.segure.on i{transform:scaleX(1);transition:transform .7s linear}.segure span{position:relative}
-.papel .lk{color:var(--k)}
+.segure[disabled]{color:#fff}.papel .lk{color:var(--k)}
 /* privado: mesmo cinza para todo mundo, sem cor de time */
 .carta{background:var(--ink);color:var(--k);border-radius:var(--r);padding:22px 20px;display:grid;gap:12px}
 .carta h2{font-size:30px;overflow-wrap:anywhere}.carta hr{border:0;border-top:2px solid var(--k);width:100%;margin:0}

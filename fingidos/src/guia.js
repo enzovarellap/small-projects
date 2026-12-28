@@ -10,7 +10,7 @@ export const PASSOS = {
       ['Votação', 'O mais votado sai. Em empate, ninguém sai. O voto é na urna secreta, na urna que revela os nomes ou apontando o dedo.'],
       ['Quem saiu', 'Fica calado até o fim, mas guarda 1 voto de fantasma para usar em qualquer votação.'],
     ],
-    saber: ['Na primeira noite ninguém morre, a não ser que vocês desliguem isso.', 'Usar o poder conta como visita. Impostor usa o poder de longe, mas quem vai atacar visita a vítima.', 'Se os Impostores escolhem vítimas diferentes, vale a maioria. No empate, vale a última escolha.', 'Seu bilhete pode ser falso: talvez você seja o Louco.'],
+    saber: ['Na primeira noite ninguém morre, a não ser que vocês desliguem isso.', 'Usar o poder em alguém conta como visita, menos para Feiticeiro e Sobrevivente. Impostor usa o poder de longe, mas quem vai atacar visita a vítima.', 'Se os Impostores escolhem vítimas diferentes, vale a maioria. No empate, vale a última escolha.', 'Seu bilhete pode ser falso: talvez você seja o Louco.'],
   },
   palavra: {
     meta: 'Todos recebem a mesma palavra, menos o Impostor. Descubram quem está inventando.',
@@ -39,10 +39,10 @@ export const PASSOS = {
 // como = regra completa. bilhete = o que chega de manhã. dica = um jeito de jogar.
 export const FICHAS = {
   medico: { como: 'Escolha uma pessoa. Se atacarem ela com faca, ela sobrevive. Não segura raio, explosão nem maldição, e não pode se proteger.', bilhete: 'Diz se você salvou alguém ou se a noite foi tranquila.', dica: 'Salvou alguém? Essa pessoa quase sempre é confiável.' },
-  policia: { como: 'A pessoa trancada não usa poder e não ataca. Você nunca é trancado nem cai em armadilha.', bilhete: 'Confirma quem você trancou. A pessoa também é avisada, sem saber por quem.', dica: 'Trancou alguém e ninguém morreu? Guarde esse nome.' },
+  policia: { como: 'A pessoa trancada não usa poder e não ataca. Você nunca é trancado nem cai em armadilha, a não ser que seja Impostor e vá atacar.', bilhete: 'Confirma quem você trancou. A pessoa também é avisada, sem saber por quem.', dica: 'Trancou alguém e ninguém morreu? Guarde esse nome.' },
   vigia: { como: 'Conta quantas pessoas visitaram a casa, sem contar você. Não mostra os nomes.', bilhete: 'O número de visitas.', dica: 'Vigie quem pode ser atacado. Uma visita a uma casa com morte é pista forte.' },
   investigador: { como: 'Recebe dois papéis sobre a pessoa. Um deles é o verdadeiro, o outro é sorteado do lado oposto.', bilhete: 'Uma frase como "Bia é Médico ou Faxineiro".', dica: 'Pergunte o papel da pessoa antes de contar o que leu.' },
-  armadilheiro: { como: 'Quem visitar a casa armada fica preso e falha, até quem foi atacar. Polícia e outro Armadilheiro passam.', bilhete: 'Diz se a armadilha pegou alguém, sem o nome.', dica: 'Uma armadilha também atrapalha o Médico. Escolha com calma.' },
+  armadilheiro: { como: 'Quem visitar a casa armada fica preso e falha, até quem foi atacar. Polícia e outro Armadilheiro passam, a não ser quando atacam.', bilhete: 'Diz se a armadilha pegou alguém, sem o nome.', dica: 'Uma armadilha também atrapalha o Médico. Escolha com calma.' },
   rastreador: { como: 'Descobre qual casa a pessoa visitou. Impostor que não atacou aparece como quem não saiu.', bilhete: 'A casa visitada, ou que ela não saiu de casa.', dica: 'Se a pessoa visitou quem morreu, ela tem que explicar.' },
   dedoduro: { como: 'O papel da pessoa aparece para a mesa toda de manhã. Só funciona uma vez, e não aparece se ela morrer na mesma noite.', bilhete: 'Confirma quem você dedurou.', dica: 'Espere ter uma suspeita. Você só tem um tiro.' },
   provocador: { como: 'A pessoa começa a próxima votação com 2 votos. Só funciona uma vez.', bilhete: 'Confirma de quem você falou.', dica: 'Vale mais no fim, quando 2 votos decidem.' },

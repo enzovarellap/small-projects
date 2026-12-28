@@ -1,4 +1,4 @@
-// Joga partidas completas pela interface, com toque, em tela de celular. Uso: npm run e2e [pasta-de-prints]
+// Joga partidas completas pela interface, com toque, em tela de celular. Uso: npm run e2e [pasta-de-prints] [filtro]
 import { createRequire } from 'node:module';
 import { createServer } from 'node:http';
 import { readFileSync, mkdirSync } from 'node:fs';
@@ -90,6 +90,16 @@ async function outro(modo, w, hgt, nomes, voto) {
   }
   assert.equal(rodadas, 2); assert.deepEqual(p.erros, []); await p.context().close();
 }
+async function toqueDuplo() {
+  const p = await pagina(360, 640); await comecar(p, 'noite', ['Ana', 'Bia', 'Caio', 'Duda', 'Enzo']); await clica(p, 'toque'); await clica(p, 'abrir'); await clica(p, 'SEGUIR');
+  await clica(p, 'pular');
+  // o segundo toque cai em cada altura da tela, logo depois do primeiro
+  const pt = await p.locator('[data-a=pular]').boundingBox(); await p.mouse.click(pt.x + 20, pt.y + 10);
+  for (let y = 300; y < 640; y += 12) await p.mouse.click(180, y).catch(() => {});
+  const s = await estado(p); assert.equal(s.vez, 1); assert.ok(['passar'].includes(s.no), `toque duplo abriu ${s.no}`);
+  await p.waitForTimeout(600); if (await p.locator('[data-a=abrir]').count()) { await clica(p, 'abrir'); assert.equal((await estado(p)).no, 'cartao'); }
+  await p.context().close();
+}
 async function guia(tema, w) {
   const p = await pagina(w, 700); await p.locator(`[data-a=tema][data-v=${tema}]`).click(); await clica(p, 'ajuda');
   for (const a of ['noite', 'palavra', 'desenho', 'funcoes']) { await p.locator(`.abas [data-v=${a}]`).click(); await confere(p, `${tema}-guia-${a}`); }
@@ -118,8 +128,10 @@ const casos = {
   'desenho 4, urna revela, 390px': () => outro('desenho', 390, 844, doze.slice(0, 4), 'revelado'),
   'guia, cordel, 390px': () => guia('cordel', 390),
   'guia, boteco, 320px': () => guia('boteco', 320),
+  'toque duplo, 360x640': toqueDuplo,
   offline,
 };
+const filtro = process.argv[3]; if (filtro) for (const k of Object.keys(casos)) if (!k.includes(filtro)) delete casos[k];
 const nomes = Object.keys(casos), r = await Promise.allSettled(Object.values(casos).map((f) => f()));
 await nav.close(); srv.close();
 r.forEach((x, i) => console.log(x.status === 'fulfilled' ? 'ok   ' : 'FALHA', nomes[i], x.reason?.message ?? ''));
