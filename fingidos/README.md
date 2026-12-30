@@ -28,6 +28,7 @@ npm run -s grafo > docs/grafo-do-jogo.md
 | Voto, vitória, pontos | `src/motor.js` |
 | Temas (cor, letra, vocabulário) | `src/temas.js`, capas em `src/arte.js` |
 | Como jogar e fichas das funções | `src/guia.js` |
+| Cenas animadas dos bilhetes | `src/cenas.js` |
 | Telas | `src/tela.js`, `src/estilo.css`, `src/arte.js` |
 
 Docs: [pesquisa](docs/pesquisa.md), [processo](docs/processo.md), [grafo do jogo](docs/grafo-do-jogo.md).

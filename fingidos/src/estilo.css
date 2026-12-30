@@ -92,3 +92,26 @@ dialog h3{margin-top:18px}dialog dl{margin:0;display:grid;gap:10px}dialog dt{fon
 .ficha{background:var(--chao);border-radius:var(--r)}.ficha+.ficha{margin-top:8px}.ficha summary{display:block;padding:12px 44px 12px 14px;position:relative;list-style:none;font-weight:400}.ficha summary::-webkit-details-marker{display:none}.ficha summary::after{content:"+";position:absolute;right:16px;top:10px;font-size:24px;font-weight:700;color:var(--acento)}.ficha[open] summary::after{content:"−"}
 .ficha summary p{color:var(--fraco);font-size:16px}.ficha dl{margin:0;padding:0 14px 16px;display:grid;gap:10px}.ficha dt{font-weight:700;color:var(--acento)}.ficha dd{margin:0;color:var(--ink)}.ficha small{font-size:14px}
 .time{margin:14px 0 10px;display:grid;gap:4px}
+/* cenas do bilhete: todas acabam em 2,4 s e param no quadro final. Sem clarão: o brilho não pode dizer nada a quem está do lado */
+.comcena{padding:0;gap:0;overflow:hidden;border:2px solid var(--linha)}main:has(.comcena~.comcena){gap:10px}main:has(.comcena~.comcena) .cena{height:17vh;background:var(--k)}main:has(.comcena~.comcena) .comcena p{padding:9px 14px 11px;font-size:18px;line-height:1.3}main:has(.comcena~.comcena)>.comcena~.fraco{display:none}.comcena p{padding:16px 20px 20px;font-size:21px;line-height:1.35}.cena{display:block;width:100%;height:auto;max-height:34vh}.cena.mini{height:72px;overflow:visible}
+.cena :is(.surge,.chega,.cai,.tomba,.golpe,.risca,.foge,.tropeca,.treme,.some,.rebate,.varre,.procura,.pisca,.estoura){animation:var(--an) var(--t,.45s) cubic-bezier(.2,.8,.3,1) var(--d) both}
+.cena .surge{--an:c-surge}.cena .chega{--an:c-chega;--t:.6s}.cena .cai{--an:c-cai;--t:.4s}.cena .tomba{--an:c-tomba;transform-box:fill-box;transform-origin:50% 100%}.cena .golpe{--an:c-golpe;--t:.6s}.cena .risca{--an:c-risca;--t:.25s}.cena .foge{--an:c-foge;--t:.7s}.cena .tropeca{--an:c-tropeca;--t:1.8s;animation-timing-function:linear}.cena .treme{--an:c-treme;--t:.5s}.cena .some{--an:c-some;--t:.6s}.cena .rebate{--an:c-rebate;--t:.9s}.cena .varre{--an:c-varre;--t:1.2s}.cena .procura{--an:c-procura;--t:1s}.cena .pisca{--an:c-pisca;--t:1.2s}.cena .estoura{--an:c-estoura;--t:.7s}
+.cena .dente{animation:c-dente .14s ease-in var(--d) both}
+@keyframes c-surge{from{transform:scale(0)}70%{transform:scale(1.12)}to{transform:none}}
+@keyframes c-chega{from{transform:translateX(var(--x))}to{transform:none}}
+@keyframes c-cai{from{transform:translateY(-150px);opacity:0}70%{transform:translateY(5px);opacity:1}to{transform:none}}
+@keyframes c-tomba{from{transform:none;opacity:1}to{transform:rotate(18deg);opacity:.45}}
+@keyframes c-golpe{from{transform:rotate(-70deg)}40%{transform:rotate(-95deg)}75%{transform:translateX(34px)}to{transform:none}}
+@keyframes c-risca{from{transform:scale(0)}to{transform:none}}
+@keyframes c-foge{from{transform:none}35%{transform:translate(calc(var(--x)*.4),-34px)}to{transform:translateX(var(--x))}}
+@keyframes c-tropeca{from{transform:translateX(var(--x))}55%{transform:none}65%{transform:rotate(-9deg)}75%{transform:rotate(9deg)}85%{transform:rotate(-5deg)}to{transform:none}}
+@keyframes c-treme{0%,to{transform:none}25%{transform:translateX(-5px)}50%{transform:translateX(5px)}75%{transform:translateX(-3px)}}
+@keyframes c-some{from{opacity:1}to{opacity:.18}}
+@keyframes c-rebate{from{transform:translateX(-90px)}40%{transform:none}to{transform:translate(-34px,14px) rotate(-150deg)}}
+@keyframes c-varre{0%,to{transform:none}25%,75%{transform:translateX(-26px) rotate(12deg)}50%{transform:translateX(26px) rotate(-12deg)}}
+@keyframes c-procura{0%{transform:translate(-60px,-30px)}50%{transform:translate(50px,-20px)}to{transform:none}}
+@keyframes c-pisca{0%{transform:scale(0)}20%,60%,to{transform:scale(1)}40%,80%{transform:scale(.7)}}
+@keyframes c-estoura{from{transform:scale(0)}50%{transform:scale(.8);opacity:1}to{transform:translate(24px,-24px) scale(.42)}}
+@keyframes c-dente{from{transform:rotate(0)}to{transform:rotate(var(--g))}}
+@media(prefers-reduced-motion:reduce){.cena *{animation-duration:.01ms!important;animation-delay:0s!important}}
+[data-tema=dossie] main:has(.comcena~.comcena) .carta{border-top:2px solid #c33b2a}

@@ -20,6 +20,7 @@ const CARIMBOS = [
   ['Flor', k(Array.from({ length: 6 }, (_, i) => bola(50 + 25 * Math.cos(i * 1.047), 40 + 25 * Math.sin(i * 1.047), 14)).join('') + 'M46 56H54V96H46Z' + 'M54 84Q70 66 80 76Q72 90 54 90Z') + cf(bola(50, 40, 11)) + k(bola(50, 40, 5))],
   ['Estrela', k('M50 4L61 36L96 37L68 58L78 92L50 72L22 92L32 58L4 37L39 36Z') + c('M50 20V48M50 50L78 42M50 50L66 76M50 50L34 76M50 50L22 42')],
 ];
+export const marca = (i) => CARIMBOS[i][1]; // só o miolo, para usar dentro de outro SVG
 export const nomeCarimbo = (i) => CARIMBOS[i][0];
 export const carimbo = (i, cls = '') => `<svg class="carimbo ${cls}" viewBox="0 0 100 100" aria-hidden="true" style="--c:var(--p)">${CARIMBOS[i][1]}</svg>`;
 

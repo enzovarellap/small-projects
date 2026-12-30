@@ -110,6 +110,7 @@ Regras de segredo que criei:
 
 - A segunda tela do Feiticeiro lista papéis em vez de nomes.
 - O Médico Louco percebe se a pessoa protegida morrer. O Dedo-duro e o Provocador Loucos também percebem, porque nada acontece em público. No Feign é assim.
+- A animação do bilhete nasce só do texto do bilhete. `src/cenas.js` nem recebe a partida, então o bilhete falso do Louco anima igual ao verdadeiro. Sem som e sem clarão, para quem está do lado não tirar pista.
 - Na urna secreta, o placar pode entregar o voto por dedução. Exemplo: todos votaram na mesma pessoa.
 - Na urna, a mesa percebe quem já gastou o voto de fantasma, porque o celular não passa mais por essa pessoa.
 - Quem lê devagar pode levantar suspeita. O jogo não controla isso.

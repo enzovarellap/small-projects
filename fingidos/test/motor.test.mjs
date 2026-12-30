@@ -301,3 +301,28 @@ test('sorteio: a memória vale entre rodadas e funciona em partida salva antiga'
   s = enviar({ ...s, no: 'placar' }, 'REVANCHE').estado; assert.equal(s.recentes.length, 2);
   delete s.recentes; assert.equal(enviar({ ...s, no: 'placar' }, 'REVANCHE').estado.recentes.length, 1);
 });
+
+// ---------- cenas do bilhete ----------
+test('cena: todo bilhete de 600 partidas tem cena própria, com a pessoa certa', async () => {
+  const { lerCena, cena } = await import('../src/cenas.js'), { jogarNoite } = await import('../tools/robo.mjs'), { TEMAS } = await import('../src/temas.js');
+  const tipos = new Set(), cores = TEMAS.cordel.papeis;
+  for (let i = 0; i < 600; i++) jogarNoite(5 + (i % 8), { neutros: i % 3, louco: 'sempre', noiteCalma: i % 2 === 0 }, i * 97 + 5, 2, (s) => {
+    if (s.no !== 'bilhete') return;
+    const nomes = s.jogadores.map((p) => p.nome);
+    for (const t of s.notas[s.vez] || []) {
+      const c = lerCena(t, nomes); tipos.add(c.tipo); assert.notEqual(c.tipo, 'carta', `sem cena: ${t}`);
+      for (const q of [c.a, c.b]) if (q !== null) assert.ok(t.includes(nomes[q]), t);
+      const html = cena(c, { eu: s.vez, cores, tema: 'cordel' }); assert.ok(!/undefined|NaN|null/.test(html), t);
+    }
+  });
+  assert.ok(tipos.size >= 27, [...tipos].join());
+  assert.equal(lerCena('Você segurou o raio.', []).tipo, 'segurou'); // o robô sempre chuta, então este não aparece acima
+});
+test('cena: sai só do texto, então o bilhete do Louco e o verdadeiro animam igual', async () => {
+  const { lerCena, cena } = await import('../src/cenas.js'), { readFileSync } = await import('node:fs');
+  assert.equal(lerCena.length, 2);
+  const codigo = readFileSync(new URL('../src/cenas.js', import.meta.url), 'utf8').replace(/\/\/.*$/gm, '');
+  assert.ok(!/jogo|louco|motor|noite\.js|estado/i.test(codigo), 'cenas.js não pode conhecer a partida');
+  const v = lerCena('2 pessoas visitaram Bia.', ['Ana', 'Bia']); assert.deepEqual([v.tipo, v.a, v.n], ['visitas', 1, 2]);
+  assert.equal(lerCena('Bia ou Zé é Vigia ou Ladrão.', ['Ana']).tipo, 'carta');
+});

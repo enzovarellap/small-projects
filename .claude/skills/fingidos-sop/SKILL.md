@@ -17,7 +17,7 @@ Leia `fingidos/docs/processo.md` e ache o nó que o pedido toca. Rode só o nó 
 
 ## Regras fixas
 
-1. Escreva o teste do papel antes da regra. Mudou a regra? Atualize a ficha em `src/guia.js`.
+1. Escreva o teste do papel antes da regra. Mudou a regra? Atualize a ficha em `src/guia.js`. Bilhete novo? Crie a cena em `src/cenas.js`.
 2. Mudou de tela? Tem que existir uma aresta em `src/grafo.js`. A interface nunca altera `jogo` por fora de `enviar`.
 3. Tela privada: vem de uma cobertura, tem `COBRIR`, não usa cor de time.
 4. O Louco nunca pode ser avisado antes do fim. Isso vale para a tela dele e para o que a mesa lê.

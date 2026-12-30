@@ -24,7 +24,7 @@ async function confere(p, nome) {
     corta: [...document.querySelectorAll('h1,h2,.t,.bt,.grade span,.tag,.abas button,.temas button')].filter((e) => e.scrollWidth > e.clientWidth + 1 && getComputedStyle(e).display !== 'inline').map((e) => e.textContent.slice(0, 30)),
   }));
   assert.ok(r.larg <= 0, `${nome}: passa da largura em ${r.larg}px`); assert.deepEqual(r.peq, [], `${nome}: alvo pequeno`); assert.deepEqual(r.corta, [], `${nome}: texto cortado`);
-  if (prints && !vistos.has(nome)) { vistos.add(nome); await p.screenshot({ path: `${prints}/${nome}.png` }); }
+  if (prints && !vistos.has(nome)) { vistos.add(nome); await p.evaluate(() => document.getAnimations().forEach((a) => a.finish())); await p.screenshot({ path: `${prints}/${nome}.png` }); }
 }
 const clica = (p, a) => p.locator(`[data-a="${a}"]`).first().click();
 async function abrir(p) {
@@ -51,6 +51,13 @@ async function noite(w, hgt, nomes, rapido, tema, voto) {
       if (eu.louco && !(s.no === 'mira' && eu.papel === 'feiticeiro')) assert.ok(!/louco/i.test(t), `Louco avisado em ${s.no}: ${t}`);
       if (s.no === 'cartao') assert.ok((await p.locator('.carta h2').innerText()) !== 'Louco');
       const cores = await p.evaluate(() => getComputedStyle(document.body).backgroundColor); assert.equal(cores, fundo);
+    }
+    if (s.no === 'bilhete') { // uma cena por bilhete, curta, e dá para rever
+      assert.equal(await p.locator('.cena').count(), (s.notas[s.vez] || ['']).length);
+      const vis = await p.evaluate(() => [[...document.querySelectorAll('.comcena p')].at(-1).getBoundingClientRect().bottom, document.querySelector('.fim').getBoundingClientRect().top]);
+      assert.ok(vis[0] <= vis[1] + 1, `${tema}: bilhete escondido atrás do botão (${vis}): ${s.notas[s.vez]}`);
+      await clica(p, 'rever'); const m = await p.evaluate(() => { const a = document.querySelector('.cena').getAnimations({ subtree: true }); return [a.length, Math.max(0, ...a.map((x) => x.effect.getComputedTiming().endTime))]; });
+      assert.ok(m[0] > 0 && m[1] <= 2400, `cena: ${m}`); await confere(p, `${tema}-bilhete${s.notas[s.vez]?.length > 1 ? '-duplo' : ''}`);
     }
     if (s.no === 'poder' && !recarregou) { recarregou = true; await p.reload(); assert.equal((await estado(p)).no, 'passar', 'recarregar no segredo deve cobrir'); continue; }
     if (s.no === 'fim') break;
