@@ -77,7 +77,7 @@ Simulação com 1.000 partidas por linha, na composição sugerida. "Lucidez 2x"
 
 ## Sorteio
 
-Medido com 40 mil partidas por cenário: antes e depois, cada cadeira cai a mesma quantidade de vezes. O sorteio puro repetia demais para a mesa. Agora quem foi Impostor ou Louco na última partida tem peso 0,2, na penúltima 0,5, e o resto 1. Nunca zero, senão a mesa saberia que a pessoa é inocente.
+Medido com 40 mil partidas por cenário: antes e depois, cada cadeira cai a mesma quantidade de vezes. O sorteio puro repetia demais para a mesa. Agora quem foi Impostor ou Louco na última partida tem peso 0,35, e o resto 1. Lembrar de 2 partidas foi testado e descartado: com 5 pessoas, quem ficasse fora das duas saía Impostor ou Louco em 71% das vezes. Partida abandonada conta, porque a mesa já viu os papéis. Nunca zero, senão a mesa saberia que a pessoa é inocente.
 
 ## Votação
 

@@ -73,6 +73,10 @@ const cobertura = (p, sobre, sub) => `<div class="papel" style="--p:${tema().pap
 const grade = (lista) => `<div class="grade">${lista.map((p) => `<button data-a="alvo" data-v="${p.id}" aria-pressed="${alvo === p.id}">${carimbo(p.id)}<span>${h(p.nome)}${p.id === jogo.vez ? '<br>(você)' : ''}</span></button>`).join('')}</div>`;
 
 // ---------- telas dos nós ----------
+// Um cartão e um palco para todos. Quem atacou tem 2 textos: dois palcos entregariam o Impostor, então "ver de novo" alterna as cenas.
+let vezCena = 0;
+const bilhetes = () => jogo.notas[jogo.vez] || ['A noite passou sem novidade.'];
+function cenaBilhete(i) { vezCena = i; const b = bilhetes(); return cena(lerCena(b[i % b.length], jogo.jogadores.map((p) => p.nome)), { eu: jogo.vez, cores: tema().papeis, tema: ui.tema }); }
 const NOS = {
   passar: () => cobertura(eu(jogo), jogo.modo === 'noite' ? `Noite ${jogo.noite}. Passe o celular para` : `Rodada ${jogo.rodada}. Passe o celular para`, 'Ninguém mais olha a tela.'),
   bilhete_passar: () => cobertura(eu(jogo), 'Seu bilhete da manhã. Passe para', 'Ninguém mais olha a tela.'),
@@ -93,7 +97,7 @@ const NOS = {
     const n = jogo.noticias, m = n.filter((x) => x.tipo === 'morte');
     return `<main>${topo(`Dia ${jogo.noite}`)}<h1>${m.length ? pl(m.length, 'pessoa morreu', 'pessoas morreram') : 'Ninguém morreu'}</h1><div class="pilha">${n.map((x, i) => { const p = pes(x.id), e = nomeExib(x); return `<div class="not" style="--p:${tema().papeis[x.id]}">${cenaManha(x.tipo === 'dedo' ? 'dedo' : x.causa, x.id, i)}<div><div class="t">${h(p.nome)}</div>${x.tipo === 'dedo' ? `<p>Alguém dedurou: o papel é <b>${e}</b>.</p>` : `<p>Causa: ${x.causa}.</p><p>${e ? `Era <b>${e}</b>.` : '<b>Papel desconhecido.</b>'}</p>`}</div></div>`; }).join('')}</div>${fim(bt('SEGUIR', 'Passar os bilhetes'))}</main>`;
   },
-  bilhete: () => `<main><p class="fraco">${h(eu(jogo).nome)}, seu bilhete</p>${(jogo.notas[jogo.vez] || ['A noite passou sem novidade.']).map((t) => `<div class="carta comcena">${cena(lerCena(t, jogo.jogadores.map((p) => p.nome)), { eu: jogo.vez, cores: tema().papeis, tema: ui.tema })}<p>${h(fala(t))}</p></div>`).join('')}<p class="fraco">Guarde na cabeça. O bilhete não volta.</p>${fim(bt('SEGUIR', 'Já li') + bts('rever', 'Ver a cena de novo'))}</main>`,
+  bilhete: () => `<main><p class="fraco">${h(eu(jogo).nome)}, seu bilhete</p><div class="carta comcena">${cenaBilhete(0)}${bilhetes().map((x) => `<p>${h(fala(x))}</p>`).join('')}</div><p class="fraco">Guarde na cabeça. O bilhete não volta.</p>${fim(bt('SEGUIR', 'Já li') + bts('rever', 'Ver a cena de novo'))}</main>`,
   debate: () => `<main>${topo(jogo.modo === 'noite' ? `Dia ${jogo.noite}` : `Rodada ${jogo.rodada}`)}<h1>${jogo.modo === 'noite' ? tema().debate : 'Quem não sabia?'}</h1><div class="rel" id="rel" role="timer"></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">${bts('pausa', 'Pausar', 'id="pausa"')}${bts('mais', 'Mais 1 minuto')}</div>${jogo.modo === 'noite' ? `<p>${resumoMesa()}</p>${Object.keys(jogo.votosExtra).map((id) => `<p><b>${h(pes(id).nome)}</b> começa a votação com ${jogo.votosExtra[id]} votos.</p>`).join('')}` : jogo.modo === 'desenho' ? '<canvas class="tela" id="tela" role="img" aria-label="Desenho da rodada"></canvas>' : `<p>Categoria: <b>${h(jogo.categoria)}</b></p>`}<div class="fila">${jogo.jogadores.map(tag).join('')}</div>${fim(bt('SEGUIR', 'Votar'))}</main>`,
   votacao: () => {
     const v = vivos(jogo), total = v.length + fantasmas.length, usados = Object.values(votos).reduce((a, b) => a + b, 0), fs = jogo.jogadores.filter((p) => !p.vivo && p.fantasma);
@@ -273,7 +277,7 @@ const ACOES = {
   passo: (v, b) => { const k = b.dataset.k, lim = { impostores: [1, 5], neutros: [0, 4], minutos: [1, 10], voltas: [1, 3] }[k]; mudaCfg(k, Math.min(lim[1], Math.max(lim[0], cfgAtual()[k] + +v))); repinta(); },
   padrao: () => { delete ui.cfg[ui.modo]; desenhar(); },
   aba: (v) => { aba = v; if (dlg.open) janelaGuia(); else { desenhar(); scrollTo(0, 0); } (dlg.open ? dlg : app).querySelector(`.abas [data-v=${v}]`)?.focus({ preventScroll: true }); },
-  rever: () => { for (const c of app.querySelectorAll('.cena')) c.replaceWith(c.cloneNode(true)); },
+  rever: () => { app.querySelector('.cena').outerHTML = cenaBilhete(++vezCena); },
   voltaguia: () => { ui.tela = voltaGuia; desenhar(); },
   ajuda, fecha: () => dlg.close(), sair: perguntaSair,
   encerra: () => { dlg.close(); jogo = null; ui.tela = 'inicio'; desenhar(); },

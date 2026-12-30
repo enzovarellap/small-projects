@@ -39,8 +39,8 @@ export function problemaCfg(modo, n, cfg) {
 }
 
 // Memória do sorteio: quem foi Impostor ou Louco há pouco tem menos chance, mas nunca zero.
-// Se fosse zero, a mesa saberia que a pessoa é inocente. Guarda as 2 últimas partidas, por nome.
-const PESOS = [0.2, 0.5];
+// Se fosse zero, a mesa saberia que a pessoa é inocente. Só a última partida conta, por nome: com 2, quem ficou de fora das duas virava suspeito certo.
+const PESOS = [0.35];
 const chaveNome = (nome) => nome.trim().toLowerCase();
 function sortearEspeciais(s, rng, quantos) {
   const resto = s.jogadores.map((p) => {
@@ -107,7 +107,7 @@ function distribuirPalavra(s, rng) {
   // às vezes troca palavra e parecida, para quem decorou a lista não levar vantagem
   const [palavra, parecida] = rng.chance(0.5) ? par : [par[1], par[0]];
   const ordem = rng.embaralhar(s.jogadores.map((p) => p.id));
-  s.recentes ||= []; // partida salva antes desta versão
+  s.recentes = (s.recentes || []).slice(0, PESOS.length); // partida salva antes desta versão
   const temLouco = s.cfg.louco === 'sempre' || (s.cfg.louco === 'talvez' && rng.chance(0.5));
   const esp = sortearEspeciais(s, rng, s.cfg.impostores + (temLouco ? 1 : 0)), imp = esp.slice(0, s.cfg.impostores);
   const louco = temLouco ? esp[s.cfg.impostores] : null;

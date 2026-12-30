@@ -105,9 +105,9 @@ dialog h3{margin-top:18px}dialog dl{margin:0;display:grid;gap:10px}dialog dt{fon
 .ficha summary p{color:var(--fraco);font-size:16px}.ficha dl{margin:0;padding:0 14px 16px;display:grid;gap:10px}.ficha dt{font-weight:700;color:var(--acento)}.ficha dd{margin:0;color:var(--ink)}.ficha small{font-size:14px}
 .time{margin:14px 0 10px;display:grid;gap:4px}
 /* cenas do bilhete: todas acabam em 2,4 s e param no quadro final. Sem clarão: o brilho não pode dizer nada a quem está do lado */
-.comcena{padding:0;gap:0;overflow:hidden;border:2px solid var(--linha)}main:has(.comcena~.comcena){gap:10px}main:has(.comcena~.comcena) .cena{height:17vh;background:var(--k)}main:has(.comcena~.comcena) .comcena p{padding:9px 14px 11px;font-size:18px;line-height:1.3}main:has(.comcena~.comcena)>.comcena~.fraco{display:none}.comcena p{padding:16px 20px 20px;font-size:21px;line-height:1.35}.cena{display:block;width:100%;height:auto;max-height:34vh}.cena.mini{height:72px;overflow:visible}
-.cena :is(.surge,.chega,.cai,.tomba,.golpe,.risca,.foge,.tropeca,.treme,.some,.rebate,.varre,.procura,.pisca,.estoura){animation:var(--an) var(--t,.45s) cubic-bezier(.2,.8,.3,1) var(--d) both}
-.cena .surge{--an:c-surge}.cena .chega{--an:c-chega;--t:.6s}.cena .cai{--an:c-cai;--t:.4s}.cena .tomba{--an:c-tomba;transform-box:fill-box;transform-origin:50% 100%}.cena .golpe{--an:c-golpe;--t:.6s}.cena .risca{--an:c-risca;--t:.25s}.cena .foge{--an:c-foge;--t:.7s}.cena .tropeca{--an:c-tropeca;--t:1.8s;animation-timing-function:linear}.cena .treme{--an:c-treme;--t:.5s}.cena .some{--an:c-some;--t:.6s}.cena .rebate{--an:c-rebate;--t:.9s}.cena .varre{--an:c-varre;--t:1.2s}.cena .procura{--an:c-procura;--t:1s}.cena .pisca{--an:c-pisca;--t:1.2s}.cena .estoura{--an:c-estoura;--t:.7s}
+.comcena{padding:0;gap:0;overflow:hidden;border:2px solid var(--linha)}.comcena p+p{padding-top:0}.comcena p{padding:16px 20px 20px;font-size:21px;line-height:1.35}.cena{display:block;width:100%;height:auto;max-height:34vh}.cena.mini{height:72px;overflow:visible}
+.cena :is(.surge,.chega,.cai,.tomba,.golpe,.risca,.foge,.tropeca,.treme,.some,.rebate,.varre,.procura,.pisca,.estoura,.nevoa){animation:var(--an) var(--t,.45s) cubic-bezier(.2,.8,.3,1) var(--d) both}
+.cena .surge{--an:c-surge}.cena .chega{--an:c-chega;--t:.6s}.cena .cai{--an:c-cai;--t:.4s}.cena .tomba{--an:c-tomba;transform-box:fill-box;transform-origin:50% 100%}.cena .golpe{--an:c-golpe;--t:.6s}.cena .risca{--an:c-risca;--t:.25s}.cena .foge{--an:c-foge;--t:.7s}.cena .tropeca{--an:c-tropeca;--t:1.8s;animation-timing-function:linear}.cena .treme{--an:c-treme;--t:.5s}.cena .some{--an:c-some;--t:.6s}.cena .rebate{--an:c-rebate;--t:.9s}.cena .varre{--an:c-varre;--t:1.2s}.cena .procura{--an:c-procura;--t:1s}.cena .pisca{--an:c-pisca;--t:1.2s}.cena .nevoa{--an:c-nevoa;--t:2.4s;animation-timing-function:linear}.cena .estoura{--an:c-estoura;--t:.7s}
 .cena .dente{animation:c-dente .14s ease-in var(--d) both}
 @keyframes c-surge{from{transform:scale(0)}70%{transform:scale(1.12)}to{transform:none}}
 @keyframes c-chega{from{transform:translateX(var(--x))}to{transform:none}}
@@ -124,9 +124,10 @@ dialog h3{margin-top:18px}dialog dl{margin:0;display:grid;gap:10px}dialog dt{fon
 @keyframes c-procura{0%{transform:translate(-60px,-30px)}50%{transform:translate(50px,-20px)}to{transform:none}}
 @keyframes c-pisca{0%{transform:scale(0)}20%,60%,to{transform:scale(1)}40%,80%{transform:scale(.7)}}
 @keyframes c-estoura{from{transform:scale(0)}50%{transform:scale(.8);opacity:1}to{transform:translate(24px,-24px) scale(.42)}}
+@keyframes c-nevoa{from{transform:translateX(-70px)}to{transform:translateX(40px)}}
 @keyframes c-dente{from{transform:rotate(0)}to{transform:rotate(var(--g))}}
 @media(prefers-reduced-motion:reduce){.cena *{animation-duration:.01ms!important;animation-delay:0s!important}}
-[data-tema=dossie] main:has(.comcena~.comcena) .carta{border-top:2px solid #c33b2a}
+@media(max-height:620px){.comcena p{font-size:18px;line-height:1.3;padding:12px 16px 14px}}
 </style></head><body><div id="app"></div><dialog id="dlg" aria-label="Janela"></dialog>
 <script type="module">
 // ===== dados.js =====
@@ -531,8 +532,8 @@ function problemaCfg(modo, n, cfg) {
 }
 
 // Memória do sorteio: quem foi Impostor ou Louco há pouco tem menos chance, mas nunca zero.
-// Se fosse zero, a mesa saberia que a pessoa é inocente. Guarda as 2 últimas partidas, por nome.
-const PESOS = [0.2, 0.5];
+// Se fosse zero, a mesa saberia que a pessoa é inocente. Só a última partida conta, por nome: com 2, quem ficou de fora das duas virava suspeito certo.
+const PESOS = [0.35];
 const chaveNome = (nome) => nome.trim().toLowerCase();
 function sortearEspeciais(s, rng, quantos) {
   const resto = s.jogadores.map((p) => {
@@ -599,7 +600,7 @@ function distribuirPalavra(s, rng) {
   // às vezes troca palavra e parecida, para quem decorou a lista não levar vantagem
   const [palavra, parecida] = rng.chance(0.5) ? par : [par[1], par[0]];
   const ordem = rng.embaralhar(s.jogadores.map((p) => p.id));
-  s.recentes ||= []; // partida salva antes desta versão
+  s.recentes = (s.recentes || []).slice(0, PESOS.length); // partida salva antes desta versão
   const temLouco = s.cfg.louco === 'sempre' || (s.cfg.louco === 'talvez' && rng.chance(0.5));
   const esp = sortearEspeciais(s, rng, s.cfg.impostores + (temLouco ? 1 : 0)), imp = esp.slice(0, s.cfg.impostores);
   const louco = temLouco ? esp[s.cfg.impostores] : null;
@@ -795,7 +796,7 @@ const PASSOS = {
       ['Votação', 'O mais votado sai. Em empate, ninguém sai. O voto é na urna secreta, na urna que revela os nomes ou apontando o dedo.'],
       ['Quem saiu', 'Fica calado até o fim, mas guarda 1 voto de fantasma para usar em qualquer votação.'],
     ],
-    saber: ['Na primeira noite ninguém morre, a não ser que vocês desliguem isso.', 'Usar o poder em alguém conta como visita, menos para Feiticeiro e Sobrevivente. Impostor usa o poder de longe, mas quem vai atacar visita a vítima.', 'Se os Impostores escolhem vítimas diferentes, vale a maioria. No empate, vale a última escolha.', 'Seu bilhete pode ser falso: talvez você seja o Louco.', 'Quem foi Impostor ou Louco nas 2 últimas partidas tem menos chance de repetir. Menos, não zero.'],
+    saber: ['Na primeira noite ninguém morre, a não ser que vocês desliguem isso.', 'Usar o poder em alguém conta como visita, menos para Feiticeiro e Sobrevivente. Impostor usa o poder de longe, mas quem vai atacar visita a vítima.', 'Se os Impostores escolhem vítimas diferentes, vale a maioria. No empate, vale a última escolha.', 'Seu bilhete pode ser falso: talvez você seja o Louco.', 'Quem foi Impostor ou Louco na última partida tem menos chance de repetir. Menos, não zero.'],
   },
   palavra: {
     meta: 'Todos recebem a mesma palavra, menos o Impostor. Descubram quem está inventando.',
@@ -806,7 +807,7 @@ const PASSOS = {
       ['Última chance', 'Se pegarem o Impostor, ele ainda pode chutar a palavra em voz alta.'],
       ['Pontos', 'Inocente ganha 1 ponto se o Impostor for pego e errar. Impostor ganha 2 se escapar ou acertar.'],
     ],
-    saber: ['O Louco recebe uma palavra parecida e não sabe. Ele joga no time dos Inocentes.', 'O Louco vem ligado a partir de 5 pessoas.', 'Quem foi Impostor ou Louco nas 2 últimas partidas tem menos chance de repetir. Menos, não zero.'],
+    saber: ['O Louco recebe uma palavra parecida e não sabe. Ele joga no time dos Inocentes.', 'O Louco vem ligado a partir de 5 pessoas.', 'Quem foi Impostor ou Louco na última partida tem menos chance de repetir. Menos, não zero.'],
   },
   desenho: {
     meta: 'Um desenho só, feito por todos. Alguém não sabe o que está desenhando.',
@@ -817,7 +818,7 @@ const PASSOS = {
       ['Última chance', 'Se pegarem o Impostor, ele ainda pode chutar a palavra.'],
       ['Pontos', 'Inocente ganha 1 ponto se o Impostor for pego e errar. Impostor ganha 2 se escapar ou acertar.'],
     ],
-    saber: ['Cada pessoa risca com a própria cor. Dá para saber de quem é cada traço.', 'Não vale escrever letra nem número.', 'Quem foi Impostor ou Louco nas 2 últimas partidas tem menos chance de repetir. Menos, não zero.'],
+    saber: ['Cada pessoa risca com a própria cor. Dá para saber de quem é cada traço.', 'Não vale escrever letra nem número.', 'Quem foi Impostor ou Louco na última partida tem menos chance de repetir. Menos, não zero.'],
   },
 };
 
@@ -935,7 +936,7 @@ const LEITURAS = [
   [/^Você atacou (?<a>.+), mas a pessoa escapou\.$/, 'escapou'],
   [/^Você atacou (?<a>.+)\.$/, 'ataque'],
   [/^A Polícia trancou você/, 'preso'],
-  [/^Você não usou (seu poder|colete)\.$|^Seu poder já acabou|^A noite passou sem novidade/, 'dormiu'],
+  [/^Você não usou (seu poder|colete)\.$|^Seu poder já acabou|^A noite passou sem novidade/, 'parado'],
   [/^A primeira noite é calma/, 'calma'],
   [/^Você cuidou de (?<a>.+), mas não adiantou\.$/, 'perdeu'],
   [/^Você cuidou de (?<a>.+)\. A noite foi tranquila\.$/, 'cuidou'],
@@ -1013,9 +1014,11 @@ const PEDRA = { // desenhadas em volta do 0,0
   dentesE: '<path d="M0 0H-30Q-30-26-14-28L-16-18L-6-24L-8-13L0-16Z" fill="var(--acento)" stroke="var(--k)" stroke-width="3"/>',
   dentesD: '<path d="M0 0H30Q30-26 14-28L16-18L6-24L8-13L0-16Z" fill="var(--acento)" stroke="var(--k)" stroke-width="3"/>',
 };
-const zzz = (x, y) => poe(x, y, ['surge', 0.6], '<path d="M0 0H12L0 14H12" fill="none" stroke="var(--ink)" stroke-width="4" stroke-linejoin="round"/>') + poe(x + 18, y - 16, ['surge', 1.1], '<path d="M0 0H9L0 10H9" fill="none" stroke="var(--ink)" stroke-width="3" stroke-linejoin="round"/>');
 // armadilha aberta que fecha no tempo d, ou fica aberta (d = null)
 const armadilha = (x, d) => poe(x, CHAO, null, `<g transform="scale(.78)"><g class="${d === null ? 'denteAberto' : 'dente'}" style="--d:${d ?? 0}s;--g:42deg">${PEDRA.dentesE}</g><g class="${d === null ? 'denteAberto' : 'dente'}" style="--d:${d ?? 0}s;--g:-42deg">${PEDRA.dentesD}</g><path d="M-32 0H32" stroke="var(--fraco)" stroke-width="6" stroke-linecap="round"/></g>`);
+
+// Névoa em toda cena, sempre 2,4 s: quem está do lado vê o mesmo tempo de movimento em qualquer bilhete
+const NEVOA = poe(0, CHAO - 4, ['nevoa', 0], '<path d="M-60 10Q-40-8-10 2Q20-12 50 0Q80-10 100 10ZM170 12Q190-4 220 4Q250-10 290 12Z" fill="var(--linha)" opacity=".7"/>');
 
 // ---------- 3. cenas ----------
 // eu = índice de quem lê; cores = cor de papel de cada pessoa; tema = chave do tema
@@ -1025,24 +1028,24 @@ function cena(c, { eu, cores, tema }) {
   const pessoa = (i, x, anim) => poe(x, CHAO - R, anim, ficha(i));
   const p = (nome, x, y, ...anim) => poe(x, y, anim.length ? anim : null, PEDRA[nome]);
   const rep = (n, f) => Array.from({ length: n }, (_, i) => f(i)).join('');
-  const placa = (t, x, d) => poe(x, 60, ['surge', d], `<path d="M-62-19H62V19H-62Z" fill="var(--ink)"/><text y="6" text-anchor="middle" font-size="17" font-weight="700" fill="var(--k)">${t}</text>`);
-  const a = c.a, n = Math.min(c.n ?? 0, 4);
+  const placa = (t, x, d) => poe(x, 60, ['surge', d], `<path d="M-62-19H62V19H-62Z" fill="var(--chao)" stroke="var(--linha)" stroke-width="3"/><text y="6" text-anchor="middle" font-size="17" font-weight="700" fill="var(--ink)">${t}</text>`);
+  const a = c.a, n = c.n ?? 0, vao = (max) => Math.min(max, 140 / Math.max(1, n - 1)); // sombras se apertam, mas a conta é sempre a do texto
   const CENAS = {
     ataque: () => casa(236) + pessoa(a, 176, ['tomba', 1.1]) + pessoa(eu, 60, ['chega', 0, '--x:-70px']) + p('faca', 112, 116, 'golpe', 0.6) + p('corte', 176, 121, 'risca', 1.05),
     escapou: () => casa(236) + pessoa(a, 170, ['foge', 0.9, '--x:118px']) + pessoa(eu, 60, ['chega', 0, '--x:-70px']) + p('faca', 112, 116, 'golpe', 0.6) + p('poeira', 170, 134, 'surge', 1.2),
     cai: () => casa(248) + pessoa(a, 248) + pessoa(eu, 146, ['tropeca', 0, '--x:-130px']) + armadilha(146, 1),
     preso: () => casa(160) + pessoa(eu, 160, ['treme', 1.4]) + p('cadeado', 160, 56, 'cai', 0.6),
     trancou: () => casa(196) + pessoa(a, 196, ['treme', 1.4]) + pessoa(eu, 84, ['chega', 0, '--x:-90px']) + p('cadeado', 196, 62, 'cai', 0.6),
-    dormiu: () => casa(210) + p('lua', 60, 48, 'surge', 0) + pessoa(eu, 140) + zzz(168, 88),
+    parado: () => p('lua', 60, 48, 'surge', 0) + casa(230) + pessoa(eu, 140),
     calma: () => p('lua', 70, 50, 'surge', 0) + p('estrelas', 180, 26, 'surge', 0.4) + casa(210) + pessoa(eu, 130),
     cuidou: () => p('lua', 40, 42, 'surge', 0) + casa(236) + pessoa(a, 160) + pessoa(eu, 84, ['chega', 0, '--x:-100px']) + p('escudo', 160, 119, 'surge', 0.8) + p('cruz', 186, 90, 'surge', 1.2),
     salvou: () => casa(256) + pessoa(a, 180) + p('escudo', 180, 119, 'surge', 0.3) + p('faca', 96, 116, 'rebate', 0.8) + p('faisca', 142, 110, 'surge', 1.15) + p('cruz', 206, 90, 'surge', 1.5),
     perdeu: () => casa(250) + pessoa(a, 170, ['tomba', 1.2]) + pessoa(eu, 80, ['chega', 0, '--x:-100px']) + p('escudo', 170, 119, 'some', 1),
-    visitas: () => casa(244) + pessoa(a, 244) + (n ? rep(n, (i) => p('sombra', 176 - i * 44, CHAO - 24, 'chega', 0.3 + i * 0.35, '--x:-190px')) : p('lua', 60, 46, 'surge', 0) + p('estrelas', 130, 60, 'surge', 0.5)),
+    visitas: () => casa(244) + pessoa(a, 244) + (n ? rep(n, (i) => p('sombra', 176 - i * vao(44), CHAO - 24, 'chega', 0.3 + i * Math.min(0.35, 1.2 / n), '--x:-190px')) : p('lua', 60, 46, 'surge', 0) + p('estrelas', 130, 60, 'surge', 0.5)),
     papeis: () => pessoa(a, 160) + p('lupa', 164, 116, 'procura', 0) + placa(c.x, 88, 1) + placa(c.y, 232, 1.35),
-    ficou: () => casa(190) + pessoa(a, 190) + p('lua', 60, 46, 'surge', 0) + zzz(222, 84),
+    ficou: () => casa(190) + pessoa(a, 190) + p('lua', 60, 46, 'surge', 0) + p('estrelas', 100, 60, 'surge', 0.5),
     andou: () => casa(256) + pessoa(c.b, 256) + rep(5, (i) => p('pe', 96 + i * 26, CHAO - 6 - (i % 2) * 9, 'surge', 0.3 + i * 0.25)) + pessoa(a, 52),
-    armadilha: () => casa(256) + pessoa(a, 256) + (n ? rep(n, (i) => p('sombra', 170 - i * 46, CHAO - 24, 'tropeca', i * 0.15, '--x:-190px')) + armadilha(170, 1) : armadilha(160, null) + p('lua', 50, 46, 'surge', 0)),
+    armadilha: () => casa(256) + pessoa(a, 256) + (n ? rep(n, (i) => p('sombra', 170 - i * vao(46), CHAO - 24, 'tropeca', i * Math.min(0.15, 0.6 / n), '--x:-190px')) + armadilha(170, 1) : armadilha(160, null) + p('lua', 50, 46, 'surge', 0)),
     dedurou: () => pessoa(eu, 60) + p('megafone', 114, 104, 'surge', 0.3) + p('onda', 146, 104, 'surge', 0.8) + pessoa(a, 240, ['treme', 1.2]),
     fofoca: () => pessoa(a, 160) + p('balao', 74, 90, 'surge', 0.3) + p('balao', 160, 50, 'surge', 0.8) + p('balao', 250, 86, 'surge', 1.3),
     limpou: () => casa(250) + pessoa(a, 160, ['some', 1]) + p('vassoura', 160, 110, 'varre', 0.3) + p('poeira', 110, 132, 'surge', 1.3),
@@ -1051,14 +1054,14 @@ function cena(c, { eu, cores, tema }) {
     colete: () => p('lua', 60, 46, 'surge', 0) + casa(240) + pessoa(eu, 160) + p('colete', 160, 128, 'cai', 0.6),
     coleteSalvou: () => casa(250) + pessoa(eu, 180) + p('colete', 180, 128, 'cai', 0.2) + p('faca', 96, 122, 'rebate', 1) + p('faisca', 146, 116, 'surge', 1.35),
     dinamite: () => casa(210) + pessoa(a, 210) + pessoa(eu, 60, ['chega', 0, '--x:-90px']) + p('dinamite', 134, 124, 'cai', 0.7) + p('faisca', 150, 100, 'pisca', 1.2),
-    explodiu: () => pessoa(eu, 52) + casa(210) + p('estouro', 210, 92, 'surge', 0.9) + p('dinamite', 108, 124, 'some', 0.7),
+    explodiu: () => pessoa(eu, 52) + casa(210) + poe(210, 100, ['surge', 0.9], `<g transform="scale(.65)">${PEDRA.estouro}</g>`) + p('dinamite', 108, 124, 'some', 0.7),
     vela: () => casa(220) + pessoa(a, 220) + p('vela', 124, 115, 'surge', 0.2) + p('chama', 124, 100, 'pisca', 0.8),
     segurou: () => pessoa(eu, 160) + p('nuvem', 160, 44, 'surge', 0) + p('raio', 160, 84, 'some', 0.8),
     raio: () => casa(250) + pessoa(a, 160, ['tomba', 1.1]) + p('nuvem', 160, 30, 'surge', 0) + p('raio', 162, 84, 'cai', 0.8),
     roubou: () => casa(236) + pessoa(a, 160, ['some', 0.9]) + pessoa(eu, 160, ['chega', 0.5, '--x:-140px']) + p('mascara', 160, 122, 'cai', 1.4),
     carta: () => p('envelope', 160, 92, 'cai', 0.1),
   };
-  return `<svg class="cena" viewBox="0 0 320 170" aria-hidden="true"><path d="M0 0H320V170H0Z" fill="var(--k)"/><path d="M0 ${CHAO}H320V170H0Z" fill="var(--chao)"/><path d="M0 ${CHAO}H320" stroke="var(--linha)" stroke-width="3"/>${CENAS[c.tipo]()}</svg>`;
+  return `<svg class="cena" viewBox="0 0 320 170" aria-hidden="true"><path d="M0 0H320V170H0Z" fill="var(--k)"/><path d="M0 ${CHAO}H320V170H0Z" fill="var(--chao)"/><path d="M0 ${CHAO}H320" stroke="var(--linha)" stroke-width="3"/>${CENAS[c.tipo]()}${NEVOA}</svg>`;
 }
 
 // ---------- 4. manhã, na mesa: o carimbo de quem saiu ou foi dedurado ----------
@@ -1147,6 +1150,10 @@ const cobertura = (p, sobre, sub) => `<div class="papel" style="--p:${tema().pap
 const grade = (lista) => `<div class="grade">${lista.map((p) => `<button data-a="alvo" data-v="${p.id}" aria-pressed="${alvo === p.id}">${carimbo(p.id)}<span>${h(p.nome)}${p.id === jogo.vez ? '<br>(você)' : ''}</span></button>`).join('')}</div>`;
 
 // ---------- telas dos nós ----------
+// Um cartão e um palco para todos. Quem atacou tem 2 textos: dois palcos entregariam o Impostor, então "ver de novo" alterna as cenas.
+let vezCena = 0;
+const bilhetes = () => jogo.notas[jogo.vez] || ['A noite passou sem novidade.'];
+function cenaBilhete(i) { vezCena = i; const b = bilhetes(); return cena(lerCena(b[i % b.length], jogo.jogadores.map((p) => p.nome)), { eu: jogo.vez, cores: tema().papeis, tema: ui.tema }); }
 const NOS = {
   passar: () => cobertura(eu(jogo), jogo.modo === 'noite' ? `Noite ${jogo.noite}. Passe o celular para` : `Rodada ${jogo.rodada}. Passe o celular para`, 'Ninguém mais olha a tela.'),
   bilhete_passar: () => cobertura(eu(jogo), 'Seu bilhete da manhã. Passe para', 'Ninguém mais olha a tela.'),
@@ -1167,7 +1174,7 @@ const NOS = {
     const n = jogo.noticias, m = n.filter((x) => x.tipo === 'morte');
     return `<main>${topo(`Dia ${jogo.noite}`)}<h1>${m.length ? pl(m.length, 'pessoa morreu', 'pessoas morreram') : 'Ninguém morreu'}</h1><div class="pilha">${n.map((x, i) => { const p = pes(x.id), e = nomeExib(x); return `<div class="not" style="--p:${tema().papeis[x.id]}">${cenaManha(x.tipo === 'dedo' ? 'dedo' : x.causa, x.id, i)}<div><div class="t">${h(p.nome)}</div>${x.tipo === 'dedo' ? `<p>Alguém dedurou: o papel é <b>${e}</b>.</p>` : `<p>Causa: ${x.causa}.</p><p>${e ? `Era <b>${e}</b>.` : '<b>Papel desconhecido.</b>'}</p>`}</div></div>`; }).join('')}</div>${fim(bt('SEGUIR', 'Passar os bilhetes'))}</main>`;
   },
-  bilhete: () => `<main><p class="fraco">${h(eu(jogo).nome)}, seu bilhete</p>${(jogo.notas[jogo.vez] || ['A noite passou sem novidade.']).map((t) => `<div class="carta comcena">${cena(lerCena(t, jogo.jogadores.map((p) => p.nome)), { eu: jogo.vez, cores: tema().papeis, tema: ui.tema })}<p>${h(fala(t))}</p></div>`).join('')}<p class="fraco">Guarde na cabeça. O bilhete não volta.</p>${fim(bt('SEGUIR', 'Já li') + bts('rever', 'Ver a cena de novo'))}</main>`,
+  bilhete: () => `<main><p class="fraco">${h(eu(jogo).nome)}, seu bilhete</p><div class="carta comcena">${cenaBilhete(0)}${bilhetes().map((x) => `<p>${h(fala(x))}</p>`).join('')}</div><p class="fraco">Guarde na cabeça. O bilhete não volta.</p>${fim(bt('SEGUIR', 'Já li') + bts('rever', 'Ver a cena de novo'))}</main>`,
   debate: () => `<main>${topo(jogo.modo === 'noite' ? `Dia ${jogo.noite}` : `Rodada ${jogo.rodada}`)}<h1>${jogo.modo === 'noite' ? tema().debate : 'Quem não sabia?'}</h1><div class="rel" id="rel" role="timer"></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">${bts('pausa', 'Pausar', 'id="pausa"')}${bts('mais', 'Mais 1 minuto')}</div>${jogo.modo === 'noite' ? `<p>${resumoMesa()}</p>${Object.keys(jogo.votosExtra).map((id) => `<p><b>${h(pes(id).nome)}</b> começa a votação com ${jogo.votosExtra[id]} votos.</p>`).join('')}` : jogo.modo === 'desenho' ? '<canvas class="tela" id="tela" role="img" aria-label="Desenho da rodada"></canvas>' : `<p>Categoria: <b>${h(jogo.categoria)}</b></p>`}<div class="fila">${jogo.jogadores.map(tag).join('')}</div>${fim(bt('SEGUIR', 'Votar'))}</main>`,
   votacao: () => {
     const v = vivos(jogo), total = v.length + fantasmas.length, usados = Object.values(votos).reduce((a, b) => a + b, 0), fs = jogo.jogadores.filter((p) => !p.vivo && p.fantasma);
@@ -1347,7 +1354,7 @@ const ACOES = {
   passo: (v, b) => { const k = b.dataset.k, lim = { impostores: [1, 5], neutros: [0, 4], minutos: [1, 10], voltas: [1, 3] }[k]; mudaCfg(k, Math.min(lim[1], Math.max(lim[0], cfgAtual()[k] + +v))); repinta(); },
   padrao: () => { delete ui.cfg[ui.modo]; desenhar(); },
   aba: (v) => { aba = v; if (dlg.open) janelaGuia(); else { desenhar(); scrollTo(0, 0); } (dlg.open ? dlg : app).querySelector(`.abas [data-v=${v}]`)?.focus({ preventScroll: true }); },
-  rever: () => { for (const c of app.querySelectorAll('.cena')) c.replaceWith(c.cloneNode(true)); },
+  rever: () => { app.querySelector('.cena').outerHTML = cenaBilhete(++vezCena); },
   voltaguia: () => { ui.tela = voltaGuia; desenhar(); },
   ajuda, fecha: () => dlg.close(), sair: perguntaSair,
   encerra: () => { dlg.close(); jogo = null; ui.tela = 'inicio'; desenhar(); },

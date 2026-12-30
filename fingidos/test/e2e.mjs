@@ -53,15 +53,16 @@ async function noite(w, hgt, nomes, rapido, tema, voto) {
       const cores = await p.evaluate(() => getComputedStyle(document.body).backgroundColor); assert.equal(cores, fundo);
     }
     if (s.no === 'bilhete') { // uma cena por bilhete, curta, e dá para rever
-      assert.equal(await p.locator('.cena').count(), (s.notas[s.vez] || ['']).length);
+      assert.equal(await p.locator('.cena').count(), 1, 'dois palcos denunciam quem atacou');
+      assert.equal(await p.locator('.comcena p').count(), (s.notas[s.vez] || ['']).length);
       const vis = await p.evaluate(() => [[...document.querySelectorAll('.comcena p')].at(-1).getBoundingClientRect().bottom, document.querySelector('.fim').getBoundingClientRect().top]);
       assert.ok(vis[0] <= vis[1] + 1, `${tema}: bilhete escondido atrás do botão (${vis}): ${s.notas[s.vez]}`);
       await clica(p, 'rever'); const m = await p.evaluate(() => { const a = document.querySelector('.cena').getAnimations({ subtree: true }); return [a.length, Math.max(0, ...a.map((x) => x.effect.getComputedTiming().endTime))]; });
-      assert.ok(m[0] > 0 && m[1] <= 2400, `cena: ${m}`); await confere(p, `${tema}-bilhete${s.notas[s.vez]?.length > 1 ? '-duplo' : ''}`);
+      assert.ok(m[0] > 0 && m[1] === 2400, `cena: ${m}`); await confere(p, `${tema}-bilhete${s.notas[s.vez]?.length > 1 ? '-duplo' : ''}`);
     }
     if (s.no === 'poder' && !recarregou) { recarregou = true; await p.reload(); assert.equal((await estado(p)).no, 'passar', 'recarregar no segredo deve cobrir'); continue; }
     if (s.no === 'fim') break;
-    if (['passar', 'bilhete_passar', 'urna_passar'].includes(s.no)) { if (rapido && i === 0) { await clica(p, 'toque'); } if (rapido) await clica(p, 'abrir'); else await abrir(p); }
+    if (['passar', 'bilhete_passar', 'urna_passar'].includes(s.no)) { if (rapido && i === 0) { await clica(p, 'toque'); } if (rapido) { await p.evaluate(() => { document.querySelector('[data-a=abrir]').disabled = false; }); await clica(p, 'abrir'); } /* a trava tem teste próprio: toqueDuplo */ else await abrir(p); }
     else if (['poder', 'mira'].includes(s.no)) {
       const eu = s.jogadores[s.vez], ok = s.jogadores.filter((x) => x.vivo && x.id !== s.vez && !(eu.time === 'impostor' && x.time === 'impostor'));
       const palp = await p.locator('.grade.txt').count(), a = ok[(i * 7) % ok.length].id;

@@ -10,7 +10,7 @@ const LEITURAS = [
   [/^Você atacou (?<a>.+), mas a pessoa escapou\.$/, 'escapou'],
   [/^Você atacou (?<a>.+)\.$/, 'ataque'],
   [/^A Polícia trancou você/, 'preso'],
-  [/^Você não usou (seu poder|colete)\.$|^Seu poder já acabou|^A noite passou sem novidade/, 'dormiu'],
+  [/^Você não usou (seu poder|colete)\.$|^Seu poder já acabou|^A noite passou sem novidade/, 'parado'],
   [/^A primeira noite é calma/, 'calma'],
   [/^Você cuidou de (?<a>.+), mas não adiantou\.$/, 'perdeu'],
   [/^Você cuidou de (?<a>.+)\. A noite foi tranquila\.$/, 'cuidou'],
@@ -88,9 +88,11 @@ const PEDRA = { // desenhadas em volta do 0,0
   dentesE: '<path d="M0 0H-30Q-30-26-14-28L-16-18L-6-24L-8-13L0-16Z" fill="var(--acento)" stroke="var(--k)" stroke-width="3"/>',
   dentesD: '<path d="M0 0H30Q30-26 14-28L16-18L6-24L8-13L0-16Z" fill="var(--acento)" stroke="var(--k)" stroke-width="3"/>',
 };
-const zzz = (x, y) => poe(x, y, ['surge', 0.6], '<path d="M0 0H12L0 14H12" fill="none" stroke="var(--ink)" stroke-width="4" stroke-linejoin="round"/>') + poe(x + 18, y - 16, ['surge', 1.1], '<path d="M0 0H9L0 10H9" fill="none" stroke="var(--ink)" stroke-width="3" stroke-linejoin="round"/>');
 // armadilha aberta que fecha no tempo d, ou fica aberta (d = null)
 const armadilha = (x, d) => poe(x, CHAO, null, `<g transform="scale(.78)"><g class="${d === null ? 'denteAberto' : 'dente'}" style="--d:${d ?? 0}s;--g:42deg">${PEDRA.dentesE}</g><g class="${d === null ? 'denteAberto' : 'dente'}" style="--d:${d ?? 0}s;--g:-42deg">${PEDRA.dentesD}</g><path d="M-32 0H32" stroke="var(--fraco)" stroke-width="6" stroke-linecap="round"/></g>`);
+
+// Névoa em toda cena, sempre 2,4 s: quem está do lado vê o mesmo tempo de movimento em qualquer bilhete
+const NEVOA = poe(0, CHAO - 4, ['nevoa', 0], '<path d="M-60 10Q-40-8-10 2Q20-12 50 0Q80-10 100 10ZM170 12Q190-4 220 4Q250-10 290 12Z" fill="var(--linha)" opacity=".7"/>');
 
 // ---------- 3. cenas ----------
 // eu = índice de quem lê; cores = cor de papel de cada pessoa; tema = chave do tema
@@ -100,24 +102,24 @@ export function cena(c, { eu, cores, tema }) {
   const pessoa = (i, x, anim) => poe(x, CHAO - R, anim, ficha(i));
   const p = (nome, x, y, ...anim) => poe(x, y, anim.length ? anim : null, PEDRA[nome]);
   const rep = (n, f) => Array.from({ length: n }, (_, i) => f(i)).join('');
-  const placa = (t, x, d) => poe(x, 60, ['surge', d], `<path d="M-62-19H62V19H-62Z" fill="var(--ink)"/><text y="6" text-anchor="middle" font-size="17" font-weight="700" fill="var(--k)">${t}</text>`);
-  const a = c.a, n = Math.min(c.n ?? 0, 4);
+  const placa = (t, x, d) => poe(x, 60, ['surge', d], `<path d="M-62-19H62V19H-62Z" fill="var(--chao)" stroke="var(--linha)" stroke-width="3"/><text y="6" text-anchor="middle" font-size="17" font-weight="700" fill="var(--ink)">${t}</text>`);
+  const a = c.a, n = c.n ?? 0, vao = (max) => Math.min(max, 140 / Math.max(1, n - 1)); // sombras se apertam, mas a conta é sempre a do texto
   const CENAS = {
     ataque: () => casa(236) + pessoa(a, 176, ['tomba', 1.1]) + pessoa(eu, 60, ['chega', 0, '--x:-70px']) + p('faca', 112, 116, 'golpe', 0.6) + p('corte', 176, 121, 'risca', 1.05),
     escapou: () => casa(236) + pessoa(a, 170, ['foge', 0.9, '--x:118px']) + pessoa(eu, 60, ['chega', 0, '--x:-70px']) + p('faca', 112, 116, 'golpe', 0.6) + p('poeira', 170, 134, 'surge', 1.2),
     cai: () => casa(248) + pessoa(a, 248) + pessoa(eu, 146, ['tropeca', 0, '--x:-130px']) + armadilha(146, 1),
     preso: () => casa(160) + pessoa(eu, 160, ['treme', 1.4]) + p('cadeado', 160, 56, 'cai', 0.6),
     trancou: () => casa(196) + pessoa(a, 196, ['treme', 1.4]) + pessoa(eu, 84, ['chega', 0, '--x:-90px']) + p('cadeado', 196, 62, 'cai', 0.6),
-    dormiu: () => casa(210) + p('lua', 60, 48, 'surge', 0) + pessoa(eu, 140) + zzz(168, 88),
+    parado: () => p('lua', 60, 48, 'surge', 0) + casa(230) + pessoa(eu, 140),
     calma: () => p('lua', 70, 50, 'surge', 0) + p('estrelas', 180, 26, 'surge', 0.4) + casa(210) + pessoa(eu, 130),
     cuidou: () => p('lua', 40, 42, 'surge', 0) + casa(236) + pessoa(a, 160) + pessoa(eu, 84, ['chega', 0, '--x:-100px']) + p('escudo', 160, 119, 'surge', 0.8) + p('cruz', 186, 90, 'surge', 1.2),
     salvou: () => casa(256) + pessoa(a, 180) + p('escudo', 180, 119, 'surge', 0.3) + p('faca', 96, 116, 'rebate', 0.8) + p('faisca', 142, 110, 'surge', 1.15) + p('cruz', 206, 90, 'surge', 1.5),
     perdeu: () => casa(250) + pessoa(a, 170, ['tomba', 1.2]) + pessoa(eu, 80, ['chega', 0, '--x:-100px']) + p('escudo', 170, 119, 'some', 1),
-    visitas: () => casa(244) + pessoa(a, 244) + (n ? rep(n, (i) => p('sombra', 176 - i * 44, CHAO - 24, 'chega', 0.3 + i * 0.35, '--x:-190px')) : p('lua', 60, 46, 'surge', 0) + p('estrelas', 130, 60, 'surge', 0.5)),
+    visitas: () => casa(244) + pessoa(a, 244) + (n ? rep(n, (i) => p('sombra', 176 - i * vao(44), CHAO - 24, 'chega', 0.3 + i * Math.min(0.35, 1.2 / n), '--x:-190px')) : p('lua', 60, 46, 'surge', 0) + p('estrelas', 130, 60, 'surge', 0.5)),
     papeis: () => pessoa(a, 160) + p('lupa', 164, 116, 'procura', 0) + placa(c.x, 88, 1) + placa(c.y, 232, 1.35),
-    ficou: () => casa(190) + pessoa(a, 190) + p('lua', 60, 46, 'surge', 0) + zzz(222, 84),
+    ficou: () => casa(190) + pessoa(a, 190) + p('lua', 60, 46, 'surge', 0) + p('estrelas', 100, 60, 'surge', 0.5),
     andou: () => casa(256) + pessoa(c.b, 256) + rep(5, (i) => p('pe', 96 + i * 26, CHAO - 6 - (i % 2) * 9, 'surge', 0.3 + i * 0.25)) + pessoa(a, 52),
-    armadilha: () => casa(256) + pessoa(a, 256) + (n ? rep(n, (i) => p('sombra', 170 - i * 46, CHAO - 24, 'tropeca', i * 0.15, '--x:-190px')) + armadilha(170, 1) : armadilha(160, null) + p('lua', 50, 46, 'surge', 0)),
+    armadilha: () => casa(256) + pessoa(a, 256) + (n ? rep(n, (i) => p('sombra', 170 - i * vao(46), CHAO - 24, 'tropeca', i * Math.min(0.15, 0.6 / n), '--x:-190px')) + armadilha(170, 1) : armadilha(160, null) + p('lua', 50, 46, 'surge', 0)),
     dedurou: () => pessoa(eu, 60) + p('megafone', 114, 104, 'surge', 0.3) + p('onda', 146, 104, 'surge', 0.8) + pessoa(a, 240, ['treme', 1.2]),
     fofoca: () => pessoa(a, 160) + p('balao', 74, 90, 'surge', 0.3) + p('balao', 160, 50, 'surge', 0.8) + p('balao', 250, 86, 'surge', 1.3),
     limpou: () => casa(250) + pessoa(a, 160, ['some', 1]) + p('vassoura', 160, 110, 'varre', 0.3) + p('poeira', 110, 132, 'surge', 1.3),
@@ -126,14 +128,14 @@ export function cena(c, { eu, cores, tema }) {
     colete: () => p('lua', 60, 46, 'surge', 0) + casa(240) + pessoa(eu, 160) + p('colete', 160, 128, 'cai', 0.6),
     coleteSalvou: () => casa(250) + pessoa(eu, 180) + p('colete', 180, 128, 'cai', 0.2) + p('faca', 96, 122, 'rebate', 1) + p('faisca', 146, 116, 'surge', 1.35),
     dinamite: () => casa(210) + pessoa(a, 210) + pessoa(eu, 60, ['chega', 0, '--x:-90px']) + p('dinamite', 134, 124, 'cai', 0.7) + p('faisca', 150, 100, 'pisca', 1.2),
-    explodiu: () => pessoa(eu, 52) + casa(210) + p('estouro', 210, 92, 'surge', 0.9) + p('dinamite', 108, 124, 'some', 0.7),
+    explodiu: () => pessoa(eu, 52) + casa(210) + poe(210, 100, ['surge', 0.9], `<g transform="scale(.65)">${PEDRA.estouro}</g>`) + p('dinamite', 108, 124, 'some', 0.7),
     vela: () => casa(220) + pessoa(a, 220) + p('vela', 124, 115, 'surge', 0.2) + p('chama', 124, 100, 'pisca', 0.8),
     segurou: () => pessoa(eu, 160) + p('nuvem', 160, 44, 'surge', 0) + p('raio', 160, 84, 'some', 0.8),
     raio: () => casa(250) + pessoa(a, 160, ['tomba', 1.1]) + p('nuvem', 160, 30, 'surge', 0) + p('raio', 162, 84, 'cai', 0.8),
     roubou: () => casa(236) + pessoa(a, 160, ['some', 0.9]) + pessoa(eu, 160, ['chega', 0.5, '--x:-140px']) + p('mascara', 160, 122, 'cai', 1.4),
     carta: () => p('envelope', 160, 92, 'cai', 0.1),
   };
-  return `<svg class="cena" viewBox="0 0 320 170" aria-hidden="true"><path d="M0 0H320V170H0Z" fill="var(--k)"/><path d="M0 ${CHAO}H320V170H0Z" fill="var(--chao)"/><path d="M0 ${CHAO}H320" stroke="var(--linha)" stroke-width="3"/>${CENAS[c.tipo]()}</svg>`;
+  return `<svg class="cena" viewBox="0 0 320 170" aria-hidden="true"><path d="M0 0H320V170H0Z" fill="var(--k)"/><path d="M0 ${CHAO}H320V170H0Z" fill="var(--chao)"/><path d="M0 ${CHAO}H320" stroke="var(--linha)" stroke-width="3"/>${CENAS[c.tipo]()}${NEVOA}</svg>`;
 }
 
 // ---------- 4. manhã, na mesa: o carimbo de quem saiu ou foi dedurado ----------
