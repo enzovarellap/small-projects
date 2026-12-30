@@ -31,6 +31,7 @@ const MODOS = {
 };
 
 function salvar() {
+  if (jogo?.recentes) ui.recentes = jogo.recentes; // passa de uma partida para a outra, em qualquer modo
   const d = { ui, jogo };
   try { localStorage.setItem(CHAVE, JSON.stringify(d)); } catch { /* sem armazenamento: o jogo segue */ }
 }
@@ -263,8 +264,8 @@ const ACOES = {
   modo: (v) => { ui.modo = v; ui.tela = 'mesa'; const [min, max] = LIMITES[v]; ui.nomes = ui.nomes.slice(0, max); while (ui.nomes.length < min) ui.nomes.push(''); desenhar(); },
   menu: () => { dlg.close(); cobrir(); ui.tela = 'inicio'; desenhar(); },
   continuar: () => { ui.tela = 'jogo'; desenhar(); },
-  comecar: () => { if (problema()) return; jogo = criar(ui.modo, ui.nomes.map(nomeFinal), cfgAtual(), sorteiaSemente()); ui.tela = 'jogo'; desenhar(); },
-  denovo: () => { jogo = criar(jogo.modo, jogo.jogadores.map((p) => p.nome), jogo.cfg, sorteiaSemente()); desenhar(); },
+  comecar: () => { if (problema()) return; jogo = criar(ui.modo, ui.nomes.map(nomeFinal), cfgAtual(), sorteiaSemente(), ui.recentes); ui.tela = 'jogo'; desenhar(); },
+  denovo: () => { jogo = criar(jogo.modo, jogo.jogadores.map((p) => p.nome), jogo.cfg, sorteiaSemente(), ui.recentes); desenhar(); },
   mais1: () => { ui.nomes.push(''); desenhar(); document.getElementById(`n-${ui.nomes.length - 1}`)?.focus(); },
   tira: (v) => { ui.nomes.splice(+v, 1); repinta(); },
   sobe: (v) => { v = +v; [ui.nomes[v - 1], ui.nomes[v]] = [ui.nomes[v], ui.nomes[v - 1]]; repinta(); },

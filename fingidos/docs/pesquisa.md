@@ -75,6 +75,10 @@ Simulação com 1.000 partidas por linha, na composição sugerida. "Lucidez 2x"
 
 **Limite:** o robô escolhe alvos ao acaso e não mente. Isso mede a estrutura, não a diversão. Só partida real responde.
 
+## Sorteio
+
+Medido com 40 mil partidas por cenário: antes e depois, cada cadeira cai a mesma quantidade de vezes. O sorteio puro repetia demais para a mesa. Agora quem foi Impostor ou Louco na última partida tem peso 0,2, na penúltima 0,5, e o resto 1. Nunca zero, senão a mesa saberia que a pessoa é inocente.
+
 ## Votação
 
 **No Feign:** não achei fonte que diga se dá para ver quem votou em quem. Li o guia oficial, o [guia em português](https://steamcommunity.com/sharedfiles/filedetails/?id=3706516691), três guias de site e as listas de discussão na Steam. O que elas confirmam: a duração do voto é ajustável e o Provocador começa a votação com 2 votos no alvo. Um resumo de busca da NamuWiki diz que sem maioria ninguém sai e que quem não vota conta como "pular"; não consegui abrir a página.

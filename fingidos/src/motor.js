@@ -38,13 +38,32 @@ export function problemaCfg(modo, n, cfg) {
   return null;
 }
 
-export function criar(modo, nomes, cfg = {}, semente = 1) {
+// Memória do sorteio: quem foi Impostor ou Louco há pouco tem menos chance, mas nunca zero.
+// Se fosse zero, a mesa saberia que a pessoa é inocente. Guarda as 2 últimas partidas, por nome.
+const PESOS = [0.2, 0.5];
+const chaveNome = (nome) => nome.trim().toLowerCase();
+function sortearEspeciais(s, rng, quantos) {
+  const resto = s.jogadores.map((p) => {
+    const i = s.recentes.findIndex((r) => r.includes(chaveNome(p.nome)));
+    return { id: p.id, peso: i < 0 ? 1 : PESOS[i] };
+  });
+  const saiu = [];
+  while (saiu.length < quantos) {
+    let t = rng.num() * resto.reduce((a, x) => a + x.peso, 0), i = 0;
+    while (i < resto.length - 1 && (t -= resto[i].peso) >= 0) i++;
+    saiu.push(resto.splice(i, 1)[0].id);
+  }
+  return rng.embaralhar(saiu); // ordem livre: ser Impostor ou Louco não depende de quem saiu primeiro
+}
+const lembrar = (s) => { s.recentes = [s.jogadores.filter((p) => p.time === 'impostor' || p.louco).map((p) => chaveNome(p.nome)), ...s.recentes].slice(0, PESOS.length); };
+
+export function criar(modo, nomes, cfg = {}, semente = 1, recentes = []) {
   const n = nomes.length;
   cfg = { ...cfgPadrao(modo, n), ...cfg };
   const erro = problemaCfg(modo, n, cfg);
   if (erro) throw new Error(erro);
   const s = {
-    v: 1, modo, no: grafoDe(modo).inicio, semente: semente | 0, cfg, vez: 0,
+    v: 1, modo, no: grafoDe(modo).inicio, semente: semente | 0, cfg, vez: 0, recentes: recentes.slice(0, PESOS.length),
     jogadores: nomes.map((nome, id) => ({ id, nome, vivo: true, pontos: 0 })),
   };
   const rng = sorteio(s);
@@ -68,11 +87,13 @@ function distribuirPapeis(s, rng) {
   if (temLouco) mao.push({ papel: rng.escolher(inoc), time: 'inocente', louco: true });
   let monte = [];
   while (mao.length < n) { if (!monte.length) monte = rng.embaralhar(inoc); mao.push({ papel: monte.pop(), time: 'inocente' }); }
-  const cartas = rng.embaralhar(mao);
+  const especial = (c) => c.time === 'impostor' || c.louco, esp = mao.filter(especial), comuns = rng.embaralhar(mao.filter((c) => !especial(c)));
+  const lugar = sortearEspeciais(s, rng, esp.length), cartas = s.jogadores.map((p) => (lugar.includes(p.id) ? esp[lugar.indexOf(p.id)] : comuns.pop()));
   s.jogadores.forEach((p, i) => Object.assign(p, {
     louco: false, ...cartas[i], usos: PAPEIS[cartas[i].papel].usos ?? null, inicial: { ...cartas[i] },
     vela: null, acertos: 0, faro: 0, palpites: 0, fantasma: true, exibido: null, saiu: null, venceu: false,
   }));
+  lembrar(s);
   Object.assign(s, { noite: 1, acoes: {}, notas: {}, noticias: [], culpados: {}, votosExtra: {}, bombas: [], maldicao: null, historia: [], veredito: null, resultado: null });
 }
 
@@ -86,13 +107,16 @@ function distribuirPalavra(s, rng) {
   // às vezes troca palavra e parecida, para quem decorou a lista não levar vantagem
   const [palavra, parecida] = rng.chance(0.5) ? par : [par[1], par[0]];
   const ordem = rng.embaralhar(s.jogadores.map((p) => p.id));
-  const imp = ordem.slice(0, s.cfg.impostores);
-  const louco = s.cfg.louco === 'sempre' || (s.cfg.louco === 'talvez' && rng.chance(0.5)) ? ordem[s.cfg.impostores] : null;
+  s.recentes ||= []; // partida salva antes desta versão
+  const temLouco = s.cfg.louco === 'sempre' || (s.cfg.louco === 'talvez' && rng.chance(0.5));
+  const esp = sortearEspeciais(s, rng, s.cfg.impostores + (temLouco ? 1 : 0)), imp = esp.slice(0, s.cfg.impostores);
+  const louco = temLouco ? esp[s.cfg.impostores] : null;
   for (const p of s.jogadores) {
     p.time = imp.includes(p.id) ? 'impostor' : 'inocente';
     p.louco = p.id === louco;
     p.carta = p.time === 'impostor' ? null : p.louco ? parecida : palavra;
   }
+  lembrar(s);
   Object.assign(s, { rodada: (s.rodada || 0) + 1, categoria: cat, palavra, parecida: louco === null ? null : parecida, comeca: rng.escolher(ordem), tracos: [], acusado: null, apuracao: null, resultado: null, vez: 0 });
 }
 

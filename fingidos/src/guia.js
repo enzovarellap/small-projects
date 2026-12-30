@@ -10,7 +10,7 @@ export const PASSOS = {
       ['Votação', 'O mais votado sai. Em empate, ninguém sai. O voto é na urna secreta, na urna que revela os nomes ou apontando o dedo.'],
       ['Quem saiu', 'Fica calado até o fim, mas guarda 1 voto de fantasma para usar em qualquer votação.'],
     ],
-    saber: ['Na primeira noite ninguém morre, a não ser que vocês desliguem isso.', 'Usar o poder em alguém conta como visita, menos para Feiticeiro e Sobrevivente. Impostor usa o poder de longe, mas quem vai atacar visita a vítima.', 'Se os Impostores escolhem vítimas diferentes, vale a maioria. No empate, vale a última escolha.', 'Seu bilhete pode ser falso: talvez você seja o Louco.'],
+    saber: ['Na primeira noite ninguém morre, a não ser que vocês desliguem isso.', 'Usar o poder em alguém conta como visita, menos para Feiticeiro e Sobrevivente. Impostor usa o poder de longe, mas quem vai atacar visita a vítima.', 'Se os Impostores escolhem vítimas diferentes, vale a maioria. No empate, vale a última escolha.', 'Seu bilhete pode ser falso: talvez você seja o Louco.', 'Quem foi Impostor ou Louco nas 2 últimas partidas tem menos chance de repetir. Menos, não zero.'],
   },
   palavra: {
     meta: 'Todos recebem a mesma palavra, menos o Impostor. Descubram quem está inventando.',
@@ -21,7 +21,7 @@ export const PASSOS = {
       ['Última chance', 'Se pegarem o Impostor, ele ainda pode chutar a palavra em voz alta.'],
       ['Pontos', 'Inocente ganha 1 ponto se o Impostor for pego e errar. Impostor ganha 2 se escapar ou acertar.'],
     ],
-    saber: ['O Louco recebe uma palavra parecida e não sabe. Ele joga no time dos Inocentes.', 'O Louco vem ligado a partir de 5 pessoas.'],
+    saber: ['O Louco recebe uma palavra parecida e não sabe. Ele joga no time dos Inocentes.', 'O Louco vem ligado a partir de 5 pessoas.', 'Quem foi Impostor ou Louco nas 2 últimas partidas tem menos chance de repetir. Menos, não zero.'],
   },
   desenho: {
     meta: 'Um desenho só, feito por todos. Alguém não sabe o que está desenhando.',
@@ -32,7 +32,7 @@ export const PASSOS = {
       ['Última chance', 'Se pegarem o Impostor, ele ainda pode chutar a palavra.'],
       ['Pontos', 'Inocente ganha 1 ponto se o Impostor for pego e errar. Impostor ganha 2 se escapar ou acertar.'],
     ],
-    saber: ['Cada pessoa risca com a própria cor. Dá para saber de quem é cada traço.', 'Não vale escrever letra nem número.'],
+    saber: ['Cada pessoa risca com a própria cor. Dá para saber de quem é cada traço.', 'Não vale escrever letra nem número.', 'Quem foi Impostor ou Louco nas 2 últimas partidas tem menos chance de repetir. Menos, não zero.'],
   },
 };
 

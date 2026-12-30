@@ -278,3 +278,26 @@ test('Feiticeiro que desiste não lê que o raio acertou', () => {
   const s = noite(mesa(['feiticeiro', 'culpador', 'vigia', 'medico', 'policia']), { 0: [2] });
   assert.ok(s.jogadores[2].vivo); assert.match(N(s, 0), /segurou o raio/);
 });
+
+// ---------- sorteio ----------
+// joga n partidas seguidas com a mesma mesa e mede quem cai como Impostor ou Louco
+function serie(modo, n, comMemoria, N = 6000) {
+  const nomes = Array.from({ length: n }, (_, i) => 'J' + i), imp = Array(n).fill(0), lou = Array(n).fill(0);
+  let rec = [], ant = [], repete = 0, ambos = 0;
+  for (let i = 0; i < N; i++) {
+    const s = criar(modo, nomes, { impostores: 1, louco: 'sempre', ...(modo === 'noite' ? { neutros: 0 } : {}) }, i * 48271 + 11, comMemoria ? rec : []);
+    rec = s.recentes; const I = s.jogadores.find((p) => p.time === 'impostor').id, L = s.jogadores.find((p) => p.louco).id;
+    assert.notEqual(I, L); imp[I]++; lou[L]++; if (ant.includes(I)) repete++; if (ant.includes(I) || ant.includes(L)) ambos++; ant = [I, L];
+  }
+  return { imp: imp.map((x) => x / N), lou: lou.map((x) => x / N), repete: repete / N, ambos: ambos / N };
+}
+for (const modo of ['noite', 'palavra']) test(`sorteio ${modo}: justo por cadeira, repete menos, mas ainda pode repetir`, () => {
+  const com = serie(modo, 5, true), sem = serie(modo, 5, false);
+  for (const x of [...com.imp, ...com.lou, ...sem.imp, ...sem.lou]) assert.ok(Math.abs(x - 0.2) < 0.025, String(x));
+  assert.ok(com.ambos < sem.ambos * 0.6, `${com.ambos} x ${sem.ambos}`); assert.ok(com.repete > 0.03, 'repetir tem que seguir possível');
+});
+test('sorteio: a memória vale entre rodadas e funciona em partida salva antiga', () => {
+  let s = criar('palavra', [...'ABCDE'], {}, 4); assert.equal(s.recentes.length, 1);
+  s = enviar({ ...s, no: 'placar' }, 'REVANCHE').estado; assert.equal(s.recentes.length, 2);
+  delete s.recentes; assert.equal(enviar({ ...s, no: 'placar' }, 'REVANCHE').estado.recentes.length, 1);
+});
