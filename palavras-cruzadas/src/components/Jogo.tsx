@@ -1,7 +1,7 @@
-import { useCallback, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react';
 import { Cronometro, formatarTempo } from '../lib/cronometro';
 import { deposito } from '../lib/deposito';
-import { custoPalavra, palavraAtiva, preenchimento, type Acao } from '../lib/jogo';
+import { custoPalavra, errosDaGrade, palavraAtiva, preenchimento, type Acao } from '../lib/jogo';
 import { Partida } from '../lib/loja';
 import type { Dir, Palavra, Quadro } from '../lib/quadro';
 import { abrirModal, fecharModal, irParaLista, type Modal as NomeModal } from '../lib/rota';
@@ -77,7 +77,9 @@ export function Jogo({ quadro, modal, duelo }: { quadro: Quadro; modal: NomeModa
   noDuelo.current = duelo;
   const estado = useSyncExternalStore(partida.assinar, partida.ler);
   const palavra = palavraAtiva(quadro, estado);
-  const { concluido, cursor, avisosErro } = estado;
+  const { concluido, cursor } = estado;
+  const erros = useMemo(() => errosDaGrade(quadro, estado), [quadro, estado]);
+  const chaveErros = !erros ? '' : erros.palavras.length ? `${erros.letras}:${erros.palavras.join()}` : 'muitas';
 
   const campo = useRef<HTMLInputElement>(null);
   const area = useRef<HTMLDivElement>(null);
@@ -153,21 +155,39 @@ export function Jogo({ quadro, modal, duelo }: { quadro: Quadro; modal: NomeModa
     if (!concluido) return;
     setAviso('');
     campo.current?.blur();
-    if (!noDuelo.current) return abrirModal('vitoria');
-    // Deixa a grade comemorar um instante; o tempo já parou.
-    const t = setTimeout(() => noDuelo.current?.onFim(partida.cronometro.ms), 900);
-    return () => clearTimeout(t);
+    if (!noDuelo.current) abrirModal('vitoria');
+  }, [concluido, partida]);
+  // Deixa a grade comemorar um instante; o tempo já parou. Sair antes disso também registra o resultado.
+  const entregue = useRef(false);
+  useEffect(() => {
+    if (!concluido || !noDuelo.current) return;
+    const entregar = () => {
+      if (entregue.current) return;
+      entregue.current = true;
+      noDuelo.current?.onFim(partida.cronometro.ms);
+    };
+    const t = setTimeout(entregar, 900);
+    return () => {
+      clearTimeout(t);
+      entregar();
+    };
   }, [concluido, partida]);
 
   const porcento = duelo ? preenchimento(quadro, estado.letras) : 0;
   useEffect(() => noDuelo.current?.onProgresso(porcento), [porcento]);
 
   useEffect(() => {
-    if (!avisosErro) return;
-    setAviso('Quase lá! A grade está cheia, mas há letra errada.');
-    const t = setTimeout(() => setAviso(''), 5000);
-    return () => clearTimeout(t);
-  }, [avisosErro]);
+    if (!chaveErros) return;
+    const n = parseInt(chaveErros, 10);
+    const texto = !n ? 'Grade cheia, mas com mais de 4 letras erradas.' : n === 1 ? '1 letra errada, na palavra que está piscando.' : `${n} letras erradas, onde está piscando.`;
+    setAviso(texto);
+    const limpar = () => setAviso((a) => (a === texto ? '' : a));
+    const t = setTimeout(limpar, 5000);
+    return () => {
+      clearTimeout(t);
+      limpar();
+    };
+  }, [chaveErros]);
 
   /** Foca antes de voltar no histórico: depois disso o toque já "acabou" para o Android. */
   const fechar = useCallback(() => {
@@ -264,7 +284,7 @@ export function Jogo({ quadro, modal, duelo }: { quadro: Quadro; modal: NomeModa
             <div className="relative flex min-h-0 flex-1 flex-col">
               <div ref={area} className="rolagem-discreta flex min-h-0 flex-1 overflow-auto overscroll-contain px-1 py-2">
                 <Grade
-                  quadro={quadro} estado={estado} tam={tam} festa={festa} campo={campo}
+                  quadro={quadro} estado={estado} tam={tam} festa={festa} campo={campo} suspeitas={erros?.palavras}
                   legivel={!quadro.direta || !visaoGeral} onPista={tocarNaPista}
                   onTocar={(cel) => {
                     focar();

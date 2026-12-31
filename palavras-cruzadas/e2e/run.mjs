@@ -1048,6 +1048,61 @@ teste('duelo: cria, joga, manda o link, o rival responde e os dois veem o mesmo 
   }
 });
 
+teste('duelo: sair ou recarregar logo depois da última letra não perde o resultado', async (u) => {
+  for (const [codigo, sair] of [['m201eabc', (x) => x.toque('back-btn')], ['m202eabd', (x) => x.p.reload()]]) {
+    const q = diretasDuelo[Number(codigo.slice(2, 4)) - 1];
+    await u.p.goto('about:blank');
+    await u.p.goto(`${URL_APP}#duelo-${codigo}`);
+    if (await u.T('duel-name').count()) await u.T('duel-name').fill('Ana');
+    await u.toque('duel-accept');
+    await u.toque('duel-later');
+    await u.toque('duel-play');
+    await u.T('grid').waitFor();
+    await u.resolver(q);
+    await sair(u);
+    await u.T('duel-table').waitFor();
+    assert.match(await u.T('duel-table').innerText(), /\d:\d\d/);
+    await u.p.waitForTimeout(1200);
+    assert.equal(await u.T('duel-play').count(), 0, 'não sobra direta por jogar');
+  }
+});
+
+teste('grade cheia com 1 a 4 letras erradas pisca as palavras; com 5 só avisa', async (u) => {
+  const { p, T } = u;
+  const q = diretasDuelo[0];
+  await p.goto(`${URL_APP}#duelo-m201eabc`);
+  await T('duel-name').fill('Ana');
+  await u.toque('duel-accept');
+  await u.toque('duel-later');
+  await u.toque('duel-play');
+  await T('grid').waitFor();
+  const cels = [...new Map(q.palavras.flatMap((x) => x.cels.map((c) => [`${c}`, c]))).values()];
+  const por = async ([l, k], letra) => {
+    await T(`cell-${l}-${k}`).evaluate((e) => e.click());
+    await p.keyboard.press(letra);
+  };
+  const certa = ([l, k]) => q.sol(l, k);
+  const ruins = cels.slice(-5);
+  for (const c of cels) await por(c, ruins.includes(c) ? outraLetra(certa(c)) : certa(c));
+  await T('toast').getByText(/mais de 4/).waitFor();
+  assert.equal(await p.locator('.suspeita').count(), 0);
+  const piscando = async (erradas) => {
+    const espera = new Set(q.palavras.filter((x) => x.cels.some((c) => erradas.some((e) => `${e}` === `${c}`))).flatMap((x) => x.cels.map(String)));
+    const vistas = await p.locator('.suspeita').evaluateAll((es) => es.map((e) => `${e.dataset.l},${e.dataset.c}`));
+    assert.deepEqual(vistas.sort(), [...espera].sort());
+  };
+  for (let n = 4; n > 0; n--) {
+    await por(ruins[n], certa(ruins[n]));
+    await piscando(ruins.slice(0, n));
+    await T('toast').getByText(n === 1 ? /^1 letra errada/ : new RegExp(`^${n} letras erradas`)).waitFor();
+  }
+  assert.equal(await p.locator('.suspeita:not(.ativa)').first().evaluate((e) => getComputedStyle(e).animationName), 'pisca');
+  await p.waitForTimeout(400);
+  if (fotos) await p.screenshot({ path: join(fotos, 'pisca.png') });
+  await por(ruins[0], certa(ruins[0]));
+  await T('duel-table').waitFor();
+});
+
 teste('duelo: link cortado avisa, e abrir o próprio link não cria rival', async (u) => {
   const { p, T } = u;
   await u.ctx.grantPermissions(['clipboard-read', 'clipboard-write']);

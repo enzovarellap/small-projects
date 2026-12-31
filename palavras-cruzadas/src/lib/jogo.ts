@@ -19,8 +19,6 @@ export interface Estado extends Posicao {
   verificacoes: number;
   revelacoes: number;
   concluido: boolean;
-  /** Sobe a cada vez que a grade fica cheia com algum erro. */
-  avisosErro: number;
   /** Onde caíram as últimas letras digitadas, para o IME poder corrigi-las. */
   rastro: Posicao[];
   /** Fim da palavra anterior, logo após um salto automático de pista. */
@@ -71,7 +69,6 @@ export function estadoInicial(q: Quadro): Estado {
     verificacoes: 0,
     revelacoes: 0,
     concluido: false,
-    avisosErro: 0,
     cursor: p.celulas[0]!,
     dir: p.dir,
     rastro: [],
@@ -85,6 +82,18 @@ export const faltamNaPalavra = (e: Estado, p: Palavra) => p.celulas.filter((c) =
 /** Quantas letras vale revelar a palavra inteira num duelo: nunca mais que três. */
 export const custoPalavra = (e: Estado, p: Palavra) => Math.min(3, p.celulas.filter((c) => !e.reveladas[c]).length);
 export const gradeCheia = (q: Quadro, e: Estado) => q.solucao.every((s, i) => !s || e.letras[i]);
+
+/** Até quantas letras erradas a grade cheia mostra onde está o erro. */
+export const MAX_ERROS_A_MOSTRAR = 4;
+
+/** Grade cheia que não fechou: quantas letras erradas e, se forem poucas, os índices das palavras com erro. */
+export function errosDaGrade(q: Quadro, e: Estado): { letras: number; palavras: number[] } | null {
+  if (e.concluido || !gradeCheia(q, e)) return null;
+  const erradas = new Set(q.solucao.flatMap((s, i) => (s && e.letras[i] !== s ? [i] : [])));
+  if (!erradas.size) return null;
+  const palavras = erradas.size > MAX_ERROS_A_MOSTRAR ? [] : q.palavras.flatMap((p, i) => (p.celulas.some((c) => erradas.has(c)) ? [i] : []));
+  return { letras: erradas.size, palavras };
+}
 
 export function preenchimento(q: Quadro, letras: string[]): number {
   const total = q.solucao.filter(Boolean).length;
@@ -289,5 +298,9 @@ export function reduzir(q: Quadro, e: Estado, a: Acao): Estado {
   if (n.letras === e.letras || !gradeCheia(q, n)) return n;
   if (n.letras.every((l, i) => l === q.solucao[i]))
     return { ...n, concluido: true, erradas: n.erradas.map(() => false), rastro: [], volta: null };
-  return gradeCheia(q, e) ? n : { ...n, avisosErro: n.avisosErro + 1 };
+  // Acabou de encher com erro em outro lugar: leva a uma palavra errada, para ela aparecer na tela com a pista.
+  const suspeitas = gradeCheia(q, e) ? [] : errosDaGrade(q, n)!.palavras;
+  if (!suspeitas.length || suspeitas.includes(q.palavras.indexOf(palavraAtiva(q, n)))) return n;
+  const p = q.palavras[suspeitas[0]!]!;
+  return { ...n, cursor: p.celulas[0]!, dir: p.dir, volta: null };
 }

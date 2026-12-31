@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { Armazenamento, calcularEstatisticas } from '../lib/armazenamento';
 import { Cronometro, formatarTempo } from '../lib/cronometro';
-import { estadoInicial, palavraAtiva, preenchimento, reduzir, type Acao, type Estado } from '../lib/jogo';
+import { estadoInicial, palavraAtiva, preenchimento, reduzir, type Acao, type Estado, errosDaGrade } from '../lib/jogo';
 import { normalizar } from '../lib/normalizar';
 import { montarQuadro } from '../lib/quadro';
 import { cruTeste } from './fixtures';
@@ -151,13 +151,23 @@ describe('conclusão', () => {
   const preencher = (e: Estado, troca: Record<number, string> = {}) =>
     q.solucao.reduce((x, s, i) => (s ? jogar(x, { tipo: 'irPara', cel: i, dir: 'h' }, ...digitar(troca[i] ?? s)) : x), e);
 
-  it('avisa uma vez por preenchimento errado e conclui ao corrigir', () => {
+  it('grade cheia com erro aponta as palavras erradas, e corrigir conclui', () => {
+    expect(errosDaGrade(q, inicio)).toBeNull();
     let e = preencher(inicio, { 1: 'X' });
-    expect(e).toMatchObject({ avisosErro: 1, concluido: false });
-    e = jogar(e, { tipo: 'irPara', cel: 1, dir: 'h' }, ...digitar('Y'));
-    expect(e.avisosErro).toBe(1);
+    expect(e.concluido).toBe(false);
+    const comErro = q.palavras.flatMap((p, i) => (p.celulas.includes(1) ? [i] : []));
+    expect(errosDaGrade(q, e)).toEqual({ letras: 1, palavras: comErro });
+    expect(comErro).toContain(q.palavras.indexOf(palavraAtiva(q, e)));
     e = jogar(e, { tipo: 'irPara', cel: 1, dir: 'h' }, ...digitar('A'));
     expect(e.concluido).toBe(true);
+    expect(errosDaGrade(q, e)).toBeNull();
+  });
+  it('aponta até 4 letras erradas; com 5 só diz que há erro', () => {
+    const cels = q.solucao.flatMap((s, i) => (s ? [i] : []));
+    const errar = (n: number) => errosDaGrade(q, preencher(inicio, Object.fromEntries(cels.slice(0, n).map((c) => [c, q.solucao[c] === 'X' ? 'Y' : 'X']))))!;
+    expect(errar(4).letras).toBe(4);
+    expect(errar(4).palavras.length).toBeGreaterThan(0);
+    expect(errar(5)).toEqual({ letras: 5, palavras: [] });
   });
   it('revelar a grade conclui; depois só navega ou recomeça', () => {
     const e = jogar(inicio, { tipo: 'revelar', alcance: 'grade' });

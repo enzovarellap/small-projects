@@ -35,12 +35,16 @@ const URL_SITE = op('url') ?? `http://127.0.0.1:${srv.address().port}${BASE}`;
 const guardados = new Map();
 const ouvindo = new Set();
 let conexoes = 0;
+/** Conexões abertas antes deste número ficam mudas: parecem vivas, mas nada passa. */
+let mudasAte = 0;
 const relay = (ws) => {
-  conexoes++;
+  const numero = ++conexoes;
+  const muda = () => numero <= mudasAte;
   let filtro = null;
-  const eu = (e) => filtro && e.tags.some((t) => t[0] === 't' && filtro.includes(t[1])) && ws.send(JSON.stringify(['EVENT', 'duelo', e]));
+  const eu = (e) => !muda() && filtro && e.tags.some((t) => t[0] === 't' && filtro.includes(t[1])) && ws.send(JSON.stringify(['EVENT', 'duelo', e]));
   ouvindo.add(eu);
   ws.onMessage((m) => {
+    if (muda()) return;
     const [tipo, a, b] = JSON.parse(m);
     if (tipo === 'REQ') {
       filtro = b['#t'];
@@ -123,6 +127,20 @@ try {
   await a.T('grid').waitFor();
   await b.T('duel-person-0').getByText('jogando a direta 1').waitFor({ timeout: 15000 });
   console.log('ok  mostra quem está jogando agora');
+
+  if (!real) {
+    // A conexão de Ana e de Beto morre calada, como no celular que dormiu. Beto desiste, e os dois se acertam ao voltar.
+    await a.T('back-btn').tap();
+    mudasAte = conexoes;
+    const antes = conexoes;
+    for (const x of [a, b]) await x.p.evaluate(() => document.dispatchEvent(new Event('visibilitychange')));
+    await a.T('duel-play').tap();
+    await a.T('give-up-btn').tap();
+    await a.T('confirm-yes').tap();
+    await b.T('duel-person-0').getByText('terminou').waitFor({ timeout: 15000 });
+    assert.ok(conexoes > antes);
+    console.log('ok  conexão morta é refeita e o resultado chega');
+  }
 
   // 4. Offline depois da primeira visita, na subpasta.
   await b.p.goto(URL_SITE);

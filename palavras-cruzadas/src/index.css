@@ -12,6 +12,7 @@
   --no-verde: #ffffff;
   --verde-claro: #e2f2ea;
   --erro: #c4261d;
+  --no-erro: #ffffff;
   --celula: #ffffff;
   --celula-linha: #8d928c;
   --preta: #161815;
@@ -20,6 +21,7 @@
   --ativa: #ffc93c;
   --na-ativa: #161815;
   --palavra: #c9e8da;
+  --suspeita: #ffcfc8;
   --lapis: #565b55;
   --veu: rgb(15 18 14 / 0.45);
   color-scheme: light;
@@ -34,6 +36,7 @@
   --no-verde: #0d2119;
   --verde-claro: #1d3a2f;
   --erro: #ff7d70;
+  --no-erro: #2a0906;
   --celula: #343733;
   --celula-linha: #5d625b;
   --preta: #050605;
@@ -42,6 +45,7 @@
   --ativa: #ffc93c;
   --na-ativa: #161815;
   --palavra: #1f5a47;
+  --suspeita: #7d2c25;
   --lapis: #b4b9b1;
   --veu: rgb(0 0 0 / 0.6);
   color-scheme: dark;
@@ -154,6 +158,9 @@
 }
 .celula.na-palavra {
   background: var(--palavra);
+}
+.celula.suspeita {
+  background: var(--suspeita);
 }
 .celula.ativa {
   background: var(--ativa);
@@ -348,6 +355,10 @@
   .festa .celula:not(.preta, .casa) {
     animation: onda 0.5s ease-in-out calc(var(--ordem) * 35ms) both;
   }
+  /* Pisca cinco vezes e fica tingida até a letra mudar. */
+  .celula.suspeita {
+    animation: pisca 0.8s ease-in-out 5;
+  }
   .surge {
     animation: surge 0.18s ease-out;
   }
@@ -369,6 +380,12 @@
     background: var(--ativa);
     color: var(--na-ativa);
     transform: scale(1.06);
+  }
+}
+@keyframes pisca {
+  50% {
+    background: var(--erro);
+    color: var(--no-erro);
   }
 }
 @keyframes surge {

@@ -21,7 +21,8 @@ export class Partida {
     this.dep = dep;
     const salvo = dep.lerQuadro(quadro);
     this.estado = salvo?.estado ?? estadoInicial(quadro);
-    this.cronometro = duelo ?? new Cronometro(salvo?.ms ?? 0);
+    // Direta de duelo já resolvida: vale o tempo em que ela fechou, não o relógio de agora.
+    this.cronometro = (salvo?.estado.concluido ? undefined : duelo) ?? new Cronometro(salvo?.ms ?? 0);
     this.solo = !duelo;
   }
 

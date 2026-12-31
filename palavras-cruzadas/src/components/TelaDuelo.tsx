@@ -251,7 +251,11 @@ function Disputa({ convite, modal }: { convite: Convite; modal: Modal | null }) 
     const d = deposito.lerDuelos().find(([c]) => c === codigo)?.[1] ?? novoDuelo(Date.now(), rodadas, false);
     // Abrir o próprio link de volta não cria um rival. O link antigo não traz id: compara nome e tempos.
     const eu = (j: Jogador) => !j.id && j.nome === deposito.lerNome() && j.marcas.every((m, i) => m === null || m === arredondar(d.marcas[i]!));
-    return convite.jogadores.filter((j) => !eu(j)).reduce((x, j) => juntarRival(x, j, pessoas), d);
+    // Fechou a página logo depois de completar a direta: o resultado guardado na grade ainda vale.
+    const r = proximaRodada(d.marcas);
+    const salvo = d.inicio && r >= 0 ? deposito.lerQuadro(diretaDuelo(regras.diretas[r]!)) : null;
+    const base = salvo?.estado.concluido ? { ...d, inicio: null, marcas: d.marcas.map((m, i) => (i === r ? Math.max(100, salvo.ms) : m)) } : d;
+    return convite.jogadores.filter((j) => !eu(j)).reduce((x, j) => juntarRival(x, j, pessoas), base);
   });
   const [jogando, setJogando] = useState(false);
   const [presentes, setPresentes] = useState<Presentes>(NINGUEM);

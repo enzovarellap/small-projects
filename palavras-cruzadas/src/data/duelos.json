@@ -62,14 +62,14 @@
 {"grade":["#W####G#","#ACAMPAR","DRAMA#MI","##SALVAR","APERTAR#","#LIGAR#V","#ERA##SI","OBA#PULO","#ESPIRAL","EU#CALMA"],"pistas":{
 "h":[
 {"n":3,"r":"ACAMPAR","p":"Programa de feriado em Paraty","o":"BR","c":[1,0],"s":"d"},
-{"n":8,"r":"DRAMA","p":"Falta nenhuma em novela das nove","o":"BR","c":[1,0],"s":"bd"},
+{"n":8,"r":"DRAMA","p":"\"Fazer ___\": exagerar na reação","o":"BR","c":[1,0],"s":"bd"},
 {"n":9,"r":"MI","p":"Nota entre ré e fá","o":"GL","c":[2,5],"s":"d"},
 {"n":10,"r":"SALVAR","p":"Apertar Ctrl + S","o":"GL","c":[3,1],"s":"d"},
 {"n":12,"r":"APERTAR","p":"O que se faz com cinto e parafuso","o":"GL","c":[3,0],"s":"bd"},
 {"n":14,"r":"LIGAR","p":"Dar um alô","o":"BR","c":[5,0],"s":"d"},
 {"n":16,"r":"ERA","p":"A do Gelo tem esquilo no cinema","o":"GL","c":[6,0],"s":"d"},
 {"n":17,"r":"SI","p":"Última nota antes do dó","o":"GL","c":[5,6],"s":"bd"},
-{"n":18,"r":"OBA","p":"Grito de quem gostou","o":"BR","c":[6,0],"s":"bd"},
+{"n":18,"r":"OBA","p":"Orixá guerreira, uma das esposas de Xangô","o":"BR","c":[6,0],"s":"bd"},
 {"n":19,"r":"PULO","p":"O do gato ninguém ensina","o":"BR","c":[6,4],"s":"bd"},
 {"n":21,"r":"ESPIRAL","p":"Forma da galáxia e do caderno","o":"GL","c":[8,0],"s":"d"},
 {"n":23,"r":"EU","p":"Livro de Augusto dos Anjos","o":"BR","c":[8,0],"s":"bd"},
@@ -703,7 +703,7 @@
 "v":[
 {"n":1,"r":"WEB","p":"Rede mundial","o":"GL","c":[0,0],"s":"db"},
 {"n":2,"r":"SAL","p":"Vem de Mossoró para a mesa","o":"BR","c":[0,2],"s":"db"},
-{"n":3,"r":"RAMEN","p":"Sopa de macarrão do Naruto","o":"GL","c":[0,4],"s":"db"},
+{"n":3,"r":"RAMEN","p":"Sopa do Naruto, escrita como no Japão","o":"GL","c":[0,4],"s":"db"},
 {"n":4,"r":"GOA","p":"Praias da Índia com sobrenome Silva","o":"GL","c":[0,6],"s":"db"},
 {"n":6,"r":"JUA","p":"Fruto do Nordeste que limpa dente","o":"BR","c":[0,2],"s":"b"},
 {"n":8,"r":"VINTEM","p":"Moeda antiga, sem valor","o":"BR","c":[0,6],"s":"b"},

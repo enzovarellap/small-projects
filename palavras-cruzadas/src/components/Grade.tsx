@@ -60,12 +60,14 @@ interface Props {
   /** Nas diretas: o tamanho atual permite ler as pistas dentro da grade. */
   legivel: boolean;
   festa: boolean;
+  /** Índices das palavras com erro, quando a grade encheu e falta pouco. */
+  suspeitas?: number[];
   campo: RefObject<HTMLInputElement | null>;
   onTocar: (cel: number) => void;
   onPista: (p: Palavra) => void;
 }
 
-export function Grade({ quadro: q, estado: e, tam, legivel, festa, campo, onTocar, onPista }: Props) {
+export function Grade({ quadro: q, estado: e, tam, legivel, festa, suspeitas, campo, onTocar, onPista }: Props) {
   const raiz = useRef<HTMLDivElement>(null);
   useAjusteDasCasas(raiz, tam, q.direta && legivel);
   const casas = useMemo(
@@ -91,6 +93,7 @@ export function Grade({ quadro: q, estado: e, tam, legivel, festa, campo, onToca
   const palavra = palavraAtiva(q, e);
   const indiceAtivo = q.palavras.indexOf(palavra);
   const naPalavra = new Set(palavra.celulas);
+  const comErro = new Set(suspeitas?.flatMap((i) => q.palavras[i]!.celulas));
   const linhaAtiva = Math.floor(e.cursor / q.larg);
   const colunaAtiva = e.cursor % q.larg;
 
@@ -120,12 +123,14 @@ export function Grade({ quadro: q, estado: e, tam, legivel, festa, campo, onToca
           letra ? `letra ${letra}` : 'vazia',
           e.lapis[i] ? 'a lápis' : '',
           ...marcas,
+          comErro.has(i) ? 'palavra com erro' : '',
         ]
           .filter(Boolean)
           .join(', ');
     const classe = [
       'celula',
       preta ? 'preta' : i === e.cursor ? 'ativa' : naPalavra.has(i) ? 'na-palavra' : '',
+      comErro.has(i) && 'suspeita',
       ...marcas,
     ]
       .filter(Boolean)
