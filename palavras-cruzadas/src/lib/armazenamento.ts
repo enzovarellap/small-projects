@@ -1,4 +1,5 @@
-import { lerDuelo, limparNome, type Duelo } from './duelo';
+import { lerCodigo, lerDuelo, limparNome, terminou, type Duelo } from './duelo';
+import { lerRegistro, registroDe, type Registros } from './placarGeral';
 import { estadoInicial, type Estado } from './jogo';
 import { palavraEm, type Faixa, type Quadro } from './quadro';
 
@@ -162,8 +163,40 @@ export class Armazenamento {
       .sort((a, b) => b[1].quando - a[1].quando);
   }
 
-  gravarDuelo(codigo: string, d: Duelo) {
-    this.gravar('duelos', Object.fromEntries([[codigo, d], ...this.lerDuelos().filter(([c]) => c !== codigo)].slice(0, 40)));
+  gravarDuelo(codigo: string, novo: Duelo) {
+    // Outra aba aberta no duelo que acabou não sabe da revanche e a apagaria.
+    const revanche = novo.revanche ?? (terminou(novo.marcas) ? this.lerDuelo(codigo)?.revanche : undefined);
+    const d = revanche ? { ...novo, revanche } : novo;
+    const todos: [string, Duelo][] = [[codigo, d], ...this.lerDuelos().filter(([c]) => c !== codigo)];
+    this.registrar(todos); // antes de os mais velhos saírem
+    this.gravar('duelos', Object.fromEntries(todos.slice(0, 40)));
+  }
+
+  lerDuelo(codigo: string): Duelo | null {
+    return this.lerDuelos().find(([c]) => c === codigo)?.[1] ?? null;
+  }
+
+  /** Um registro por código, que não muda mais: contar o mesmo duelo de novo não soma. */
+  private registrar(duelos: [string, Duelo][]): Registros {
+    const antes: Registros = {};
+    for (const [c, x] of Object.entries(objeto(this.ler('placar')) ?? {})) {
+      const r = lerRegistro(x);
+      if (r) antes[c] = r;
+    }
+    const novos: Registros = {};
+    for (const [c, d] of duelos) {
+      const r = !(c in antes) && registroDe(d, lerCodigo(c, 99)?.pessoas ?? 2);
+      if (r) novos[c] = r;
+    }
+    if (!Object.keys(novos).length) return antes;
+    const todos = { ...antes, ...novos };
+    this.gravar('placar', todos);
+    return todos;
+  }
+
+  /** Resultado de todo duelo já terminado aqui, também dos que estavam guardados antes de existir placar. */
+  lerPlacar(): Registros {
+    return this.registrar(this.lerDuelos());
   }
 
   lerNome(): string {

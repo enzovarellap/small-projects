@@ -11,6 +11,9 @@ const TIPO = 30078; // dado de aplicativo; o relay fica só com o mais novo de c
 const VALIDADE = 30 * 24 * 3600;
 const RITMO = 25_000; // de quanto em quanto tempo confere se a conexão está viva
 const PACIENCIA = 5000;
+/** Depois de sair da tela: quanto se insiste até algum relay confirmar, e quanto se espera pelos outros. */
+const INSISTENCIA = 120_000;
+const RESTO = 3000;
 const SEGREDO = 'entrelinhas:segredo';
 
 interface Evento {
@@ -25,6 +28,9 @@ interface Evento {
 
 const RELAYS = String(import.meta.env.VITE_RELAYS ?? '').split(',').filter(Boolean);
 export const TEM_RECADOS = RELAYS.length > 0;
+
+/** Horário do último recado de cada duelo: quem reabre logo em seguida não pode empatar com o próprio recado. */
+const ultimos = new Map<string, number>();
 
 let naMemoria = '';
 function segredo(): string {
@@ -62,12 +68,19 @@ export function abrirRecados(codigo: string, aoLer: (recados: Record<string, unk
   const ouvidos = new Map<string, number>();
   let meu: Evento | null = null;
   let saiu = false;
+  /** Insistências do recado atual, até uma por relay: outra aba com o mesmo duelo também responderia, sem fim. */
+  let insistiu = 0;
+  /** Quem saiu com o recado por confirmar ainda fica ligado um tempo. */
+  let fechado = false;
 
   const receber = (e: Partial<Evento> | undefined) => {
     if (!e || e.kind !== TIPO || typeof e.pubkey !== 'string' || typeof e.created_at !== 'number' || typeof e.content !== 'string') return;
     if (!e.tags?.some((t) => t[0] === 't' && t[1] === `entrelinhas-${codigo}`)) return;
     // O relógio do aparelho voltou no tempo: um recado antigo meu ganharia do novo.
-    if (meu && e.pubkey === meu.pubkey && e.id !== meu.id && e.created_at >= meu.created_at && e.content !== meu.content) mandar(meu.content, e.created_at + 1);
+    if (meu && insistiu < RELAYS.length && e.pubkey === meu.pubkey && e.id !== meu.id && e.created_at >= meu.created_at && e.content !== meu.content) {
+      insistiu++;
+      mandar(meu.content, e.created_at + 1);
+    }
     if ((recebidos.get(e.pubkey)?.quando ?? -1) >= e.created_at || recebidos.size > 50) return;
     try {
       const dados: unknown = JSON.parse(e.content);
@@ -81,6 +94,7 @@ export function abrirRecados(codigo: string, aoLer: (recados: Record<string, unk
 
   const mandar = (content: string, quando: number) => {
     meu = assinar(codigo, content, quando);
+    ultimos.set(codigo, quando);
     confirmados.clear();
     for (const ws of ligados.values()) if (ws.readyState === WebSocket.OPEN) ws.send(JSON.stringify(['EVENT', meu]));
   };
@@ -88,7 +102,7 @@ export function abrirRecados(codigo: string, aoLer: (recados: Record<string, unk
 
   const ligar = (url: string) => {
     clearTimeout(esperas.get(url));
-    if (saiu || (ligados.get(url)?.readyState ?? WebSocket.CLOSED) < WebSocket.CLOSING) return;
+    if (fechado || (ligados.get(url)?.readyState ?? WebSocket.CLOSED) < WebSocket.CLOSING) return;
     const ws = new WebSocket(url);
     ligados.set(url, ws);
     ws.onopen = () => {
@@ -97,21 +111,23 @@ export function abrirRecados(codigo: string, aoLer: (recados: Record<string, unk
       if (meu) ws.send(JSON.stringify(['EVENT', meu]));
     };
     ws.onmessage = (m) => {
-      if (saiu) return;
+      if (fechado) return;
       ouvidos.set(url, Date.now());
       try {
         const [tipo, a, b] = JSON.parse(String(m.data)) as [string, unknown, unknown];
-        if (tipo === 'EVENT') receber(b as Partial<Evento>);
-        else if (tipo === 'OK' && a === meu?.id && b === true) {
+        if (tipo === 'EVENT') return saiu ? undefined : receber(b as Partial<Evento>);
+        if (tipo === 'OK' && a === meu?.id && b === true) {
           confirmados.add(url);
-          aoGravar();
+          if (!saiu) aoGravar();
+          else if (confirmados.size === RELAYS.length) fechar();
+          else setTimeout(fechar, RESTO);
         }
       } catch {
         /* resposta fora do padrão */
       }
     };
     ws.onclose = () => {
-      if (saiu || ligados.get(url) !== ws) return;
+      if (fechado || ligados.get(url) !== ws) return;
       const n = (falhas.get(url) ?? 0) + 1;
       falhas.set(url, n);
       esperas.set(url, window.setTimeout(() => ligar(url), Math.min(60_000, 2000 * 2 ** n)));
@@ -121,7 +137,7 @@ export function abrirRecados(codigo: string, aoLer: (recados: Record<string, unk
   // O celular derruba a conexão com a tela apagada e nem sempre avisa: ela parece aberta, mas nada passa.
   // Pergunta de novo a cada relay (o que também traz recados perdidos) e refaz a conexão de quem não responde.
   const conferir = () => {
-    if (saiu || document.hidden) return;
+    if (fechado || document.hidden) return;
     for (const url of RELAYS) {
       const ws = ligados.get(url);
       if (ws?.readyState !== WebSocket.OPEN) {
@@ -132,7 +148,7 @@ export function abrirRecados(codigo: string, aoLer: (recados: Record<string, unk
       pedir(ws);
       if (meu && !confirmados.has(url)) ws.send(JSON.stringify(['EVENT', meu]));
       setTimeout(() => {
-        if (saiu || ligados.get(url) !== ws || (ouvidos.get(url) ?? 0) >= agora) return;
+        if (fechado || ligados.get(url) !== ws || (ouvidos.get(url) ?? 0) >= agora) return;
         ligados.delete(url);
         ws.close();
         ligar(url);
@@ -145,20 +161,27 @@ export function abrirRecados(codigo: string, aoLer: (recados: Record<string, unk
   document.addEventListener('visibilitychange', aoVoltar);
   addEventListener('online', ligarTodos);
 
+  const fechar = () => {
+    fechado = true;
+    clearInterval(ritmo);
+    document.removeEventListener('visibilitychange', aoVoltar);
+    removeEventListener('online', ligarTodos);
+    esperas.forEach((t) => clearTimeout(t));
+    ligados.forEach((ws) => ws.close());
+  };
+
   return {
     contar(dados: Record<string, unknown>) {
       const content = JSON.stringify(dados);
       if (content === meu?.content) return;
+      insistiu = 0;
       // O relay só troca o recado por outro de horário maior.
-      mandar(content, Math.max(Math.floor(Date.now() / 1000), (meu?.created_at ?? 0) + 1));
+      mandar(content, Math.max(Math.floor(Date.now() / 1000), (ultimos.get(codigo) ?? 0) + 1));
     },
     sair() {
       saiu = true;
-      clearInterval(ritmo);
-      document.removeEventListener('visibilitychange', aoVoltar);
-      removeEventListener('online', ligarTodos);
-      esperas.forEach((t) => clearTimeout(t));
-      ligados.forEach((ws) => ws.close());
+      if (!meu || confirmados.size) fechar();
+      else setTimeout(fechar, INSISTENCIA);
     },
   };
 }

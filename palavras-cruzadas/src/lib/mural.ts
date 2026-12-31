@@ -1,4 +1,6 @@
 import { lerId, lerMarcas, limparNome, type Jogador } from './duelo';
+import { TOTAL_DIRETAS } from './diretasDuelo';
+import { lerPedido } from './revanche';
 import { abrirRecados, TEM_RECADOS } from './recados';
 
 /**
@@ -24,19 +26,26 @@ export interface NoMural extends Jogador {
   viu: string[];
   /** Direta em jogo agora, ou -1. */
   rodada: number;
+  /** Código da revanche em que a pessoa está, e se já joga lá. */
+  revanche?: string;
+  comecou?: boolean;
+  /** Código do duelo de que este é a revanche. */
+  de?: string;
 }
 
-function lerPessoa(id: string, x: Record<string, unknown>, rodadas: number): NoMural[] {
+function lerPessoa(codigo: string, id: string, x: Record<string, unknown>, rodadas: number): NoMural[] {
+  const [revanche, de] = [x.revanche, x.de].map((c) => lerPedido(c, codigo, TOTAL_DIRETAS));
   return id ? [{
     id, nome: limparNome(String(x.nome ?? '')), marcas: lerMarcas(x.marcas, rodadas),
     viu: Array.isArray(x.viu) ? x.viu.map(lerId).filter(Boolean) : [],
     rodada: typeof x.rodada === 'number' && x.rodada >= 0 && x.rodada < rodadas ? Math.floor(x.rodada) : -1,
+    ...(revanche && { revanche, comecou: x.comecou === true }), ...(de && { de }),
   }] : [];
 }
 
 export function abrirMural(codigo: string, rodadas: number, aoLer: (gente: NoMural[]) => void, aoGravar: (deu: boolean) => void) {
   if (TEM_RECADOS) {
-    const r = abrirRecados(codigo, (todos) => aoLer(todos.flatMap((x) => lerPessoa(lerId(x.id), x, rodadas))), () => aoGravar(true));
+    const r = abrirRecados(codigo, (todos) => aoLer(todos.flatMap((x) => lerPessoa(codigo, lerId(x.id), x, rodadas))), () => aoGravar(true));
     return { contar: (eu: NoMural) => r.contar({ ...eu }), sair: r.sair };
   }
   let col: Colecao | null = null;
@@ -80,7 +89,7 @@ export function abrirMural(codigo: string, rodadas: number, aoLer: (gente: NoMur
       col = db.collection(`duelos/${codigo}/gente`);
       parar = col.onSnapshot(({ docs }) => {
         if (saiu) return;
-        aoLer(docs.flatMap((d) => lerPessoa(lerId(d.id), d.data() ?? {}, rodadas)));
+        aoLer(docs.flatMap((d) => lerPessoa(codigo, lerId(d.id), d.data() ?? {}, rodadas)));
       }, () => {});
       void gravar();
     } catch {

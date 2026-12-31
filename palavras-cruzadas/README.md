@@ -78,6 +78,14 @@ Não há servidor. O link leva o código (`m2010203gabc`: nível, pessoas, dois 
 
 Dica no duelo recua o início da direta: soma no relógio e sobrevive a recarregar.
 
+Na versão site, o que faz o papel do banco são os recados em relays Nostr (`src/lib/recados.ts`): cada pessoa assina o seu, com apelido, tempos, direta em jogo e quem ela já vê.
+
+**Revanche** (`src/lib/revanche.ts`, `src/components/Revanche.tsx`). Quem terminou cria outro duelo com as mesmas regras e o mesmo tema, com as diretas que menos saíram no aparelho. O código novo vai no recado do duelo antigo (`revanche`, e `comecou` se a pessoa já joga lá), e é por ele que o rival recebe o pedido, mesmo reabrindo depois. O recado do duelo novo diz de qual ele saiu (`de`). Um código só é aceito se existir aqui, tiver as mesmas regras e vier de quem estava no duelo.
+
+Se várias pessoas pedem ao mesmo tempo, todas param no mesmo duelo: vale um que alguém já começou a jogar; se houver mais de um, ou nenhum, vale o menor código. Quem não começou muda sozinho. Quem já começou fica onde está e ganha um botão para ir ao outro. O sorteio usa o código antigo como semente, então aparelhos com o mesmo histórico já criam o mesmo duelo. Sem relay nem banco, a revanche vai por mensagem. Cada pessoa leva o mesmo id de uma revanche para a outra.
+
+**Placar geral** (`src/lib/placarGeral.ts`). A lista guarda só 40 duelos, então o resultado de cada um terminado por todos fica à parte, um registro por código que não muda mais. A soma por rival junta pelo apelido e pelo id. Em grupo, o campeão vence cada um dos outros, e entre os outros nada conta; empate em grupo também não conta.
+
 A ordem do arquivo faz parte do link: diretas novas entram no fim, e as atuais não mudam de lugar.
 
 ## Código

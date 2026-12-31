@@ -58,7 +58,7 @@ let colecao: Colecao | null = null;
 let relogio = 0;
 let subindo = false;
 
-const sincroniza = (k: string) => /^entrelinhas:v1:(quadro:\d+|recordes|ultimo|duelos|nome)$/.test(k);
+const sincroniza = (k: string) => /^entrelinhas:v1:(quadro:\d+|recordes|ultimo|duelos|placar|nome)$/.test(k);
 const idDoc = (k: string) => k.slice(PREFIXO.length).replace(':', '-');
 const chaveDe = (id: string) => PREFIXO + id.replace('-', ':');
 
@@ -136,7 +136,7 @@ function receber(docs: Snap[]) {
     vistas.add(k);
     const local = nuvem.getItem(k);
     const meu = local === null ? -1 : (carimbos[k] ?? 0);
-    if (/recordes$|duelos$/.test(k) && local !== null && local !== v) {
+    if (/recordes$|duelos$|placar$/.test(k) && local !== null && local !== v) {
       // Dois aparelhos podem ter concluído quadros diferentes: junta os dois.
       const [velho, novo] = t > meu ? [local, v] : [v, local];
       const junto = { ...json(velho), ...json(novo) };

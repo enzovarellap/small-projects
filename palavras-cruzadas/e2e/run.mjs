@@ -1233,6 +1233,81 @@ teste('duelo: dica de letra e de palavra somam no relógio, e o tempo fica depoi
   assert.match(await T('duel-table').innerText(), /[2-9]:\d\d/);
 });
 
+teste('duelo: revanche por link, com as mesmas regras, diretas novas e placar geral', async (a) => {
+  const b = await novaTela({ largura: 390, altura: 844 });
+  try {
+    for (const u of [a, b]) {
+      await u.ctx.grantPermissions(['clipboard-read', 'clipboard-write']);
+      await soTexto(u);
+    }
+    // Direta que já saiu num duelo antigo, terminado antes de existir placar geral.
+    await a.home();
+    await a.p.evaluate(() => localStorage.setItem('entrelinhas:v1:duelos', JSON.stringify({ m205gzzz: { quando: 1, marcas: [100], rivais: [{ nome: 'beto', marcas: [200] }], id: 'aaaa' } })));
+    await a.toque('duel-btn');
+    assert.match(await a.T('rival-0').innerText(), /Beto\s+1 x 0/);
+    for (const id of ['duel-count-1', 'duel-hint-10', 'duel-bank-nao']) await a.toque(id);
+    await a.T('duel-name').fill('Ana');
+    await a.toque('duel-create');
+    const desistir = async (u) => {
+      await u.toque('duel-play');
+      await u.toque('give-up-btn');
+      await u.toque('confirm-yes');
+      await u.T('duel-table').waitFor();
+    };
+    const vencer = async (u) => {
+      const n = Number(/#duelo-m2(\d\d)/.exec(u.p.url())[1]);
+      await u.toque('duel-play');
+      await u.T('grid').waitFor();
+      await u.resolver(diretasDuelo[n - 1]);
+      await u.T('duel-table').waitFor();
+      return n;
+    };
+    const n1 = await vencer(a);
+    assert.equal(await a.T('duel-rematch').count(), 0, 'sem rival não há revanche');
+    await b.p.goto(await copiarLink(a));
+    await b.T('duel-name').fill('Beto');
+    await b.toque('duel-accept');
+    assert.equal(await b.T('duel-rematch').count(), 0, 'só depois de terminar');
+    await b.toque('duel-later');
+    await desistir(b);
+    assert.equal(await b.T('duel-overall').textContent(), 'Placar geral: você 0 x 1 Ana');
+    await a.p.goto(await copiarLink(b));
+    await a.ate('placar geral', () => a.T('duel-overall').textContent(), 'Placar geral: você 2 x 0 Beto');
+    if (fotos) await a.p.screenshot({ path: join(fotos, 'revanche-botao.png') });
+
+    await a.toque('duel-rematch');
+    await a.T('duel-joined').getByText('Entraram 1 de 2').waitFor();
+    const novo = /#duelo-(m2(\d\d)b[a-z]{3})$/.exec(a.p.url());
+    assert.ok(![n1, 5].includes(Number(novo[2])), `direta repetida: ${novo[2]}`);
+    assert.match(decodeURIComponent(await a.T('duel-whats').getAttribute('href')), /text=Quero revanche: 1 direta/);
+    if (fotos) await a.p.screenshot({ path: join(fotos, 'revanche-convite.png') });
+    // Pelo antigo, volta para a mesma, sem criar outra.
+    await a.home();
+    await a.toque('duel-btn');
+    await a.p.locator(`[data-testid^="duel-item-m2${String(n1).padStart(2, '0')}"]`).tap();
+    await a.T('duel-rematch').getByText('Ir para a revanche').tap();
+    assert.ok(a.p.url().includes(novo[1]));
+
+    await b.p.goto(await copiarLink(a));
+    await b.T('duel-screen').getByText('Ana te chamou').waitFor();
+    assert.equal(await b.T('duel-name').inputValue(), 'Beto');
+    await b.toque('duel-accept');
+    await b.toque('duel-later');
+    await vencer(b);
+    await desistir(a);
+    await a.p.goto(await copiarLink(b));
+    await a.ate('placar geral', () => a.T('duel-overall').textContent(), 'Placar geral: você 2 x 1 Beto');
+    await a.p.reload();
+    assert.equal(await a.T('duel-overall').textContent(), 'Placar geral: você 2 x 1 Beto', 'recarregar não soma de novo');
+    await a.toque('duel-new');
+    assert.match(await a.T('rival-0').innerText(), /Beto\s+2 x 1/);
+    assert.equal(await a.p.evaluate(() => document.documentElement.scrollWidth), 360);
+    assert.deepEqual(b.problemas, []);
+  } finally {
+    await b.ctx.close();
+  }
+});
+
 for (let k = 0; k < 4; k++)
   teste(`duelo: pistas inteiras e legíveis em 360px, diretas ${k * 10 + 1} a ${k * 10 + 10}`, async (u) => {
     const { p, T } = u;

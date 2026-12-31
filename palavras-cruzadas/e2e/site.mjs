@@ -37,20 +37,30 @@ const ouvindo = new Set();
 let conexoes = 0;
 /** Conexões abertas antes deste número ficam mudas: parecem vivas, mas nada passa. */
 let mudasAte = 0;
+/** Enquanto for lista, os relays recebem mas não respondem nem repassam. */
+let presas = null;
+let publicados = 0;
+const soltar = () => {
+  const fila = presas;
+  presas = null;
+  fila.forEach((f) => f());
+};
 const relay = (ws) => {
   const numero = ++conexoes;
   const muda = () => numero <= mudasAte;
   let filtro = null;
   const eu = (e) => !muda() && filtro && e.tags.some((t) => t[0] === 't' && filtro.includes(t[1])) && ws.send(JSON.stringify(['EVENT', 'duelo', e]));
   ouvindo.add(eu);
-  ws.onMessage((m) => {
+  const tratar = (m) => {
     if (muda()) return;
+    if (presas) return void presas.push(() => tratar(m));
     const [tipo, a, b] = JSON.parse(m);
     if (tipo === 'REQ') {
       filtro = b['#t'];
       guardados.forEach(eu);
       ws.send(JSON.stringify(['EOSE', a]));
     } else if (tipo === 'EVENT') {
+      publicados++;
       const antes = guardados.get(a.pubkey);
       if (!antes || antes.created_at < a.created_at) {
         guardados.set(a.pubkey, a);
@@ -58,7 +68,8 @@ const relay = (ws) => {
       }
       ws.send(JSON.stringify(['OK', a.id, true, '']));
     }
-  });
+  };
+  ws.onMessage(tratar);
   ws.onClose(() => ouvindo.delete(eu));
 };
 
@@ -141,6 +152,175 @@ try {
     assert.ok(conexoes > antes);
     console.log('ok  conexão morta é refeita e o resultado chega');
   }
+
+  // Revanche. Prazos folgados para os relays de verdade.
+  const prazo = { timeout: 20000 };
+  const diretas = JSON.parse(readFileSync(new URL('../src/data/duelos.json', import.meta.url), 'utf8'));
+  const codigoDe = (x) => /#duelo-([a-z0-9]+)/.exec(x.p.url())[1];
+  const resolver = async (x) => {
+    const { grade } = diretas[Number(codigoDe(x).slice(2, 4)) - 1];
+    await x.T('grid').waitFor();
+    for (const [l, linha] of grade.entries())
+      for (const [k, letra] of [...linha].entries()) {
+        if (letra === '#') continue;
+        await x.T(`cell-${l}-${k}`).evaluate((e) => e.click());
+        await x.p.keyboard.insertText(letra);
+      }
+    await x.T('duel-table').waitFor();
+  };
+  const desistir = async (x) => {
+    await x.T('give-up-btn').tap();
+    await x.T('confirm-yes').tap();
+    await x.T('duel-table').waitFor();
+  };
+  /** Dois aparelhos novos, já com um duelo de uma direta terminado: Ana venceu. */
+  const duplaPronta = async () => {
+    const gente = [await pessoa('ana'), await pessoa('beto')];
+    const x = await gente[0].abrir(URL_SITE);
+    await x.T('duel-btn').tap();
+    await x.T('duel-count-1').tap();
+    await x.T('duel-name').fill('Ana');
+    await x.T('duel-create').tap();
+    await x.T('duel-share').tap();
+    await x.T('duel-notice').getByText('Link copiado').waitFor();
+    const link = /https?:\S+/.exec(await x.p.evaluate(() => navigator.clipboard.readText()))[0];
+    const y = await gente[1].abrir(link);
+    await y.T('duel-name').fill('Beto');
+    await y.T('duel-accept').tap();
+    await x.T('duel-joined').getByText('Todos entraram (2)').waitFor(prazo);
+    await x.T('duel-play').tap();
+    await resolver(x);
+    assert.equal(await y.T('duel-rematch').count(), 0, 'sem revanche antes de terminar');
+    await y.T('duel-play').tap();
+    await desistir(y);
+    await x.T('duel-overall').getByText('você 1 x 0 Beto').waitFor(prazo);
+    await y.T('duel-overall').getByText('você 0 x 1 Ana').waitFor(prazo);
+    return { gente, x, y, antigo: codigoDe(x) };
+  };
+  {
+    const { gente, x, y, antigo } = await duplaPronta();
+    // Beto fecha tudo. Ana pede revanche e sai na hora: o recado chega assim mesmo.
+    await y.p.waitForTimeout(real ? 4000 : 800);
+    await y.p.close();
+    if (!real) presas = [];
+    await x.T('duel-rematch').tap();
+    await x.T('rematch-sent').waitFor();
+    const novo = codigoDe(x);
+    assert.notEqual(novo, antigo);
+    assert.notEqual(novo.slice(2, 4), antigo.slice(2, 4), 'direta nova');
+    assert.equal(novo.slice(0, 2) + novo[4], antigo.slice(0, 2) + antigo[4], 'mesmas regras');
+    assert.match(decodeURIComponent(await x.T('duel-whats').getAttribute('href')), /text=Quero revanche/);
+    await foto(x, 'revanche-pedida');
+    await x.T('duel-back').tap();
+    await x.T('puzzle-card-1').waitFor();
+    if (!real) {
+      await x.p.waitForTimeout(500);
+      soltar();
+    }
+    await x.p.waitForTimeout(real ? 5000 : 500);
+    await x.p.close();
+    // Beto reabre o antigo, vê o pedido e entra sem digitar nada.
+    const y2 = await gente[1].abrir(URL_SITE);
+    await y2.T('duel-btn').tap();
+    await y2.T(`duel-item-${antigo}`).tap();
+    await y2.T('rematch-ask').getByText('Ana quer revanche').waitFor(prazo);
+    await foto(y2, 'revanche-vista');
+    await y2.T('duel-rematch').tap();
+    await y2.T('duel-joined').getByText('Todos entraram (2)').waitFor();
+    assert.equal(codigoDe(y2), novo);
+    assert.equal(await y2.T('duel-name').count(), 0, 'não pede o nome de novo');
+    const x2 = await gente[0].abrir(`${URL_SITE}#duelo-${novo}`);
+    await x2.T('duel-joined').getByText('Todos entraram (2)').waitFor(prazo);
+    await y2.T('duel-play').tap();
+    await resolver(y2);
+    await x2.T('duel-play').tap();
+    await desistir(x2);
+    await x2.T('duel-overall').getByText('você 1 x 1 Beto').waitFor(prazo);
+    await y2.T('duel-overall').getByText('você 1 x 1 Ana').waitFor(prazo);
+    await foto(x2, 'revanche-placar');
+    await x2.p.evaluate(() => (document.documentElement.dataset.tema = 'escuro'));
+    await foto(x2, 'revanche-placar-escuro');
+    await x2.T('duel-new').tap();
+    assert.match(await x2.T('rival-0').innerText(), /Beto\s+1 x 1/);
+    if (fotos) {
+      await x2.T('rivals').scrollIntoViewIfNeeded();
+      await foto(x2, 'revanche-lista');
+    }
+    for (const g of gente) await g.ctx.close();
+    console.log('ok  revanche: pedido chega com quem pediu já fora, rival entra num toque, placar geral 1 x 1 nos dois');
+  }
+  if (!real) {
+    // O antigo ficou aberto em outra aba: as duas não podem disputar o recado, nem a velha apagar o pedido.
+    const { gente, x, y, antigo } = await duplaPronta();
+    const aba = await gente[0].abrir(`${URL_SITE}#duelo-${antigo}`);
+    await aba.T('duel-overall').waitFor();
+    await aba.p.waitForTimeout(800);
+    publicados = 0;
+    await x.T('duel-rematch').tap();
+    await y.T('rematch-ask').getByText('Ana quer revanche').waitFor(prazo);
+    await x.p.waitForTimeout(1500);
+    assert.ok(publicados < 60, `recados demais: ${publicados}`);
+    assert.equal(await y.T('rematch-ask').count(), 1, 'o pedido continua de pé');
+    const novo = codigoDe(x);
+    await aba.T('duel-rematch').tap();
+    assert.equal(codigoDe(aba), novo, 'a aba velha vai para a mesma revanche');
+    for (const g of gente) await g.ctx.close();
+    console.log('ok  revanche: outra aba no duelo antigo não atrapalha');
+  }
+  if (!real)
+    for (const comecou of [false, true]) {
+      const { gente, x, y, antigo } = await duplaPronta();
+      // Históricos diferentes: sem isso os dois sorteariam o mesmo duelo.
+      const livres = [5, 6, 7].filter((n) => n !== Number(antigo.slice(2, 4)));
+      for (const [g, livre] of [[x, livres[0]], [y, livres[1]]])
+        await g.p.evaluate((n) => {
+          const k = 'entrelinhas:v1:duelos';
+          const d = JSON.parse(localStorage.getItem(k));
+          for (let i = 1; i <= 30; i++) if (i !== n) d[`m2${String(i).padStart(2, '0')}gzzz`] = { quando: 1, marcas: [1], rivais: [], id: 'zzzz' };
+          localStorage.setItem(k, JSON.stringify(d));
+        }, livre);
+      presas = [];
+      await Promise.all([x.T('duel-rematch').tap(), y.T('duel-rematch').tap()]);
+      for (const g of [x, y]) await g.p.waitForFunction((c) => !location.hash.includes(c), antigo);
+      const pedidos = [codigoDe(x), codigoDe(y)];
+      assert.notEqual(...pedidos);
+      const perde = pedidos[0] < pedidos[1] ? y : x;
+      let fica = pedidos.toSorted()[0];
+      if (comecou) {
+        // Quem perderia no critério já está jogando: o outro é que vai para lá.
+        fica = codigoDe(perde);
+        await perde.T('duel-play').tap();
+        await perde.T('grid').waitFor();
+      }
+      await perde.p.waitForTimeout(600); // o recado do duelo novo também saiu
+      soltar();
+      for (const g of [x, y]) await g.p.waitForFunction((c) => location.hash.includes(c), fica);
+      if (comecou) {
+        await perde.p.waitForTimeout(500);
+        await perde.T('grid').waitFor(); // continua no jogo
+        await perde.T('back-btn').tap();
+      }
+      for (const g of [x, y]) await g.T('duel-joined').getByText('Todos entraram (2)').waitFor({ timeout: 15000 });
+      await x.p.waitForTimeout(600);
+      for (const g of [x, y]) {
+        assert.equal(codigoDe(g), fica);
+        // O que perdeu a vez não fica na lista, e o antigo leva ao que vale.
+        await g.p.goto('about:blank');
+        await g.p.goto(`${URL_SITE}#duelo-`);
+        const perdido = pedidos.find((c) => c !== fica);
+        await g.T(`duel-item-${fica}`).waitFor();
+        assert.equal(await g.T(`duel-item-${perdido}`).count(), 0);
+        await g.T(`duel-item-${antigo}`).tap();
+        await g.T('duel-rematch').getByText('Ir para a revanche').tap();
+        assert.equal(codigoDe(g), fica);
+        // O link do que perdeu, já mandado por mensagem, também leva ao que vale.
+        await g.p.goto('about:blank');
+        await g.p.goto(`${URL_SITE}#duelo-${perdido}`);
+        await g.p.waitForFunction((c) => location.hash.includes(c), fica);
+      }
+      for (const g of gente) await g.ctx.close();
+      console.log(`ok  revanche: os dois tocam juntos e caem no mesmo duelo${comecou ? ', no que já começou' : ''}`);
+    }
 
   // 4. Offline depois da primeira visita, na subpasta.
   await b.p.goto(URL_SITE);

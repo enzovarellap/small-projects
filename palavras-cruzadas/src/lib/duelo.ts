@@ -43,9 +43,13 @@ export interface Duelo {
   criador: boolean;
   /** Já mandei minha resposta por mensagem. */
   avisou?: boolean;
+  /** Código da revanche em que estou depois deste duelo. */
+  revanche?: string;
+  /** Este duelo é a revanche daquele. */
+  de?: string;
 }
 
-const letras = (n: number, sorte: () => number = Math.random) =>
+export const letras = (n: number, sorte: () => number = Math.random) =>
   Array.from({ length: n }, () => String.fromCharCode(97 + Math.floor(sorte() * 26))).join('');
 
 export const semMarcas = (n: number): Marca[] => Array.from({ length: n }, () => null);
@@ -161,6 +165,8 @@ export function lerMarcas(x: unknown, n: number): Marca[] {
     return m === 'x' || (typeof m === 'number' && Number.isFinite(m) && m > 0) ? m : null;
   });
 }
+/** Se as diretas existem aqui, quem usa confere: ver lerPedido. */
+const codigoEm = (d: Record<string, unknown>, k: 'revanche' | 'de') => (typeof d[k] === 'string' && lerCodigo(d[k], 99) ? { [k]: d[k] } : {});
 export function lerDuelo(x: unknown): Duelo | null {
   if (!x || typeof x !== 'object') return null;
   const d = x as Record<string, unknown>;
@@ -178,6 +184,8 @@ export function lerDuelo(x: unknown): Duelo | null {
     aceito: d.aceito !== false,
     criador: d.criador === true,
     ...(d.avisou === true && { avisou: true }),
+    ...codigoEm(d, 'revanche'),
+    ...codigoEm(d, 'de'),
   };
 }
 
@@ -208,6 +216,8 @@ export function juntarDuelo(guardado: Duelo, daqui: Duelo): Duelo {
     aceito: guardado.aceito || daqui.aceito,
     criador: guardado.criador || daqui.criador,
     ...((guardado.avisou || daqui.avisou) && { avisou: true }),
+    ...((daqui.revanche ?? guardado.revanche) && { revanche: daqui.revanche ?? guardado.revanche }),
+    ...((guardado.de ?? daqui.de) && { de: guardado.de ?? daqui.de }),
     rivais: adiante.rivais.filter((r) => r.id !== guardado.id),
   };
   return outro.rivais.reduce((d, r) => juntarRival(d, r, MAX_PESSOAS), base);

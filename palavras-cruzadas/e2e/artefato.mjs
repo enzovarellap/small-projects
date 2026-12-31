@@ -271,6 +271,40 @@ try {
   await reabre.g.getByTestId('duel-person-0').getByText('Leo').waitFor();
   console.log('ok  duelo: aceite com quem criou fora do ar');
 
+  // Revanche: Ana pede e sai; Leo, com o duelo antigo aberto, entra num toque.
+  const desistir = async ({ g }) => {
+    await g.getByTestId('duel-play').tap();
+    await g.getByTestId('give-up-btn').tap();
+    await g.getByTestId('confirm-yes').tap();
+    await g.getByTestId('duel-table').waitFor();
+  };
+  const [r1, r2] = [await novaPagina('ana', 'duelo-m211gxyz'), await novaPagina('leo', 'duelo-m211gxyz')];
+  for (const [x, nome] of [[r1, 'Ana'], [r2, 'Leo']]) {
+    await x.g.getByTestId('duel-name').fill(nome);
+    await x.g.getByTestId('duel-accept').tap();
+    await x.g.getByTestId('duel-play').waitFor();
+  }
+  for (const x of [r1, r2]) await x.g.getByTestId('duel-joined').getByText('Todos entraram (2)').waitFor();
+  await desistir(r1);
+  await desistir(r2);
+  await r1.g.getByTestId('duel-overall').getByText('você 0 x 0 Leo, 1 empate').waitFor();
+  await r1.g.getByTestId('duel-rematch').tap();
+  await r1.g.getByTestId('duel-joined').getByText('Entraram 1 de 2').waitFor();
+  await r2.g.getByTestId('rematch-ask').getByText('Ana quer revanche').waitFor();
+  await r2.g.getByTestId('duel-rematch').tap();
+  for (const x of [r1, r2]) await x.g.getByTestId('duel-joined').getByText('Todos entraram (2)').waitFor();
+  await r1.p.waitForTimeout(2000);
+  assert.ok(JSON.parse(banco.get('data/users/ana/placar').v).m211gxyz, 'placar geral vai para a área de cada um');
+  // Só com o link: quem não tem banco nem sala cria a revanche do mesmo jeito.
+  await fora.g.getByTestId('give-up-btn').tap();
+  await fora.g.getByTestId('confirm-yes').tap();
+  await desistir(fora);
+  await desistir(fora);
+  await fora.g.getByTestId('duel-rematch').tap();
+  await fora.g.getByTestId('duel-joined').getByText('Entraram 1 de 3').waitFor();
+  assert.match(decodeURIComponent(await fora.g.getByTestId('duel-whats').getAttribute('href')), /text=Quero revanche[\s\S]*#duelo-m3\d{6}g/);
+  console.log('ok  revanche: pela conta e só pelo link');
+
   const ruins = erros.filter((e) => !/favicon/.test(e));
   assert.deepEqual(ruins, []);
   console.log('ok  sem erros no console');
