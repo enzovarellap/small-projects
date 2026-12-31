@@ -6,6 +6,8 @@ const crus = Object.values(arquivo)[0] ?? [];
 export const TOTAL_DIRETAS = crus.length;
 /** Tema de cada direta, na ordem do arquivo; null nas misturadas. */
 export const TEMAS_DAS_DIRETAS: readonly (string | null)[] = crus.map((c) => c.tema ?? null);
+/** Os temas que dá para escolher, na ordem do arquivo. */
+export const TEMAS = [...new Set(TEMAS_DAS_DIRETAS.filter((t) => t !== null))];
 
 /** Longe dos ids dos quadros da lista, porque o progresso é salvo por id. */
 const BASE = 1000;

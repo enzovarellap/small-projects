@@ -1163,6 +1163,62 @@ teste('duelo: escolhe quantidade, dificuldade e pessoas; no fácil as iniciais j
   assert.ok(new Set(ns).size === 5 && ns.every((x) => x > 30), String(ns));
 });
 
+teste('duelo por tema: escolhe, some o difícil, o rival vê o tema no convite e a direta vai até o fim', async (a) => {
+  const b = await novaTela({ largura: 360, altura: 740 });
+  try {
+    for (const u of [a, b]) {
+      await u.ctx.grantPermissions(['clipboard-read', 'clipboard-write']);
+      await soTexto(u);
+    }
+    await a.p.setViewportSize({ width: 360, height: 740 });
+    await a.home();
+    await a.toque('duel-btn');
+    assert.equal(await a.T('duel-theme-misturado').getAttribute('aria-pressed'), 'true', 'o padrão é misturado');
+    await a.toque('duel-level-d');
+    for (const t of ['musicabr', 'futebol', 'animeegames', 'misturado']) {
+      const { sobra, alto } = await a.T(`duel-theme-${t}`).evaluate((e) => ({ sobra: e.scrollWidth - e.clientWidth, alto: e.getBoundingClientRect().height }));
+      assert.ok(sobra <= 0 && alto >= 44, `${t} cabe em 360px`);
+    }
+    await a.toque('duel-theme-futebol');
+    assert.equal(await a.T('duel-level-d').count(), 0, 'tema não tem difícil');
+    assert.equal(await a.T('duel-level-m').getAttribute('aria-pressed'), 'true');
+    await a.toque('duel-theme-misturado');
+    assert.equal(await a.T('duel-level-d').getAttribute('aria-pressed'), 'true', 'voltar ao misturado devolve a escolha');
+    await a.toque('duel-theme-futebol');
+    if (fotos) await a.p.screenshot({ path: join(fotos, 'duelo-tema-criar.png') });
+    await a.toque('duel-count-1');
+    await a.T('duel-name').fill('Ana');
+    await a.toque('duel-create');
+    const codigo = /#duelo-(m2(\d\d)g[a-z]{3})$/.exec(a.p.url());
+    const n = Number(codigo[2]);
+    assert.equal(diretasDuelo[n - 1].tema, 'Futebol');
+    const descricao = '1 direta de Futebol, nível médio, 2 pessoas';
+    assert.ok((await a.T('duel-screen').innerText()).includes(descricao));
+    assert.ok(decodeURIComponent(await a.T('duel-whats').getAttribute('href')).includes(`Te desafio num duelo: ${descricao}.`));
+    const convite = await copiarLink(a);
+
+    await b.p.goto(convite);
+    assert.ok((await b.T('duel-status').textContent()).startsWith(descricao));
+    if (fotos) await b.p.screenshot({ path: join(fotos, 'duelo-tema-convite.png') });
+    await b.T('duel-name').fill('Beto');
+    await b.toque('duel-accept');
+    await b.toque('duel-later');
+    await b.toque('duel-play');
+    await b.T('grid').waitFor();
+    if (fotos) await b.p.screenshot({ path: join(fotos, 'duelo-tema-jogo.png') });
+    await b.resolver(diretasDuelo[n - 1]);
+    await b.T('duel-table').waitFor();
+    assert.equal(await b.T('duel-play').count(), 0);
+
+    await a.home();
+    await a.toque('duel-btn');
+    assert.ok((await a.T(`duel-item-${codigo[1]}`).innerText()).includes(descricao));
+    assert.deepEqual(b.problemas, []);
+  } finally {
+    await b.ctx.close();
+  }
+});
+
 const bancos = JSON.parse(readFileSync(join(RAIZ, 'src/data/banco.json'), 'utf8'));
 teste('banco: um toque mostra as palavras difíceis no formato das revistas, em todo tipo de quadro', async (u) => {
   const { p, T } = u;
@@ -1313,10 +1369,10 @@ teste('duelo: revanche por link, com as mesmas regras, diretas novas e placar ge
   }
 });
 
-for (let k = 0; k < 4; k++)
-  teste(`duelo: pistas inteiras e legíveis em 360px, diretas ${k * 10 + 1} a ${k * 10 + 10}`, async (u) => {
+for (let de = 1; de <= diretasDuelo.length; de += 10)
+  teste(`duelo: pistas inteiras e legíveis em 360px, diretas ${de} a ${Math.min(de + 9, diretasDuelo.length)}`, async (u) => {
     const { p, T } = u;
-    for (const n of [1 + k * 10, 6 + k * 10]) {
+    for (const n of [de, de + 5].filter((x) => x <= diretasDuelo.length).map((x) => Math.min(x, diretasDuelo.length - 4))) {
       await p.goto(`${URL_APP}#duelo-m2${Array.from({ length: 5 }, (_, i) => String(n + i).padStart(2, '0')).join('')}abc`);
       await T('duel-accept').waitFor();
       await T('duel-name').fill('Ana');

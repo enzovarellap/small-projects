@@ -87,6 +87,16 @@ export function temaDoDuelo(diretas: number[], temas: readonly (string | null)[]
   return diretas.every((d) => (temas[d - 1] ?? null) === tema) ? tema : null;
 }
 
+const plural = (n: number, um: string, mais: string) => `${n} ${n === 1 ? um : mais}`;
+/** "3 diretas de Futebol, nível médio, 2 pessoas". O tema sai das próprias diretas: o código do link não o leva. */
+export function descreverRegras({ diretas, nivel, pessoas }: Regras, temas: readonly (string | null)[]): string {
+  const tema = temaDoDuelo(diretas, temas);
+  return `${plural(diretas.length, 'direta', 'diretas')}${tema ? ` de ${tema}` : ''}, nível ${NIVEIS[nivel].toLowerCase()}, ${pessoas} pessoas`;
+}
+
+/** Só as misturadas têm nível difícil: com tema, ele vira médio. */
+export const nivelCom = (tema: string | null, nivel: Nivel): Nivel => (tema && nivel === 'd' ? 'm' : nivel);
+
 /** `temas` tem o tema de cada direta. Sorteia primeiro entre as que saíram menos vezes nos duelos já jogados aqui. */
 export function sortearDiretas(temas: readonly (string | null)[], { nivel, quantas, tema = null }: { nivel: Nivel; quantas: number; tema?: string | null }, jogados: string[], sorte: () => number = Math.random): number[] {
   const total = temas.length;

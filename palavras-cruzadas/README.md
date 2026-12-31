@@ -72,7 +72,15 @@ O texto da pista precisa ser curto, de até 42 caracteres, para caber na casa.
 
 ### Duelo
 
-De 1 a 5 diretas de `src/data/duelos.json`, que não aparecem na lista, para 2 a 6 pessoas. As 30 primeiras são as curtas (no fácil, a primeira letra de cada palavra já vem); da 31 em diante, as do nível difícil.
+De 1 a 5 diretas de `src/data/duelos.json`, que não aparecem na lista, para 2 a 6 pessoas. As 30 primeiras são as curtas (no fácil, a primeira letra de cada palavra já vem); da 31 à 40, as do nível difícil.
+
+As diretas com `"tema"` (41 a 48 "Música BR", 49 a 56 "Futebol", 57 a 64 "Anime e Games") só saem quando quem cria escolhe aquele tema, no fácil ou no médio; o sorteio misturado e o difícil não as usam. O tema não vai no link: a tela e a mensagem o leem das próprias diretas. Tema novo é só um grupo a mais no fim do arquivo, até a posição 99, com suas linhas no banco.
+
+```bash
+node scripts/generate-duelos.mjs lexico.json saida.json --total=12 --tempo=80 --proc=1 --tema=scripts/curadoria/tema-futebol.json
+```
+
+Com `--tema`, as palavras da lista saem quase de graça e as outras pagam `--puxa` a mais; `--evita=a.json,b.json` afasta o que já saiu nos outros temas.
 
 Não há servidor. O link leva o código (`m2010203gabc`: nível, pessoas, dois dígitos por direta, uma letra para as ajudas, dica e banco de palavras, e três que separam duelos iguais) e, para cada pessoa conhecida, nome, id e tempos em décimos de segundo na base 36 (`-ana-kfzq-1k-x-0`), com conferência no fim. Aceitar também é mandar um link, com os tempos zerados. O relógio é de parede: não pausa nem com o app fechado. No artifact, quem o Claude deixa entrar na sala (`room`: gente da organização ou convidada por e-mail) aparece na hora; quem abre por link público não entra, e o aceite vai por mensagem. O banco do artifact (`duelos/<código>/gente`) guarda apelido e tempos de quem pode gravar (organização e Editores convidados), para o aceite valer com o outro fora do ar; quem tem o link e login consegue ler.
 
