@@ -1,0 +1,91 @@
+# Entrelinhas
+
+Palavras cruzadas em português, feitas para jogar no celular. É um PWA: instala na tela inicial e funciona sem internet depois do primeiro acesso. Usa o teclado do próprio aparelho.
+
+## Rodar
+
+```bash
+npm install
+npm run dev -- --host
+```
+
+Abra no computador `http://localhost:5173`. No Android, conectado à mesma rede Wi-Fi, abra o endereço "Network" que o Vite mostra (algo como `http://192.168.0.10:5173`).
+
+Por `http` na rede local o jogo funciona inteiro, mas o navegador só permite instalar e usar offline em `https` ou `localhost`. Para isso, publique o app.
+
+## Publicar
+
+O build é estático e fica em `dist/`. As rotas usam `#`, então não há redirecionamento a configurar.
+
+- **Vercel:** `npx vercel --prod` nesta pasta (Vite é detectado sozinho).
+- **Netlify:** `npm run build` e depois `npx netlify deploy --prod --dir dist`.
+
+No Android, abra o endereço no Chrome e toque em "Instalar o app" na lista de quadros, ou em "Adicionar à tela inicial" no menu do navegador.
+
+## Scripts
+
+| Comando | Faz |
+|---|---|
+| `npm run dev` | servidor de desenvolvimento |
+| `npm run build` | checa os tipos e gera `dist/`, com o service worker |
+| `npm run build:artefato` | gera `dist-artefato/`, versão para publicar como artifact do Claude |
+| `npm run preview` | serve o `dist/` |
+| `npm test` | testes unitários (Vitest) e do validador |
+| `npm run validate` | valida todos os quadros |
+| `npm run test:e2e` | testes no navegador |
+| `npm run icons` | recria os ícones em `public/icons` (precisa do Playwright) |
+
+## Formato dos quadros
+
+Cada quadro é um arquivo `src/data/puzzles/NN.json`:
+
+```json
+{
+  "id": 1,
+  "titulo": "Título que aparece na lista",
+  "tema": null,
+  "faixa": 1,
+  "nivel": "facil",
+  "grade": ["CASA#", "A#O#M"],
+  "tematicas": [],
+  "pistas": {
+    "h": [{ "n": 1, "r": "CASA", "p": "Texto da pista", "o": "BR" }],
+    "v": []
+  }
+}
+```
+
+`#` é célula preta. As respostas usam só `A-Z`, sem acento nem espaço. `faixa` vai de 1 a 6 e `o` indica o ângulo da pista: `BR` ou `GL`. O app calcula a numeração a partir da grade. Se a grade de um quadro mudar, o progresso salvo dele é descartado: `src/test/expansao.test.ts` trava os hashes.
+
+### Superdiretas
+
+Nos quadros com `"tipo": "direta"`, cada `#` é uma casa de pista, com uma ou duas pistas dentro. Cada pista ganha a casa (`"c": [linha, coluna]`, a partir de 0) e a seta (`"s"`):
+
+| Seta | Palavra | A casa fica |
+|---|---|---|
+| `d` | horizontal | à esquerda da primeira letra |
+| `bd` | horizontal | acima da primeira letra (desce e vira à direita) |
+| `b` | vertical | acima da primeira letra |
+| `db` | vertical | à esquerda da primeira letra (vai à direita e desce) |
+
+O texto da pista precisa ser curto, de até 42 caracteres, para caber na casa.
+
+### Duelo
+
+De 1 a 5 diretas de `src/data/duelos.json`, que não aparecem na lista, para 2 a 6 pessoas. As 30 primeiras são as curtas (no fácil, a primeira letra de cada palavra já vem); da 31 em diante, as do nível difícil.
+
+Não há servidor. O link leva o código (`m2010203gabc`: nível, pessoas, dois dígitos por direta, uma letra para as ajudas, dica e banco de palavras, e três que separam duelos iguais) e, para cada pessoa conhecida, nome, id e tempos em décimos de segundo na base 36 (`-ana-kfzq-1k-x-0`), com conferência no fim. Aceitar também é mandar um link, com os tempos zerados. O relógio é de parede: não pausa nem com o app fechado. No artifact, quem o Claude deixa entrar na sala (`room`: gente da organização ou convidada por e-mail) aparece na hora; quem abre por link público não entra, e o aceite vai por mensagem. O banco do artifact (`duelos/<código>/gente`) guarda apelido e tempos de quem pode gravar (organização e Editores convidados), para o aceite valer com o outro fora do ar; quem tem o link e login consegue ler.
+
+Dica no duelo recua o início da direta: soma no relógio e sobrevive a recarregar.
+
+A ordem do arquivo faz parte do link: diretas novas entram no fim, e as atuais não mudam de lugar.
+
+## Código
+
+- `src/lib`: regras do jogo, leitura do teclado, armazenamento e rotas, sem React.
+- `src/components`: telas.
+- `pwa/`: modelo do service worker e gerador de ícones.
+
+### Banco
+
+`src/data/banco.json` traz, por id de quadro (diretas de duelo a partir de 1001), só as respostas mais difíceis: de 2 a 9, escolhidas à mão e com acento. Aparecem como no rodapé das revistas: `3/goa — ian. 4/kent.` Quadro novo precisa de uma linha ali; o teste do banco acusa se faltar.

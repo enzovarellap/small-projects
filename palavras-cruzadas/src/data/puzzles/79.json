@@ -1,0 +1,44 @@
+{
+  "id": 79,
+  "titulo": "Chute na loteria",
+  "tema": null,
+  "faixa": 2,
+  "nivel": "medio",
+  "grade": [
+    "#LEVE###",
+    "PALPITE#",
+    "ATENTOS#",
+    "LEI#ARCA",
+    "ANTA#COR",
+    "#TARSILA",
+    "#ESTUDAR",
+    "###ELAS#"
+  ],
+  "tematicas": [],
+  "pistas": {
+    "h": [
+      {"n":1,"r":"LEVE","p":"Como a pluma","o":"GL"},
+      {"n":5,"r":"PALPITE","p":"Sucesso de Vanessa Rangel ou chute na loteria","o":"BR"},
+      {"n":8,"r":"ATENTOS","p":"De olhos bem abertos","o":"GL"},
+      {"n":9,"r":"LEI","p":"A de Murphy derruba o pão com a manteiga para baixo","o":"GL"},
+      {"n":10,"r":"ARCA","p":"A perdida deu trabalho a Indiana Jones","o":"GL"},
+      {"n":12,"r":"ANTA","p":"Maior mamífero terrestre do Brasil","o":"BR"},
+      {"n":14,"r":"COR","p":"Escolha difícil na hora de pintar a unha","o":"GL"},
+      {"n":15,"r":"TARSILA","p":"Pintora de \"Operários\" e \"Abaporu\"","o":"BR"},
+      {"n":17,"r":"ESTUDAR","p":"Rotina do cursinho pré-vestibular","o":"BR"},
+      {"n":18,"r":"ELAS","p":"Rita, Gal e Bethânia, em um pronome","o":"BR"}
+    ],
+    "v": [
+      {"n":1,"r":"LATENTE","p":"Escondido, pronto para aparecer","o":"GL"},
+      {"n":2,"r":"ELEITAS","p":"Como ficam as vereadoras depois da apuração","o":"BR"},
+      {"n":3,"r":"VPN","p":"Rede que disfarça de onde você navega (sigla)","o":"GL"},
+      {"n":4,"r":"EITA","p":"Reação ao abrir a fatura do cartão","o":"BR"},
+      {"n":5,"r":"PALA","p":"Aba do boné que faz sombra nos olhos","o":"GL"},
+      {"n":6,"r":"TORCIDA","p":"Décimo segundo jogador","o":"BR"},
+      {"n":7,"r":"ESCOLAS","p":"Mangueira e Portela, no Carnaval","o":"BR"},
+      {"n":11,"r":"ARAR","p":"Abrir sulcos na terra com o trator","o":"GL"},
+      {"n":13,"r":"ARTE","p":"O museu expõe, o moleque apronta","o":"BR"},
+      {"n":16,"r":"SUL","p":"O Cruzeiro do céu e da bandeira aponta para ele","o":"BR"}
+    ]
+  }
+}

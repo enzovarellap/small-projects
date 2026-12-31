@@ -1,0 +1,31 @@
+{
+  "id": 64,
+  "titulo": "Panela brilhando",
+  "tema": null,
+  "faixa": 1,
+  "nivel": "facil",
+  "grade": [
+    "ZEBRA",
+    "AREAR",
+    "PRIMO",
+    "#OCO#",
+    "#SOS#"
+  ],
+  "tematicas": [],
+  "pistas": {
+    "h": [
+      {"n":1,"r":"ZEBRA","p":"Vitória do time pequeno sobre o favorito","o":"BR"},
+      {"n":6,"r":"AREAR","p":"Esfregar a panela até ela brilhar","o":"BR"},
+      {"n":7,"r":"PRIMO","p":"Filho do tio","o":"GL"},
+      {"n":8,"r":"OCO","p":"Vazio por dentro, como o tronco em que a coruja mora","o":"GL"},
+      {"n":9,"r":"SOS","p":"Letras escritas com pedras na ilha deserta dos filmes (sigla)","o":"GL"}
+    ],
+    "v": [
+      {"n":1,"r":"ZAP","p":"Apelido do aplicativo de mensagens mais usado no Brasil","o":"BR"},
+      {"n":2,"r":"ERROS","p":"O professor marca de vermelho","o":"GL"},
+      {"n":3,"r":"BEICO","p":"A criança faz quando está prestes a chorar","o":"BR"},
+      {"n":4,"r":"RAMOS","p":"Domingo que vem uma semana antes da Páscoa","o":"GL"},
+      {"n":5,"r":"ARO","p":"Argola por onde passa a bola na cesta de basquete","o":"GL"}
+    ]
+  }
+}

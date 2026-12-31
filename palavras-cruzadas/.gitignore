@@ -1,0 +1,7 @@
+node_modules
+dist
+dist-artefato
+dist-site
+*.log
+.DS_Store
+*.tsbuildinfo

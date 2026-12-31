@@ -1,0 +1,39 @@
+{
+  "id": 74,
+  "titulo": "Bate na madeira",
+  "tema": null,
+  "faixa": 2,
+  "nivel": "medio",
+  "grade": [
+    "VIME###",
+    "ISOLAR#",
+    "XAROPE#",
+    "EBA#IPE",
+    "#EDITAR",
+    "#LAZARO",
+    "###AROS"
+  ],
+  "tematicas": [],
+  "pistas": {
+    "h": [
+      {"n":1,"r":"VIME","p":"Material da cesta de piquenique","o":"GL"},
+      {"n":5,"r":"ISOLAR","p":"Bater três vezes na madeira serve para isso","o":"BR"},
+      {"n":8,"r":"XAROPE","p":"Remédio doce contra a tosse","o":"GL"},
+      {"n":9,"r":"EBA","p":"Grito da turma quando o professor falta","o":"BR"},
+      {"n":10,"r":"IPE","p":"Árvore nativa de madeira dura e copa florida","o":"BR"},
+      {"n":12,"r":"EDITAR","p":"Cortar o vídeo antes de postar","o":"GL"},
+      {"n":14,"r":"LAZARO","p":"Ramos, diretor do filme \"Medida Provisória\"","o":"BR"},
+      {"n":15,"r":"AROS","p":"São cinco, coloridos e entrelaçados no símbolo olímpico","o":"GL"}
+    ],
+    "v": [
+      {"n":1,"r":"VIXE","p":"\"Virgem Maria!\" depois de muito encolher","o":"BR"},
+      {"n":2,"r":"ISABEL","p":"Allende, autora de \"A Casa dos Espíritos\"","o":"GL"},
+      {"n":3,"r":"MORADA","p":"Casa, em tom poético","o":"GL"},
+      {"n":4,"r":"ELO","p":"Laço que nem briga de irmãos desfaz","o":"GL"},
+      {"n":6,"r":"APITAR","p":"Fazer como a panela de pressão quando esquenta","o":"GL"},
+      {"n":7,"r":"REPARO","p":"Serviço do marido de aluguel","o":"BR"},
+      {"n":11,"r":"EROS","p":"Filho de Afrodite, bom de pontaria","o":"GL"},
+      {"n":13,"r":"IZA","p":"Cantora carioca que foi técnica do \"The Voice Brasil\"","o":"BR"}
+    ]
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "id": 84,
+  "titulo": "Do meu jeito",
+  "tema": null,
+  "faixa": 3,
+  "nivel": "medio-dificil",
+  "grade": [
+    "BUG##VICE",
+    "BAR#LINEU",
+    "CIA#OSCAR",
+    "##VICIOSO",
+    "#SINATRA#",
+    "CADUCAR##",
+    "AGATA#ECA",
+    "RADIO#TOM",
+    "ANEL##ARY"
+  ],
+  "tematicas": [],
+  "pistas": {
+    "h": [
+      {"n":1,"r":"BUG","p":"Defeito que o programador chama de \"comportamento inesperado\"","o":"GL"},
+      {"n":4,"r":"VICE","p":"Brasil, na Copa de 1998","o":"BR"},
+      {"n":8,"r":"BAR","p":"O do Moe serve cerveja Duff a Homer Simpson","o":"GL"},
+      {"n":9,"r":"LINEU","p":"Silva honesto demais de \"A Grande Família\"","o":"BR"},
+      {"n":10,"r":"CIA","p":"Agência que a Carrie de \"Homeland\" vive contrariando (sigla)","o":"GL"},
+      {"n":11,"r":"OSCAR","p":"Estatueta que \"Ainda Estou Aqui\" trouxe para casa em 2025","o":"BR"},
+      {"n":12,"r":"VICIOSO","p":"Círculo em que o emprego exige experiência, e a experiência, emprego","o":"GL"},
+      {"n":14,"r":"SINATRA","p":"Cantou \"My Way\" para o Maracanã lotado em 1980","o":"BR"},
+      {"n":15,"r":"CADUCAR","p":"Perder a validade, como CNH esquecida na carteira","o":"BR"},
+      {"n":16,"r":"AGATA","p":"Material da caneca esmaltada de sítio, no nome popular","o":"BR"},
+      {"n":17,"r":"ECA","p":"Escreveu \"O Mandarim\" e \"A Capital\"","o":"GL"},
+      {"n":20,"r":"RADIO","p":"Por ele, Orson Welles assustou os EUA com marcianos","o":"GL"},
+      {"n":21,"r":"TOM","p":"Hanks, náufrago que fez amizade com uma bola","o":"GL"},
+      {"n":22,"r":"ANEL","p":"O de formatura ficava no dedo do doutor","o":"BR"},
+      {"n":23,"r":"ARY","p":"Fontoura, o prefeito Florindo Abelha de \"Roque Santeiro\"","o":"BR"}
+    ],
+    "v": [
+      {"n":1,"r":"BBC","p":"Rede britânica de \"Sherlock\" e \"Fleabag\" (sigla)","o":"GL"},
+      {"n":2,"r":"UAI","p":"Vira \"ué\" quando sai de Minas","o":"BR"},
+      {"n":3,"r":"GRAVIDADE","p":"Filme que deixou Sandra Bullock à deriva no espaço","o":"GL"},
+      {"n":4,"r":"VISITA","p":"Motivo para tirar a louça boa do armário e passar um café","o":"BR"},
+      {"n":5,"r":"INCORRETA","p":"Alternativa que a questão do Enem jamais premia","o":"BR"},
+      {"n":6,"r":"CEASA","p":"Central em que o feirante compra fruta de madrugada","o":"BR"},
+      {"n":7,"r":"EURO","p":"Aposentou o franco, o marco e a lira","o":"GL"},
+      {"n":9,"r":"LOCACAO","p":"Cenário de filmagem fora do estúdio","o":"GL"},
+      {"n":13,"r":"INUTIL","p":"\"A gente somos ___\", cantou o Ultraje a Rigor","o":"BR"},
+      {"n":14,"r":"SAGAN","p":"Carl que apresentou \"Cosmos\" na TV","o":"GL"},
+      {"n":15,"r":"CARA","p":"Rival da coroa no lançamento da moeda","o":"GL"},
+      {"n":18,"r":"COR","p":"O camaleão troca a dele sem ir à loja","o":"GL"},
+      {"n":19,"r":"AMY","p":"March, a caçula de \"Adoráveis Mulheres\"","o":"GL"}
+    ]
+  }
+}

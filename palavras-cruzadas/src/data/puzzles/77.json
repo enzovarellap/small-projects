@@ -1,0 +1,44 @@
+{
+  "id": 77,
+  "titulo": "Milho, tinta e avenida",
+  "tema": null,
+  "faixa": 2,
+  "nivel": "medio",
+  "grade": [
+    "CURAU###",
+    "ARARAS##",
+    "NUPCIAS#",
+    "ACAO#PAR",
+    "LUZ#LUPA",
+    "#MEDICAL",
+    "##SONATA",
+    "###MAIOR"
+  ],
+  "tematicas": [],
+  "pistas": {
+    "h": [
+      {"n":1,"r":"CURAU","p":"Creme de milho-verde das festas juninas","o":"BR"},
+      {"n":6,"r":"ARARAS","p":"Aves barulhentas e coloridas do Pantanal","o":"BR"},
+      {"n":8,"r":"NUPCIAS","p":"Casamento, em tom solene","o":"GL"},
+      {"n":10,"r":"ACAO","p":"Pedacinho de empresa que se compra na Bolsa","o":"GL"},
+      {"n":11,"r":"PAR","p":"Dois, quatro ou seis","o":"GL"},
+      {"n":13,"r":"LUZ","p":"\"Faça-se a ___\", primeira ordem do Gênesis","o":"GL"},
+      {"n":14,"r":"LUPA","p":"Acessório de Sherlock Holmes","o":"GL"},
+      {"n":15,"r":"MEDICAL","p":"Com \"center\", batiza prédio cheio de consultórios","o":"BR"},
+      {"n":17,"r":"SONATA","p":"A \"Ao Luar\" é de Beethoven","o":"GL"},
+      {"n":18,"r":"MAIOR","p":"\"De ___\": quem já fez 18 anos, na fala popular","o":"BR"}
+    ],
+    "v": [
+      {"n":1,"r":"CANAL","p":"Tratamento que faz tremer na cadeira do dentista","o":"GL"},
+      {"n":2,"r":"URUCUM","p":"Semente vermelha do colorau e da pintura indígena","o":"BR"},
+      {"n":3,"r":"RAPAZES","p":"Os Beatles, para as fãs de 1964","o":"GL"},
+      {"n":4,"r":"ARCO","p":"Faz a rabeca cantar no forró pernambucano","o":"BR"},
+      {"n":5,"r":"UAI","p":"Vem com \"sô\" e \"trem\" no kit básico do sotaque mineiro","o":"BR"},
+      {"n":7,"r":"SAPUCAI","p":"Marquês que virou avenida do samba","o":"BR"},
+      {"n":9,"r":"SAPATO","p":"Cinderela perdeu um na escadaria","o":"GL"},
+      {"n":12,"r":"RALAR","p":"Trabalhar duro ou preparar o queijo","o":"BR"},
+      {"n":14,"r":"LINA","p":"Bo Bardi, arquiteta do Sesc Pompeia","o":"BR"},
+      {"n":16,"r":"DOM","p":"\"Ela tem o ___ da palavra\": fala que é uma beleza","o":"GL"}
+    ]
+  }
+}

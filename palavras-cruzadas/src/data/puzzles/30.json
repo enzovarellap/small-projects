@@ -1,0 +1,615 @@
+{
+  "id": 30,
+  "tipo": "direta",
+  "titulo": "Banquete final",
+  "tema": null,
+  "faixa": 6,
+  "nivel": "superdireta",
+  "grade": [
+    "#F#J#M#P#I#",
+    "SARAMAGO#RJ",
+    "#SUPORTE#LA",
+    "MEMORIA#ZAP",
+    "###NEO#CENA",
+    "LAMEN#SURDO",
+    "#LISA#OBOE#",
+    "TINA#ALA#SP",
+    "#E##SBT#PAO",
+    "UNO#TRUTA#L",
+    "##B#FARINHA",
+    "CHER#CANTOR",
+    "#ILESO#DAR#",
+    "#NINA#TENUE",
+    "#OXALA#ROSS"
+  ],
+  "tematicas": [],
+  "pistas": {
+    "h": [
+      {
+        "n": 6,
+        "r": "SARAMAGO",
+        "p": "Nobel de \"Ensaio sobre a Cegueira\"",
+        "o": "GL",
+        "c": [
+          0,
+          0
+        ],
+        "s": "bd"
+      },
+      {
+        "n": 10,
+        "r": "RJ",
+        "p": "Tem Búzios e Paraty (sigla)",
+        "o": "BR",
+        "c": [
+          1,
+          8
+        ],
+        "s": "d"
+      },
+      {
+        "n": 12,
+        "r": "SUPORTE",
+        "p": "Manda reiniciar o PC",
+        "o": "GL",
+        "c": [
+          2,
+          0
+        ],
+        "s": "d"
+      },
+      {
+        "n": 13,
+        "r": "LA",
+        "p": "Nota antes do si",
+        "o": "GL",
+        "c": [
+          2,
+          8
+        ],
+        "s": "d"
+      },
+      {
+        "n": 14,
+        "r": "MEMORIA",
+        "p": "A do brasileiro é curta, dizem",
+        "o": "BR",
+        "c": [
+          2,
+          0
+        ],
+        "s": "bd"
+      },
+      {
+        "n": 15,
+        "r": "ZAP",
+        "p": "Traz áudio de 5 minutos",
+        "o": "BR",
+        "c": [
+          3,
+          7
+        ],
+        "s": "d"
+      },
+      {
+        "n": 16,
+        "r": "NEO",
+        "p": "Prefixo que significa novo",
+        "o": "GL",
+        "c": [
+          4,
+          2
+        ],
+        "s": "d"
+      },
+      {
+        "n": 17,
+        "r": "CENA",
+        "p": "Beijo de novela é uma",
+        "o": "BR",
+        "c": [
+          4,
+          6
+        ],
+        "s": "d"
+      },
+      {
+        "n": 18,
+        "r": "LAMEN",
+        "p": "Miojo, em versão chique",
+        "o": "BR",
+        "c": [
+          4,
+          0
+        ],
+        "s": "bd"
+      },
+      {
+        "n": 21,
+        "r": "SURDO",
+        "p": "Tambor que nada ouve?",
+        "o": "BR",
+        "c": [
+          5,
+          5
+        ],
+        "s": "d"
+      },
+      {
+        "n": 22,
+        "r": "LISA",
+        "p": "Simpson do saxofone",
+        "o": "GL",
+        "c": [
+          6,
+          0
+        ],
+        "s": "d"
+      },
+      {
+        "n": 23,
+        "r": "OBOE",
+        "p": "Sopro que afina a orquestra",
+        "o": "GL",
+        "c": [
+          6,
+          5
+        ],
+        "s": "d"
+      },
+      {
+        "n": 24,
+        "r": "TINA",
+        "p": "Hippie de Mauricio de Sousa",
+        "o": "BR",
+        "c": [
+          6,
+          0
+        ],
+        "s": "bd"
+      },
+      {
+        "n": 25,
+        "r": "ALA",
+        "p": "Asa, em latim",
+        "o": "GL",
+        "c": [
+          7,
+          4
+        ],
+        "s": "d"
+      },
+      {
+        "n": 26,
+        "r": "SP",
+        "p": "UF de Santos e Campinas (sigla)",
+        "o": "BR",
+        "c": [
+          7,
+          8
+        ],
+        "s": "d"
+      },
+      {
+        "n": 28,
+        "r": "SBT",
+        "p": "Casa de Silvio Santos (sigla)",
+        "o": "BR",
+        "c": [
+          8,
+          3
+        ],
+        "s": "d"
+      },
+      {
+        "n": 29,
+        "r": "PAO",
+        "p": "O de queijo é mineiro",
+        "o": "BR",
+        "c": [
+          8,
+          7
+        ],
+        "s": "d"
+      },
+      {
+        "n": 30,
+        "r": "UNO",
+        "p": "Fiat da escada no teto",
+        "o": "BR",
+        "c": [
+          8,
+          0
+        ],
+        "s": "bd"
+      },
+      {
+        "n": 32,
+        "r": "TRUTA",
+        "p": "Peixe que é mano, na gíria?",
+        "o": "BR",
+        "c": [
+          9,
+          3
+        ],
+        "s": "d"
+      },
+      {
+        "n": 34,
+        "r": "FARINHA",
+        "p": "Se pouca, meu pirão primeiro",
+        "o": "BR",
+        "c": [
+          10,
+          3
+        ],
+        "s": "d"
+      },
+      {
+        "n": 36,
+        "r": "CHER",
+        "p": "Voz de \"Believe\"",
+        "o": "GL",
+        "c": [
+          10,
+          0
+        ],
+        "s": "bd"
+      },
+      {
+        "n": 39,
+        "r": "CANTOR",
+        "p": "Vive de notas?",
+        "o": "GL",
+        "c": [
+          11,
+          4
+        ],
+        "s": "d"
+      },
+      {
+        "n": 40,
+        "r": "ILESO",
+        "p": "Sem um arranhão",
+        "o": "GL",
+        "c": [
+          12,
+          0
+        ],
+        "s": "d"
+      },
+      {
+        "n": 42,
+        "r": "DAR",
+        "p": "\"___ no pé\": ir embora",
+        "o": "BR",
+        "c": [
+          12,
+          6
+        ],
+        "s": "d"
+      },
+      {
+        "n": 43,
+        "r": "NINA",
+        "p": "Vingou-se de Carminha",
+        "o": "BR",
+        "c": [
+          13,
+          0
+        ],
+        "s": "d"
+      },
+      {
+        "n": 44,
+        "r": "TENUE",
+        "p": "Sutil, quase invisível",
+        "o": "GL",
+        "c": [
+          13,
+          5
+        ],
+        "s": "d"
+      },
+      {
+        "n": 46,
+        "r": "OXALA",
+        "p": "Tomara, ou um orixá",
+        "o": "BR",
+        "c": [
+          14,
+          0
+        ],
+        "s": "d"
+      },
+      {
+        "n": 47,
+        "r": "ROSS",
+        "p": "Paleontólogo de \"Friends\"",
+        "o": "GL",
+        "c": [
+          14,
+          6
+        ],
+        "s": "d"
+      }
+    ],
+    "v": [
+      {
+        "n": 1,
+        "r": "FASE",
+        "p": "Etapa do videogame",
+        "o": "GL",
+        "c": [
+          0,
+          0
+        ],
+        "s": "db"
+      },
+      {
+        "n": 2,
+        "r": "JAPONESA",
+        "p": "Como Yoko Ono",
+        "o": "GL",
+        "c": [
+          0,
+          2
+        ],
+        "s": "db"
+      },
+      {
+        "n": 3,
+        "r": "MARIO",
+        "p": "Andrade de \"Macunaíma\"",
+        "o": "BR",
+        "c": [
+          0,
+          4
+        ],
+        "s": "db"
+      },
+      {
+        "n": 4,
+        "r": "POE",
+        "p": "Autor de \"O Corvo\"",
+        "o": "GL",
+        "c": [
+          0,
+          6
+        ],
+        "s": "db"
+      },
+      {
+        "n": 5,
+        "r": "IRLANDESA",
+        "p": "Como a banda U2",
+        "o": "GL",
+        "c": [
+          0,
+          8
+        ],
+        "s": "db"
+      },
+      {
+        "n": 7,
+        "r": "RUM",
+        "p": "Alma do mojito?",
+        "o": "GL",
+        "c": [
+          0,
+          2
+        ],
+        "s": "b"
+      },
+      {
+        "n": 8,
+        "r": "MORENA",
+        "p": "\"___ Tropicana\", de Alceu",
+        "o": "BR",
+        "c": [
+          0,
+          4
+        ],
+        "s": "b"
+      },
+      {
+        "n": 9,
+        "r": "GTA",
+        "p": "Série de Vice City (sigla)",
+        "o": "GL",
+        "c": [
+          0,
+          6
+        ],
+        "s": "b"
+      },
+      {
+        "n": 11,
+        "r": "JAPAO",
+        "p": "Destino dos decasséguis",
+        "o": "BR",
+        "c": [
+          0,
+          10
+        ],
+        "s": "b"
+      },
+      {
+        "n": 15,
+        "r": "ZERO",
+        "p": "Nota de quem cola?",
+        "o": "GL",
+        "c": [
+          2,
+          8
+        ],
+        "s": "b"
+      },
+      {
+        "n": 17,
+        "r": "CUBA",
+        "p": "Ilha que é \"libre\" no copo?",
+        "o": "GL",
+        "c": [
+          3,
+          7
+        ],
+        "s": "b"
+      },
+      {
+        "n": 19,
+        "r": "ALIEN",
+        "p": "O oitavo passageiro",
+        "o": "GL",
+        "c": [
+          4,
+          1
+        ],
+        "s": "b"
+      },
+      {
+        "n": 20,
+        "r": "MIN",
+        "p": "60 s (abrev.)",
+        "o": "GL",
+        "c": [
+          4,
+          2
+        ],
+        "s": "b"
+      },
+      {
+        "n": 21,
+        "r": "SOLTURA",
+        "p": "Efeito do habeas corpus",
+        "o": "GL",
+        "c": [
+          4,
+          6
+        ],
+        "s": "b"
+      },
+      {
+        "n": 25,
+        "r": "ABRACO",
+        "p": "Aperto que não dói?",
+        "o": "GL",
+        "c": [
+          6,
+          5
+        ],
+        "s": "b"
+      },
+      {
+        "n": 27,
+        "r": "POLAR",
+        "p": "Como o urso branco",
+        "o": "GL",
+        "c": [
+          6,
+          10
+        ],
+        "s": "b"
+      },
+      {
+        "n": 28,
+        "r": "STF",
+        "p": "Guarda a Constituição (sigla)",
+        "o": "BR",
+        "c": [
+          7,
+          4
+        ],
+        "s": "b"
+      },
+      {
+        "n": 29,
+        "r": "PANTANO",
+        "p": "Lar do Shrek",
+        "o": "GL",
+        "c": [
+          7,
+          8
+        ],
+        "s": "b"
+      },
+      {
+        "n": 31,
+        "r": "OBELIX",
+        "p": "Caiu na poção quando bebê",
+        "o": "GL",
+        "c": [
+          8,
+          2
+        ],
+        "s": "b"
+      },
+      {
+        "n": 33,
+        "r": "TINDER",
+        "p": "Onde se dá match",
+        "o": "GL",
+        "c": [
+          8,
+          7
+        ],
+        "s": "b"
+      },
+      {
+        "n": 35,
+        "r": "HORUS",
+        "p": "Deus egípcio do olho",
+        "o": "GL",
+        "c": [
+          9,
+          9
+        ],
+        "s": "b"
+      },
+      {
+        "n": 37,
+        "r": "HINO",
+        "p": "Canta-se antes do jogo do Brasil",
+        "o": "BR",
+        "c": [
+          10,
+          1
+        ],
+        "s": "b"
+      },
+      {
+        "n": 38,
+        "r": "RENA",
+        "p": "Rudolph, do nariz vermelho",
+        "o": "GL",
+        "c": [
+          10,
+          3
+        ],
+        "s": "b"
+      },
+      {
+        "n": 41,
+        "r": "SAL",
+        "p": "Se grosso, vai no churrasco",
+        "o": "BR",
+        "c": [
+          11,
+          4
+        ],
+        "s": "b"
+      },
+      {
+        "n": 45,
+        "r": "ES",
+        "p": "UF de Vila Velha (sigla)",
+        "o": "BR",
+        "c": [
+          12,
+          10
+        ],
+        "s": "b"
+      }
+    ]
+  }
+}

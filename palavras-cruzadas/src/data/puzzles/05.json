@@ -1,0 +1,34 @@
+{
+  "id": 5,
+  "titulo": "Brasileiro adora",
+  "tema": null,
+  "faixa": 1,
+  "nivel": "facil",
+  "grade": [
+    "##FILA",
+    "#PEDIR",
+    "CARIBE",
+    "AUTORA",
+    "OTIMA#",
+    "SALA##"
+  ],
+  "tematicas": [],
+  "pistas": {
+    "h": [
+      {"n":1,"r":"FILA","p":"O brasileiro vê uma e já pergunta para que é","o":"BR"},
+      {"n":5,"r":"PEDIR","p":"Encomendar o jantar pelo iFood","o":"BR"},
+      {"n":6,"r":"CARIBE","p":"Mar dos piratas de Jack Sparrow","o":"GL"},
+      {"n":7,"r":"AUTORA","p":"Ruth Rocha, em relação a \"Marcelo, Marmelo, Martelo\"","o":"BR"},
+      {"n":8,"r":"OTIMA","p":"Nota dez, excelente","o":"GL"},
+      {"n":9,"r":"SALA","p":"Cômodo do sofá e da novela em família","o":"BR"}
+    ],
+    "v": [
+      {"n":1,"r":"FERTIL","p":"Como a terra roxa do Paraná, boa para plantar","o":"BR"},
+      {"n":2,"r":"IDIOMA","p":"O português ou o japonês, por exemplo","o":"GL"},
+      {"n":3,"r":"LIBRA","p":"Moeda britânica","o":"GL"},
+      {"n":4,"r":"AREA","p":"Base vezes altura, no retângulo","o":"GL"},
+      {"n":5,"r":"PAUTA","p":"Conjunto de linhas em que se escreve a música","o":"GL"},
+      {"n":6,"r":"CAOS","p":"Bagunça total, como a 25 de Março em véspera de Natal","o":"BR"}
+    ]
+  }
+}

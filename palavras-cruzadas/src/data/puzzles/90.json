@@ -1,0 +1,62 @@
+{
+  "id": 90,
+  "titulo": "Olhos de Capitu",
+  "tema": null,
+  "faixa": 3,
+  "nivel": "medio-dificil",
+  "grade": [
+    "CANECA#GTA",
+    "ALEMAS#URL",
+    "CIVICA#RIO",
+    "ACESO#LUZ#",
+    "RESSACA###",
+    "###ARAPUCA",
+    "#BOO#NINAR",
+    "POP#MEDINA",
+    "UTI#ATACAR",
+    "CEO#MAROLA"
+  ],
+  "tematicas": [],
+  "pistas": {
+    "h": [
+      {"n":1,"r":"CANECA","p":"Frei da Confederação do Equador, de 1824","o":"BR"},
+      {"n":7,"r":"GTA","p":"Trevor, Michael e Franklin aprontam no quinto da série (sigla)","o":"GL"},
+      {"n":10,"r":"ALEMAS","p":"A tenista Steffi Graf e a modelo Claudia Schiffer","o":"GL"},
+      {"n":11,"r":"URL","p":"Endereço que se copia da barra do navegador (sigla)","o":"GL"},
+      {"n":12,"r":"CIVICA","p":"Educação Moral e ___, antiga matéria escolar","o":"BR"},
+      {"n":13,"r":"RIO","p":"Ninguém entra duas vezes no mesmo, dizia Heráclito","o":"GL"},
+      {"n":14,"r":"ACESO","p":"Como o balão que a lei proíbe soltar no São João","o":"BR"},
+      {"n":15,"r":"LUZ","p":"Conta que sobe na bandeira vermelha","o":"BR"},
+      {"n":16,"r":"RESSACA","p":"Capitu tem olhos dela, segundo Bentinho","o":"BR"},
+      {"n":18,"r":"ARAPUCA","p":"Armadilha de gravetos para pegar passarinho","o":"BR"},
+      {"n":22,"r":"BOO","p":"Susto que o fantasma americano dá","o":"GL"},
+      {"n":24,"r":"NINAR","p":"Cantar \"Boi da Cara Preta\" ao lado do berço","o":"BR"},
+      {"n":25,"r":"POP","p":"Estilo de Luísa Sonza e de Pabllo Vittar","o":"BR"},
+      {"n":26,"r":"MEDINA","p":"Gabriel que saiu voando ao lado da prancha na foto dos Jogos de 2024","o":"BR"},
+      {"n":27,"r":"UTI","p":"Quem sai dela vai para o quarto, e a família comemora (sigla)","o":"GL"},
+      {"n":28,"r":"ATACAR","p":"Partir para cima, como o time que precisa do gol","o":"BR"},
+      {"n":29,"r":"CEO","p":"Cargo que Tony Stark passa a Pepper Potts (sigla)","o":"GL"},
+      {"n":30,"r":"MAROLA","p":"Ondinha que não tira o surfista da areia","o":"BR"}
+    ],
+    "v": [
+      {"n":1,"r":"CACAR","p":"O que se fazia com Pokémon pelas ruas em 2016","o":"GL"},
+      {"n":2,"r":"ALICE","p":"Cooper, do rock com guilhotina e maquiagem","o":"GL"},
+      {"n":3,"r":"NEVES","p":"Tancredo que foi eleito presidente em 1985","o":"BR"},
+      {"n":4,"r":"EMISSAO","p":"A de carbono é assunto central das COPs","o":"GL"},
+      {"n":5,"r":"CACOAR","p":"Zombar, com risinho e apelido","o":"GL"},
+      {"n":6,"r":"ASA","p":"Pinguim tem, mas usa para nadar","o":"GL"},
+      {"n":7,"r":"GURU","p":"Mestre indiano que os Beatles foram procurar","o":"GL"},
+      {"n":8,"r":"TRIZ","p":"Escapar por um ___ é escapar por pouco","o":"GL"},
+      {"n":9,"r":"ALO","p":"\"___, você!\", bordão esportivo de Fernando Vannucci","o":"BR"},
+      {"n":15,"r":"LAPIDAR","p":"Dar forma ao diamante bruto","o":"GL"},
+      {"n":17,"r":"CANETA","p":"Drible entre as pernas que dói no orgulho","o":"BR"},
+      {"n":19,"r":"UNICO","p":"Filho que não divide o quarto com irmão","o":"GL"},
+      {"n":20,"r":"CANAL","p":"O Futura ou o Viva, na TV","o":"BR"},
+      {"n":21,"r":"ARARA","p":"Vermelha ou azul, faz barulho nos céus do Pantanal","o":"BR"},
+      {"n":22,"r":"BOTE","p":"Transporte do rafting, corredeira abaixo","o":"GL"},
+      {"n":23,"r":"OPIO","p":"Droga que deu nome a duas guerras na China do século 19","o":"GL"},
+      {"n":25,"r":"PUC","p":"Universidade do Tuca, teatro de Perdizes (sigla)","o":"BR"},
+      {"n":26,"r":"MAM","p":"O paulista foi criado por Ciccillo Matarazzo em 1948 (sigla)","o":"BR"}
+    ]
+  }
+}

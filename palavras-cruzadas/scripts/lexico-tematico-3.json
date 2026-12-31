@@ -1,0 +1,7411 @@
+{
+ "entradas": [
+  {
+   "r": "ISOPOR",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Isopor: geladeira do vendedor na praia"
+  },
+  {
+   "r": "FOLGA",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Folga: a da escala 6x1 é uma só"
+  },
+  {
+   "r": "SALARIO",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Salário: chega no quinto dia útil e some"
+  },
+  {
+   "r": "GORJETA",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Gorjeta: dez por cento da conta do bar"
+  },
+  {
+   "r": "BALIZA",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Baliza: pesadelo da prova do Detran"
+  },
+  {
+   "r": "FARMACIA",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Farmácia: uma em cada esquina de São Paulo"
+  },
+  {
+   "r": "QUILO",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Quilo: unidade do almoço de firma"
+  },
+  {
+   "r": "GALHO",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Galho: \"quebra um ___\", favor à brasileira"
+  },
+  {
+   "r": "BALSA",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Balsa: leva o carro ao Guarujá"
+  },
+  {
+   "r": "DIETA",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Dieta: começa sempre depois do Carnaval"
+  },
+  {
+   "r": "TANQUE",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Tanque: onde se esfrega a roupa no quintal"
+  },
+  {
+   "r": "SEBOS",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Sebos: vendem livro usado no centro"
+  },
+  {
+   "r": "TRINCA",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Trinca: no buraco, três do mesmo naipe"
+  },
+  {
+   "r": "TAPAS",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Tapas: beijos os acompanham na canção de Leandro e Leonardo"
+  },
+  {
+   "r": "SUSTO",
+   "o": "GL",
+   "t": "comum",
+   "q": 4,
+   "obs": "Susto: cura soluço, diz a avó"
+  },
+  {
+   "r": "PROSA",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Prosa: conversa mineira no portão"
+  },
+  {
+   "r": "LENHA",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Lenha: comida do fogão da fazenda"
+  },
+  {
+   "r": "GOMA",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Goma: a da camisa do malandro"
+  },
+  {
+   "r": "CHAPA",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Chapa: esquenta o pão na padaria"
+  },
+  {
+   "r": "BOTINA",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Botina: calçado do peão"
+  },
+  {
+   "r": "COICE",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Coice: chute de jegue"
+  },
+  {
+   "r": "CALDO",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Caldo: de cana, par do pastel"
+  },
+  {
+   "r": "CALDA",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Calda: escorre no pudim de leite"
+  },
+  {
+   "r": "BIFES",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Bifes: acebolados, no PF"
+  },
+  {
+   "r": "BRIM",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Brim: calça azul do operário"
+  },
+  {
+   "r": "BROCA",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Broca: praga do café e ponta da furadeira"
+  },
+  {
+   "r": "BUJAO",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Bujão: ou botijão, chega com musiquinha"
+  },
+  {
+   "r": "CREME",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Creme: de cupuaçu, sobremesa nortista"
+  },
+  {
+   "r": "DOCES",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Doces: de São Cosme e Damião, em setembro"
+  },
+  {
+   "r": "FUMO",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Fumo: de rolo, no mercado do interior"
+  },
+  {
+   "r": "FOSSA",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Fossa: dor de cotovelo cantada por Maysa"
+  },
+  {
+   "r": "GOMOS",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Gomos: dividem a mexerica"
+  },
+  {
+   "r": "JUROS",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Juros: assustam no rotativo do cartão"
+  },
+  {
+   "r": "MALAS",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Malas: \"arruma as ___\", manda o pai em janeiro"
+  },
+  {
+   "r": "MURAL",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Mural: Kobra pinta os seus em prédio"
+  },
+  {
+   "r": "PERUA",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Perua: Kombi que vende ovos"
+  },
+  {
+   "r": "POMADA",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Pomada: Minancora na penteadeira"
+  },
+  {
+   "r": "TARDE",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Tarde: café com bolo é o da ___"
+  },
+  {
+   "r": "VIGIA",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Vigia: guarda-noturno de apito na rua"
+  },
+  {
+   "r": "VAGA",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Vaga: flanelinha arruma uma"
+  },
+  {
+   "r": "ZINCO",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Zinco: telhado do barraco no samba"
+  },
+  {
+   "r": "BEIJAR",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Beijar: na micareta, contava-se"
+  },
+  {
+   "r": "BEBIDA",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Bebida: cada um leva a sua no churrasco"
+  },
+  {
+   "r": "CAPINAR",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Capinar: \"vai ___ um lote\", conselho ao desocupado"
+  },
+  {
+   "r": "CARONA",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Carona: racha da gasolina"
+  },
+  {
+   "r": "DOBRAR",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Dobrar: verbo da esquina e da aposta no truco"
+  },
+  {
+   "r": "EMPREGO",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Emprego: cabide dele é malvisto"
+  },
+  {
+   "r": "FERMENTO",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Fermento: o Royal da latinha vermelha"
+  },
+  {
+   "r": "GASOLINA",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Gasolina: no Brasil, leva etanol"
+  },
+  {
+   "r": "JANTAR",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Jantar: sopa de feijão com macarrão"
+  },
+  {
+   "r": "LENTILHA",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Lentilha: uma colher na virada do ano"
+  },
+  {
+   "r": "LEGUME",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Legume: chuchu, abobrinha ou quiabo"
+  },
+  {
+   "r": "MACACO",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Macaco: mico do Jardim Botânico, ou o que levanta o carro"
+  },
+  {
+   "r": "MANTEIGA",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Manteiga: de garrafa, no aipim"
+  },
+  {
+   "r": "PORTEIRA",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Porteira: a do sítio, cuidado com o boi"
+  },
+  {
+   "r": "SACOLA",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Sacola: a do supermercado vira saco de lixo"
+  },
+  {
+   "r": "SAMAMBAIA",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Samambaia: febre das salas nos anos 1970, no vaso de xaxim"
+  },
+  {
+   "r": "SORVETE",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Sorvete: de flocos, no potinho com pazinha"
+  },
+  {
+   "r": "TOMATE",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Tomate: vilão da feira quando o preço sobe"
+  },
+  {
+   "r": "TRAVESSA",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Travessa: rua pequena de Belém"
+  },
+  {
+   "r": "PRESUNTO",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Presunto: vai no misto-quente da padaria"
+  },
+  {
+   "r": "REGAR",
+   "o": "GL",
+   "t": "comum",
+   "q": 4,
+   "obs": "Regar: molhar as plantas da avó"
+  },
+  {
+   "r": "MAMATA",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Mamata: moleza, vida mansa"
+  },
+  {
+   "r": "PITOMBA",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Pitomba: fruta de casca dura; dá nome à Pitombeira dos Quatro Cantos"
+  },
+  {
+   "r": "ALUGUEL",
+   "o": "GL",
+   "t": "comum",
+   "q": 4,
+   "obs": "Aluguel: vence todo mês; Seu Madruga devia catorze"
+  },
+  {
+   "r": "TURMA",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Turma: a da Mônica mora no Limoeiro"
+  },
+  {
+   "r": "MOSQUITO",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Mosquito: o da dengue nasce em água parada"
+  },
+  {
+   "r": "BOLAS",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Bolas: as de meia faziam a pelada de antigamente"
+  },
+  {
+   "r": "AFTA",
+   "o": "GL",
+   "t": "comum",
+   "q": 4,
+   "obs": "Afta: dói na boca"
+  },
+  {
+   "r": "AIPO",
+   "o": "GL",
+   "t": "comum",
+   "q": 4,
+   "obs": "Aipo: talo da salada"
+  },
+  {
+   "r": "ALGA",
+   "o": "GL",
+   "t": "comum",
+   "q": 4,
+   "obs": "Alga: enrola o sushi"
+  },
+  {
+   "r": "BABA",
+   "o": "GL",
+   "t": "comum",
+   "q": 4,
+   "obs": "Baba: molha o travesseiro"
+  },
+  {
+   "r": "BAGA",
+   "o": "GL",
+   "t": "comum",
+   "q": 4,
+   "obs": "Baga: frutinha como a uva"
+  },
+  {
+   "r": "BASE",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Base: vem antes do pó no rosto"
+  },
+  {
+   "r": "BECA",
+   "o": "GL",
+   "t": "comum",
+   "q": 4,
+   "obs": "Beca: roupa de formatura"
+  },
+  {
+   "r": "BIRO",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Biro: Biro-Biro, ídolo corintiano de cachos"
+  },
+  {
+   "r": "BOJO",
+   "o": "GL",
+   "t": "comum",
+   "q": 4,
+   "obs": "Bojo: parte cheia do sutiã"
+  },
+  {
+   "r": "BULA",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Bula: letrinha miúda do remédio"
+  },
+  {
+   "r": "CAPO",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Capô: esconde o motor"
+  },
+  {
+   "r": "CEPA",
+   "o": "GL",
+   "t": "comum",
+   "q": 4,
+   "obs": "Cepa: tipo de vírus ou de videira"
+  },
+  {
+   "r": "CHAO",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Chão: onde cai a torrada"
+  },
+  {
+   "r": "CHEF",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Chef: manda na cozinha"
+  },
+  {
+   "r": "COAR",
+   "o": "GL",
+   "t": "comum",
+   "q": 4,
+   "obs": "Coar: passar o café"
+  },
+  {
+   "r": "CRUA",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Crua: carne do carpaccio"
+  },
+  {
+   "r": "CRUS",
+   "o": "GL",
+   "t": "comum",
+   "q": 4,
+   "obs": "Crus: peixes do sashimi"
+  },
+  {
+   "r": "CUME",
+   "o": "GL",
+   "t": "comum",
+   "q": 4,
+   "obs": "Cume: topo do morro"
+  },
+  {
+   "r": "DIET",
+   "o": "GL",
+   "t": "comum",
+   "q": 4,
+   "obs": "Diet: sem açúcar no rótulo"
+  },
+  {
+   "r": "DOTE",
+   "o": "GL",
+   "t": "comum",
+   "q": 4,
+   "obs": "Dote: ia junto com a noiva"
+  },
+  {
+   "r": "FAVA",
+   "o": "GL",
+   "t": "comum",
+   "q": 4,
+   "obs": "Fava: feijão graúdo; favas contadas"
+  },
+  {
+   "r": "FIAR",
+   "o": "GL",
+   "t": "comum",
+   "q": 4,
+   "obs": "Fiar: vender para pagar depois"
+  },
+  {
+   "r": "FIOS",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Fios: eletricista não os cruza"
+  },
+  {
+   "r": "FOLE",
+   "o": "GL",
+   "t": "comum",
+   "q": 4,
+   "obs": "Fole: sopra a brasa; pulmão da sanfona"
+  },
+  {
+   "r": "FRIA",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Fria: entrar numa é se dar mal"
+  },
+  {
+   "r": "FURO",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Furo: motivo de parar no borracheiro"
+  },
+  {
+   "r": "GAZE",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Gaze: cobre o curativo"
+  },
+  {
+   "r": "GOMO",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Gomo: pedaço da mexerica"
+  },
+  {
+   "r": "GUME",
+   "o": "GL",
+   "t": "comum",
+   "q": 4,
+   "obs": "Gume: lado perigoso da faca"
+  },
+  {
+   "r": "GRUA",
+   "o": "GL",
+   "t": "comum",
+   "q": 4,
+   "obs": "Grua: guindaste da obra"
+  },
+  {
+   "r": "GULA",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Gula: pecado do rodízio"
+  },
+  {
+   "r": "LADO",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Lado: cada um tem o seu na cama"
+  },
+  {
+   "r": "LEVE",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Leve: bagagem de quem sabe viajar"
+  },
+  {
+   "r": "LIXA",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Lixa: alisa unha e parede"
+  },
+  {
+   "r": "LUME",
+   "o": "GL",
+   "t": "comum",
+   "q": 4,
+   "obs": "Lume: fogo, na poesia"
+  },
+  {
+   "r": "MIAU",
+   "o": "GL",
+   "t": "comum",
+   "q": 4,
+   "obs": "Miau: fala do gato"
+  },
+  {
+   "r": "MUDA",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Muda: planta bebê"
+  },
+  {
+   "r": "OVAS",
+   "o": "GL",
+   "t": "comum",
+   "q": 4,
+   "obs": "Ovas: filhas do peixe"
+  },
+  {
+   "r": "PAVE",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Pavê: é pra ver ou pra comer?"
+  },
+  {
+   "r": "PATE",
+   "o": "GL",
+   "t": "comum",
+   "q": 4,
+   "obs": "Patê: vai na torrada"
+  },
+  {
+   "r": "PITU",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Pitu: camarão de água doce"
+  },
+  {
+   "r": "PORO",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Poro: buraquinho da pele"
+  },
+  {
+   "r": "PUFE",
+   "o": "GL",
+   "t": "comum",
+   "q": 4,
+   "obs": "Pufe: assento sem encosto"
+  },
+  {
+   "r": "ROLO",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Rolo: pinta a parede e abre a massa"
+  },
+  {
+   "r": "SECO",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Seco: vinho pouco doce ou poço sem água"
+  },
+  {
+   "r": "SUJO",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Sujo: lençol que vai para a máquina"
+  },
+  {
+   "r": "SUJA",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Suja: louça na pia"
+  },
+  {
+   "r": "TUBO",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Tubo: embalagem da pasta de dente"
+  },
+  {
+   "r": "UVAS",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Uvas: doze à meia-noite, no Réveillon"
+  },
+  {
+   "r": "VIME",
+   "o": "GL",
+   "t": "comum",
+   "q": 4,
+   "obs": "Vime: fibra do cesto"
+  },
+  {
+   "r": "XIXI",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Xixi: vontade que dá na estrada"
+  },
+  {
+   "r": "ZOAR",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Zoar: tirar sarro"
+  },
+  {
+   "r": "MIAR",
+   "o": "GL",
+   "t": "comum",
+   "q": 4,
+   "obs": "Miar: pedir ração"
+  },
+  {
+   "r": "PIAR",
+   "o": "GL",
+   "t": "comum",
+   "q": 4,
+   "obs": "Piar: dar sinal no ninho"
+  },
+  {
+   "r": "AGIR",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Agir: sair do sofá"
+  },
+  {
+   "r": "ATAR",
+   "o": "GL",
+   "t": "comum",
+   "q": 4,
+   "obs": "Atar: dar nó"
+  },
+  {
+   "r": "CAIR",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Cair: tropeço completo"
+  },
+  {
+   "r": "ABRE",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Abre: aviso na tampa: \"___ fácil\""
+  },
+  {
+   "r": "CAVA",
+   "o": "GL",
+   "t": "comum",
+   "q": 4,
+   "obs": "Cava: recorte da manga"
+  },
+  {
+   "r": "CEGA",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Cega: faca que não corta"
+  },
+  {
+   "r": "APE",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Apê: moradia, para os íntimos"
+  },
+  {
+   "r": "CRU",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Cru: malpassado demais"
+  },
+  {
+   "r": "CIO",
+   "o": "GL",
+   "t": "comum",
+   "q": 4,
+   "obs": "Cio: época de miados no telhado"
+  },
+  {
+   "r": "PUA",
+   "o": "GL",
+   "t": "comum",
+   "q": 4,
+   "obs": "Pua: arma do arco do marceneiro"
+  },
+  {
+   "r": "VIL",
+   "o": "GL",
+   "t": "comum",
+   "q": 4,
+   "obs": "Vil: bem malvado"
+  },
+  {
+   "r": "MOI",
+   "o": "GL",
+   "t": "comum",
+   "q": 4,
+   "obs": "Mói: faz o pilão"
+  },
+  {
+   "r": "NUS",
+   "o": "GL",
+   "t": "comum",
+   "q": 4,
+   "obs": "Nus: pés sem sapato"
+  },
+  {
+   "r": "SOA",
+   "o": "GL",
+   "t": "comum",
+   "q": 4,
+   "obs": "Soa: faz o alarme"
+  },
+  {
+   "r": "COA",
+   "o": "GL",
+   "t": "comum",
+   "q": 4,
+   "obs": "Coa: separa o pó do café"
+  },
+  {
+   "r": "TIS",
+   "o": "GL",
+   "t": "comum",
+   "q": 4,
+   "obs": "Tis: acentos de mãe e pão"
+  },
+  {
+   "r": "ROI",
+   "o": "GL",
+   "t": "comum",
+   "q": 4,
+   "obs": "Roí: confissão de quem ataca as unhas"
+  },
+  {
+   "r": "BOLHA",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Bolha: castigo do sapato novo"
+  },
+  {
+   "r": "BUCHA",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Bucha: vai na parede com o parafuso"
+  },
+  {
+   "r": "BANHA",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Banha: gordura do feijão da avó"
+  },
+  {
+   "r": "BARRA",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Barra: bainha da calça ou formato do chocolate"
+  },
+  {
+   "r": "BERRO",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Berro: grito de quem pisou no brinquedo"
+  },
+  {
+   "r": "BICAS",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Bicas: torneiras de praça"
+  },
+  {
+   "r": "BIDE",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Bidê: relíquia do banheiro da avó"
+  },
+  {
+   "r": "BIROSCA",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Birosca: vendinha de morro"
+  },
+  {
+   "r": "BOLOS",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Bolos: pedem fermento"
+  },
+  {
+   "r": "BORDA",
+   "o": "GL",
+   "t": "comum",
+   "q": 4,
+   "obs": "Borda: parte recheada da pizza"
+  },
+  {
+   "r": "BOTAR",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Botar: fazer como a galinha"
+  },
+  {
+   "r": "BRASA",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Brasa: churrasqueiro espera por ela"
+  },
+  {
+   "r": "BREJA",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Breja: cerveja, na gíria"
+  },
+  {
+   "r": "BROTO",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Broto: bambu bebê; paquera de antigamente"
+  },
+  {
+   "r": "BUEIRO",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Bueiro: engole a chuva da rua"
+  },
+  {
+   "r": "CABOS",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Cabos: moram atrás da TV"
+  },
+  {
+   "r": "CACHO",
+   "o": "GL",
+   "t": "comum",
+   "q": 4,
+   "obs": "Cacho: reunião de bananas"
+  },
+  {
+   "r": "CANTO",
+   "o": "GL",
+   "t": "comum",
+   "q": 4,
+   "obs": "Canto: destino do sofá"
+  },
+  {
+   "r": "CARIE",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Cárie: buraco no sorriso"
+  },
+  {
+   "r": "CAPAS",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Capas: protegem da chuva"
+  },
+  {
+   "r": "CAUDA",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Cauda: enfeita o piano e o vestido"
+  },
+  {
+   "r": "CAVAR",
+   "o": "GL",
+   "t": "comum",
+   "q": 4,
+   "obs": "Cavar: serviço de pá"
+  },
+  {
+   "r": "CESTA",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Cesta: guarda pão e recebe bola"
+  },
+  {
+   "r": "CESTO",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Cesto: destino da roupa suja"
+  },
+  {
+   "r": "CHAMA",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Chama: sai do fogão"
+  },
+  {
+   "r": "CHATA",
+   "o": "GL",
+   "t": "comum",
+   "q": 4,
+   "obs": "Chata: visita que não vai embora"
+  },
+  {
+   "r": "CHEIA",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Cheia: geladeira depois da feira"
+  },
+  {
+   "r": "CHEIO",
+   "o": "GL",
+   "t": "comum",
+   "q": 4,
+   "obs": "Cheio: tanque de viagem"
+  },
+  {
+   "r": "CHOCA",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Choca: galinha sobre os ovos"
+  },
+  {
+   "r": "CILIO",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Cílio: ganha rímel"
+  },
+  {
+   "r": "CLIPE",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Clipe: junta papel"
+  },
+  {
+   "r": "COBRE",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Cobre: metal do fio"
+  },
+  {
+   "r": "COCHO",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Cocho: prato do gado"
+  },
+  {
+   "r": "COIFA",
+   "o": "GL",
+   "t": "comum",
+   "q": 4,
+   "obs": "Coifa: suga a fumaça do fogão"
+  },
+  {
+   "r": "COLMO",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Colmo: caule do bambu"
+  },
+  {
+   "r": "COPOS",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Copos: somem nas festas"
+  },
+  {
+   "r": "COURO",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Couro: chapéu do cangaceiro é dele"
+  },
+  {
+   "r": "COXAS",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Coxas: partes do frango disputadas"
+  },
+  {
+   "r": "CRAVO",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Cravo: flor, especiaria ou espinha preta"
+  },
+  {
+   "r": "CUNHA",
+   "o": "GL",
+   "t": "comum",
+   "q": 4,
+   "obs": "Cunha: calço de madeira"
+  },
+  {
+   "r": "CURVA",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Curva: exige freio"
+  },
+  {
+   "r": "DEDAL",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Dedal: capacete de costureira"
+  },
+  {
+   "r": "DEDOS",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Dedos: contam até dez"
+  },
+  {
+   "r": "DENSA",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Densa: massa pesada de pão"
+  },
+  {
+   "r": "DORES",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Dores: chegam com a idade"
+  },
+  {
+   "r": "DRENO",
+   "o": "GL",
+   "t": "comum",
+   "q": 4,
+   "obs": "Dreno: escoa a água"
+  },
+  {
+   "r": "DUCHA",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Ducha: banho com pressão"
+  },
+  {
+   "r": "DURAS",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Duras: cadeiras de espera"
+  },
+  {
+   "r": "ENXADA",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Enxada: capina o terreno"
+  },
+  {
+   "r": "ETAPA",
+   "o": "GL",
+   "t": "comum",
+   "q": 4,
+   "obs": "Etapa: parte da reforma que atrasa"
+  },
+  {
+   "r": "FACAS",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Facas: moram no cepo"
+  },
+  {
+   "r": "FARPA",
+   "o": "GL",
+   "t": "comum",
+   "q": 4,
+   "obs": "Farpa: lembrança da madeira no dedo"
+  },
+  {
+   "r": "FATIA",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Fatia: porção de pizza"
+  },
+  {
+   "r": "FARDO",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Fardo: conjunto de latinhas"
+  },
+  {
+   "r": "FEBRE",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Febre: assunto do termômetro"
+  },
+  {
+   "r": "FELTRO",
+   "o": "GL",
+   "t": "comum",
+   "q": 4,
+   "obs": "Feltro: tecido do chapéu"
+  },
+  {
+   "r": "FENDA",
+   "o": "GL",
+   "t": "comum",
+   "q": 4,
+   "obs": "Fenda: tipo de chave do parafuso"
+  },
+  {
+   "r": "FIBRA",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Fibra: amiga do intestino"
+  },
+  {
+   "r": "FILAS",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Filas: moram no banco"
+  },
+  {
+   "r": "FITAS",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Fitas: enfeitam o presente"
+  },
+  {
+   "r": "FOLHA",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Folha: cai no outono"
+  },
+  {
+   "r": "FRASCO",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Frasco: casa do perfume"
+  },
+  {
+   "r": "FREIO",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Freio: parceiro da embreagem"
+  },
+  {
+   "r": "FRESCA",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Fresca: água de moringa"
+  },
+  {
+   "r": "FRISO",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Friso: detalhe do gesso no teto"
+  },
+  {
+   "r": "FRITAR",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Fritar: jogar no óleo"
+  },
+  {
+   "r": "FRUTA",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Fruta: sobremesa de quem faz dieta"
+  },
+  {
+   "r": "FUMAR",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Fumar: hábito que o maço condena"
+  },
+  {
+   "r": "FUNGO",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Fungo: cresce no pão velho"
+  },
+  {
+   "r": "FURAR",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Furar: usar a broca"
+  },
+  {
+   "r": "FUSAO",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Fusão: queijo na sanduicheira"
+  },
+  {
+   "r": "GALOS",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Galos: acordam o sítio"
+  },
+  {
+   "r": "GARRA",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Garra: unha de gavião"
+  },
+  {
+   "r": "GEMAS",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Gemas: amarelas do ovo"
+  },
+  {
+   "r": "GOLPE",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Golpe: motivo de não clicar no link"
+  },
+  {
+   "r": "GRAXA",
+   "o": "GL",
+   "t": "comum",
+   "q": 4,
+   "obs": "Graxa: suja o mecânico"
+  },
+  {
+   "r": "GRAMPO",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Grampo: segura o cabelo e o papel"
+  },
+  {
+   "r": "GRAOS",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Grãos: enchem o saco de feijão"
+  },
+  {
+   "r": "GRUDE",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Grude: arroz que passou do ponto"
+  },
+  {
+   "r": "GUIZO",
+   "o": "GL",
+   "t": "comum",
+   "q": 4,
+   "obs": "Guizo: anuncia o gato"
+  },
+  {
+   "r": "GOSMA",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Gosma: rastro da lesma"
+  },
+  {
+   "r": "HORTA",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Horta: supermercado do quintal"
+  },
+  {
+   "r": "ICONE",
+   "o": "GL",
+   "t": "comum",
+   "q": 4,
+   "obs": "Ícone: desenhinho do celular"
+  },
+  {
+   "r": "IDADE",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Idade: aniversariante disfarça"
+  },
+  {
+   "r": "JEANS",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Jeans: calça que vai com tudo"
+  },
+  {
+   "r": "JEJUM",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Jejum: exigência do exame de sangue"
+  },
+  {
+   "r": "JOIAS",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Joias: moram na caixinha"
+  },
+  {
+   "r": "JARRO",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Jarro: recebe flores e água"
+  },
+  {
+   "r": "JUNTA",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Junta: dói quando muda o tempo"
+  },
+  {
+   "r": "LABIO",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Lábio: racha no inverno"
+  },
+  {
+   "r": "LACOS",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Laços: enfeitam tranças"
+  },
+  {
+   "r": "LADRAR",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Ladrar: fazer barulho para o carteiro"
+  },
+  {
+   "r": "LAGOS",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Lagos: região de Cabo Frio e Búzios"
+  },
+  {
+   "r": "LATAS",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Latas: vão para a reciclagem"
+  },
+  {
+   "r": "LATIR",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Latir: receber o carteiro"
+  },
+  {
+   "r": "LAVAR",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Lavar: metade do serviço; falta secar"
+  },
+  {
+   "r": "LENTE",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Lente: mora no olho ou na câmera"
+  },
+  {
+   "r": "LENTA",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Lenta: internet em dia de reunião"
+  },
+  {
+   "r": "LENTO",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Lento: cozimento do ragu"
+  },
+  {
+   "r": "LIMPA",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Limpa: casa antes da visita"
+  },
+  {
+   "r": "LIMPO",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Limpo: chão que dura cinco minutos"
+  },
+  {
+   "r": "LINHO",
+   "o": "GL",
+   "t": "comum",
+   "q": 4,
+   "obs": "Linho: tecido que amarrota só de olhar"
+  },
+  {
+   "r": "LIXAR",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Lixar: preparar para a pintura"
+  },
+  {
+   "r": "LIXOS",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Lixos: separam-se em seco e orgânico"
+  },
+  {
+   "r": "LONGE",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Longe: onde sempre fica a vaga"
+  },
+  {
+   "r": "LUVAS",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Luvas: vêm aos pares no frio"
+  },
+  {
+   "r": "LOMBO",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Lombo: porco nobre da ceia"
+  },
+  {
+   "r": "LOMBA",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Lomba: ladeira, para o gaúcho"
+  },
+  {
+   "r": "MACIA",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Macia: carne no ponto"
+  },
+  {
+   "r": "MACIO",
+   "o": "GL",
+   "t": "comum",
+   "q": 4,
+   "obs": "Macio: travesseiro ideal"
+  },
+  {
+   "r": "MAGRO",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Magro: leite desnatado"
+  },
+  {
+   "r": "MANTA",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Manta: mora no braço do sofá"
+  },
+  {
+   "r": "MARMITA",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Marmita: almoço que viaja"
+  },
+  {
+   "r": "MATAR",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Matar: a barata, com o chinelo"
+  },
+  {
+   "r": "MEIAS",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Meias: perdem o par na máquina"
+  },
+  {
+   "r": "MENTA",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Menta: sabor do chiclete e da pasta"
+  },
+  {
+   "r": "MIMAR",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Mimar: função oficial de avó"
+  },
+  {
+   "r": "MIOJO",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Miojo: jantar de três minutos"
+  },
+  {
+   "r": "MIUDO",
+   "o": "GL",
+   "t": "comum",
+   "q": 4,
+   "obs": "Miúdo: troco em moedinhas"
+  },
+  {
+   "r": "MOCHA",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Mocha: vaca sem chifres"
+  },
+  {
+   "r": "MOELA",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Moela: petisco de boteco"
+  },
+  {
+   "r": "MOLAR",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Molar: dente do fundo"
+  },
+  {
+   "r": "MOLAS",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Molas: rangem no colchão velho"
+  },
+  {
+   "r": "MORNO",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Morno: café esquecido"
+  },
+  {
+   "r": "MOSCA",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Mosca: penetra do churrasco"
+  },
+  {
+   "r": "MUDAR",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Mudar: encher caixas de papelão"
+  },
+  {
+   "r": "NABOS",
+   "o": "GL",
+   "t": "comum",
+   "q": 4,
+   "obs": "Nabos: raízes brancas da feira"
+  },
+  {
+   "r": "NATAS",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Natas: vão no pastel de Belém"
+  },
+  {
+   "r": "NAVIO",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Navio: \"Gaiato no ___\", dos Paralamas"
+  },
+  {
+   "r": "NERVO",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Nervo: no dente, avisa que existe"
+  },
+  {
+   "r": "NODOA",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Nódoa: mancha de caju não sai"
+  },
+  {
+   "r": "PAIS",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Pais: organizam a festinha"
+  },
+  {
+   "r": "PALHA",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Palha: recheio do espantalho"
+  },
+  {
+   "r": "PALMA",
+   "o": "GL",
+   "t": "comum",
+   "q": 4,
+   "obs": "Palma: a mão mostra à quiromante"
+  },
+  {
+   "r": "PAPEL",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Papel: acaba na pior hora do banheiro"
+  },
+  {
+   "r": "PARAR",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Parar: ordem do octógono vermelho"
+  },
+  {
+   "r": "PASSA",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Passa: uva que divide o Natal"
+  },
+  {
+   "r": "PASTO",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Pasto: braquiária em Goiás"
+  },
+  {
+   "r": "PATIO",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Pátio: palco do recreio"
+  },
+  {
+   "r": "PATAS",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Patas: quadrúpede tem quatro"
+  },
+  {
+   "r": "PAVOR",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Pavor: reação à barata voadora"
+  },
+  {
+   "r": "PEGAR",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Pegar: ___ no batente"
+  },
+  {
+   "r": "PELES",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Peles: fazem parte da esfoliação"
+  },
+  {
+   "r": "PENAS",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Penas: enchem o travesseiro"
+  },
+  {
+   "r": "PENCA",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Penca: tem muita banana junta"
+  },
+  {
+   "r": "PESTE",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Peste: criança arteira"
+  },
+  {
+   "r": "PICAR",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Picar: tratar a cebola"
+  },
+  {
+   "r": "PINCA",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Pinça: faz a sobrancelha"
+  },
+  {
+   "r": "PINTA",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Pinta: marca na pele"
+  },
+  {
+   "r": "PISAR",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Pisar: fazer uva virar vinho"
+  },
+  {
+   "r": "PLUGUE",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Plugue: entra na tomada"
+  },
+  {
+   "r": "PODAR",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Podar: aparar a árvore"
+  },
+  {
+   "r": "PODRE",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Podre: ovo que boia no copo d'água"
+  },
+  {
+   "r": "POLIR",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Polir: dar brilho à prata"
+  },
+  {
+   "r": "POLPA",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Polpa: fruta congelada em saquinho"
+  },
+  {
+   "r": "PONTO",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Ponto: facultativo, emenda o feriado"
+  },
+  {
+   "r": "PORAO",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Porão: esconde tralha embaixo da casa"
+  },
+  {
+   "r": "POTES",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Potes: perdem as tampas"
+  },
+  {
+   "r": "PREGAR",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Pregar: bater o martelo"
+  },
+  {
+   "r": "PUXAR",
+   "o": "GL",
+   "t": "comum",
+   "q": 4,
+   "obs": "Puxar: contrário de empurrar, na porta"
+  },
+  {
+   "r": "RABOS",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Rabos: abanam na chegada do dono"
+  },
+  {
+   "r": "RACAO",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Ração: jantar do cachorro"
+  },
+  {
+   "r": "RALAR",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Ralar: fazer com o queijo ou o joelho"
+  },
+  {
+   "r": "RALOS",
+   "o": "GL",
+   "t": "comum",
+   "q": 4,
+   "obs": "Ralos: juntam cabelo no banho"
+  },
+  {
+   "r": "RAMPA",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Rampa: a do Planalto, em Brasília"
+  },
+  {
+   "r": "RASPA",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Raspa: fundo da panela de brigadeiro"
+  },
+  {
+   "r": "RELER",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Reler: conferir a mensagem antes de mandar"
+  },
+  {
+   "r": "RETRO",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Retrô: geladeira colorida de pezinho"
+  },
+  {
+   "r": "REZAR",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Rezar: último recurso com o carro velho"
+  },
+  {
+   "r": "RIMEL",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Rímel: escorre no choro"
+  },
+  {
+   "r": "RINS",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Rins: filtram o dia inteiro"
+  },
+  {
+   "r": "RODAR",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Rodar: girar em busca de vaga"
+  },
+  {
+   "r": "RODAS",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Rodas: carro tem quatro, sem contar o estepe"
+  },
+  {
+   "r": "ROUCA",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Rouca: voz depois do show"
+  },
+  {
+   "r": "ROUCO",
+   "o": "GL",
+   "t": "comum",
+   "q": 4,
+   "obs": "Rouco: cantor em fim de show"
+  },
+  {
+   "r": "RUGAS",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Rugas: linhas de quem riu bastante"
+  },
+  {
+   "r": "SACOS",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Sacos: vão para a lixeira"
+  },
+  {
+   "r": "SALAS",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Salas: têm sofá e TV"
+  },
+  {
+   "r": "SALGAR",
+   "o": "GL",
+   "t": "comum",
+   "q": 4,
+   "obs": "Salgar: pesar a mão no tempero"
+  },
+  {
+   "r": "SARNA",
+   "o": "GL",
+   "t": "comum",
+   "q": 4,
+   "obs": "Sarna: coça no cachorro"
+  },
+  {
+   "r": "SELIM",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Selim: banco da bicicleta"
+  },
+  {
+   "r": "SENTE",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Sente: ordem ao cachorro"
+  },
+  {
+   "r": "SOBRA",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Sobra: vira arroz de forno"
+  },
+  {
+   "r": "SOLDA",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Solda: une metal com faísca"
+  },
+  {
+   "r": "SONDA",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Sonda: exploradora do espaço ou do hospital"
+  },
+  {
+   "r": "SOPRO",
+   "o": "GL",
+   "t": "comum",
+   "q": 4,
+   "obs": "Sopro: apaga velinhas"
+  },
+  {
+   "r": "SUADO",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Suado: camisa depois do ônibus"
+  },
+  {
+   "r": "SUCOS",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Sucos: de caixinha ou naturais"
+  },
+  {
+   "r": "SUJAR",
+   "o": "GL",
+   "t": "comum",
+   "q": 4,
+   "obs": "Sujar: estrear a camisa branca"
+  },
+  {
+   "r": "SURTO",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Surto: faz a gripe no inverno"
+  },
+  {
+   "r": "TABUA",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Tábua: cortar em cima dela salva a pia"
+  },
+  {
+   "r": "TALCO",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Talco: pó do bebê"
+  },
+  {
+   "r": "TALAO",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Talão: de cheques, relíquia"
+  },
+  {
+   "r": "TALOS",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Talos: do brócolis, também se comem"
+  },
+  {
+   "r": "TAMPA",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Tampa: nunca é a do pote certo"
+  },
+  {
+   "r": "TEIAS",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Teias: decoração do sótão"
+  },
+  {
+   "r": "TIGELA",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Tigela: a do açaí, com granola"
+  },
+  {
+   "r": "TOMAR",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Tomar: banho ou café"
+  },
+  {
+   "r": "TOMBO",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Tombo: chão chamou"
+  },
+  {
+   "r": "TONEL",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Tonel: descansa a cachaça"
+  },
+  {
+   "r": "TORRAR",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Torrar: fazer com o pão ou o salário"
+  },
+  {
+   "r": "TORAS",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Toras: viram tábuas"
+  },
+  {
+   "r": "TRAJE",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Traje: esporte fino, no convite"
+  },
+  {
+   "r": "TRAPO",
+   "o": "GL",
+   "t": "comum",
+   "q": 4,
+   "obs": "Trapo: camiseta aposentada"
+  },
+  {
+   "r": "TRENA",
+   "o": "GL",
+   "t": "comum",
+   "q": 4,
+   "obs": "Trena: fita métrica do pedreiro"
+  },
+  {
+   "r": "TRIBO",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Tribo: grupo de amigos"
+  },
+  {
+   "r": "TUBOS",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Tubos: passam por dentro da parede"
+  },
+  {
+   "r": "TURVO",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Turvo: rio depois da chuva"
+  },
+  {
+   "r": "UNHAS",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Unhas: vítimas da ansiedade"
+  },
+  {
+   "r": "UNTAR",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Untar: passar manteiga na fôrma"
+  },
+  {
+   "r": "VASOS",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Vasos: moram na varanda"
+  },
+  {
+   "r": "VAZAR",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Vazar: fazer como cano velho"
+  },
+  {
+   "r": "VAZIO",
+   "o": "GL",
+   "t": "comum",
+   "q": 4,
+   "obs": "Vazio: estado da geladeira solteira"
+  },
+  {
+   "r": "VELAS",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Velas: salvam no apagão"
+  },
+  {
+   "r": "VEIAS",
+   "o": "GL",
+   "t": "comum",
+   "q": 4,
+   "obs": "Veias: enfermeiro procura"
+  },
+  {
+   "r": "VERDE",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Verde: cor da camisa do Palmeiras"
+  },
+  {
+   "r": "VESPA",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Vespa: moto italiana que não pica"
+  },
+  {
+   "r": "VISOR",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Visor: tela do micro-ondas"
+  },
+  {
+   "r": "VIVEIRO",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Viveiro: casa das mudas"
+  },
+  {
+   "r": "XALES",
+   "o": "GL",
+   "t": "comum",
+   "q": 4,
+   "obs": "Xales: aquecem ombros"
+  },
+  {
+   "r": "ABRIR",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Abrir: verbo da geladeira à meia-noite"
+  },
+  {
+   "r": "ACHAR",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Achar: verbo de quem perdeu a chave"
+  },
+  {
+   "r": "AEREA",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Aérea: ponte entre Rio e São Paulo"
+  },
+  {
+   "r": "ALHOS",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Alhos: não confunda com bugalhos"
+  },
+  {
+   "r": "ANDAR",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Andar: \"___ com fé\", de Gilberto Gil"
+  },
+  {
+   "r": "ANEIS",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Anéis: vão-se, ficam os dedos"
+  },
+  {
+   "r": "ASSAR",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Assar: usar o forno"
+  },
+  {
+   "r": "ATALHO",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Atalho: o caminho que o tio jura conhecer"
+  },
+  {
+   "r": "AZEDA",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Azeda: careta de limão"
+  },
+  {
+   "r": "AZEDO",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Azedo: leite vencido"
+  },
+  {
+   "r": "AZEITE",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Azeite: de dendê, no acarajé"
+  },
+  {
+   "r": "AZUIS",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Azuis: canetas de prova"
+  },
+  {
+   "r": "BAIXO",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Baixo: volume que o vizinho pede"
+  },
+  {
+   "r": "BALAS",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Balas: troco de padaria"
+  },
+  {
+   "r": "BILHAR",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Bilhar: mesa de taco"
+  },
+  {
+   "r": "BODAS",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Bodas: prata aos 25"
+  },
+  {
+   "r": "BOINA",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Boina: chapéu de vovô francês"
+  },
+  {
+   "r": "BOIAR",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Boiar: ficar de barriga para cima no mar"
+  },
+  {
+   "r": "BOIAS",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Boias: seguram criança na piscina"
+  },
+  {
+   "r": "BOLSAS",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Bolsas: guardam meio mundo"
+  },
+  {
+   "r": "BOTOES",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Botões: caem na hora errada"
+  },
+  {
+   "r": "BOXES",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Boxes: chuveiros de vidro"
+  },
+  {
+   "r": "BRACO",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Braço: do sofá ou do violão"
+  },
+  {
+   "r": "BROAS",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Broas: de milho, com café"
+  },
+  {
+   "r": "ACAROS",
+   "o": "GL",
+   "t": "comum",
+   "q": 4,
+   "obs": "Ácaros: moradores do colchão"
+  },
+  {
+   "r": "ADUBAR",
+   "o": "GL",
+   "t": "comum",
+   "q": 4,
+   "obs": "Adubar: alimentar a terra"
+  },
+  {
+   "r": "AGASALHO",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Agasalho: campanha de inverno pede doação"
+  },
+  {
+   "r": "ALHEIO",
+   "o": "GL",
+   "t": "comum",
+   "q": 4,
+   "obs": "Alheio: o que é dos outros"
+  },
+  {
+   "r": "ALMOCO",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Almoço: marca meio-dia e tem arroz e feijão"
+  },
+  {
+   "r": "ALPARGATA",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Alpargata: calçado de lona e corda"
+  },
+  {
+   "r": "ALUGAR",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Alugar: morar sem comprar"
+  },
+  {
+   "r": "AMASSO",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Amasso: namoro no portão"
+  },
+  {
+   "r": "AMENDOIM",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Amendoim: base da paçoca"
+  },
+  {
+   "r": "ANDAIME",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Andaime: escada de quem pinta prédio"
+  },
+  {
+   "r": "APITAR",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Apitar: fazer como a panela ou o juiz"
+  },
+  {
+   "r": "ARRUDA",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Arruda: galho atrás da orelha espanta mau-olhado"
+  },
+  {
+   "r": "ASSADO",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Assado: domingo na televisão de cachorro"
+  },
+  {
+   "r": "ASSOAR",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Assoar: nariz pede, lenço resolve"
+  },
+  {
+   "r": "AUMENTO",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Aumento: pedido difícil ao chefe"
+  },
+  {
+   "r": "BABADO",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Babado: fofoca quente ou enfeite da saia"
+  },
+  {
+   "r": "BACIAS",
+   "o": "GL",
+   "t": "comum",
+   "q": 4,
+   "obs": "Bacias: aparam a goteira"
+  },
+  {
+   "r": "BAGACO",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Bagaço: sobra da cana depois da garapa"
+  },
+  {
+   "r": "BALEIRO",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Baleiro: vende doce no trem e no cinema"
+  },
+  {
+   "r": "BANDEJA",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Bandeja: pastel e caldo de cana chegam nela"
+  },
+  {
+   "r": "BARBEAR",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Barbear: enfrentar o espelho com lâmina"
+  },
+  {
+   "r": "BARRACA",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Barraca: de feira, vende pastel"
+  },
+  {
+   "r": "BARRIL",
+   "o": "GL",
+   "t": "comum",
+   "q": 4,
+   "obs": "Barril: casa do chope e do Chaves"
+  },
+  {
+   "r": "BARRIGA",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Barriga: ronca de fome"
+  },
+  {
+   "r": "BEIJOS",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Beijos: despedida no fim do áudio"
+  },
+  {
+   "r": "BESOURO",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Besouro: capoeirista lendário e inseto de casca dura"
+  },
+  {
+   "r": "BICHOS",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Bichos: moram no zoológico"
+  },
+  {
+   "r": "BISCOITO",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Biscoito: ou bolacha? briga entre estados"
+  },
+  {
+   "r": "BOBEIRA",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Bobeira: marcar isso é vacilar"
+  },
+  {
+   "r": "BOIADA",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Boiada: passa na estrada com o berrante"
+  },
+  {
+   "r": "BOLETO",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Boleto: chega todo mês sem ser convidado"
+  },
+  {
+   "r": "BOLINHO",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Bolinho: de chuva, com açúcar e canela"
+  },
+  {
+   "r": "BONECA",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Boneca: de pano, como a Emília"
+  },
+  {
+   "r": "BONECO",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Boneco: de Olinda, é gigante"
+  },
+  {
+   "r": "BORDAR",
+   "o": "GL",
+   "t": "comum",
+   "q": 4,
+   "obs": "Bordar: desenhar com linha"
+  },
+  {
+   "r": "BORRACHA",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Borracha: apaga o erro do lápis"
+  },
+  {
+   "r": "BRIGAR",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Brigar: disputar o controle remoto"
+  },
+  {
+   "r": "BRILHO",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Brilho: promessa do detergente"
+  },
+  {
+   "r": "BROTAR",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Brotar: aparecer do chão"
+  },
+  {
+   "r": "BUZINA",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Buzina: Chacrinha tinha uma"
+  },
+  {
+   "r": "BUZINAR",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Buzinar: esporte nacional quando o sinal abre"
+  },
+  {
+   "r": "CABRITO",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Cabrito: o bom não berra"
+  },
+  {
+   "r": "CACHORRO",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Cachorro: o caramelo é patrimônio afetivo"
+  },
+  {
+   "r": "CADARCO",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Cadarço: solta na hora da corrida"
+  },
+  {
+   "r": "CALADO",
+   "o": "GL",
+   "t": "comum",
+   "q": 4,
+   "obs": "Calado: quem não diz nada"
+  },
+  {
+   "r": "CAMBIO",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Câmbio: marchas ou dólares"
+  },
+  {
+   "r": "CAMINHAO",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Caminhão: frase no para-choque"
+  },
+  {
+   "r": "CANECO",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Caneco: de chope ou de campeão"
+  },
+  {
+   "r": "CANIVETE",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Canivete: faca de bolso"
+  },
+  {
+   "r": "CANSAR",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Cansar: chegar ao quinto andar pela escada"
+  },
+  {
+   "r": "CAPACHO",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Capacho: diz bem-vindo no chão"
+  },
+  {
+   "r": "CAPOTE",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Capote: tombo do carro ou casaco pesado"
+  },
+  {
+   "r": "CAROCO",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Caroço: surpresa da azeitona"
+  },
+  {
+   "r": "CARTAZ",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Cartaz: anuncia o filme e o cão perdido"
+  },
+  {
+   "r": "CASEIRO",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Caseiro: cuida do sítio"
+  },
+  {
+   "r": "CAVEIRA",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Caveira: rosto do raio X"
+  },
+  {
+   "r": "CEBOLA",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Cebola: faz chorar; raiz do apelido de Cebolinha"
+  },
+  {
+   "r": "CHALEIRA",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Chaleira: esquenta a água do chimarrão"
+  },
+  {
+   "r": "XAMPU",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Xampu: brasileiro, escreve-se com X"
+  },
+  {
+   "r": "CHORAR",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Chorar: efeito de cortar cebola"
+  },
+  {
+   "r": "CHUPETA",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Chupeta: cala o bebê e liga o carro"
+  },
+  {
+   "r": "CHUTAR",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Chutar: responder a prova no palpite"
+  },
+  {
+   "r": "CINTURA",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Cintura: medida da calça"
+  },
+  {
+   "r": "COCEIRA",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Coceira: herança do pernilongo"
+  },
+  {
+   "r": "COFRE",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Cofre: porquinho ou banco têm"
+  },
+  {
+   "r": "COLETE",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Colete: fica laranja no barco"
+  },
+  {
+   "r": "COLHEITA",
+   "o": "GL",
+   "t": "comum",
+   "q": 4,
+   "obs": "Colheita: época de tirar da terra"
+  },
+  {
+   "r": "COZIDO",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Cozido: panela com tudo dentro, de domingo"
+  },
+  {
+   "r": "CRACHA",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Crachá: colar do trabalhador"
+  },
+  {
+   "r": "CUPOM",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Cupom: \"CPF na nota?\" sai nele"
+  },
+  {
+   "r": "CURATIVO",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Curativo: machucado de criança exige um"
+  },
+  {
+   "r": "DENGOSA",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Dengosa: gata que pede colo"
+  },
+  {
+   "r": "DENGOSO",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Dengoso: cheio de manha, no Nordeste"
+  },
+  {
+   "r": "DENTADURA",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Dentadura: dorme no copo"
+  },
+  {
+   "r": "DENTISTA",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Dentista: pergunta com a mão na sua boca"
+  },
+  {
+   "r": "DESCANSO",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Descanso: panela quente usa um"
+  },
+  {
+   "r": "DESCALCO",
+   "o": "GL",
+   "t": "comum",
+   "q": 4,
+   "obs": "Descalço: pé na areia"
+  },
+  {
+   "r": "DESCONTO",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Desconto: isca da liquidação"
+  },
+  {
+   "r": "DETERGENTE",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Detergente: tira a gordura da louça"
+  },
+  {
+   "r": "DIARISTA",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Diarista: faxina por dia; série com Claudia Rodrigues"
+  },
+  {
+   "r": "DITADO",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Ditado: prova de ortografia da professora"
+  },
+  {
+   "r": "DOENTE",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Doente: quem está de cama"
+  },
+  {
+   "r": "DOMINGO",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Domingo: dia de macarrão e futebol"
+  },
+  {
+   "r": "DORMIR",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Dormir: abraçar o travesseiro"
+  },
+  {
+   "r": "ELEVADOR",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Elevador: lugar de falar do tempo"
+  },
+  {
+   "r": "EMBALAR",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Embalar: ninar ou empacotar"
+  },
+  {
+   "r": "EMBRULHO",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Embrulho: feito com papel de pão"
+  },
+  {
+   "r": "ENCANADOR",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Encanador: herói do vazamento"
+  },
+  {
+   "r": "ENCERAR",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Encerar: deixar o piso perigoso"
+  },
+  {
+   "r": "ENXUGAR",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Enxugar: serviço da toalha"
+  },
+  {
+   "r": "ENJOO",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Enjoo: passageiro de barco conhece"
+  },
+  {
+   "r": "ENXOVAL",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Enxoval: prepara-se antes do bebê"
+  },
+  {
+   "r": "ESCAMA",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Escama: roupa do peixe"
+  },
+  {
+   "r": "ESCALA",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Escala: a 6x1 virou debate nacional"
+  },
+  {
+   "r": "ESCORRER",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Escorrer: tirar a água do macarrão"
+  },
+  {
+   "r": "ESFREGAO",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Esfregão: parceiro do balde"
+  },
+  {
+   "r": "ESPETO",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Espeto: em casa de ferreiro, de pau"
+  },
+  {
+   "r": "ESPIGA",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Espiga: milho com manteiga na praia"
+  },
+  {
+   "r": "ESPINHO",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Espinho: preço da rosa"
+  },
+  {
+   "r": "ESPINHA",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Espinha: aparece antes da festa"
+  },
+  {
+   "r": "ESPIRRO",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Espirro: pede saúde"
+  },
+  {
+   "r": "ESTEPE",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Estepe: só é lembrado quando o pneu fura"
+  },
+  {
+   "r": "ESTILINGUE",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Estilingue: também atende por baladeira"
+  },
+  {
+   "r": "ESTOJO",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Estojo: casa dos lápis"
+  },
+  {
+   "r": "ESTUFA",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Estufa: quentinha de plantas e de salgados"
+  },
+  {
+   "r": "FAXINA",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Faxina: sábado de balde e rodo"
+  },
+  {
+   "r": "FECHADURA",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Fechadura: buraco de curioso"
+  },
+  {
+   "r": "FERVER",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Ferver: borbulhar na panela"
+  },
+  {
+   "r": "FERRUGEM",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Ferrugem: come o portão"
+  },
+  {
+   "r": "FIAPO",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Fiapo: manga deixa no dente"
+  },
+  {
+   "r": "FILHOTE",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Filhote: caramelo que cabe na mão"
+  },
+  {
+   "r": "FRALDA",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Fralda: corte de churrasco com nome de bebê"
+  },
+  {
+   "r": "FREGUES",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Freguês: tem sempre razão"
+  },
+  {
+   "r": "FRIEIRA",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Frieira: castigo do pé molhado"
+  },
+  {
+   "r": "FUNIL",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Funil: põe o líquido no lugar certo"
+  },
+  {
+   "r": "GALINHEIRO",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Galinheiro: raposa não pode tomar conta"
+  },
+  {
+   "r": "GARAGEM",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Garagem: guarda carro e bicicleta velha"
+  },
+  {
+   "r": "GARCOM",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Garçom: Reginaldo Rossi desabafa com ele"
+  },
+  {
+   "r": "GARGALO",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Gargalo: parte estreita da garrafa"
+  },
+  {
+   "r": "GELADINHO",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Geladinho: ou sacolé, chup-chup, dindim"
+  },
+  {
+   "r": "GELATINA",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Gelatina: treme na mesa"
+  },
+  {
+   "r": "GENGIBRE",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Gengibre: raiz que arde no quentão"
+  },
+  {
+   "r": "GERGELIM",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Gergelim: em cima do pão de hambúrguer"
+  },
+  {
+   "r": "GOSTOSO",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Gostoso: elogio à comida da vó"
+  },
+  {
+   "r": "GOTEIRA",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Goteira: chuva dentro de casa"
+  },
+  {
+   "r": "GRELHA",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Grelha: deixa listras no bife"
+  },
+  {
+   "r": "GULOSO",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Guloso: repete o prato"
+  },
+  {
+   "r": "HALITO",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Hálito: bala de hortelã disfarça"
+  },
+  {
+   "r": "INSONIA",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Insônia: carneirinhos não resolvem"
+  },
+  {
+   "r": "JALECO",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Jaleco: roupa branca de médico"
+  },
+  {
+   "r": "JARDINEIRO",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Jardineiro: conhece cada roseira"
+  },
+  {
+   "r": "JATOBA",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Jatobá: árvore de fruto farinhento"
+  },
+  {
+   "r": "JENIPAPO",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Jenipapo: fruto que vira licor e tinta"
+  },
+  {
+   "r": "JOANINHA",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Joaninha: besouro de bolinhas"
+  },
+  {
+   "r": "JURUBEBA",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Jurubeba: amarga, vira licor de boteco"
+  },
+  {
+   "r": "LAGARTA",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Lagarta: mede-palmo, na horta do sítio"
+  },
+  {
+   "r": "LAGARTIXA",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Lagartixa: anda no teto e come mosquito"
+  },
+  {
+   "r": "LAVANDA",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Lavanda: perfume do armário"
+  },
+  {
+   "r": "LIXEIRA",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Lixeira: pedal abre a tampa"
+  },
+  {
+   "r": "LOUCEIRO",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Louceiro: móvel das xícaras de visita"
+  },
+  {
+   "r": "MACAXEIRA",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Macaxeira: aipim no Nordeste"
+  },
+  {
+   "r": "MACARRAO",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Macarrão: de domingo, com frango"
+  },
+  {
+   "r": "MACANETA",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Maçaneta: abre a porta"
+  },
+  {
+   "r": "MADEIRA",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Madeira: cupim adora"
+  },
+  {
+   "r": "MAMADEIRA",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Mamadeira: jantar do bebê"
+  },
+  {
+   "r": "MANCHA",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Mancha: vinho deixa na toalha"
+  },
+  {
+   "r": "MARRETA",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Marreta: derruba parede"
+  },
+  {
+   "r": "MAXIXE",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Maxixe: legume com nome de dança"
+  },
+  {
+   "r": "MOCHILA",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Mochila: na frente do corpo, no metrô de São Paulo"
+  },
+  {
+   "r": "MORCEGO",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Morcego: dorme de ponta-cabeça"
+  },
+  {
+   "r": "MORDIDA",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Mordida: marca no sanduíche"
+  },
+  {
+   "r": "MUTUCA",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Mutuca: mosca que morde"
+  },
+  {
+   "r": "NAVALHA",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Navalha: lâmina de barbeiro"
+  },
+  {
+   "r": "NEBLINA",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Neblina: dirija devagar"
+  },
+  {
+   "r": "NOVILHO",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Novilho: boi adolescente"
+  },
+  {
+   "r": "OFICINA",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Oficina: Teatro de Zé Celso"
+  },
+  {
+   "r": "PANELACO",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Panelaço: barulho na janela com colher"
+  },
+  {
+   "r": "PANTURRILHA",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Panturrilha: batata da perna"
+  },
+  {
+   "r": "PAPAGAIO",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Papagaio: Louro José era um"
+  },
+  {
+   "r": "PARAFUSO",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Parafuso: entra rodando"
+  },
+  {
+   "r": "PEDREIRO",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Pedreiro: ergue a laje no domingo"
+  },
+  {
+   "r": "PEIXEIRA",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Peixeira: faca grande do Nordeste"
+  },
+  {
+   "r": "PENDULO",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Pêndulo: vai e vem no relógio"
+  },
+  {
+   "r": "PERNIL",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Pernil: sanduíche do estádio e da ceia"
+  },
+  {
+   "r": "PERNILONGO",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Pernilongo: muriçoca, carapanã"
+  },
+  {
+   "r": "PERSIANA",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Persiana: cortina de ripas"
+  },
+  {
+   "r": "PESCOCO",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Pescoço: parte que torce na soneca"
+  },
+  {
+   "r": "PICOLE",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Picolé: derrete na praia"
+  },
+  {
+   "r": "PILATES",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Pilates: exercício na bola e na mola"
+  },
+  {
+   "r": "PIMENTA",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Pimenta: nos olhos dos outros é refresco"
+  },
+  {
+   "r": "PINGUELA",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Pinguela: ponte de tronco"
+  },
+  {
+   "r": "PINTOR",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Pintor: anda de roupa manchada"
+  },
+  {
+   "r": "POLEIRO",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Poleiro: cama da galinha"
+  },
+  {
+   "r": "POLTRONA",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Poltrona: trono do avô"
+  },
+  {
+   "r": "PRESILHA",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Presilha: prende o cabelo"
+  },
+  {
+   "r": "PREGUICA",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Preguiça: bicho lento da Mata Atlântica"
+  },
+  {
+   "r": "PUXADINHO",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Puxadinho: obra que cresce sem planta"
+  },
+  {
+   "r": "QUITANDA",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Quitanda: em Minas, bolo e biscoito do café"
+  },
+  {
+   "r": "QUITUTE",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Quitute: comidinha caprichada"
+  },
+  {
+   "r": "RABANADA",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Rabanada: fatia frita de Natal"
+  },
+  {
+   "r": "RABANETE",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Rabanete: raiz vermelha e picante"
+  },
+  {
+   "r": "RASPADOR",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Raspador: tira a tinta velha"
+  },
+  {
+   "r": "RATOEIRA",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Ratoeira: queijo com má intenção"
+  },
+  {
+   "r": "RECEITA",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Receita: vai ao fogão ou à farmácia"
+  },
+  {
+   "r": "RECHEIO",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Recheio: goiabada, no bolo de rolo"
+  },
+  {
+   "r": "REBOLAR",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Rebolar: verbo do bambolê"
+  },
+  {
+   "r": "REFOGAR",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Refogar: alho e cebola antes do feijão"
+  },
+  {
+   "r": "REMENDO",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Remendo: solução do joelho rasgado"
+  },
+  {
+   "r": "REPELENTE",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Repelente: perfume do Pantanal"
+  },
+  {
+   "r": "RESFRIADO",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Resfriado: gripe sem ambição"
+  },
+  {
+   "r": "ROLIMA",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Rolimã: roda de carrinho"
+  },
+  {
+   "r": "ROSEIRA",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Roseira: planta com guarda armada"
+  },
+  {
+   "r": "ROTINA",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Rotina: igual todos os dias"
+  },
+  {
+   "r": "ROUPAO",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Roupão: moda pós-banho"
+  },
+  {
+   "r": "SACADA",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Sacada: varanda ou ideia boa"
+  },
+  {
+   "r": "SALEIRO",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Saleiro: passa de mão em mão na mesa"
+  },
+  {
+   "r": "SAPATEIRO",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Sapateiro: troca a meia-sola"
+  },
+  {
+   "r": "SEMENTE",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Semente: árvore no começo"
+  },
+  {
+   "r": "SERINGA",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Seringa: assusta no posto"
+  },
+  {
+   "r": "SERROTE",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Serrote: tem dentes e come madeira"
+  },
+  {
+   "r": "SOBRADO",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Sobrado: casarão de São Luís coberto de azulejos"
+  },
+  {
+   "r": "SUETER",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Suéter: presente de tia"
+  },
+  {
+   "r": "TARRAXA",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Tarraxa: brinco perde no carro"
+  },
+  {
+   "r": "TEMPERO",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Tempero: alma da comida"
+  },
+  {
+   "r": "TORRADA",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Torrada: pula de manhã"
+  },
+  {
+   "r": "VINAGRE",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Vinagre: tempera e tira mancha"
+  },
+  {
+   "r": "VIZINHO",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Vizinho: pede açúcar emprestado"
+  },
+  {
+   "r": "ZELADOR",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Zelador: sabe de tudo no prédio"
+  },
+  {
+   "r": "ABIU",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Abiu: fruta amarela que gruda no lábio"
+  },
+  {
+   "r": "ANGICO",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Angico: árvore do sertão, boa de lenha"
+  },
+  {
+   "r": "ALUA",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Aluá: bebida de casca de abacaxi"
+  },
+  {
+   "r": "AMARRAR",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Amarrar: o burro, para descansar"
+  },
+  {
+   "r": "AREAR",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Arear: panela de alumínio da avó pede"
+  },
+  {
+   "r": "ARREBOL",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Arrebol: vermelhidão do fim de tarde"
+  },
+  {
+   "r": "BABACU",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Babaçu: palmeira do Maranhão"
+  },
+  {
+   "r": "BACURI",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Bacuri: fruta do Norte; menino pequeno"
+  },
+  {
+   "r": "BACALHAU",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Bacalhau: Chacrinha jogava na plateia"
+  },
+  {
+   "r": "BADEJO",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Badejo: peixe de moqueca"
+  },
+  {
+   "r": "BADERNA",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Baderna: bagunça; nome vindo de uma bailarina italiana"
+  },
+  {
+   "r": "BAGUNCA",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Bagunça: quarto de adolescente"
+  },
+  {
+   "r": "BANGUELA",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Banguela: descer a serra em ponto morto"
+  },
+  {
+   "r": "BARRACO",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Barraco: moradia ou escândalo"
+  },
+  {
+   "r": "BARRO",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Barro: matéria do filtro e do Mestre Vitalino"
+  },
+  {
+   "r": "BATENTE",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Batente: hora de pegar no serviço"
+  },
+  {
+   "r": "BATUQUE",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Batuque: no fósforo, faz samba"
+  },
+  {
+   "r": "BICAMA",
+   "o": "GL",
+   "t": "comum",
+   "q": 4,
+   "obs": "Bicama: cama que esconde outra"
+  },
+  {
+   "r": "BIGORNA",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Bigorna: peso de ferreiro e de desenho animado"
+  },
+  {
+   "r": "BIRITA",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Birita: bebida, na gíria"
+  },
+  {
+   "r": "BISNAGA",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Bisnaga: pãozinho macio de lanche"
+  },
+  {
+   "r": "BODEGA",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Bodega: vendinha nordestina"
+  },
+  {
+   "r": "BOMBACHA",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Bombacha: calça larga do gaúcho"
+  },
+  {
+   "r": "BUGIO",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Bugio: macaco que ronca no mato"
+  },
+  {
+   "r": "BUTIA",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Butiá: fruta do Sul que cai do bolso"
+  },
+  {
+   "r": "CABARE",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Cabaré: casa de show da Lapa antiga"
+  },
+  {
+   "r": "CADEIRUDO",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Cadeirudo: vilão misterioso de A Indomada"
+  },
+  {
+   "r": "CACAROLA",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Caçarola: panela funda que vira pudim no Nordeste"
+  },
+  {
+   "r": "CACHIMBO",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Cachimbo: Saci não larga"
+  },
+  {
+   "r": "CACAMBA",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Caçamba: recolhe o entulho da reforma"
+  },
+  {
+   "r": "CAGAITA",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Cagaita: fruta do cerrado que pede moderação"
+  },
+  {
+   "r": "CALDINHO",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Caldinho: de feijão, no copinho"
+  },
+  {
+   "r": "CAMELO",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Camelô: vende capinha na calçada"
+  },
+  {
+   "r": "CANARIO",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Canário: amarelinho da seleção"
+  },
+  {
+   "r": "CANDEEIRO",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Candeeiro: menino que guia os bois do carro; luz da roça"
+  },
+  {
+   "r": "CAPAO",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Capão: bairro Redondo da zona sul paulistana"
+  },
+  {
+   "r": "CARCARA",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Carcará: gavião que pega, mata e come"
+  },
+  {
+   "r": "CARA",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Cará: tubérculo do pão nordestino"
+  },
+  {
+   "r": "CARIJO",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Carijó: galinha pintadinha de preto e branco"
+  },
+  {
+   "r": "CARROCA",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Carroça: puxada pelo burro"
+  },
+  {
+   "r": "CASEBRE",
+   "o": "GL",
+   "t": "comum",
+   "q": 4,
+   "obs": "Casebre: moradia humilde"
+  },
+  {
+   "r": "CASCATA",
+   "o": "GL",
+   "t": "comum",
+   "q": 4,
+   "obs": "Cascata: água que cai ou conversa fiada"
+  },
+  {
+   "r": "CATRACA",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Catraca: gira na entrada do ônibus"
+  },
+  {
+   "r": "CAXIXI",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Caxixi: chocalho do berimbau"
+  },
+  {
+   "r": "CHACARA",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Chácara: churrasco de fim de semana com piscina"
+  },
+  {
+   "r": "CHAMEGO",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Chamego: carinho em ritmo de forró"
+  },
+  {
+   "r": "CHITA",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Chita: tecido florido da festa junina"
+  },
+  {
+   "r": "CHURRASCO",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Churrasco: domingo de brasa e pão de alho"
+  },
+  {
+   "r": "COBERTOR",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Cobertor: tecido curto do ditado"
+  },
+  {
+   "r": "COCHICHO",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Cochicho: conversa de pé de ouvido"
+  },
+  {
+   "r": "COCHILO",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Cochilo: descanso na rede depois do almoço"
+  },
+  {
+   "r": "COLARINHO",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Colarinho: espuma do chope"
+  },
+  {
+   "r": "CONGA",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Conga: tênis de lona dos anos 1980"
+  },
+  {
+   "r": "COROTE",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Corote: barrilzinho de pinga"
+  },
+  {
+   "r": "CORTICO",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Cortiço: moradia do romance de Aluísio Azevedo"
+  },
+  {
+   "r": "CUMBUCA",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Cumbuca: macaco velho não mete a mão"
+  },
+  {
+   "r": "CURRAL",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Curral: chiqueiro do boi"
+  },
+  {
+   "r": "DINDIM",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Dindim: dinheiro ou suco congelado no saquinho"
+  },
+  {
+   "r": "DOBRADO",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Dobrado: marcha de banda de coreto"
+  },
+  {
+   "r": "DOCEIRA",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Doceira: capricha no beijinho e no cajuzinho"
+  },
+  {
+   "r": "DROPS",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Drops: bala Dulcora, \"embrulhadinhos um a um\""
+  },
+  {
+   "r": "EMBAUBA",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Embaúba: árvore preferida do bicho-preguiça"
+  },
+  {
+   "r": "EMPATE",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Empate: placar que não agrada ninguém no Maracanã"
+  },
+  {
+   "r": "EMPADAO",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Empadão: goiano leva guariroba"
+  },
+  {
+   "r": "ENCOSTO",
+   "o": "GL",
+   "t": "comum",
+   "q": 4,
+   "obs": "Encosto: parte da cadeira onde a camisa fica pendurada"
+  },
+  {
+   "r": "ENGENHO",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Engenho: moía cana na Zona da Mata"
+  },
+  {
+   "r": "ENXUTO",
+   "o": "GL",
+   "t": "comum",
+   "q": 4,
+   "obs": "Enxuto: elogio ao tio em boa forma"
+  },
+  {
+   "r": "FEIRANTE",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Feirante: grita \"moça bonita não paga\""
+  },
+  {
+   "r": "FEITICO",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Feitiço: Vila Isabel tem o seu, segundo Noel"
+  },
+  {
+   "r": "FICHA",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Ficha: do orelhão, caía"
+  },
+  {
+   "r": "FIRULA",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Firula: enfeite do craque sem necessidade"
+  },
+  {
+   "r": "FOGAREIRO",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Fogareiro: assa o queijo coalho na praia"
+  },
+  {
+   "r": "FOFO",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Fofo: apelido carinhoso de bebê bochechudo"
+  },
+  {
+   "r": "FRENTISTA",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Frentista: enche o tanque no posto"
+  },
+  {
+   "r": "FUA",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Fuá: confusão, no Nordeste"
+  },
+  {
+   "r": "GAMELA",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Gamela: vasilha de madeira da roça"
+  },
+  {
+   "r": "GANDULA",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Gandula: devolve a bola ao jogo"
+  },
+  {
+   "r": "GARIMPO",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Garimpo: caça ao ouro ou ao brechó"
+  },
+  {
+   "r": "GIBAO",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Gibão: roupa de couro do vaqueiro"
+  },
+  {
+   "r": "GOELA",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Goela: abaixo, vai o remédio ruim"
+  },
+  {
+   "r": "GOIANO",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Goiano: criado com pequi e pamonha"
+  },
+  {
+   "r": "GRAUNA",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Graúna: ave preta que o Henfil desenhou"
+  },
+  {
+   "r": "GROSELHA",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Groselha: xarope vermelho da infância"
+  },
+  {
+   "r": "GUDE",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Gude: bolinha de vidro"
+  },
+  {
+   "r": "GUAIAMUM",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Guaiamum: caranguejo azul do mangue"
+  },
+  {
+   "r": "GUARIROBA",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Guariroba: palmito amargo de Goiás"
+  },
+  {
+   "r": "GURIA",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Guria: menina, no Sul"
+  },
+  {
+   "r": "INGA",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Ingá: fruta de vagem à beira do rio"
+  },
+  {
+   "r": "IPES",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Ipês: colorem Brasília na seca"
+  },
+  {
+   "r": "JERERE",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Jereré: rede de pescar siri"
+  },
+  {
+   "r": "JIRAU",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Jirau: estrado de madeira da roça"
+  },
+  {
+   "r": "JUA",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Juá: fruta do juazeiro que virava pasta de dente"
+  },
+  {
+   "r": "JUAZEIRO",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Juazeiro: árvore verde da caatinga; do Norte, no Ceará"
+  },
+  {
+   "r": "LAMBADA",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Lambada: dança do Kaoma"
+  },
+  {
+   "r": "LAMBARI",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Lambari: peixinho de riacho e de petisco"
+  },
+  {
+   "r": "LEITEIRO",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Leiteiro: deixava a garrafa na porta"
+  },
+  {
+   "r": "LEITOA",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Leitoa: pururuca no fim de ano"
+  },
+  {
+   "r": "LOTACAO",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Lotação: ônibus de antigamente"
+  },
+  {
+   "r": "LOTADA",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Lotada: linha vermelha às seis da tarde"
+  },
+  {
+   "r": "MACACA",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Macaca: \"tá com a ___\", agitado"
+  },
+  {
+   "r": "MAMONA",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Mamona: planta do óleo de rícino; Assassina, no plural"
+  },
+  {
+   "r": "MANDI",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Mandi: peixe de bigode"
+  },
+  {
+   "r": "MANGABA",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Mangaba: fruta do suco sergipano"
+  },
+  {
+   "r": "MANJAR",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Manjar: branco, com calda de ameixa"
+  },
+  {
+   "r": "MARMELADA",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Marmelada: doce ou jogo combinado"
+  },
+  {
+   "r": "MARRECO",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Marreco: recheado, prato de Brusque"
+  },
+  {
+   "r": "MASCATE",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Mascate: vendia de porta em porta"
+  },
+  {
+   "r": "MATUTO",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Matuto: homem da roça"
+  },
+  {
+   "r": "MERENDA",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Merenda: comida da escola"
+  },
+  {
+   "r": "MINHOCA",
+   "o": "GL",
+   "t": "comum",
+   "q": 4,
+   "obs": "Minhoca: isca do pescador"
+  },
+  {
+   "r": "MOCO",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Mocó: roedor da caatinga; esconderijo"
+  },
+  {
+   "r": "MORINGA",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Moringa: vaso de barro que gela a água"
+  },
+  {
+   "r": "MOLEQUE",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Moleque: o pé dele é doce"
+  },
+  {
+   "r": "MUAMBA",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Muamba: mala cheia de Foz do Iguaçu"
+  },
+  {
+   "r": "MULUNGU",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Mulungu: árvore do chá que acalma"
+  },
+  {
+   "r": "MUNGUZA",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Munguzá: canjica, para o nordestino"
+  },
+  {
+   "r": "MURICI",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Murici: frutinha amarela de cheiro forte do Norte e Nordeste"
+  },
+  {
+   "r": "ORELHAO",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Orelhão: telefone público em forma de ovo"
+  },
+  {
+   "r": "PADOCA",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Padoca: padaria, para o paulistano"
+  },
+  {
+   "r": "PALITO",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Palito: aparece no paliteiro do boteco"
+  },
+  {
+   "r": "PANETONE",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Panetone: metade do Brasil tira as frutas"
+  },
+  {
+   "r": "PANQUECA",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Panqueca: enrolada com carne moída"
+  },
+  {
+   "r": "PAPELADA",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Papelada: burocracia de despachante"
+  },
+  {
+   "r": "PATOTA",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Patota: turma de amigos de antigamente"
+  },
+  {
+   "r": "PEBA",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Peba: de má qualidade, no Nordeste; tatu"
+  },
+  {
+   "r": "PECHINCHA",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Pechincha: preço bom na Rua 25 de Março"
+  },
+  {
+   "r": "PEIXADA",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Peixada: prato cearense com pirão"
+  },
+  {
+   "r": "PERRENGUE",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Perrengue: aperto de viagem"
+  },
+  {
+   "r": "PETISCO",
+   "o": "GL",
+   "t": "comum",
+   "q": 4,
+   "obs": "Petisco: acompanha a gelada"
+  },
+  {
+   "r": "PIABA",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Piaba: peixe pequeno do forró"
+  },
+  {
+   "r": "PICHE",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Piche: cobre o asfalto da rua"
+  },
+  {
+   "r": "PILEQUE",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Pileque: bebedeira"
+  },
+  {
+   "r": "PIPOQUEIRO",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Pipoqueiro: ponto certo na porta da escola"
+  },
+  {
+   "r": "PITACO",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Pitaco: palpite de quem não foi chamado"
+  },
+  {
+   "r": "POLVILHO",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Polvilho: base do pão de queijo"
+  },
+  {
+   "r": "PORONGO",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Porongo: cabaça da cuia gaúcha"
+  },
+  {
+   "r": "PINICO",
+   "o": "GL",
+   "t": "comum",
+   "q": 4,
+   "obs": "Pinico: ficava debaixo da cama"
+  },
+  {
+   "r": "PURURUCA",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Pururuca: pele do porco que estala"
+  },
+  {
+   "r": "QUEROSENE",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Querosene: combustível do lampião da roça"
+  },
+  {
+   "r": "QUEBRADO",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Quebrado: sem um tostão no bolso"
+  },
+  {
+   "r": "QUERMESSE",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Quermesse: festa com barraca e correio elegante"
+  },
+  {
+   "r": "RACHAR",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Rachar: dividir a conta"
+  },
+  {
+   "r": "RANCO",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Ranço: antipatia do momento"
+  },
+  {
+   "r": "RANCHO",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Rancho: casa simples no campo"
+  },
+  {
+   "r": "RANGO",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Rango: comida, na gíria"
+  },
+  {
+   "r": "REFRI",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Refri: apelido do dois litros"
+  },
+  {
+   "r": "REQUEIJAO",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Requeijão: copo que vira louça"
+  },
+  {
+   "r": "RESENHA",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Resenha: papo depois da pelada"
+  },
+  {
+   "r": "RISOLE",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Risole: salgadinho em meia-lua"
+  },
+  {
+   "r": "SACOLAO",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Sacolão: hortifrúti de preço único"
+  },
+  {
+   "r": "SALAME",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Salame: minguê, na escolha infantil"
+  },
+  {
+   "r": "SAPOTI",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Sapoti: fruta doce; apelido de Ângela Maria"
+  },
+  {
+   "r": "SARRAFO",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Sarrafo: ripa de pedreiro"
+  },
+  {
+   "r": "SERESTA",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Seresta: música debaixo da janela"
+  },
+  {
+   "r": "SERIGUELA",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Seriguela: fruta amarelinha do Nordeste"
+  },
+  {
+   "r": "SURUBIM",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Surubim: peixe pintado do São Francisco"
+  },
+  {
+   "r": "TABULEIRO",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Tabuleiro: bancada da baiana"
+  },
+  {
+   "r": "TAIOBA",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Taioba: folha refogada de Minas"
+  },
+  {
+   "r": "TAINHA",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Tainha: peixe do inverno catarinense"
+  },
+  {
+   "r": "TRAMBOLHO",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Trambolho: móvel que atrapalha"
+  },
+  {
+   "r": "TRANQUEIRA",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Tranqueira: enche o quartinho"
+  },
+  {
+   "r": "TROPEIRO",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Tropeiro: feijão mineiro de estádio"
+  },
+  {
+   "r": "TUCUNARE",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Tucunaré: peixe de olho falso na cauda"
+  },
+  {
+   "r": "UMBUZEIRO",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Umbuzeiro: árvore sagrada do sertão"
+  },
+  {
+   "r": "URUCUM",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Urucum: dá cor ao colorau"
+  },
+  {
+   "r": "VAQUINHA",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Vaquinha: arrecadação entre amigos"
+  },
+  {
+   "r": "VAQUEJADA",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Vaquejada: festa do boi no Nordeste"
+  },
+  {
+   "r": "VARAPAU",
+   "o": "GL",
+   "t": "comum",
+   "q": 4,
+   "obs": "Varapau: sujeito alto e magro"
+  },
+  {
+   "r": "VENDINHA",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Vendinha: anota no caderninho"
+  },
+  {
+   "r": "XAXIM",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Xaxim: vaso proibido da samambaia"
+  },
+  {
+   "r": "ABELHA",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Abelha: jataí, sem ferrão, faz mel"
+  },
+  {
+   "r": "AGUADA",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Aguada: feijoada com visita inesperada"
+  },
+  {
+   "r": "ALECRIM",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Alecrim: dourado, nasceu no campo sem ser semeado"
+  },
+  {
+   "r": "ANAGUA",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Anágua: ia por baixo da saia da baiana"
+  },
+  {
+   "r": "APERTO",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Aperto: metrô da Sé às seis"
+  },
+  {
+   "r": "ARRASTAO",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Arrastão: rede puxada na praia"
+  },
+  {
+   "r": "ARROCHA",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Arrocha: ritmo baiano de dançar colado"
+  },
+  {
+   "r": "ASSADEIRA",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Assadeira: vai ao forno com a lasanha"
+  },
+  {
+   "r": "BALELA",
+   "o": "GL",
+   "t": "comum",
+   "q": 4,
+   "obs": "Balela: conversa mentirosa"
+  },
+  {
+   "r": "BANCA",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Banca: jornal, chiclete e figurinha"
+  },
+  {
+   "r": "BANCADA",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Bancada: pia de granito tem"
+  },
+  {
+   "r": "BANGALO",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Bangalô: casinha de praia"
+  },
+  {
+   "r": "BAQUE",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Baque: solto ou virado, no maracatu"
+  },
+  {
+   "r": "BERRANTE",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Berrante: chama a boiada"
+  },
+  {
+   "r": "BEBUM",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Bebum: último a sair do bar"
+  },
+  {
+   "r": "BEICO",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Beiço: fazer isso é emburrar"
+  },
+  {
+   "r": "BEZERRO",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Bezerro: filhote da vaca do sítio"
+  },
+  {
+   "r": "BIQUINHO",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Biquinho: pimenta que não arde"
+  },
+  {
+   "r": "BOCAL",
+   "o": "GL",
+   "t": "comum",
+   "q": 4,
+   "obs": "Bocal: rosca da lâmpada no teto"
+  },
+  {
+   "r": "BOCHA",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Bocha: jogo de bolas dos italianos do Sul"
+  },
+  {
+   "r": "CADELA",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Cadela: Baleia, de Vidas Secas"
+  },
+  {
+   "r": "CAJUINA",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Cajuína: bebida cristalina em Teresina"
+  },
+  {
+   "r": "CALANGO",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Calango: lagarto do cerrado"
+  },
+  {
+   "r": "CALCAO",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Calção: roupa da pelada"
+  },
+  {
+   "r": "CALOTA",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Calota: roda do Fusca perdia na buraqueira"
+  },
+  {
+   "r": "CAMBUCI",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Cambuci: fruta que batiza bairro de São Paulo"
+  },
+  {
+   "r": "CAMBARA",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Cambará: árvore de flor amarela"
+  },
+  {
+   "r": "CANGOTE",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Cangote: nuca do cheiro nordestino"
+  },
+  {
+   "r": "CAPETA",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Capeta: criança levada"
+  },
+  {
+   "r": "CAPENGA",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Capenga: que manca"
+  },
+  {
+   "r": "CARQUEJA",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Carqueja: chá amargo da roça"
+  },
+  {
+   "r": "CARPA",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Carpa: vive no lago do parque japonês"
+  },
+  {
+   "r": "CASCUDO",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Cascudo: Câmara, do folclore; pancada na cabeça"
+  },
+  {
+   "r": "CATINGA",
+   "o": "GL",
+   "t": "comum",
+   "q": 4,
+   "obs": "Catinga: mau cheiro"
+  },
+  {
+   "r": "CATUPIRY",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Catupiry: requeijão da coxinha"
+  },
+  {
+   "r": "CHARQUE",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Charque: carne-seca do Sul"
+  },
+  {
+   "r": "CHAVEIRO",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Chaveiro: abre a porta e tem do Cristo Redentor"
+  },
+  {
+   "r": "CHUTEIRA",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Chuteira: Nelson Rodrigues pôs a pátria em uma"
+  },
+  {
+   "r": "COALHADA",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Coalhada: vai com esfiha"
+  },
+  {
+   "r": "COLORAU",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Colorau: pó vermelho do frango"
+  },
+  {
+   "r": "COMADRE",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Comadre: madrinha do meu filho"
+  },
+  {
+   "r": "COMPADRE",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Compadre: padrinho do meu filho"
+  },
+  {
+   "r": "COUVERT",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Couvert: pão com manteiga cobrado à parte"
+  },
+  {
+   "r": "CREDIARIO",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Crediário: compra em doze vezes no carnê"
+  },
+  {
+   "r": "CRISTAL",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Cristal: copo de visita da cristaleira"
+  },
+  {
+   "r": "CUIDAR",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Cuidar: olhar o filho da vizinha"
+  },
+  {
+   "r": "DESPACHO",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Despacho: papel que anda no cartório"
+  },
+  {
+   "r": "EIRA",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Eira: \"sem ___ nem beira\""
+  },
+  {
+   "r": "EMBIRA",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Embira: tira de casca que serve de corda"
+  },
+  {
+   "r": "ESCALDAR",
+   "o": "GL",
+   "t": "comum",
+   "q": 4,
+   "obs": "Escaldar: passar na água fervente"
+  },
+  {
+   "r": "ESMOLA",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Esmola: quando é demais, o santo desconfia"
+  },
+  {
+   "r": "ESFIRRA",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Esfirra: aberta, de carne, com limão"
+  },
+  {
+   "r": "FANDANGO",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Fandango: baile gaúcho"
+  },
+  {
+   "r": "FARNEL",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Farnel: lanche levado na viagem"
+  },
+  {
+   "r": "FATIAR",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Fatiar: verbo do padeiro com o queijo"
+  },
+  {
+   "r": "FIADOR",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Fiador: aluguel sempre pede"
+  },
+  {
+   "r": "FIGURINHA",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Figurinha: a brilhante vale três"
+  },
+  {
+   "r": "FLANELA",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Flanela: pano do guardador de carro"
+  },
+  {
+   "r": "FOFURA",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Fofura: elogio ao bebê"
+  },
+  {
+   "r": "FORNADA",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Fornada: pão das cinco da tarde"
+  },
+  {
+   "r": "GAIATO",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Gaiato: engraçadinho; o do navio, com os Paralamas"
+  },
+  {
+   "r": "GALERA",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Galera: turma"
+  },
+  {
+   "r": "GOROROBA",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Gororoba: comida misturada"
+  },
+  {
+   "r": "GROTA",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Grota: vale fundo do sertão"
+  },
+  {
+   "r": "GUABIROBA",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Guabiroba: fruta do cerrado e do Sul"
+  },
+  {
+   "r": "GUINCHO",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Guincho: seguradora manda para o carro"
+  },
+  {
+   "r": "JABA",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Jabá: carne-seca com jerimum"
+  },
+  {
+   "r": "JACU",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Jacu: ave que come o café mais caro"
+  },
+  {
+   "r": "JUREMA",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Jurema: árvore sagrada do sertão"
+  },
+  {
+   "r": "LACRAIA",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Lacraia: bicho de muitas pernas; dançarina de Eguinha Pocotó"
+  },
+  {
+   "r": "LAJOTA",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Lajota: piso do quintal"
+  },
+  {
+   "r": "LAJEDO",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Lajedo: chão de pedra da Paraíba"
+  },
+  {
+   "r": "LAVOURA",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Lavoura: arcaica, no romance de Raduan Nassar"
+  },
+  {
+   "r": "LEITAO",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Leitão: à pururuca"
+  },
+  {
+   "r": "MACELA",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Macela: flor de travesseiro e de chá"
+  },
+  {
+   "r": "MALOCA",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Maloca: saudosa, em Adoniran"
+  },
+  {
+   "r": "MAMAE",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Mamãe: \"___, eu quero\", marchinha"
+  },
+  {
+   "r": "MANDACARU",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Mandacaru: quando flora na seca, é sinal de chuva"
+  },
+  {
+   "r": "MARCHINHA",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Marchinha: abre-alas é uma"
+  },
+  {
+   "r": "MATRACA",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Matraca: faz barulho no bumba meu boi"
+  },
+  {
+   "r": "MATULA",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Matula: comida embrulhada para a viagem"
+  },
+  {
+   "r": "MELECA",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Meleca: criança cola debaixo da carteira"
+  },
+  {
+   "r": "MIGALHA",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Migalha: resto de pão"
+  },
+  {
+   "r": "MOFAR",
+   "o": "GL",
+   "t": "comum",
+   "q": 4,
+   "obs": "Mofar: ficar esperando na fila do cartório"
+  },
+  {
+   "r": "MOIDO",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Moído: carne do pastel, depois da máquina"
+  },
+  {
+   "r": "MOURAO",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Mourão: poste da cerca"
+  },
+  {
+   "r": "MUQUIRANA",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Muquirana: pão-duro"
+  },
+  {
+   "r": "MURETA",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Mureta: a da Urca, com cerveja e pastel"
+  },
+  {
+   "r": "MUXOXO",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Muxoxo: som de desdém com a boca"
+  },
+  {
+   "r": "NENEM",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Neném: \"nana, ___\""
+  },
+  {
+   "r": "OITI",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Oiti: árvore de sombra das calçadas"
+  },
+  {
+   "r": "PAINA",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Paina: algodão da paineira no travesseiro"
+  },
+  {
+   "r": "PAINEIRA",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Paineira: árvore barriguda de flor rosa"
+  },
+  {
+   "r": "PALETO",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Paletó: abandona-se na cadeira da repartição"
+  },
+  {
+   "r": "PALHOCA",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Palhoça: casa de sapê; cidade catarinense"
+  },
+  {
+   "r": "PALPITE",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Palpite: infeliz, em Noel Rosa"
+  },
+  {
+   "r": "PAPINHA",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Papinha: de banana amassada"
+  },
+  {
+   "r": "PAQUERA",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Paquera: volta na praça do interior"
+  },
+  {
+   "r": "PERERECA",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Perereca: pula no banheiro do sítio"
+  },
+  {
+   "r": "PITEU",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Pitéu: comida deliciosa"
+  },
+  {
+   "r": "PRENDA",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Prenda: moça de vestido rodado no CTG"
+  },
+  {
+   "r": "PINGADO",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Pingado: leite com café no copo"
+  },
+  {
+   "r": "QUIBEBE",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Quibebe: purê de abóbora"
+  },
+  {
+   "r": "RAPAZ",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Rapaz: \"ô, ___!\", exclamação nordestina"
+  },
+  {
+   "r": "REFRAO",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Refrão: parte que o bloco sabe cantar"
+  },
+  {
+   "r": "REMELA",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Remela: sujeirinha do olho ao acordar"
+  },
+  {
+   "r": "RIFA",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Rifa: levanta dinheiro para a formatura"
+  },
+  {
+   "r": "RODIZIO",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Rodízio: de pizza ou de placas"
+  },
+  {
+   "r": "SAGUI",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Sagui: miquinho do parque"
+  },
+  {
+   "r": "SAMBURA",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Samburá: cesto do pescador"
+  },
+  {
+   "r": "SAPE",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Sapê: cobertura da casinha pequenina"
+  },
+  {
+   "r": "SINUCA",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Sinuca: jogo do boteco, de bico"
+  },
+  {
+   "r": "SOSSEGO",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Sossego: Tim Maia queria só isso"
+  },
+  {
+   "r": "SOFRENCIA",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Sofrência: sertanejo de chorar"
+  },
+  {
+   "r": "TATAME",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Tatame: chão do judô brasileiro"
+  },
+  {
+   "r": "TATUZINHO",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Tatuzinho: bichinho que vira bolinha"
+  },
+  {
+   "r": "TARECO",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Tareco: biscoitinho redondo pernambucano"
+  },
+  {
+   "r": "TICAO",
+   "o": "GL",
+   "t": "comum",
+   "q": 4,
+   "obs": "Tição: pedaço de lenha em brasa"
+  },
+  {
+   "r": "TOCAIA",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Tocaia: espera escondida"
+  },
+  {
+   "r": "TORO",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Toró: chuva daquelas"
+  },
+  {
+   "r": "TRECO",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Treco: coisa sem nome"
+  },
+  {
+   "r": "TRUFADO",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Trufado: ovo de Páscoa com recheio"
+  },
+  {
+   "r": "TROPA",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Tropa: mulas na estrada, no ciclo do ouro"
+  },
+  {
+   "r": "TUTANO",
+   "o": "GL",
+   "t": "comum",
+   "q": 4,
+   "obs": "Tutano: recheio do osso"
+  },
+  {
+   "r": "VEXAME",
+   "o": "GL",
+   "t": "comum",
+   "q": 4,
+   "obs": "Vexame: papelão em público"
+  },
+  {
+   "r": "XINXIM",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Xinxim: galinha com dendê"
+  },
+  {
+   "r": "XUCRO",
+   "o": "GL",
+   "t": "comum",
+   "q": 4,
+   "obs": "Xucro: cavalo ainda não domado"
+  },
+  {
+   "r": "AQUARIO",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Aquário: sala de estar do peixe"
+  },
+  {
+   "r": "ABAS",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Abas: do boné e do navegador"
+  },
+  {
+   "r": "CALMO",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Calmo: mar sem onda"
+  },
+  {
+   "r": "LENCO",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Lenço: acena e assoa"
+  },
+  {
+   "r": "CILIOS",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Cílios: piscam em dupla"
+  },
+  {
+   "r": "BAFOMETRO",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Bafômetro: sopro que pode dar multa"
+  },
+  {
+   "r": "TORTO",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Torto: quadro na parede"
+  },
+  {
+   "r": "TRILHO",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Trilho: caminho do trem e da cortina"
+  },
+  {
+   "r": "VIRAR",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Virar: verbo da panqueca"
+  },
+  {
+   "r": "ESPORA",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Espora: apressa o cavalo"
+  },
+  {
+   "r": "IMITAR",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Imitar: brincadeira do espelho"
+  },
+  {
+   "r": "NUVEM",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Nuvem: carneirinho do céu"
+  },
+  {
+   "r": "OVELHA",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Ovelha: negra, em Rita Lee"
+  },
+  {
+   "r": "ORVALHO",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Orvalho: molha a grama de manhã"
+  },
+  {
+   "r": "JASMIM",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Jasmim: flor de perfume noturno"
+  },
+  {
+   "r": "BOMBEIRO",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Bombeiro: encanador, para o carioca"
+  },
+  {
+   "r": "FULIGEM",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Fuligem: suja a chaminé"
+  },
+  {
+   "r": "ALICATE",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Alicate: corta fio e cutícula"
+  },
+  {
+   "r": "REFIL",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Refil: recarga do sabonete"
+  },
+  {
+   "r": "TAPUME",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Tapume: cerca da obra"
+  },
+  {
+   "r": "NAILON",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Náilon: fio da linha de pesca"
+  },
+  {
+   "r": "POLEN",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Pólen: faz espirrar na primavera"
+  },
+  {
+   "r": "LILAS",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Lilás: cor da lavanda"
+  },
+  {
+   "r": "TOTEM",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Totem: tela de pedido na lanchonete"
+  },
+  {
+   "r": "GARCONETE",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Garçonete: anota o pedido"
+  },
+  {
+   "r": "VERNIZ",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Verniz: dá brilho à madeira"
+  },
+  {
+   "r": "MATIZ",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Matiz: tom da tinta"
+  },
+  {
+   "r": "BAMBU",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Bambu: come-o o panda"
+  },
+  {
+   "r": "ACENAR",
+   "o": "GL",
+   "t": "comum",
+   "q": 4,
+   "obs": "Acenar: dar tchau com a mão"
+  },
+  {
+   "r": "ADEGA",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Adega: quarto dos vinhos"
+  },
+  {
+   "r": "AFIAR",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Afiar: devolver o corte à faca"
+  },
+  {
+   "r": "AGUAR",
+   "o": "GL",
+   "t": "comum",
+   "q": 4,
+   "obs": "Aguar: molhar o jardim"
+  },
+  {
+   "r": "ALPISTE",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Alpiste: ração do canário"
+  },
+  {
+   "r": "APARAR",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Aparar: cortar só as pontinhas"
+  },
+  {
+   "r": "ARRUMAR",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Arrumar: a cama, toda manhã"
+  },
+  {
+   "r": "ASFALTO",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Asfalto: ferve no verão"
+  },
+  {
+   "r": "ATOLAR",
+   "o": "GL",
+   "t": "comum",
+   "q": 4,
+   "obs": "Atolar: ficar preso na lama"
+  },
+  {
+   "r": "AVEIA",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Aveia: mingau de atleta"
+  },
+  {
+   "r": "AXILA",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Axila: recebe desodorante"
+  },
+  {
+   "r": "BICAR",
+   "o": "GL",
+   "t": "comum",
+   "q": 4,
+   "obs": "Bicar: comer como pombo"
+  },
+  {
+   "r": "BOCHECHA",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Bochecha: alvo do apertão da tia"
+  },
+  {
+   "r": "BUZIO",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Búzio: concha do jogo dos orixás"
+  },
+  {
+   "r": "CANTIL",
+   "o": "GL",
+   "t": "comum",
+   "q": 4,
+   "obs": "Cantil: leva água na trilha"
+  },
+  {
+   "r": "CARDUME",
+   "o": "GL",
+   "t": "comum",
+   "q": 4,
+   "obs": "Cardume: turma de peixes"
+  },
+  {
+   "r": "CASTOR",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Castor: engenheiro de barragens"
+  },
+  {
+   "r": "CERCA",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Cerca: mourão e arame farpado no sítio"
+  },
+  {
+   "r": "CEVADA",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Cevada: cereal da cerveja"
+  },
+  {
+   "r": "CHALE",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Chalé: casinha de montanha"
+  },
+  {
+   "r": "CLIMA",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Clima: assunto de elevador"
+  },
+  {
+   "r": "COLMEIA",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Colmeia: condomínio de abelhas"
+  },
+  {
+   "r": "CORTAR",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Cortar: serviço da tesoura"
+  },
+  {
+   "r": "COSTAS",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Costas: levam o bebê e a mochila"
+  },
+  {
+   "r": "COSTURA",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Costura: Zuzu Angel vivia dela"
+  },
+  {
+   "r": "DEGRAU",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Degrau: tropeça quem não o vê"
+  },
+  {
+   "r": "DIGITAR",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Digitar: conversar com os dedões"
+  },
+  {
+   "r": "DORSO",
+   "o": "GL",
+   "t": "comum",
+   "q": 4,
+   "obs": "Dorso: costas do cavalo"
+  },
+  {
+   "r": "ENTULHO",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Entulho: caçamba leva"
+  },
+  {
+   "r": "ESQUINA",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Esquina: Clube mineiro de Milton e Lô"
+  },
+  {
+   "r": "ESQUILO",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Esquilo: junta nozes"
+  },
+  {
+   "r": "ESTACA",
+   "o": "GL",
+   "t": "comum",
+   "q": 4,
+   "obs": "Estaca: vara que apoia o tomateiro"
+  },
+  {
+   "r": "ESTALO",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Estalo: som dos dedos"
+  },
+  {
+   "r": "FACAO",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Facão: abre picada na mata"
+  },
+  {
+   "r": "FAISCA",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Faísca: antes do fogo"
+  },
+  {
+   "r": "FERIDA",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Ferida: casquinha que não se arranca"
+  },
+  {
+   "r": "FLAUTA",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Flauta: Altamiro Carrilho tocava choro nela"
+  },
+  {
+   "r": "GALPAO",
+   "o": "GL",
+   "t": "comum",
+   "q": 4,
+   "obs": "Galpão: guarda máquinas"
+  },
+  {
+   "r": "GANSO",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Ganso: guarda o sítio melhor que cachorro"
+  },
+  {
+   "r": "GENGIVA",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Gengiva: moldura dos dentes"
+  },
+  {
+   "r": "GERANIO",
+   "o": "GL",
+   "t": "comum",
+   "q": 4,
+   "obs": "Gerânio: flor de janela"
+  },
+  {
+   "r": "GIRASSOL",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Girassol: flor que segue a luz"
+  },
+  {
+   "r": "IOGURTE",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Iogurte: vai com granola"
+  },
+  {
+   "r": "LACRE",
+   "o": "GL",
+   "t": "comum",
+   "q": 4,
+   "obs": "Lacre: abre-se a embalagem rompendo-o"
+  },
+  {
+   "r": "LATAO",
+   "o": "GL",
+   "t": "comum",
+   "q": 4,
+   "obs": "Latão: metal da torneira amarela"
+  },
+  {
+   "r": "LIMPAR",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Limpar: o oposto de sujar"
+  },
+  {
+   "r": "LOMBAR",
+   "o": "GL",
+   "t": "comum",
+   "q": 4,
+   "obs": "Lombar: região que dói ao levantar peso"
+  },
+  {
+   "r": "LUSTRE",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Lustre: pende do teto da sala"
+  },
+  {
+   "r": "MANCAR",
+   "o": "GL",
+   "t": "comum",
+   "q": 4,
+   "obs": "Mancar: andar com pedra no sapato"
+  },
+  {
+   "r": "MOEDOR",
+   "o": "GL",
+   "t": "comum",
+   "q": 4,
+   "obs": "Moedor: transforma grão em pó"
+  },
+  {
+   "r": "MOLDE",
+   "o": "GL",
+   "t": "comum",
+   "q": 4,
+   "obs": "Molde: papel da costureira"
+  },
+  {
+   "r": "MORDER",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Morder: verbo do cachorro bravo"
+  },
+  {
+   "r": "NINAR",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Ninar: cantar para o bebê"
+  },
+  {
+   "r": "OLHEIRA",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Olheira: denúncia da noite em claro"
+  },
+  {
+   "r": "PAIO",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Paio: linguiça da feijoada"
+  },
+  {
+   "r": "PAREDE",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Parede: tem ouvidos"
+  },
+  {
+   "r": "PARQUE",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Parque: Ibirapuera ou Barigui"
+  },
+  {
+   "r": "PATINETE",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Patinete: elétrico, voltou às ciclovias da Faria Lima"
+  },
+  {
+   "r": "PINGAR",
+   "o": "GL",
+   "t": "comum",
+   "q": 4,
+   "obs": "Pingar: colocar colírio"
+  },
+  {
+   "r": "PISCAR",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Piscar: paquerar com um olho"
+  },
+  {
+   "r": "PITO",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Pito: bronca, no interior"
+  },
+  {
+   "r": "PLANTAO",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Plantão: vinheta da Globo que assusta"
+  },
+  {
+   "r": "PORTEIRO",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Porteiro: recebe a encomenda e sabe das visitas"
+  },
+  {
+   "r": "PULMAO",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Pulmão: enche e esvazia"
+  },
+  {
+   "r": "PUNHO",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Punho: ponta da rede que vai no gancho"
+  },
+  {
+   "r": "QUEIXO",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Queixo: cai de espanto"
+  },
+  {
+   "r": "RABISCO",
+   "o": "GL",
+   "t": "comum",
+   "q": 4,
+   "obs": "Rabisco: desenho durante a ligação"
+  },
+  {
+   "r": "RECIBO",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Recibo: prova do pagamento"
+  },
+  {
+   "r": "ROUPA",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Roupa: mala leva demais"
+  },
+  {
+   "r": "SALIVA",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Saliva: água na boca"
+  },
+  {
+   "r": "SECADOR",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Secador: barulho do salão"
+  },
+  {
+   "r": "TALHER",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Talher: garfo, faca ou colher"
+  },
+  {
+   "r": "TORCER",
+   "o": "GL",
+   "t": "comum",
+   "q": 4,
+   "obs": "Torcer: tirar água do pano"
+  },
+  {
+   "r": "TORSO",
+   "o": "GL",
+   "t": "comum",
+   "q": 4,
+   "obs": "Torso: tronco do manequim"
+  },
+  {
+   "r": "VARRER",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Varrer: levar o pó para a pá"
+  },
+  {
+   "r": "VARIZES",
+   "o": "GL",
+   "t": "comum",
+   "q": 4,
+   "obs": "Varizes: saltam nas pernas"
+  },
+  {
+   "r": "VITRINE",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Vitrine: tentação do shopping"
+  },
+  {
+   "r": "VOLANTE",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Volante: papel da Mega-Sena"
+  },
+  {
+   "r": "XERETA",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Xereta: vizinha que tudo quer saber"
+  },
+  {
+   "r": "ZANZAR",
+   "o": "GL",
+   "t": "comum",
+   "q": 4,
+   "obs": "Zanzar: andar sem rumo"
+  },
+  {
+   "r": "FLANELINHA",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Flanelinha: \"pode deixar que eu olho, doutor\""
+  },
+  {
+   "r": "MEXERICO",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Mexerico: fofoca"
+  },
+  {
+   "r": "MUNHECA",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Munheca: pulso; de samambaia, mole"
+  },
+  {
+   "r": "TAMBORIM",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Tamborim: miudinho da bateria da escola"
+  },
+  {
+   "r": "SURURU",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Sururu: molusco de caldinho alagoano"
+  },
+  {
+   "r": "SARAPATEL",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Sarapatel: prato de miúdos nordestino"
+  },
+  {
+   "r": "PIPOCAR",
+   "o": "GL",
+   "t": "comum",
+   "q": 4,
+   "obs": "Pipocar: estourar, como milho"
+  },
+  {
+   "r": "PIRRACA",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Pirraça: birra proposital"
+  },
+  {
+   "r": "MARMITEIRO",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Marmiteiro: leva o almoço na bolsa térmica"
+  },
+  {
+   "r": "MOTOBOY",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Motoboy: entrega entre os carros"
+  },
+  {
+   "r": "MOCADA",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Moçada: turma jovem"
+  },
+  {
+   "r": "MANACA",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Manacá: flor da serra que muda de cor"
+  },
+  {
+   "r": "LAPINHA",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Lapinha: presépio nordestino"
+  },
+  {
+   "r": "JAMELAO",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Jamelão: fruta roxa e voz da Mangueira"
+  },
+  {
+   "r": "GOGO",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Gogó: garganta; da ema, coqueiro famoso de Maceió"
+  },
+  {
+   "r": "BAMBOLE",
+   "o": "GL",
+   "t": "comum",
+   "q": 4,
+   "obs": "Bambolê: rebola na cintura"
+  },
+  {
+   "r": "CORETO",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Coreto: palco da praça do interior"
+  }
+ ],
+ "temas": [
+  {
+   "nivel": "dificil",
+   "titulo": "Faz o que promete",
+   "tema": "Utilidades cujo nome já é o manual de instruções: verbo na frente, serviço atrás",
+   "entradas": [
+    {
+     "r": "SACAROLHAS",
+     "o": "GL",
+     "obs": "Saca-rolhas: abre a conversa e o vinho"
+    },
+    {
+     "r": "LAVALOUCAS",
+     "o": "GL",
+     "obs": "Lava-louças: máquina que acaba com a briga da pia"
+    },
+    {
+     "r": "PORTALUVAS",
+     "o": "GL",
+     "obs": "Porta-luvas: guarda tudo no carro, menos o que o nome diz"
+    },
+    {
+     "r": "TIRAMANCHAS",
+     "o": "GL",
+     "obs": "Tira-manchas: inimigo do molho de tomate"
+    },
+    {
+     "r": "QUEBRANOZES",
+     "o": "GL",
+     "obs": "Quebra-nozes: balé de Tchaikovsky e utensílio de Natal"
+    },
+    {
+     "r": "PARABRISA",
+     "o": "GL",
+     "obs": "Para-brisa: segura vento e mosquito"
+    },
+    {
+     "r": "LIMPAVIDROS",
+     "o": "GL",
+     "obs": "Limpa-vidros: trabalha para não ser visto"
+    },
+    {
+     "r": "GUARDAROUPA",
+     "o": "BR",
+     "obs": "Guarda-roupa: móvel onde nunca há nada para vestir"
+    }
+   ]
+  },
+  {
+   "nivel": "dificil",
+   "titulo": "Recreio sem bateria",
+   "tema": "Brincadeiras de rua e de pátio descritas como se fossem notícia séria",
+   "entradas": [
+    {
+     "r": "CABRACEGA",
+     "o": "GL",
+     "obs": "Cabra-cega: brincadeira de olhos vendados"
+    },
+    {
+     "r": "AMARELINHA",
+     "o": "BR",
+     "obs": "Amarelinha: vai do chão ao céu num pé só"
+    },
+    {
+     "r": "CABODEGUERRA",
+     "o": "GL",
+     "obs": "Cabo de guerra: conflito resolvido na corda"
+    },
+    {
+     "r": "PASSAANEL",
+     "o": "BR",
+     "obs": "Passa-anel: joia que circula de mão em mão"
+    },
+    {
+     "r": "VIVOOUMORTO",
+     "o": "BR",
+     "obs": "Vivo ou morto: ordem de agachar ou levantar"
+    },
+    {
+     "r": "BOLINHADEGUDE",
+     "o": "BR",
+     "obs": "Bolinha de gude: esfera de vidro disputada no chão"
+    },
+    {
+     "r": "PIQUEBANDEIRA",
+     "o": "BR",
+     "obs": "Pique-bandeira: invasão de território no recreio"
+    }
+   ]
+  },
+  {
+   "nivel": "dificil",
+   "titulo": "Desfile literal",
+   "tema": "Peças de roupa cujo nome manda vestir outra coisa",
+   "entradas": [
+    {
+     "r": "TOMARAQUECAIA",
+     "o": "BR",
+     "obs": "Tomara que caia: vestido sem alça que ninguém quer ver cumprir o nome"
+    },
+    {
+     "r": "BOCADESINO",
+     "o": "GL",
+     "obs": "Boca de sino: calça larga dos anos 1970 que não badala"
+    },
+    {
+     "r": "SALTOAGULHA",
+     "o": "GL",
+     "obs": "Salto agulha: calçado fino que não costura"
+    },
+    {
+     "r": "FRENTEUNICA",
+     "o": "GL",
+     "obs": "Frente única: blusa de costas de fora, sem aliança política"
+    },
+    {
+     "r": "GOLACANOA",
+     "o": "GL",
+     "obs": "Gola canoa: decote que não navega"
+    },
+    {
+     "r": "MEIACALCA",
+     "o": "GL",
+     "obs": "Meia-calça: peça inteira com nome de metade"
+    },
+    {
+     "r": "SAIALAPIS",
+     "o": "GL",
+     "obs": "Saia lápis: justa e reta, não escreve"
+    },
+    {
+     "r": "GOLAROLE",
+     "o": "GL",
+     "obs": "Gola rolê: sobe pelo pescoço, não sai a passeio"
+    }
+   ]
+  },
+  {
+   "nivel": "dificil",
+   "titulo": "Direção defensiva",
+   "tema": "Termos de trânsito que também servem para a vida e para o amor",
+   "entradas": [
+    {
+     "r": "BECOSEMSAIDA",
+     "o": "GL",
+     "obs": "Beco sem saída: rua ou situação que obriga a dar ré"
+    },
+    {
+     "r": "SINALVERDE",
+     "o": "GL",
+     "obs": "Sinal verde: autorização para seguir"
+    },
+    {
+     "r": "CONTRAMAO",
+     "o": "GL",
+     "obs": "Contramão: sentido de quem discorda de todos"
+    },
+    {
+     "r": "PONTOMORTO",
+     "o": "GL",
+     "obs": "Ponto morto: marcha de quem não engata"
+    },
+    {
+     "r": "MAODUPLA",
+     "o": "GL",
+     "obs": "Mão dupla: via em que se vai e se vem, como o respeito"
+    },
+    {
+     "r": "MARCHAARE",
+     "o": "GL",
+     "obs": "Marcha à ré: arrependimento mecânico"
+    },
+    {
+     "r": "QUEBRAMOLAS",
+     "o": "BR",
+     "obs": "Quebra-molas: lombada que acorda o passageiro"
+    },
+    {
+     "r": "FREIODEMAO",
+     "o": "GL",
+     "obs": "Freio de mão: quem vive com ele puxado não anda"
+    }
+   ]
+  },
+  {
+   "nivel": "mestre",
+   "titulo": "Abra a boca e diga",
+   "tema": "Consulta médica: em cada resposta, a única vogal é o A",
+   "entradas": [
+    {
+     "r": "BATATAPALHA",
+     "o": "BR",
+     "obs": "Batata palha: cobre o estrogonofe; só tem A"
+    },
+    {
+     "r": "BANANAPRATA",
+     "o": "BR",
+     "obs": "Banana-prata: fruta com metal no nome; só tem A"
+    },
+    {
+     "r": "GARGALHADA",
+     "o": "GL",
+     "obs": "Gargalhada: riso sem volume mínimo; só tem A"
+    },
+    {
+     "r": "TRAPALHADA",
+     "o": "BR",
+     "obs": "Trapalhada: confusão de Didi e companhia; só tem A"
+    },
+    {
+     "r": "CAMARADA",
+     "o": "GL",
+     "obs": "Camarada: amigo; preço amigo; só tem A"
+    },
+    {
+     "r": "CATARATA",
+     "o": "GL",
+     "obs": "Catarata: queda d'água ou assunto de oftalmologista; só tem A"
+    },
+    {
+     "r": "ARRANCADA",
+     "o": "GL",
+     "obs": "Arrancada: saída veloz; só tem A"
+    }
+   ]
+  },
+  {
+   "nivel": "mestre",
+   "titulo": "Almoço de domingo",
+   "tema": "Cada resposta esconde um parente entre as letras",
+   "entradas": [
+    {
+     "r": "PRIMAVERA",
+     "o": "GL",
+     "obs": "Primavera: estação das flores; esconde PRIMA"
+    },
+    {
+     "r": "IGNORANTE",
+     "o": "GL",
+     "obs": "Ignorante: quem não sabe; esconde NORA"
+    },
+    {
+     "r": "FAVORITO",
+     "o": "GL",
+     "obs": "Favorito: o preferido; esconde AVO"
+    },
+    {
+     "r": "GARANTIA",
+     "o": "GL",
+     "obs": "Garantia: acaba um dia antes do defeito; esconde TIA"
+    },
+    {
+     "r": "PLANETARIO",
+     "o": "GL",
+     "obs": "Planetário: cinema de estrelas; esconde NETA"
+    },
+    {
+     "r": "CONFIRMADO",
+     "o": "GL",
+     "obs": "Confirmado: presença certa; esconde IRMA"
+    },
+    {
+     "r": "ESPAIRECER",
+     "o": "GL",
+     "obs": "Espairecer: arejar a cabeça; esconde PAI"
+    },
+    {
+     "r": "CAMPAINHA",
+     "o": "GL",
+     "obs": "Campainha: toca na porta; esconde PAI"
+    }
+   ]
+  },
+  {
+   "nivel": "mestre",
+   "titulo": "Onde dói?",
+   "tema": "Cada resposta termina em DOR, sem caso para farmácia",
+   "entradas": [
+    {
+     "r": "DESPERTADOR",
+     "o": "GL",
+     "obs": "Despertador: dor das seis da manhã"
+    },
+    {
+     "r": "AMORTECEDOR",
+     "o": "GL",
+     "obs": "Amortecedor: dor que começa com amor; peça do carro"
+    },
+    {
+     "r": "COMPUTADOR",
+     "o": "GL",
+     "obs": "Computador: dor que trava"
+    },
+    {
+     "r": "COBRADOR",
+     "o": "BR",
+     "obs": "Cobrador: dor de quem deve; figura do ônibus"
+    },
+    {
+     "r": "CORREDOR",
+     "o": "GL",
+     "obs": "Corredor: dor de maratona ou de apartamento"
+    },
+    {
+     "r": "ASPIRADOR",
+     "o": "GL",
+     "obs": "Aspirador: dor que suga o pó"
+    },
+    {
+     "r": "PRENDEDOR",
+     "o": "GL",
+     "obs": "Prendedor: dor no varal"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,282 @@
+{
+  "id": 16,
+  "titulo": "Anatomia popular",
+  "tema": "Comidas e expressões que pegaram emprestada uma parte do corpo",
+  "faixa": 4,
+  "nivel": "dificil",
+  "grade": [
+    "#FRUTAS#ELO",
+    "#REBECA#SOL",
+    "PEDEMOLEQUE",
+    "ETER##TRUCO",
+    "PES##PAVIO#",
+    "###ARARA###",
+    "#PONEI##NBA",
+    "MULAN##VEUS",
+    "OLHODESOGRA",
+    "EGO#EMULAR#",
+    "RAS#RASTRO#"
+  ],
+  "tematicas": [
+    "PEDEMOLEQUE",
+    "OLHODESOGRA"
+  ],
+  "pistas": {
+    "h": [
+      {
+        "n": 1,
+        "r": "FRUTAS",
+        "p": "Chapelaria de Carmen Miranda?",
+        "o": "BR"
+      },
+      {
+        "n": 7,
+        "r": "ELO",
+        "p": "O mais fraco decide a força da corrente",
+        "o": "GL"
+      },
+      {
+        "n": 10,
+        "r": "REBECA",
+        "p": "Andrade que somou seis medalhas olímpicas até Paris 2024",
+        "o": "BR"
+      },
+      {
+        "n": 11,
+        "r": "SOL",
+        "p": "É aplaudido quando vai embora do Arpoador",
+        "o": "BR"
+      },
+      {
+        "n": 12,
+        "r": "PEDEMOLEQUE",
+        "p": "Membro de menino levado, servido em festa junina? (3 palavras)",
+        "o": "BR"
+      },
+      {
+        "n": 14,
+        "r": "ETER",
+        "p": "Fazia o paciente dormir nos primórdios da anestesia",
+        "o": "GL"
+      },
+      {
+        "n": 15,
+        "r": "TRUCO",
+        "p": "Carteado em que se ganha no grito?",
+        "o": "BR"
+      },
+      {
+        "n": 16,
+        "r": "PES",
+        "p": "Ficam no chão de quem é realista; no singular, abrem 12-Horizontal",
+        "o": "GL"
+      },
+      {
+        "n": 17,
+        "r": "PAVIO",
+        "p": "Quem tem o curto explode por qualquer coisa",
+        "o": "GL"
+      },
+      {
+        "n": 18,
+        "r": "ARARA",
+        "p": "Ave palíndroma da nota de dez reais",
+        "o": "BR"
+      },
+      {
+        "n": 20,
+        "r": "PONEI",
+        "p": "Cavalo de bolso?",
+        "o": "GL"
+      },
+      {
+        "n": 22,
+        "r": "NBA",
+        "p": "Liga que os Knicks voltaram a vencer em 2026 (sigla)",
+        "o": "GL"
+      },
+      {
+        "n": 25,
+        "r": "MULAN",
+        "p": "Heroína da Disney que se alistou disfarçada de homem",
+        "o": "GL"
+      },
+      {
+        "n": 26,
+        "r": "VEUS",
+        "p": "São sete na dança de Salomé",
+        "o": "GL"
+      },
+      {
+        "n": 27,
+        "r": "OLHODESOGRA",
+        "p": "Docinho de ameixa que vigia o genro na festa? (3 palavras)",
+        "o": "BR"
+      },
+      {
+        "n": 30,
+        "r": "EGO",
+        "p": "Costuma chegar à reunião antes do dono?",
+        "o": "GL"
+      },
+      {
+        "n": 31,
+        "r": "EMULAR",
+        "p": "Rodar jogo de Super Nintendo no celular, por exemplo",
+        "o": "GL"
+      },
+      {
+        "n": 32,
+        "r": "RAS",
+        "p": "Donas das coxas mais famosas da cozinha francesa?",
+        "o": "GL"
+      },
+      {
+        "n": 33,
+        "r": "RASTRO",
+        "p": "Pista brilhante que o caracol não consegue disfarçar",
+        "o": "GL"
+      }
+    ],
+    "v": [
+      {
+        "n": 1,
+        "r": "FRETE",
+        "p": "O \"grátis\" que convence a encher o carrinho",
+        "o": "GL"
+      },
+      {
+        "n": 2,
+        "r": "REDES",
+        "p": "Balançam no alpendre nordestino e no Maracanã",
+        "o": "BR"
+      },
+      {
+        "n": 3,
+        "r": "UBER",
+        "p": "Corrida em que ninguém sua, pedida pelo celular?",
+        "o": "GL"
+      },
+      {
+        "n": 4,
+        "r": "TEM",
+        "p": "\"Quem ___ boca vai a Roma\"",
+        "o": "BR"
+      },
+      {
+        "n": 5,
+        "r": "ACO",
+        "p": "Matéria dos nervos no samba de Lupicínio Rodrigues",
+        "o": "BR"
+      },
+      {
+        "n": 6,
+        "r": "SALTAR",
+        "p": "Com \"das órbitas\", o que 21-Vertical fazem no susto?",
+        "o": "GL"
+      },
+      {
+        "n": 7,
+        "r": "ESQUI",
+        "p": "Esporte em que se paga para subir só para poder descer",
+        "o": "GL"
+      },
+      {
+        "n": 8,
+        "r": "LOUCO",
+        "p": "Personagem de gibi que tira o Cebolinha do sério",
+        "o": "BR"
+      },
+      {
+        "n": 9,
+        "r": "OLEO",
+        "p": "Tinta de Portinari em O Lavrador de Café",
+        "o": "BR"
+      },
+      {
+        "n": 12,
+        "r": "PEP",
+        "p": "Técnico catalão que fez história no Barcelona e no City",
+        "o": "GL"
+      },
+      {
+        "n": 13,
+        "r": "ERVA",
+        "p": "Enche a cuia antes da água quente, no chimarrão",
+        "o": "BR"
+      },
+      {
+        "n": 17,
+        "r": "PAI",
+        "p": "Homenageado do segundo domingo de agosto",
+        "o": "BR"
+      },
+      {
+        "n": 18,
+        "r": "ANAO",
+        "p": "Colega de Branca de Neve com expediente na mina?",
+        "o": "GL"
+      },
+      {
+        "n": 19,
+        "r": "RENDER",
+        "p": "Dar o que falar, como fofoca boa",
+        "o": "BR"
+      },
+      {
+        "n": 20,
+        "r": "PULGA",
+        "p": "Inseto que mora atrás da orelha do desconfiado?",
+        "o": "BR"
+      },
+      {
+        "n": 21,
+        "r": "OLHOS",
+        "p": "Os de Capitu eram \"de cigana oblíqua e dissimulada\"",
+        "o": "BR"
+      },
+      {
+        "n": 22,
+        "r": "NEGAR",
+        "p": "Fazer como Pedro antes de o galo cantar",
+        "o": "GL"
+      },
+      {
+        "n": 23,
+        "r": "BURRO",
+        "p": "Companheiro tagarela de Shrek",
+        "o": "GL"
+      },
+      {
+        "n": 24,
+        "r": "ASA",
+        "p": "Norte ou Sul, no Plano Piloto",
+        "o": "BR"
+      },
+      {
+        "n": 25,
+        "r": "MOER",
+        "p": "Etapa do café entre torrar e coar",
+        "o": "GL"
+      },
+      {
+        "n": 26,
+        "r": "VOLT",
+        "p": "Unidade que a tomada brasileira serve em doses de 127 ou 220",
+        "o": "BR"
+      },
+      {
+        "n": 28,
+        "r": "EMA",
+        "p": "Ave do Cerrado que deixa o choco por conta do macho",
+        "o": "BR"
+      },
+      {
+        "n": 29,
+        "r": "SUS",
+        "p": "Sistema em que o Zé Gotinha trabalha (sigla)",
+        "o": "BR"
+      }
+    ]
+  }
+}

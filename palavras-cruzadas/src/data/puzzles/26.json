@@ -1,0 +1,61 @@
+{
+  "id": 26,
+  "tipo": "direta",
+  "titulo": "Bloco na rua",
+  "tema": null,
+  "faixa": 6,
+  "nivel": "superdireta",
+  "grade": [
+    "#B###B###",
+    "XEPA#ARTE",
+    "#LOBORGES",
+    "ZECA#T#SC",
+    "#MODO#VEU",
+    "###ANTA#T",
+    "POS#ZELDA",
+    "#SUCESSO#",
+    "#CNH#TALA",
+    "#AGUDA#AM",
+    "#RAIO#ARY"
+  ],
+  "tematicas": [],
+  "pistas": {
+    "h": [
+      {"n":3,"r":"XEPA","p":"Fim de feira, tudo barato","o":"BR","c":[0,0],"s":"bd"},
+      {"n":6,"r":"ARTE","p":"A sétima é o cinema","o":"GL","c":[1,4],"s":"d"},
+      {"n":10,"r":"LOBORGES","p":"Fez \"Clube da Esquina\" com Milton","o":"BR","c":[2,0],"s":"d"},
+      {"n":11,"r":"ZECA","p":"Pagodinho do samba","o":"BR","c":[2,0],"s":"bd"},
+      {"n":12,"r":"SC","p":"UF de Floripa (sigla)","o":"BR","c":[3,6],"s":"d"},
+      {"n":13,"r":"MODO","p":"Avião ou escuro, no celular","o":"GL","c":[4,0],"s":"d"},
+      {"n":15,"r":"VEU","p":"Cobre o rosto da noiva","o":"GL","c":[4,5],"s":"d"},
+      {"n":16,"r":"ANTA","p":"Mamífero de tromba curta","o":"BR","c":[5,2],"s":"d"},
+      {"n":18,"r":"POS","p":"Contrário de pré","o":"GL","c":[5,0],"s":"bd"},
+      {"n":21,"r":"ZELDA","p":"Princesa salva por Link","o":"GL","c":[6,3],"s":"d"},
+      {"n":23,"r":"SUCESSO","p":"\"Evidências\", no karaokê","o":"BR","c":[7,0],"s":"d"},
+      {"n":25,"r":"CNH","p":"Carteira de motorista (sigla)","o":"BR","c":[8,0],"s":"d"},
+      {"n":26,"r":"TALA","p":"Imobiliza o braço quebrado","o":"GL","c":[8,4],"s":"d"},
+      {"n":28,"r":"AGUDA","p":"Como é a voz da soprano","o":"GL","c":[9,0],"s":"d"},
+      {"n":30,"r":"AM","p":"UF de Manaus (sigla)","o":"BR","c":[9,6],"s":"d"},
+      {"n":31,"r":"RAIO","p":"Metade do diâmetro","o":"GL","c":[10,0],"s":"d"},
+      {"n":32,"r":"ARY","p":"Barroso de \"Aquarela do Brasil\"","o":"BR","c":[10,5],"s":"d"}
+    ],
+    "v": [
+      {"n":1,"r":"BELEM","p":"Capital que sediou a COP30","o":"BR","c":[0,0],"s":"db"},
+      {"n":2,"r":"BART","p":"Simpson do skate","o":"GL","c":[0,4],"s":"db"},
+      {"n":4,"r":"POCO","p":"Buraco que dá água","o":"GL","c":[0,2],"s":"b"},
+      {"n":5,"r":"ABADA","p":"Roupa de bloco baiano","o":"BR","c":[0,3],"s":"b"},
+      {"n":7,"r":"RG","p":"Documento de identidade (sigla)","o":"BR","c":[0,6],"s":"b"},
+      {"n":8,"r":"TESE","p":"Trabalho de doutorado","o":"GL","c":[0,7],"s":"b"},
+      {"n":9,"r":"ESCUTA","p":"Grampo do espião","o":"GL","c":[0,8],"s":"b"},
+      {"n":14,"r":"ONZE","p":"Titulares da Seleção em campo","o":"BR","c":[3,4],"s":"b"},
+      {"n":15,"r":"VALSA","p":"Dança da debutante","o":"BR","c":[3,6],"s":"b"},
+      {"n":17,"r":"TESTA","p":"Onde a mãe sente a febre","o":"GL","c":[4,5],"s":"b"},
+      {"n":19,"r":"OSCAR","p":"Niemeyer, de Brasília","o":"BR","c":[5,1],"s":"b"},
+      {"n":20,"r":"SUNGA","p":"Traje de praia masculino","o":"BR","c":[5,2],"s":"b"},
+      {"n":22,"r":"DOLAR","p":"Moeda dos EUA","o":"GL","c":[5,7],"s":"b"},
+      {"n":24,"r":"CHUI","p":"Cidade no extremo sul gaúcho","o":"BR","c":[6,3],"s":"b"},
+      {"n":27,"r":"AMY","p":"Winehouse de \"Rehab\"","o":"GL","c":[7,8],"s":"b"},
+      {"n":29,"r":"DO","p":"Primeira nota da escala","o":"GL","c":[8,4],"s":"b"}
+    ]
+  }
+}

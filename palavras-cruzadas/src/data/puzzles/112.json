@@ -1,0 +1,61 @@
+{
+  "id": 112,
+  "tipo": "direta",
+  "titulo": "Haja fôlego",
+  "tema": null,
+  "faixa": 6,
+  "nivel": "superdireta",
+  "grade": [
+    "#J#K#S#N#",
+    "HAJA#IPES",
+    "#MIRA#RYU",
+    "#ARTIGO#G",
+    "#IA#PINCA",
+    "#SUPORTAR",
+    "###R#OAB#",
+    "HIFEN#SET",
+    "#MAGOA#CE",
+    "HAVAI#TAL",
+    "#XARA#VOO"
+  ],
+  "tematicas": [],
+  "pistas": {
+    "h": [
+      {"n":5,"r":"HAJA","p":"\"___ coração!\", de Galvão","o":"BR","c":[0,0],"s":"bd"},
+      {"n":7,"r":"IPES","p":"Colorem Brasília na seca","o":"BR","c":[1,4],"s":"d"},
+      {"n":10,"r":"MIRA","p":"O arqueiro ajusta","o":"GL","c":[2,0],"s":"d"},
+      {"n":12,"r":"RYU","p":"Usa faixa vermelha no game","o":"GL","c":[2,5],"s":"d"},
+      {"n":13,"r":"ARTIGO","p":"\"O\" ou \"a\", na gramática","o":"GL","c":[3,0],"s":"d"},
+      {"n":15,"r":"IA","p":"ChatGPT, por exemplo (sigla)","o":"GL","c":[4,0],"s":"d"},
+      {"n":16,"r":"PINCA","p":"Faz a sobrancelha","o":"GL","c":[4,3],"s":"d"},
+      {"n":18,"r":"SUPORTAR","p":"Aguentar","o":"GL","c":[5,0],"s":"d"},
+      {"n":20,"r":"OAB","p":"Casa de causídicos (sigla)","o":"BR","c":[6,4],"s":"d"},
+      {"n":21,"r":"HIFEN","p":"Traço de \"guarda-chuva\"","o":"GL","c":[6,0],"s":"bd"},
+      {"n":25,"r":"SET","p":"Parte do jogo de tênis","o":"GL","c":[7,5],"s":"d"},
+      {"n":27,"r":"MAGOA","p":"Rancor guardado","o":"GL","c":[8,0],"s":"d"},
+      {"n":28,"r":"CE","p":"UF de Jericoacoara (sigla)","o":"BR","c":[8,6],"s":"d"},
+      {"n":29,"r":"HAVAI","p":"Terra do ula-ula","o":"GL","c":[8,0],"s":"bd"},
+      {"n":30,"r":"TAL","p":"\"E coisa e ___\"","o":"BR","c":[9,5],"s":"d"},
+      {"n":31,"r":"XARA","p":"Quem tem o mesmo nome","o":"BR","c":[10,0],"s":"d"},
+      {"n":32,"r":"VOO","p":"Congonhas cancela na chuva","o":"BR","c":[10,5],"s":"d"}
+    ],
+    "v": [
+      {"n":1,"r":"JAMAIS","p":"Nunca","o":"GL","c":[0,0],"s":"db"},
+      {"n":2,"r":"KART","p":"Primeiro carro de Senna","o":"BR","c":[0,2],"s":"db"},
+      {"n":3,"r":"SI","p":"A sétima nota","o":"GL","c":[0,4],"s":"db"},
+      {"n":4,"r":"NEY","p":"Matogrosso dos palcos","o":"BR","c":[0,6],"s":"db"},
+      {"n":6,"r":"JIRAU","p":"Estrado de madeira da roça","o":"BR","c":[0,2],"s":"b"},
+      {"n":8,"r":"PRONTAS","p":"Acabadas, concluídas","o":"GL","c":[0,6],"s":"b"},
+      {"n":9,"r":"SUGAR","p":"Usar o canudo","o":"GL","c":[0,8],"s":"b"},
+      {"n":11,"r":"AIPO","p":"Talo crocante da salada","o":"GL","c":[1,4],"s":"b"},
+      {"n":14,"r":"GIRO","p":"Volta da baiana na avenida","o":"BR","c":[2,5],"s":"b"},
+      {"n":17,"r":"CABECAO","p":"Personagem de \"Malhação\"","o":"BR","c":[3,7],"s":"b"},
+      {"n":19,"r":"PREGAR","p":"Usar o martelo","o":"GL","c":[4,3],"s":"b"},
+      {"n":22,"r":"IMAX","p":"Cinema de tela gigante","o":"GL","c":[6,1],"s":"b"},
+      {"n":23,"r":"FAVA","p":"Grão da cozinha sertaneja","o":"BR","c":[6,2],"s":"b"},
+      {"n":24,"r":"NOIA","p":"Cisma sem motivo (gíria)","o":"BR","c":[6,4],"s":"b"},
+      {"n":26,"r":"TELO","p":"Michel, de \"Ai Se Eu Te Pego\"","o":"BR","c":[6,8],"s":"b"},
+      {"n":30,"r":"TV","p":"Passa novela (sigla)","o":"BR","c":[8,6],"s":"b"}
+    ]
+  }
+}

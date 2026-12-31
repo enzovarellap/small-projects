@@ -1,0 +1,53 @@
+{
+  "id": 81,
+  "titulo": "Muro do profeta",
+  "tema": null,
+  "faixa": 3,
+  "nivel": "medio-dificil",
+  "grade": [
+    "BBB##SAMU",
+    "ALA#SITES",
+    "CUIDADOSO",
+    "HELICE###",
+    "#SEGURAR#",
+    "###IDADES",
+    "GENTILEZA",
+    "AMBAR#LAR",
+    "SUAR##ERA"
+  ],
+  "tematicas": [],
+  "pistas": {
+    "h": [
+      {"n":1,"r":"BBB","p":"Reality com anjo, líder e prova de resistência (sigla)","o":"BR"},
+      {"n":4,"r":"SAMU","p":"Atende pelo 192 (sigla)","o":"BR"},
+      {"n":8,"r":"ALA","p":"Grupo de fantasia igual no desfile da escola de samba","o":"BR"},
+      {"n":9,"r":"SITES","p":"Geocities hospedava milhões, muitos com GIF piscando","o":"GL"},
+      {"n":10,"r":"CUIDADOSO","p":"Quem lê o contrato até as letrinhas","o":"GL"},
+      {"n":12,"r":"HELICE","p":"Dupla no DNA, giratória no drone","o":"GL"},
+      {"n":13,"r":"SEGURAR","p":"\"___ vela\": sair com um casal e sobrar","o":"BR"},
+      {"n":16,"r":"IDADES","p":"\"Boyhood\" mostrou todas as do ator, dos 6 aos 18","o":"GL"},
+      {"n":18,"r":"GENTILEZA","p":"Gera a si mesma nos viadutos do Rio, segundo o profeta","o":"BR"},
+      {"n":21,"r":"AMBAR","p":"Álbum de 1996 de Maria Bethânia","o":"BR"},
+      {"n":22,"r":"LAR","p":"\"Nosso ___\", livro de Chico Xavier que virou filme","o":"BR"},
+      {"n":23,"r":"SUAR","p":"O que se faz em bicas no ônibus lotado sem ar","o":"BR"},
+      {"n":24,"r":"ERA","p":"A vitoriana teve espartilho, Dickens e chá","o":"GL"}
+    ],
+    "v": [
+      {"n":1,"r":"BACH","p":"Compositor dos \"Concertos de Brandemburgo\"","o":"GL"},
+      {"n":2,"r":"BLUES","p":"Som de B.B. King e de sua guitarra Lucille","o":"GL"},
+      {"n":3,"r":"BAILE","p":"\"___ Perfumado\", filme pernambucano sobre quem filmou Lampião","o":"BR"},
+      {"n":4,"r":"SIDERAL","p":"O espaço de \"Star Trek\"","o":"GL"},
+      {"n":5,"r":"ATO","p":"Leva cartazes e megafone para a avenida Paulista","o":"BR"},
+      {"n":6,"r":"MES","p":"Prazo do teste grátis que você esqueceu de cancelar","o":"GL"},
+      {"n":7,"r":"USO","p":"O da pomada é externo","o":"GL"},
+      {"n":9,"r":"SACUDIR","p":"Fazer como Taylor Swift em \"Shake It Off\"","o":"GL"},
+      {"n":11,"r":"DIGITAR","p":"\"Fulano está fazendo isto\", avisam os três pontinhos","o":"GL"},
+      {"n":14,"r":"ADELE","p":"Voz de \"Skyfall\", tema de James Bond","o":"GL"},
+      {"n":15,"r":"REZAR","p":"Último recurso do torcedor na disputa de pênaltis","o":"BR"},
+      {"n":17,"r":"SARA","p":"O machucado faz isto debaixo da casquinha","o":"GL"},
+      {"n":18,"r":"GAS","p":"Dá as bolhas do guaraná","o":"BR"},
+      {"n":19,"r":"EMU","p":"Ave que divide com o canguru o brasão da Austrália","o":"GL"},
+      {"n":20,"r":"NBA","p":"Liga em que Victor Wembanyama estreou em 2023 (sigla)","o":"GL"}
+    ]
+  }
+}

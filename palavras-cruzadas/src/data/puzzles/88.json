@@ -1,0 +1,60 @@
+{
+  "id": 88,
+  "titulo": "Casca de banana",
+  "tema": null,
+  "faixa": 3,
+  "nivel": "medio-dificil",
+  "grade": [
+    "IAN###SUSI",
+    "BRAD#MITAR",
+    "AGRONOMICA",
+    "MIRRADO###",
+    "ALA#VENOM#",
+    "#AREAR#RAP",
+    "###PRATICO",
+    "ESCORREGAR",
+    "DANCA#ZECA",
+    "ULNA###MAO"
+  ],
+  "tematicas": [],
+  "pistas": {
+    "h": [
+      {"n":1,"r":"IAN","p":"Curtis, voz do Joy Division","o":"GL"},
+      {"n":4,"r":"SUSI","p":"Boneca da Estrela que enfrentou a Barbie","o":"BR"},
+      {"n":8,"r":"BRAD","p":"Pitt, que quebra a primeira regra do Clube da Luta","o":"GL"},
+      {"n":10,"r":"MITAR","p":"Dar uma resposta tão boa que vira print","o":"BR"},
+      {"n":11,"r":"AGRONOMICA","p":"Engenharia de quem calcula a safra de soja","o":"BR"},
+      {"n":13,"r":"MIRRADO","p":"Franzino, como o boi na seca","o":"BR"},
+      {"n":14,"r":"ALA","p":"Deus, para os muçulmanos","o":"GL"},
+      {"n":15,"r":"VENOM","p":"Simbionte de língua comprida que habita Eddie Brock","o":"GL"},
+      {"n":18,"r":"AREAR","p":"Esfregar com palha de aço até ver o próprio rosto","o":"BR"},
+      {"n":20,"r":"RAP","p":"Gênero que Mano Brown trocou pelo soul em \"Boogie Naipe\"","o":"BR"},
+      {"n":22,"r":"PRATICO","p":"O porquinho da casa de tijolos","o":"GL"},
+      {"n":24,"r":"ESCORREGAR","p":"Fazer cena de pastelão com casca de banana","o":"GL"},
+      {"n":27,"r":"DANCA","p":"A dos Famosos movimenta o domingo da Globo","o":"BR"},
+      {"n":28,"r":"ZECA","p":"Baleiro de \"Telegrama\"","o":"BR"},
+      {"n":29,"r":"ULNA","p":"Osso do antebraço, vizinho do rádio","o":"GL"},
+      {"n":30,"r":"MAO","p":"Vira pedra, papel ou tesoura","o":"GL"}
+    ],
+    "v": [
+      {"n":1,"r":"IBAMA","p":"Órgão que apreende pássaro silvestre sem anilha (sigla)","o":"BR"},
+      {"n":2,"r":"ARGILA","p":"Matéria-prima do Mestre Vitalino em Caruaru","o":"BR"},
+      {"n":3,"r":"NARRAR","p":"O que Galvão fazia quando gritou \"É tetra!\"","o":"BR"},
+      {"n":4,"r":"SIMON","p":"Paul, parceiro de Garfunkel","o":"GL"},
+      {"n":5,"r":"UTI","p":"Lugar de monitores apitando ao lado do leito (sigla)","o":"GL"},
+      {"n":6,"r":"SAC","p":"Ramal em que reclamar exige paciência (sigla)","o":"BR"},
+      {"n":7,"r":"IRA","p":"Combustível do Hulk","o":"GL"},
+      {"n":9,"r":"DOR","p":"Ganha nota de zero a dez no pronto-socorro","o":"GL"},
+      {"n":10,"r":"MODERAR","p":"Apartar briga em grupo de rede social","o":"GL"},
+      {"n":12,"r":"NAVARRA","p":"Região espanhola de Pamplona e suas corridas de touros","o":"GL"},
+      {"n":16,"r":"ORIGEM","p":"Darwin escreveu sobre a das espécies","o":"GL"},
+      {"n":17,"r":"MACACA","p":"Mascote e apelido da Ponte Preta","o":"BR"},
+      {"n":19,"r":"EPOCA","p":"Novela de ___: aquela com carruagem e espartilho","o":"BR"},
+      {"n":21,"r":"PORAO","p":"Andar de baixo em que o filme de terror sempre insiste","o":"GL"},
+      {"n":23,"r":"TEZ","p":"Pele que o romance antigo descreve como alva","o":"GL"},
+      {"n":24,"r":"EDU","p":"Lobo, parceiro de Guarnieri em \"Upa, Neguinho\"","o":"BR"},
+      {"n":25,"r":"SAL","p":"Produto que fez a fama de Mossoró","o":"BR"},
+      {"n":26,"r":"CNN","p":"Rede que transmitiu a Guerra do Golfo ao vivo de Bagdá (sigla)","o":"GL"}
+    ]
+  }
+}

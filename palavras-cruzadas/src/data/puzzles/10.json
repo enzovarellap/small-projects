@@ -1,0 +1,50 @@
+{
+  "id": 10,
+  "titulo": "Noite no sertão",
+  "tema": null,
+  "faixa": 2,
+  "nivel": "medio",
+  "grade": [
+    "LUAR#MAR",
+    "IARA#EGO",
+    "SUMO#MIM",
+    "##ANGOLA",
+    "MEDIAR##",
+    "ONU#RITA",
+    "LER#CAIM",
+    "EMA#ALMA"
+  ],
+  "tematicas": [],
+  "pistas": {
+    "h": [
+      {"n":1,"r":"LUAR","p":"\"___ do Sertão\", clássico de Catulo da Paixão Cearense","o":"BR"},
+      {"n":5,"r":"MAR","p":"\"O ___ Serenou\", sucesso de Clara Nunes","o":"BR"},
+      {"n":8,"r":"IARA","p":"Sereia dos rios do nosso folclore","o":"BR"},
+      {"n":9,"r":"EGO","p":"Crítico de \"Ratatouille\" inflado até no nome","o":"GL"},
+      {"n":10,"r":"SUMO","p":"Luta japonesa em que vale empurrar o rival para fora do círculo","o":"GL"},
+      {"n":11,"r":"MIM","p":"\"Para ___ fazer\" dá arrepio no professor de português","o":"BR"},
+      {"n":12,"r":"ANGOLA","p":"País africano cuja capital é Luanda","o":"GL"},
+      {"n":14,"r":"MEDIAR","p":"Ficar no meio da briga, profissionalmente","o":"GL"},
+      {"n":16,"r":"ONU","p":"Por tradição, o Brasil abre os debates da sua Assembleia Geral (sigla)","o":"BR"},
+      {"n":17,"r":"RITA","p":"A Lee de \"Ovelha Negra\"","o":"BR"},
+      {"n":20,"r":"LER","p":"Passatempo favorito do rato de biblioteca","o":"GL"},
+      {"n":21,"r":"CAIM","p":"Irmão invejoso de Abel","o":"GL"},
+      {"n":22,"r":"EMA","p":"Ave corredora dos jardins do Palácio da Alvorada","o":"BR"},
+      {"n":23,"r":"ALMA","p":"Fausto vendeu a sua ao diabo","o":"GL"}
+    ],
+    "v": [
+      {"n":1,"r":"LIS","p":"Flor-símbolo da realeza francesa","o":"GL"},
+      {"n":2,"r":"UAU","p":"\"Nossa, que demais!\"","o":"GL"},
+      {"n":3,"r":"ARMADURA","p":"Traje de trabalho de Tony Stark","o":"GL"},
+      {"n":4,"r":"RAONI","p":"Cacique caiapó, voz da Amazônia mundo afora","o":"BR"},
+      {"n":5,"r":"MEMORIAL","p":"O da América Latina, em São Paulo, é projeto de Niemeyer","o":"BR"},
+      {"n":6,"r":"AGIL","p":"Como é o método dos sprints e das reuniões em pé","o":"GL"},
+      {"n":7,"r":"ROMA","p":"Não foi feita em um dia","o":"GL"},
+      {"n":13,"r":"GARCA","p":"Ave da nota de cinco reais","o":"BR"},
+      {"n":14,"r":"MOLE","p":"\"Dar ___\": vacilar, na gíria","o":"BR"},
+      {"n":15,"r":"ENEM","p":"Domingo de caneta preta, redação e portão fechado (sigla)","o":"BR"},
+      {"n":18,"r":"TIM","p":"Maia que pedia mais grave, mais agudo, mais tudo","o":"BR"},
+      {"n":19,"r":"AMA","p":"\"Quem ___ o feio bonito lhe parece\"","o":"GL"}
+    ]
+  }
+}

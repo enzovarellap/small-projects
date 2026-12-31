@@ -1,0 +1,39 @@
+{
+  "id": 71,
+  "titulo": "Lábia de samba",
+  "tema": null,
+  "faixa": 2,
+  "nivel": "medio",
+  "grade": [
+    "#LASCA#",
+    "MUMIAS#",
+    "ATUAIS#",
+    "MAL#PUC",
+    "#DECIMA",
+    "#OTARIO",
+    "#ROLAR#"
+  ],
+  "tematicas": [],
+  "pistas": {
+    "h": [
+      {"n":1,"r":"LASCA","p":"Pedacinho que pula da madeira","o":"GL"},
+      {"n":6,"r":"MUMIAS","p":"Acordam mal-humoradas quando mexem na pirâmide","o":"GL"},
+      {"n":7,"r":"ATUAIS","p":"De agora, como as notícias de hoje","o":"GL"},
+      {"n":8,"r":"MAL","p":"\"Não faz ___\": perdão em versão curta","o":"BR"},
+      {"n":9,"r":"PUC","p":"A do Rio fica na Gávea; a de São Paulo, em Perdizes (sigla)","o":"BR"},
+      {"n":11,"r":"DECIMA","p":"Estrofe de dez versos, prova de fogo do repentista","o":"BR"},
+      {"n":13,"r":"OTARIO","p":"Quem cai na conversa do malandro, no samba antigo","o":"BR"},
+      {"n":14,"r":"ROLAR","p":"Passar o feed com o polegar","o":"GL"}
+    ],
+    "v": [
+      {"n":1,"r":"LUTADOR","p":"Profissão de Rocky Balboa","o":"GL"},
+      {"n":2,"r":"AMULETO","p":"Figa ou fitinha do Bonfim, para dar sorte","o":"BR"},
+      {"n":3,"r":"SIA","p":"Cantora de \"Unstoppable\" e \"Elastic Heart\"","o":"GL"},
+      {"n":4,"r":"CAIPIRA","p":"Chico Bento, com muito orgulho","o":"BR"},
+      {"n":5,"r":"ASSUMIR","p":"Admitir que foi você quem comeu o último pedaço","o":"GL"},
+      {"n":6,"r":"MAM","p":"Museu carioca à beira do Aterro do Flamengo (sigla)","o":"BR"},
+      {"n":10,"r":"CAO","p":"Bidu, para o Franjinha","o":"BR"},
+      {"n":12,"r":"CAL","p":"Com água, vira a pintura barata do muro do sítio","o":"BR"}
+    ]
+  }
+}

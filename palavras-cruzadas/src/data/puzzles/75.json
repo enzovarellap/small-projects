@@ -1,0 +1,44 @@
+{
+  "id": 75,
+  "titulo": "Gêmeos no samba",
+  "tema": null,
+  "faixa": 2,
+  "nivel": "medio",
+  "grade": [
+    "IMPAR###",
+    "BAIXOS##",
+    "ENREDOS#",
+    "JUA#ALEM",
+    "IATE#AMA",
+    "#LATERAL",
+    "##SELENA",
+    "###ROSAS"
+  ],
+  "tematicas": [],
+  "pistas": {
+    "h": [
+      {"n":1,"r":"IMPAR","p":"Assim é o número que não se divide por dois sem sobra","o":"GL"},
+      {"n":6,"r":"BAIXOS","p":"Instrumentos de Paul McCartney e de Flea","o":"GL"},
+      {"n":8,"r":"ENREDOS","p":"Histórias que as escolas de samba contam na avenida","o":"BR"},
+      {"n":10,"r":"JUA","p":"Fruto do sertão que virou pasta de dente","o":"BR"},
+      {"n":11,"r":"ALEM","p":"\"___ do Horizonte\", canção de Roberto e Erasmo","o":"BR"},
+      {"n":13,"r":"IATE","p":"Barco de milionário em férias no Mediterrâneo","o":"GL"},
+      {"n":15,"r":"AMA","p":"\"Bem me quer\" na última pétala: ele me ___","o":"GL"},
+      {"n":16,"r":"LATERAL","p":"Posição de Cafu e de Roberto Carlos","o":"BR"},
+      {"n":18,"r":"SELENA","p":"Gomez, de \"Only Murders in the Building\"","o":"GL"},
+      {"n":19,"r":"ROSAS","p":"Elas não falam, segundo Cartola","o":"BR"}
+    ],
+    "v": [
+      {"n":1,"r":"IBEJI","p":"Orixás gêmeos, homenageados com doces","o":"BR"},
+      {"n":2,"r":"MANUAL","p":"Livrinho que se lê só depois de montar tudo errado","o":"GL"},
+      {"n":3,"r":"PIRATAS","p":"Turma do papagaio no ombro e do mapa do tesouro","o":"GL"},
+      {"n":4,"r":"AXE","p":"Energia boa que a Bahia deseja a todo mundo","o":"BR"},
+      {"n":5,"r":"RODA","p":"Formação da capoeira e do samba","o":"BR"},
+      {"n":7,"r":"SOLARES","p":"Painéis que transformam luz em energia elétrica","o":"GL"},
+      {"n":9,"r":"SEMANA","p":"Sete dias, com um fim muito esperado","o":"GL"},
+      {"n":12,"r":"MALAS","p":"Bagagens ou, na gíria, pessoas chatas","o":"BR"},
+      {"n":14,"r":"ETER","p":"Por onde se dizia que as ondas do rádio viajavam","o":"GL"},
+      {"n":17,"r":"ELO","p":"Banda britânica de \"Mr. Blue Sky\" (sigla)","o":"GL"}
+    ]
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "id": 41,
+  "titulo": "Lado B",
+  "tema": "Fitas, vinis e outros achados",
+  "faixa": 3,
+  "nivel": "medio-dificil",
+  "grade": [
+    "#MTV##CAL",
+    "GURI#CONE",
+    "ALEATORIO",
+    "SAX#OPALA",
+    "###NUA###",
+    "POMAR#TCC",
+    "ANALOGICA",
+    "GUIA#ROBO",
+    "USO##USB#"
+  ],
+  "tematicas": [],
+  "pistas": {
+    "h": [
+      {"n":1,"r":"MTV","p":"Emissora que fez de Marcos Mion e Marina Person VJs (sigla)","o":"BR"},
+      {"n":4,"r":"CAL","p":"Pinta de branco o meio-fio e o tronco das árvores da praça","o":"BR"},
+      {"n":7,"r":"GURI","p":"\"O Meu ___\", samba de Chico narrado por uma mãe","o":"BR"},
+      {"n":8,"r":"CONE","p":"Guarda vaga na rua sem ter carteira de motorista?","o":"BR"},
+      {"n":9,"r":"ALEATORIO","p":"Modo do Spotify que jura não ter favoritos","o":"GL"},
+      {"n":11,"r":"SAX","p":"Companheiro de Lisa Simpson nas horas de blues","o":"GL"},
+      {"n":12,"r":"OPALA","p":"Chevrolet de luxo dos anos 70 com nome de pedra","o":"BR"},
+      {"n":13,"r":"NUA","p":"Uma das duas Majas de Goya no Prado","o":"GL"},
+      {"n":14,"r":"POMAR","p":"Nele a fruta ainda não tem etiqueta nem preço","o":"GL"},
+      {"n":17,"r":"TCC","p":"Motivo do sumiço do formando nas festas de novembro (sigla)","o":"BR"},
+      {"n":20,"r":"ANALOGICA","p":"Câmera de filme que voltou à moda com a geração do celular","o":"GL"},
+      {"n":22,"r":"GUIA","p":"O Quatro Rodas morava no porta-luvas","o":"BR"},
+      {"n":23,"r":"ROBO","p":"WALL-E, compactador de lixo e romântico","o":"GL"},
+      {"n":24,"r":"USO","p":"O do cinto é obrigatório até no banco de trás","o":"BR"},
+      {"n":25,"r":"USB","p":"Porta em que mora o pen drive (sigla)","o":"GL"}
+    ],
+    "v": [
+      {"n":1,"r":"MULA","p":"No folclore, solta fogo por onde deveria ter cabeça","o":"BR"},
+      {"n":2,"r":"TREX","p":"Em \"Jurassic Park\", só enxerga quem se mexe (2 palavras)","o":"GL"},
+      {"n":3,"r":"VIA","p":"A Dutra liga São Paulo ao Rio","o":"BR"},
+      {"n":4,"r":"CORA","p":"Fazia doces e versos na Casa Velha da Ponte","o":"BR"},
+      {"n":5,"r":"ANIL","p":"Pedrinha azul que a lavadeira usava para clarear a roupa","o":"BR"},
+      {"n":6,"r":"LEOA","p":"Caça para o bando enquanto o rei cuida da juba","o":"GL"},
+      {"n":7,"r":"GAS","p":"O hélio, que afina a voz na festa","o":"GL"},
+      {"n":8,"r":"COPA","p":"Em 2026, coube em três países e 48 seleções","o":"GL"},
+      {"n":10,"r":"TOURO","p":"Ferdinando, que preferia cheirar flores","o":"GL"},
+      {"n":13,"r":"NALA","p":"Amiga de infância que convence Simba a voltar","o":"GL"},
+      {"n":14,"r":"PAGU","p":"Musa modernista que virou música de Rita Lee e Zélia Duncan","o":"BR"},
+      {"n":15,"r":"ONUS","p":"O lado chato que acompanha o bônus","o":"GL"},
+      {"n":16,"r":"MAIO","p":"Traje de Esther Williams nos musicais aquáticos","o":"GL"},
+      {"n":17,"r":"TIOS","p":"No almoço de domingo, perguntam das namoradinhas","o":"BR"},
+      {"n":18,"r":"CCBB","p":"Centro cultural do Rio com cúpula, exposições e fila na Candelária (sigla)","o":"BR"},
+      {"n":19,"r":"CAO","p":"Espécie de Hachiko, símbolo de lealdade em Tóquio","o":"GL"},
+      {"n":21,"r":"GRU","p":"Vilão que adotou três meninas e perdeu a maldade","o":"GL"}
+    ]
+  }
+}

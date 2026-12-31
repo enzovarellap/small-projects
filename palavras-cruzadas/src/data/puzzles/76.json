@@ -1,0 +1,44 @@
+{
+  "id": 76,
+  "titulo": "Agulha no vinil",
+  "tema": null,
+  "faixa": 2,
+  "nivel": "medio",
+  "grade": [
+    "#RUIR###",
+    "#ENSINAR",
+    "#VITROLA",
+    "MICO#VER",
+    "EVA#LEMA",
+    "CAMPINA#",
+    "ALPISTE#",
+    "###BOAS#"
+  ],
+  "tematicas": [],
+  "pistas": {
+    "h": [
+      {"n":1,"r":"RUIR","p":"O que a ponte velha do filme faz assim que o herói passa","o":"GL"},
+      {"n":5,"r":"ENSINAR","p":"Verbo de Paulo Freire e de todo professor","o":"BR"},
+      {"n":9,"r":"VITROLA","p":"Tocava os LPs da Jovem Guarda na sala","o":"BR"},
+      {"n":10,"r":"MICO","p":"Vergonha que se paga em público","o":"BR"},
+      {"n":11,"r":"VER","p":"O que se faz com série, em maratona","o":"GL"},
+      {"n":12,"r":"EVA","p":"Green, a Vesper de \"007: Cassino Royale\"","o":"GL"},
+      {"n":13,"r":"LEMA","p":"\"Liberdade, Igualdade, Fraternidade\", para os franceses","o":"GL"},
+      {"n":14,"r":"CAMPINA","p":"\"___ Grande\", cidade paraibana de São João gigante","o":"BR"},
+      {"n":16,"r":"ALPISTE","p":"Sementinha que enche o potinho da gaiola","o":"GL"},
+      {"n":17,"r":"BOAS","p":"\"___ festas!\", voto de cartão de dezembro","o":"BR"}
+    ],
+    "v": [
+      {"n":1,"r":"REVIVAL","p":"Volta de uma moda que parecia enterrada","o":"GL"},
+      {"n":2,"r":"UNICAMP","p":"Universidade pública do distrito de Barão Geraldo (sigla)","o":"BR"},
+      {"n":3,"r":"ISTO","p":"Com \"É\", dá nome a uma revista semanal brasileira","o":"BR"},
+      {"n":4,"r":"RIR","p":"O que não se pode fazer durante a bronca da mãe","o":"BR"},
+      {"n":6,"r":"NOVENTA","p":"Minutos de uma partida de futebol, sem os acréscimos","o":"GL"},
+      {"n":7,"r":"ALEMAES","p":"Beethoven e Einstein, por nascimento","o":"GL"},
+      {"n":8,"r":"RARA","p":"Como a ararinha-azul solta na Caatinga","o":"BR"},
+      {"n":10,"r":"MECA","p":"Cidade para a qual os muçulmanos se voltam ao rezar","o":"GL"},
+      {"n":13,"r":"LISO","p":"Sem um tostão, na gíria nordestina","o":"BR"},
+      {"n":15,"r":"PIB","p":"O IBGE divulga o do país a cada trimestre (sigla)","o":"BR"}
+    ]
+  }
+}

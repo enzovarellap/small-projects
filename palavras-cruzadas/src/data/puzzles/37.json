@@ -1,0 +1,39 @@
+{
+  "id": 37,
+  "titulo": "Fôlego curto",
+  "tema": "Pressa, esforço e um pouco de rock",
+  "faixa": 2,
+  "nivel": "medio",
+  "grade": [
+    "##MACA#",
+    "IMORAL#",
+    "RAMONES",
+    "IPE#GRU",
+    "SENSATA",
+    "#ATACAR",
+    "#ROXO##"
+  ],
+  "tematicas": [],
+  "pistas": {
+    "h": [
+      {"n":1,"r":"MACA","p":"Cama com rodinhas do pronto-socorro","o":"GL"},
+      {"n":5,"r":"IMORAL","p":"Fica entre \"ilegal\" e \"engorda\" num título de Roberto Carlos","o":"BR"},
+      {"n":7,"r":"RAMONES","p":"\"Hey! Ho! Let's go!\", gritavam de jaqueta de couro","o":"GL"},
+      {"n":9,"r":"IPE","p":"Pode ser amarelo, roxo, rosa ou branco nas ruas de Brasília","o":"BR"},
+      {"n":10,"r":"GRU","p":"Guarulhos na etiqueta da mala (sigla)","o":"BR"},
+      {"n":11,"r":"SENSATA","p":"Hermione, perto de Harry e Rony","o":"GL"},
+      {"n":13,"r":"ATACAR","p":"Ofício do centroavante","o":"BR"},
+      {"n":14,"r":"ROXO","p":"Cor do cartão do Nubank","o":"BR"}
+    ],
+    "v": [
+      {"n":1,"r":"MOMENTO","p":"\"Só um ___\": espera que nunca dura só isso","o":"GL"},
+      {"n":2,"r":"ARO","p":"Os raios da bicicleta terminam nele","o":"GL"},
+      {"n":3,"r":"CANGACO","p":"Mundo de Lampião e Maria Bonita","o":"BR"},
+      {"n":4,"r":"ALERTA","p":"\"Sempre ___!\", lema dos escoteiros","o":"GL"},
+      {"n":5,"r":"IRIS","p":"Dá cor aos olhos e desbloqueia alguns celulares","o":"GL"},
+      {"n":6,"r":"MAPEAR","p":"Fazer como os cartógrafos","o":"GL"},
+      {"n":8,"r":"SUAR","p":"\"___ a camisa\": se esforçar de verdade","o":"BR"},
+      {"n":12,"r":"SAX","p":"Instrumento de John Coltrane","o":"GL"}
+    ]
+  }
+}

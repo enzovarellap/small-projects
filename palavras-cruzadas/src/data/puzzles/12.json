@@ -1,0 +1,57 @@
+{
+  "id": 12,
+  "titulo": "Rolê na Paulista",
+  "tema": null,
+  "faixa": 3,
+  "nivel": "medio-dificil",
+  "grade": [
+    "#PAI#MASP",
+    "BECO#ORCA",
+    "TRANSICAO",
+    "SAI#ATOR#",
+    "###ALA###",
+    "#PARA#ALI",
+    "CONCORDAR",
+    "LOJA#PAPA",
+    "THOR#GOA#"
+  ],
+  "tematicas": [],
+  "pistas": {
+    "h": [
+      {"n":1,"r":"PAI","p":"Darth Vader, para Luke (perdão pelo spoiler)","o":"GL"},
+      {"n":4,"r":"MASP","p":"Museu de Lina Bo Bardi com cavaletes de vidro (sigla)","o":"BR"},
+      {"n":8,"r":"BECO","p":"O do Batman é galeria a céu aberto em São Paulo","o":"BR"},
+      {"n":9,"r":"ORCA","p":"Espécie do astro de \"Free Willy\"","o":"GL"},
+      {"n":10,"r":"TRANSICAO","p":"A energética troca petróleo por sol e vento","o":"GL"},
+      {"n":12,"r":"SAI","p":"\"___ pra lá, urucubaca!\"","o":"BR"},
+      {"n":13,"r":"ATOR","p":"Wagner Moura, indicado ao Oscar de 2026 por \"O Agente Secreto\"","o":"BR"},
+      {"n":14,"r":"ALA","p":"A das baianas é obrigatória no desfile carioca","o":"BR"},
+      {"n":15,"r":"PARA","p":"\"___ Elisa\", de Beethoven, hit do caminhão do gás","o":"BR"},
+      {"n":17,"r":"ALI","p":"\"É logo ___\", distância mineira que pode dar dez quilômetros","o":"BR"},
+      {"n":20,"r":"CONCORDAR","p":"Clicar em \"li e aceito\" sem ter lido","o":"GL"},
+      {"n":22,"r":"LOJA","p":"O Magazine Luiza começou com uma, em Franca","o":"BR"},
+      {"n":23,"r":"PAPA","p":"Cargo assumido por Leão XIV em 2025","o":"GL"},
+      {"n":24,"r":"THOR","p":"Vingador que resolve tudo na base do martelo","o":"GL"},
+      {"n":25,"r":"GOA","p":"Estado indiano que foi colônia portuguesa até 1961","o":"GL"}
+    ],
+    "v": [
+      {"n":1,"r":"PERA","p":"Vem antes de \"uva, maçã, salada mista\" na brincadeira","o":"BR"},
+      {"n":2,"r":"ACAI","p":"No Pará, acompanha peixe; no Sudeste, granola","o":"BR"},
+      {"n":3,"r":"ION","p":"Átomo que perdeu ou ganhou elétrons","o":"GL"},
+      {"n":4,"r":"MOITA","p":"\"Ficar na ___\": calar para não se entregar","o":"BR"},
+      {"n":5,"r":"ARCO","p":"Arma preferida de Katniss Everdeen","o":"GL"},
+      {"n":6,"r":"SCAR","p":"O pior tio da savana, em \"O Rei Leão\"","o":"GL"},
+      {"n":7,"r":"PAO","p":"Francês em São Paulo, cacetinho em Porto Alegre","o":"BR"},
+      {"n":8,"r":"BTS","p":"Septeto do K-pop que voltou aos palcos completo em 2026 (sigla)","o":"GL"},
+      {"n":11,"r":"SALAO","p":"Onde a escova vem com fofoca de brinde","o":"GL"},
+      {"n":14,"r":"ARCAR","p":"\"___ com\": assumir, no caso do prejuízo","o":"GL"},
+      {"n":15,"r":"POOH","p":"Urso que vive com a pata no pote de mel","o":"GL"},
+      {"n":16,"r":"ANJO","p":"Figura alada comum nas igrejas do barroco mineiro","o":"BR"},
+      {"n":17,"r":"ADAO","p":"Perdeu uma costela e depois o paraíso","o":"GL"},
+      {"n":18,"r":"LAPA","p":"Bairro boêmio carioca onde Madame Satã fez fama","o":"BR"},
+      {"n":19,"r":"IRA","p":"Banda de \"Envelheço na Cidade\", sem a exclamação","o":"BR"},
+      {"n":20,"r":"CLT","p":"Reúne leis trabalhistas desde 1943 e virou meme de carteira assinada (sigla)","o":"BR"},
+      {"n":21,"r":"RPG","p":"\"Dungeons & Dragons\", por exemplo (sigla)","o":"GL"}
+    ]
+  }
+}

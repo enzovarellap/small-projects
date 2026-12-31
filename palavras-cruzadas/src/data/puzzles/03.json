@@ -1,0 +1,31 @@
+{
+  "id": 3,
+  "titulo": "Saque e sereia",
+  "tema": null,
+  "faixa": 1,
+  "nivel": "facil",
+  "grade": [
+    "LIMA#",
+    "ATARI",
+    "TENIS",
+    "ANTES",
+    "#SOLO"
+  ],
+  "tematicas": [],
+  "pistas": {
+    "h": [
+      {"n":1,"r":"LIMA","p":"Capital do Peru","o":"GL"},
+      {"n":5,"r":"ATARI","p":"Marca de \"Pong\", clássico dos games dos anos 70","o":"GL"},
+      {"n":7,"r":"TENIS","p":"Esporte de Guga e de João Fonseca","o":"BR"},
+      {"n":8,"r":"ANTES","p":"\"___ só do que mal acompanhado\"","o":"BR"},
+      {"n":9,"r":"SOLO","p":"Assim é a carreira de Ivete Sangalo desde que deixou a Banda Eva","o":"BR"}
+    ],
+    "v": [
+      {"n":1,"r":"LATA","p":"Embalagem do leite condensado que vira brigadeiro","o":"BR"},
+      {"n":2,"r":"ITENS","p":"Compõem a lista de compras","o":"GL"},
+      {"n":3,"r":"MANTO","p":"\"___ sagrado\": a camisa do time, para o torcedor","o":"BR"},
+      {"n":4,"r":"ARIEL","p":"A pequena sereia da Disney","o":"GL"},
+      {"n":6,"r":"ISSO","p":"Nem isto, nem aquilo","o":"GL"}
+    ]
+  }
+}

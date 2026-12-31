@@ -1,0 +1,44 @@
+{
+  "id": 78,
+  "titulo": "Osso duro, massa leve",
+  "tema": null,
+  "faixa": 2,
+  "nivel": "medio",
+  "grade": [
+    "#LIVRE##",
+    "CANION##",
+    "OMELETE#",
+    "CID#REMO",
+    "ANIL#RPG",
+    "#ATERRAR",
+    "##ALIADO",
+    "##SERRA#"
+  ],
+  "tematicas": [],
+  "pistas": {
+    "h": [
+      {"n":1,"r":"LIVRE","p":"\"Mercado ___\", site de compras de entregas amarelas","o":"BR"},
+      {"n":6,"r":"CANION","p":"O Itaimbezinho, na divisa entre gaúchos e catarinenses","o":"BR"},
+      {"n":7,"r":"OMELETE","p":"Não se faz uma sem quebrar ovos","o":"GL"},
+      {"n":9,"r":"CID","p":"\"El ___\", herói medieval da Espanha","o":"GL"},
+      {"n":10,"r":"REMO","p":"Clube azul de Belém, rival do Paysandu","o":"BR"},
+      {"n":12,"r":"ANIL","p":"Fica entre o azul e o violeta no arco-íris","o":"GL"},
+      {"n":14,"r":"RPG","p":"Fisioterapia que conserta a postura (sigla)","o":"BR"},
+      {"n":15,"r":"ATERRAR","p":"Pousar, no vocabulário do piloto","o":"GL"},
+      {"n":17,"r":"ALIADO","p":"Amigo na hora da batalha","o":"GL"},
+      {"n":18,"r":"SERRA","p":"A Gaúcha tem fondue, vinho e hortênsias","o":"BR"}
+    ],
+    "v": [
+      {"n":1,"r":"LAMINA","p":"Parte afiada do aparelho de barbear","o":"GL"},
+      {"n":2,"r":"INEDITAS","p":"Como as faixas nunca lançadas de um disco de Gal","o":"BR"},
+      {"n":3,"r":"VIL","p":"Malvado como madrasta de conto de fadas","o":"GL"},
+      {"n":4,"r":"ROER","p":"\"Osso duro de ___\": pessoa ou tarefa difícil","o":"BR"},
+      {"n":5,"r":"ENTERRAR","p":"Fazer cesta pendurado no aro","o":"GL"},
+      {"n":6,"r":"COCA","p":"Folha que vira chá contra a altitude nos Andes","o":"GL"},
+      {"n":8,"r":"EMPADA","p":"Salgado cuja massa esfarela na camisa","o":"BR"},
+      {"n":11,"r":"OGRO","p":"Grandalhão dos contos que assusta a vizinhança","o":"GL"},
+      {"n":13,"r":"LELE","p":"\"___ da cuca\": doidinho","o":"BR"},
+      {"n":16,"r":"RIR","p":"Quem faz isto por último faz melhor","o":"GL"}
+    ]
+  }
+}

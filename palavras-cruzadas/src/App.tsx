@@ -1,0 +1,20 @@
+import { useEffect, useSyncExternalStore } from 'react';
+import { Inicio } from './components/Inicio';
+import { TelaDuelo } from './components/TelaDuelo';
+import { Jogo } from './components/Jogo';
+import { assinarNuvem, versaoNuvem } from './lib/nuvem';
+import { permitirAtualizacao } from './lib/pwa';
+import { QUADROS } from './lib/quadros';
+import { useRota } from './lib/rota';
+
+export function App() {
+  const { quadro: id, duelo, modal } = useRota();
+  const versao = useSyncExternalStore(assinarNuvem, versaoNuvem);
+  const quadro = QUADROS.find((q) => q.id === id);
+  useEffect(() => {
+    permitirAtualizacao(!quadro && duelo === null);
+    document.title = quadro ? `${quadro.titulo} | Entrelinhas` : duelo !== null ? 'Duelo | Entrelinhas' : 'Entrelinhas: palavras cruzadas';
+  }, [quadro, duelo]);
+  if (duelo !== null) return <TelaDuelo key={`${duelo} ${versao}`} convite={duelo} modal={modal} />;
+  return quadro ? <Jogo key={quadro.id} quadro={quadro} modal={modal} /> : <Inicio key={versao} />;
+}

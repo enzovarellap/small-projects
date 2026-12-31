@@ -1,0 +1,37 @@
+{
+  "id": 7,
+  "titulo": "Cheiro de café",
+  "tema": null,
+  "faixa": 2,
+  "nivel": "medio",
+  "grade": [
+    "#CAJU##",
+    "VOCAL##",
+    "AVENTAL",
+    "LAREIRA",
+    "ESTIMAR",
+    "##AROMA",
+    "##ROSE#"
+  ],
+  "tematicas": [],
+  "pistas": {
+    "h": [
+      {"n":1,"r":"CAJU","p":"Disco de Liniker com nome de fruta nordestina","o":"BR"},
+      {"n":5,"r":"VOCAL","p":"Como é a corda que se aquece antes de cantar?","o":"GL"},
+      {"n":6,"r":"AVENTAL","p":"Peça que todo candidato a MasterChef sonha em vestir","o":"GL"},
+      {"n":9,"r":"LAREIRA","p":"Luxo dos chalés de Campos do Jordão no inverno","o":"BR"},
+      {"n":10,"r":"ESTIMAR","p":"Calcular no olhômetro","o":"GL"},
+      {"n":11,"r":"AROMA","p":"O do café passado na hora acorda a casa inteira","o":"BR"},
+      {"n":12,"r":"ROSE","p":"Quem ficou com a porta só para si em \"Titanic\"","o":"GL"}
+    ],
+    "v": [
+      {"n":1,"r":"COVAS","p":"Buracos abertos na roça para plantar mandioca","o":"BR"},
+      {"n":2,"r":"ACERTAR","p":"Cravar as seis dezenas da Mega-Sena","o":"BR"},
+      {"n":3,"r":"JANEIRO","p":"Mês que dá sobrenome ao Rio","o":"BR"},
+      {"n":4,"r":"ULTIMOS","p":"Serão os primeiros, segundo o Evangelho","o":"GL"},
+      {"n":5,"r":"VALE","p":"\"___ a Pena Ver de Novo\", sessão de novelas da Globo","o":"BR"},
+      {"n":7,"r":"ARAME","p":"Matéria-prima do cabide de lavanderia","o":"GL"},
+      {"n":8,"r":"LARA","p":"Croft, a arqueóloga de \"Tomb Raider\"","o":"GL"}
+    ]
+  }
+}

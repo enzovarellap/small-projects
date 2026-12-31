@@ -1,0 +1,31 @@
+{
+  "id": 32,
+  "titulo": "Sobremesa com risada",
+  "tema": "Doce, desenho e internet",
+  "faixa": 1,
+  "nivel": "facil",
+  "grade": [
+    "#MAR#",
+    "RECEM",
+    "ANIME",
+    "PUDIM",
+    "##OXE"
+  ],
+  "tematicas": [],
+  "pistas": {
+    "h": [
+      {"n":1,"r":"MAR","p":"O Rio de Janeiro tem, Minas Gerais não","o":"BR"},
+      {"n":4,"r":"RECEM","p":"Antes de \"nascido\", indica que acabou de chegar","o":"GL"},
+      {"n":6,"r":"ANIME","p":"Desenho japonês, como \"Naruto\"","o":"GL"},
+      {"n":7,"r":"PUDIM","p":"Doce de leite condensado com furinhos e calda","o":"BR"},
+      {"n":8,"r":"OXE","p":"\"Como assim?\", em três letras, na Bahia","o":"BR"}
+    ],
+    "v": [
+      {"n":1,"r":"MENU","p":"Lista de pratos do restaurante","o":"GL"},
+      {"n":2,"r":"ACIDO","p":"Azedo como o limão","o":"GL"},
+      {"n":3,"r":"REMIX","p":"Versão de DJ para uma música já conhecida","o":"GL"},
+      {"n":4,"r":"RAP","p":"Estilo musical dos Racionais MC's","o":"BR"},
+      {"n":5,"r":"MEME","p":"Destino da foto engraçada no grupo da família","o":"BR"}
+    ]
+  }
+}

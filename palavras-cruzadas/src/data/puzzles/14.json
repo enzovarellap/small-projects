@@ -1,0 +1,242 @@
+{
+  "id": 14,
+  "titulo": "Sem eufemismo",
+  "tema": null,
+  "faixa": 3,
+  "nivel": "medio-dificil",
+  "grade": [
+    "#VEZ##APOS",
+    "NILO#ADELE",
+    "ALVO#MORAL",
+    "UAI#TARIFA",
+    "##SURRA###",
+    "###SOGRA##",
+    "FISICO#PRE",
+    "ARENA#ZOOM",
+    "MINAS#ELLA",
+    "ASAS##NOE#"
+  ],
+  "tematicas": [],
+  "pistas": {
+    "h": [
+      {
+        "n": 1,
+        "r": "VEZ",
+        "p": "O que se perde por distração na fila",
+        "o": "GL"
+      },
+      {
+        "n": 4,
+        "r": "APOS",
+        "p": "Depois de, em traje mais formal",
+        "o": "GL"
+      },
+      {
+        "n": 8,
+        "r": "NILO",
+        "p": "Rio em que Hercule Poirot faz um cruzeiro nada tranquilo",
+        "o": "GL"
+      },
+      {
+        "n": 9,
+        "r": "ADELE",
+        "p": "Britânica que batizou álbuns com a idade: 19, 21, 25 e 30",
+        "o": "GL"
+      },
+      {
+        "n": 10,
+        "r": "ALVO",
+        "p": "Prenome de Dumbledore nas edições brasileiras de Harry Potter",
+        "o": "BR"
+      },
+      {
+        "n": 11,
+        "r": "MORAL",
+        "p": "Vem no fim da fábula e, na gíria, é prestígio",
+        "o": "BR"
+      },
+      {
+        "n": 12,
+        "r": "UAI",
+        "p": "Três letras que resumem o espanto em Belo Horizonte",
+        "o": "BR"
+      },
+      {
+        "n": 13,
+        "r": "TARIFA",
+        "p": "Quando é zero, ninguém paga o ônibus",
+        "o": "BR"
+      },
+      {
+        "n": 14,
+        "r": "SURRA",
+        "p": "O 7 a 1, sem eufemismo",
+        "o": "BR"
+      },
+      {
+        "n": 16,
+        "r": "SOGRA",
+        "p": "Dona da língua que apita em festa infantil",
+        "o": "BR"
+      },
+      {
+        "n": 18,
+        "r": "FISICO",
+        "p": "César Lattes, codescobridor do méson pi, por profissão",
+        "o": "BR"
+      },
+      {
+        "n": 21,
+        "r": "PRE",
+        "p": "Junto de \"sal\", esconde petróleo na costa brasileira",
+        "o": "BR"
+      },
+      {
+        "n": 24,
+        "r": "ARENA",
+        "p": "Palco de gladiadores que virou nome da moda para estádio",
+        "o": "GL"
+      },
+      {
+        "n": 25,
+        "r": "ZOOM",
+        "p": "App que popularizou a frase \"você está no mudo\"",
+        "o": "GL"
+      },
+      {
+        "n": 26,
+        "r": "MINAS",
+        "p": "Gerais no mapa e no pão de queijo",
+        "o": "BR"
+      },
+      {
+        "n": 27,
+        "r": "ELLA",
+        "p": "Fitzgerald que fazia duetos com Louis Armstrong",
+        "o": "GL"
+      },
+      {
+        "n": 28,
+        "r": "ASAS",
+        "p": "Ícaro perdeu as suas por excesso de sol",
+        "o": "GL"
+      },
+      {
+        "n": 29,
+        "r": "NOE",
+        "p": "Embarcou os animais em pares e esperou a pomba voltar",
+        "o": "GL"
+      }
+    ],
+    "v": [
+      {
+        "n": 1,
+        "r": "VILA",
+        "p": "Endereço de Chaves, Quico e Seu Madruga",
+        "o": "GL"
+      },
+      {
+        "n": 2,
+        "r": "ELVIS",
+        "p": "Rei que Austin Butler encarnou no cinema em 2022",
+        "o": "GL"
+      },
+      {
+        "n": 3,
+        "r": "ZOO",
+        "p": "Endereço carioca do Macaco Tião, em forma curta",
+        "o": "BR"
+      },
+      {
+        "n": 4,
+        "r": "ADORAR",
+        "p": "Amar com altar incluso",
+        "o": "GL"
+      },
+      {
+        "n": 5,
+        "r": "PERI",
+        "p": "Par de Ceci em O Guarani",
+        "o": "BR"
+      },
+      {
+        "n": 6,
+        "r": "OLAF",
+        "p": "Boneco de Frozen que sonha com o verão",
+        "o": "GL"
+      },
+      {
+        "n": 7,
+        "r": "SELA",
+        "p": "Fica entre o vaqueiro e o cavalo",
+        "o": "BR"
+      },
+      {
+        "n": 8,
+        "r": "NAU",
+        "p": "Cabral veio em uma, sem classe executiva",
+        "o": "BR"
+      },
+      {
+        "n": 9,
+        "r": "AMARGO",
+        "p": "Como o jiló e a derrota no clássico",
+        "o": "BR"
+      },
+      {
+        "n": 13,
+        "r": "TROCAS",
+        "p": "Movem a economia das figurinhas repetidas",
+        "o": "BR"
+      },
+      {
+        "n": 15,
+        "r": "USINAS",
+        "p": "Angra 1 e Angra 2",
+        "o": "BR"
+      },
+      {
+        "n": 17,
+        "r": "APOLO",
+        "p": "Deus da lira cujo nome foi parar na Lua em 1969",
+        "o": "GL"
+      },
+      {
+        "n": 18,
+        "r": "FAMA",
+        "p": "Reality musical da Globo nos anos 2000",
+        "o": "BR"
+      },
+      {
+        "n": 19,
+        "r": "IRIS",
+        "p": "Balada dos Goo Goo Dolls com nome de parte do olho",
+        "o": "GL"
+      },
+      {
+        "n": 20,
+        "r": "SENA",
+        "p": "Rio que recebeu a abertura olímpica de 2024",
+        "o": "GL"
+      },
+      {
+        "n": 22,
+        "r": "ROLE",
+        "p": "Passeio de quem avisa \"já tô chegando\" do chuveiro",
+        "o": "BR"
+      },
+      {
+        "n": 23,
+        "r": "EMA",
+        "p": "Ave brasileira que o turista confunde com avestruz",
+        "o": "BR"
+      },
+      {
+        "n": 25,
+        "r": "ZEN",
+        "p": "Estado de quem não lê os comentários",
+        "o": "GL"
+      }
+    ]
+  }
+}

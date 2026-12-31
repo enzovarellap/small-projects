@@ -1,0 +1,31 @@
+{
+  "id": 62,
+  "titulo": "Gravando",
+  "tema": null,
+  "faixa": 1,
+  "nivel": "facil",
+  "grade": [
+    "SABER",
+    "ATOMO",
+    "GERAL",
+    "AUDIO",
+    "#SAL#"
+  ],
+  "tematicas": [],
+  "pistas": {
+    "h": [
+      {"n":1,"r":"SABER","p":"\"Quero ___ quem é o pai\", frase clássica de novela","o":"BR"},
+      {"n":6,"r":"ATOMO","p":"Partícula que tem núcleo e elétrons","o":"GL"},
+      {"n":7,"r":"GERAL","p":"Setor popular do antigo Maracanã, onde se torcia em pé","o":"BR"},
+      {"n":8,"r":"AUDIO","p":"Mensagem de voz do WhatsApp","o":"BR"},
+      {"n":9,"r":"SAL","p":"Faz par com a pimenta na mesa","o":"GL"}
+    ],
+    "v": [
+      {"n":1,"r":"SAGA","p":"\"Star Wars\" ou \"O Senhor dos Anéis\"","o":"GL"},
+      {"n":2,"r":"ATEUS","p":"Pessoas que não acreditam em Deus","o":"GL"},
+      {"n":3,"r":"BORDA","p":"A da pizza pode vir recheada de catupiry","o":"BR"},
+      {"n":4,"r":"EMAIL","p":"Endereço com arroba no meio","o":"GL"},
+      {"n":5,"r":"ROLO","p":"Utensílio que abre a massa do pastel","o":"BR"}
+    ]
+  }
+}

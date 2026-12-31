@@ -1,0 +1,57 @@
+{
+  "id": 42,
+  "titulo": "Ligação interestelar",
+  "tema": "Tecnologia, bichos e visitas de outro planeta",
+  "faixa": 3,
+  "nivel": "medio-dificil",
+  "grade": [
+    "UFC##IRON",
+    "VOOS#DIVA",
+    "ARTEFATOS",
+    "#DATA#ASH",
+    "###ALF###",
+    "CPF#SAGU#",
+    "ANOTACOES",
+    "TEMA#ALFA",
+    "SUEZ##FAX"
+  ],
+  "tematicas": [],
+  "pistas": {
+    "h": [
+      {"n":1,"r":"UFC","p":"Octógono em que Anderson Silva virou lenda (sigla)","o":"BR"},
+      {"n":4,"r":"IRON","p":"\"___ Maiden\", banda do mascote Eddie","o":"GL"},
+      {"n":8,"r":"VOOS","p":"A ponte aérea Rio-São Paulo tem dezenas por dia","o":"BR"},
+      {"n":10,"r":"DIVA","p":"Beyoncé, Cher ou Maria Callas","o":"GL"},
+      {"n":11,"r":"ARTEFATOS","p":"\"Pertencem a um museu!\", diria Indiana Jones","o":"GL"},
+      {"n":13,"r":"DATA","p":"7 de setembro ou 15 de novembro","o":"BR"},
+      {"n":14,"r":"ASH","p":"Saiu de Pallet aos 10 anos para virar mestre Pokémon","o":"GL"},
+      {"n":15,"r":"ALF","p":"O ETeimoso de Melmac que cobiçava o gato da família","o":"GL"},
+      {"n":17,"r":"CPF","p":"Onze números para ganhar desconto na farmácia (sigla)","o":"BR"},
+      {"n":20,"r":"SAGU","p":"Bolinhas no vinho, sobremesa clássica da Serra Gaúcha","o":"BR"},
+      {"n":23,"r":"ANOTACOES","p":"As de Da Vinci eram escritas de trás para a frente","o":"GL"},
+      {"n":26,"r":"TEMA","p":"O da redação do Enem é segredo até o domingo da prova","o":"BR"},
+      {"n":27,"r":"ALFA","p":"Geração que nasceu depois da Z","o":"GL"},
+      {"n":28,"r":"SUEZ","p":"Canal em que o navio Ever Given entalou em 2021","o":"GL"},
+      {"n":29,"r":"FAX","p":"Mandava papel por telefone, com trilha de chiado","o":"GL"}
+    ],
+    "v": [
+      {"n":1,"r":"UVA","p":"Festa de Caxias do Sul que coroa rainha e princesas","o":"BR"},
+      {"n":2,"r":"FORD","p":"Harrison por trás de Han Solo","o":"GL"},
+      {"n":3,"r":"COTA","p":"Reserva de vagas na universidade pública","o":"BR"},
+      {"n":4,"r":"IDA","p":"Filme polonês em preto e branco, Oscar de língua estrangeira em 2015","o":"GL"},
+      {"n":5,"r":"RITA","p":"Levou o sorriso dele, no samba de Chico Buarque","o":"BR"},
+      {"n":6,"r":"OVOS","p":"Rocky bebia crus antes do treino","o":"GL"},
+      {"n":7,"r":"NASH","p":"Matemático que Russell Crowe viveu em \"Uma Mente Brilhante\"","o":"GL"},
+      {"n":9,"r":"SETA","p":"Quem não liga na conversão ouve buzina","o":"BR"},
+      {"n":12,"r":"FALSA","p":"Como a nota de três reais","o":"BR"},
+      {"n":16,"r":"FACA","p":"\"___ na caveira\", bordão de \"Tropa de Elite\"","o":"BR"},
+      {"n":17,"r":"CATS","p":"Musical felino de Andrew Lloyd Webber","o":"GL"},
+      {"n":18,"r":"PNEU","p":"Paciente da borracharia","o":"BR"},
+      {"n":19,"r":"FOME","p":"\"Você tem ___ de quê?\", perguntaram os Titãs","o":"BR"},
+      {"n":21,"r":"GOLF","p":"Hatch da Volkswagen que era sonho de garagem nos anos 90","o":"BR"},
+      {"n":22,"r":"UEFA","p":"Organiza a Champions League (sigla)","o":"GL"},
+      {"n":24,"r":"TAZ","p":"Redemoinho da Tasmânia nos Looney Tunes","o":"GL"},
+      {"n":25,"r":"SAX","p":"Pixinguinha trocou a flauta por ele nos anos 40","o":"BR"}
+    ]
+  }
+}

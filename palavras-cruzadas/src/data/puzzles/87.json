@@ -1,0 +1,62 @@
+{
+  "id": 87,
+  "titulo": "Miau no Abaeté",
+  "tema": null,
+  "faixa": 3,
+  "nivel": "medio-dificil",
+  "grade": [
+    "UFC#OPACO#",
+    "ALI#MIMADO",
+    "ION#ANATEL",
+    "#WEB#TRATO",
+    "###OCORRER",
+    "CAMBARA###",
+    "ALIAR#RUM#",
+    "VIRGEM#RIO",
+    "ABAETE#GAL",
+    "#IRMAS#EUA"
+  ],
+  "tematicas": [],
+  "pistas": {
+    "h": [
+      {"n":1,"r":"UFC","p":"Império da luta que Dana White ergueu (sigla)","o":"GL"},
+      {"n":4,"r":"OPACO","p":"Que não deixa a luz passar","o":"GL"},
+      {"n":9,"r":"ALI","p":"Lenda do boxe que nasceu Cassius Clay","o":"GL"},
+      {"n":10,"r":"MIMADO","p":"Como o Quico, filhinho de Dona Florinda","o":"GL"},
+      {"n":12,"r":"ION","p":"Está carregado, mas não é celular","o":"GL"},
+      {"n":13,"r":"ANATEL","p":"Agência que homologa celulares e briga com os piratas","o":"BR"},
+      {"n":14,"r":"WEB","p":"Teia, em inglês; virou internet","o":"GL"},
+      {"n":16,"r":"TRATO","p":"\"Dar um ___ no visual\" é passar no salão","o":"BR"},
+      {"n":17,"r":"OCORRER","p":"Acontecer, em linguagem de boletim policial","o":"GL"},
+      {"n":19,"r":"CAMBARA","p":"Arbusto de florzinhas que a borboleta adora","o":"BR"},
+      {"n":22,"r":"ALIAR","p":"Unir forças","o":"GL"},
+      {"n":23,"r":"RUM","p":"Base do mojito e do daiquiri","o":"GL"},
+      {"n":26,"r":"VIRGEM","p":"Signo do perfeccionista","o":"GL"},
+      {"n":28,"r":"RIO","p":"O de Janeiro foi confundido com a foz de um","o":"BR"},
+      {"n":30,"r":"ABAETE","p":"Lagoa escura de areia branca, em Salvador","o":"BR"},
+      {"n":31,"r":"GAL","p":"Cantou a \"Modinha para Gabriela\" na abertura da novela","o":"BR"},
+      {"n":32,"r":"IRMAS","p":"Simone e Simaria","o":"BR"},
+      {"n":33,"r":"EUA","p":"Terra do Thanksgiving (sigla)","o":"GL"}
+    ],
+    "v": [
+      {"n":1,"r":"UAI","p":"Mineiro se espanta assim","o":"BR"},
+      {"n":2,"r":"FLOW","p":"Jeito de encaixar a rima na batida","o":"GL"},
+      {"n":3,"r":"CINE","p":"Prefixo de clube de filmes","o":"GL"},
+      {"n":4,"r":"OMA","p":"Fica de frente para o Irã no estreito de Ormuz","o":"GL"},
+      {"n":5,"r":"PINTOR","p":"Ofício de Portinari e de Di Cavalcanti","o":"BR"},
+      {"n":6,"r":"AMARRAR","p":"Prender o cadarço antes que ele prenda você","o":"GL"},
+      {"n":7,"r":"CATAR","p":"Sede da Copa em que Messi levantou a taça","o":"GL"},
+      {"n":8,"r":"ODETE","p":"Princesa enfeitiçada de \"O Lago dos Cisnes\"","o":"GL"},
+      {"n":11,"r":"OLOR","p":"Perfume, no verso do poeta parnasiano","o":"BR"},
+      {"n":15,"r":"BOBAGEM","p":"Coisa sem importância","o":"GL"},
+      {"n":18,"r":"CARETA","p":"Quem não bebe nem fuma, na gíria","o":"BR"},
+      {"n":19,"r":"CAVA","p":"Espumante da Catalunha","o":"GL"},
+      {"n":20,"r":"ALIBI","p":"\"Eu estava em casa vendo novela\", diz o suspeito","o":"BR"},
+      {"n":21,"r":"MIRAR","p":"Fechar um olho antes do dardo","o":"GL"},
+      {"n":24,"r":"URGE","p":"Não pode esperar","o":"GL"},
+      {"n":25,"r":"MIAU","p":"Resposta do gato","o":"GL"},
+      {"n":27,"r":"MES","p":"Agosto parece ter dois dentro dele","o":"BR"},
+      {"n":29,"r":"OLA","p":"\"Hola\", depois de atravessar a ponte para Foz do Iguaçu","o":"BR"}
+    ]
+  }
+}

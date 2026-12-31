@@ -1,0 +1,48 @@
+{
+  "id": 39,
+  "titulo": "Vire à direita",
+  "tema": "Desvios, reparos e recomeços",
+  "faixa": 2,
+  "nivel": "medio",
+  "grade": [
+    "GPS##EBA",
+    "ARES#SAC",
+    "TORA#CRO",
+    "AJEITAR#",
+    "#ENROLAR",
+    "ITA#MAGO",
+    "MIT#EDEN",
+    "ALA##AMY"
+  ],
+  "tematicas": [],
+  "pistas": {
+    "h": [
+      {"n":1,"r":"GPS","p":"Voz que recalcula a rota sem perder a paciência (sigla)","o":"GL"},
+      {"n":4,"r":"EBA","p":"Grito de quem ouve que tem bolo","o":"BR"},
+      {"n":7,"r":"ARES","p":"\"Mudar de ___\": ir passar uns dias na serra","o":"BR"},
+      {"n":9,"r":"SAC","p":"Setor que atende reclamações, depois da musiquinha (sigla)","o":"BR"},
+      {"n":10,"r":"TORA","p":"O lenhador transforma em lenha","o":"GL"},
+      {"n":11,"r":"CRO","p":"Mordomo de Tereza Cristina em \"Fina Estampa\"","o":"BR"},
+      {"n":12,"r":"AJEITAR","p":"Dar um tapa no visual","o":"BR"},
+      {"n":14,"r":"ENROLAR","p":"Preparar o brigadeiro ou fugir da resposta","o":"BR"},
+      {"n":16,"r":"ITA","p":"Escola de Ozires Silva antes de criar a Embraer (sigla)","o":"BR"},
+      {"n":17,"r":"MAGO","p":"Gandalf ou Merlin","o":"GL"},
+      {"n":18,"r":"MIT","p":"Instituto de tecnologia vizinho de Harvard (sigla)","o":"GL"},
+      {"n":19,"r":"EDEN","p":"Prenome de Hazard, craque belga do Chelsea","o":"GL"},
+      {"n":20,"r":"ALA","p":"Posição de Hortência no basquete","o":"BR"},
+      {"n":21,"r":"AMY","p":"Adams, a linguista de \"A Chegada\"","o":"GL"}
+    ],
+    "v": [
+      {"n":1,"r":"GATA","p":"Marie, a de laço rosa dos \"Aristogatas\"","o":"GL"},
+      {"n":2,"r":"PROJETIL","p":"Sai da catapulta em direção ao castelo","o":"GL"},
+      {"n":3,"r":"SERENATA","p":"\"___ de Amor\", bombom que virou lembrancinha de namoro","o":"BR"},
+      {"n":4,"r":"ESCALADA","p":"Subida do Dedo de Deus, em Teresópolis","o":"BR"},
+      {"n":5,"r":"BARRAGEM","p":"Segura as águas do rio Paraná em Itaipu","o":"BR"},
+      {"n":6,"r":"ACO","p":"Material das cordas da viola caipira","o":"BR"},
+      {"n":8,"r":"SAIR","p":"Fazer check-out","o":"GL"},
+      {"n":13,"r":"TOME","p":"São ___ das Letras, cidade mineira de pedras e discos voadores","o":"BR"},
+      {"n":15,"r":"RONY","p":"O Weasley que tem pavor de aranhas","o":"GL"},
+      {"n":16,"r":"IMA","p":"Prende o cardápio da pizzaria na geladeira","o":"GL"}
+    ]
+  }
+}

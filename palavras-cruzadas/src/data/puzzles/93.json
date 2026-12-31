@@ -1,0 +1,72 @@
+{
+  "id": 93,
+  "titulo": "Direção defensiva",
+  "tema": "Termos de trânsito que também servem para a vida e para o amor",
+  "faixa": 4,
+  "nivel": "dificil",
+  "grade": [
+    "#TEZ####GTA",
+    "POTES#PIRES",
+    "EXATO#RAIVA",
+    "SINALVERDE#",
+    "ACO##ECA###",
+    "ROL#CRO#MEL",
+    "###EIS##AXE",
+    "#PONTOMORTO",
+    "GANZA#AVARE",
+    "ANDOR#LOJAS",
+    "LEE####SOS#"
+  ],
+  "tematicas": [
+    "SINALVERDE",
+    "PONTOMORTO"
+  ],
+  "pistas": {
+    "h": [
+      {"n":1,"r":"TEZ","p":"O filtro do celular alisa a do rosto","o":"GL"},
+      {"n":4,"r":"GTA","p":"Carro parado no sinal ali não dura nada (sigla)","o":"GL"},
+      {"n":7,"r":"POTES","p":"De sorvete por fora, de feijão por dentro","o":"BR"},
+      {"n":9,"r":"PIRES","p":"Disco voador que pousa sob a xícara?","o":"GL"},
+      {"n":11,"r":"EXATO","p":"Sem tirar nem pôr","o":"GL"},
+      {"n":12,"r":"RAIVA","p":"Emoção vermelha de \"Divertida Mente\"","o":"GL"},
+      {"n":13,"r":"SINALVERDE","p":"Autoriza o motorista a seguir e o tímido a chegar? (2 palavras)","o":"GL"},
+      {"n":15,"r":"ACO","p":"Liga metálica da ponte Golden Gate","o":"GL"},
+      {"n":16,"r":"ECA","p":"O de Queirós, filho de Póvoa de Varzim","o":"GL"},
+      {"n":17,"r":"ROL","p":"Lista, em três letras","o":"GL"},
+      {"n":18,"r":"CRO","p":"Papel de Marcelo Serrado que ganhou filme próprio","o":"BR"},
+      {"n":19,"r":"MEL","p":"Adoça o chá de limão que a vó faz para gripe","o":"BR"},
+      {"n":22,"r":"EIS","p":"\"Ser ou não ser, ___ a questão\"","o":"GL"},
+      {"n":23,"r":"AXE","p":"Som que o Olodum e a Banda Mel puseram no Carnaval","o":"BR"},
+      {"n":24,"r":"PONTOMORTO","p":"Marcha do carro parado e do namoro que não engata? (2 palavras)","o":"GL"},
+      {"n":28,"r":"GANZA","p":"Chocalho cilíndrico da roda de coco","o":"BR"},
+      {"n":29,"r":"AVARE","p":"Cidade paulista às margens da represa de Jurumirim","o":"BR"},
+      {"n":30,"r":"ANDOR","p":"Leva o santo de barro, e por isso vai devagar","o":"BR"},
+      {"n":31,"r":"LOJAS","p":"A 25 de Março enfileira centenas delas","o":"BR"},
+      {"n":32,"r":"LEE","p":"Rita, a rainha do rock brasileiro","o":"BR"},
+      {"n":33,"r":"SOS","p":"Dá para ler até de cabeça para baixo na areia da ilha (sigla)","o":"GL"}
+    ],
+    "v": [
+      {"n":1,"r":"TOXICO","p":"Como o embuste que a amiga mandou bloquear","o":"BR"},
+      {"n":2,"r":"ETANOL","p":"Disputa com a gasolina o tanque do carro flex","o":"BR"},
+      {"n":3,"r":"ZETA","p":"Letra grega entre Catherine e Jones","o":"GL"},
+      {"n":4,"r":"GRID","p":"Fila de carros que ninguém chama de engarrafamento?","o":"GL"},
+      {"n":5,"r":"TEVE","p":"Na hora da novela, é a dona da sala","o":"BR"},
+      {"n":6,"r":"ASA","p":"Dela se vê o flap descer antes do pouso","o":"GL"},
+      {"n":7,"r":"PESAR","p":"Levar o tomate à balança do sacolão","o":"BR"},
+      {"n":8,"r":"SOL","p":"Clave da partitura do violino","o":"GL"},
+      {"n":9,"r":"PRECO","p":"O freguês da feira chora para ele baixar","o":"BR"},
+      {"n":10,"r":"IARA","p":"Mãe-d'água que canta para o pescador na Amazônia","o":"BR"},
+      {"n":14,"r":"VERSO","p":"Linha do poema ou avesso da folha","o":"GL"},
+      {"n":18,"r":"CITAR","p":"Repetir Clarice na legenda, com ou sem aspas","o":"BR"},
+      {"n":19,"r":"MARAJO","p":"Ilha paraense com mais búfalos que carros","o":"BR"},
+      {"n":20,"r":"EXTRAS","p":"Cenas de bastidor que vinham no DVD","o":"GL"},
+      {"n":21,"r":"LEOES","p":"Mascotes de Sport e Fortaleza","o":"BR"},
+      {"n":22,"r":"ENZO","p":"Ferrari que virou marca","o":"GL"},
+      {"n":24,"r":"PANE","p":"Quando é seca, a culpa é do tanque","o":"GL"},
+      {"n":25,"r":"ONDE","p":"Pergunta de quem perdeu a chave","o":"GL"},
+      {"n":26,"r":"MAL","p":"\"Antes só que ___ acompanhado\"","o":"GL"},
+      {"n":27,"r":"OVOS","p":"Anunciados pelo carro de som, trinta de uma vez","o":"BR"},
+      {"n":28,"r":"GAL","p":"Costa que lançou \"Índia\" em 1973","o":"BR"}
+    ]
+  }
+}

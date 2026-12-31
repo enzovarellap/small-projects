@@ -1,0 +1,34 @@
+{
+  "id": 4,
+  "titulo": "Lar doce fera",
+  "tema": null,
+  "faixa": 1,
+  "nivel": "facil",
+  "grade": [
+    "#CASA#",
+    "#AMADA",
+    "GRATIS",
+    "ETNICA",
+    "LETRA#",
+    "#LEAO#"
+  ],
+  "tematicas": [],
+  "pistas": {
+    "h": [
+      {"n":1,"r":"CASA","p":"Era muito engraçada e não tinha teto, na canção infantil","o":"BR"},
+      {"n":5,"r":"AMADA","p":"Julieta, para Romeu","o":"GL"},
+      {"n":7,"r":"GRATIS","p":"Como é a vacina no posto do SUS","o":"BR"},
+      {"n":8,"r":"ETNICA","p":"Ligada a um povo e à sua cultura","o":"GL"},
+      {"n":9,"r":"LETRA","p":"A do Hino Nacional fala em margens plácidas","o":"BR"},
+      {"n":10,"r":"LEAO","p":"Bicho que virou símbolo do Imposto de Renda","o":"BR"}
+    ],
+    "v": [
+      {"n":1,"r":"CARTEL","p":"Acordo ilegal entre empresas para combinar preços","o":"GL"},
+      {"n":2,"r":"AMANTE","p":"Costuma se esconder no armário nas comédias","o":"GL"},
+      {"n":3,"r":"SATIRA","p":"Humor que alfineta, como o do Porta dos Fundos","o":"BR"},
+      {"n":4,"r":"ADICAO","p":"Continha com o sinal +","o":"GL"},
+      {"n":6,"r":"ASA","p":"\"___ Branca\", clássico de Luiz Gonzaga","o":"BR"},
+      {"n":7,"r":"GEL","p":"Fixador de penteado espetado","o":"GL"}
+    ]
+  }
+}

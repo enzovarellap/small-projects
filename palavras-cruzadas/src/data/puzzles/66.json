@@ -1,0 +1,31 @@
+{
+  "id": 66,
+  "titulo": "Crônica com bolo",
+  "tema": null,
+  "faixa": 1,
+  "nivel": "facil",
+  "grade": [
+    "APP##",
+    "BRAGA",
+    "LOPES",
+    "#VELA",
+    "#ALO#"
+  ],
+  "tematicas": [],
+  "pistas": {
+    "h": [
+      {"n":1,"r":"APP","p":"Programa que se baixa no celular","o":"GL"},
+      {"n":4,"r":"BRAGA","p":"Rubem, mestre da crônica brasileira","o":"BR"},
+      {"n":7,"r":"LOPES","p":"Sobrenome de Nei, sambista e escritor carioca","o":"BR"},
+      {"n":8,"r":"VELA","p":"É soprada no bolo depois do \"Parabéns\"","o":"BR"},
+      {"n":9,"r":"ALO","p":"Repetido aos gritos quando a ligação está falhando","o":"GL"}
+    ],
+    "v": [
+      {"n":1,"r":"ABL","p":"Academia que teve Machado de Assis como primeiro presidente (sigla)","o":"BR"},
+      {"n":2,"r":"PROVA","p":"Avaliação que tira o sono do estudante","o":"BR"},
+      {"n":3,"r":"PAPEL","p":"Nele se escreve e com ele se faz origami","o":"GL"},
+      {"n":5,"r":"GELO","p":"Água que ficou dura de frio","o":"GL"},
+      {"n":6,"r":"ASA","p":"Galinha tem, mas quase não usa para voar","o":"GL"}
+    ]
+  }
+}

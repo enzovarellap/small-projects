@@ -1,0 +1,180 @@
+{
+  "id": 9,
+  "titulo": "Correio e camarote",
+  "tema": null,
+  "faixa": 2,
+  "nivel": "medio",
+  "grade": [
+    "SPAM#VIP",
+    "PECA#IPE",
+    "APELIDOS",
+    "###AMADO",
+    "APPLE###",
+    "CRIANCAS",
+    "NOS#SETE",
+    "ELO#OPOR"
+  ],
+  "tematicas": [],
+  "pistas": {
+    "h": [
+      {
+        "n": 1,
+        "r": "SPAM",
+        "p": "E-mail de príncipe que quer dividir a herança com você",
+        "o": "GL"
+      },
+      {
+        "n": 5,
+        "r": "VIP",
+        "p": "Convidado que não pega fila no camarote da Sapucaí (sigla)",
+        "o": "BR"
+      },
+      {
+        "n": 8,
+        "r": "PECA",
+        "p": "\"Minha Mãe É uma ___\", sucesso de Paulo Gustavo",
+        "o": "BR"
+      },
+      {
+        "n": 9,
+        "r": "IPE",
+        "p": "Árvore que pinta o Cerrado de amarelo",
+        "o": "BR"
+      },
+      {
+        "n": 10,
+        "r": "APELIDOS",
+        "p": "Pelé, Garrincha e Zico",
+        "o": "BR"
+      },
+      {
+        "n": 12,
+        "r": "AMADO",
+        "p": "O Jorge de \"Capitães da Areia\"",
+        "o": "BR"
+      },
+      {
+        "n": 13,
+        "r": "APPLE",
+        "p": "Empresa que Steve Jobs ajudou a fundar em 1976",
+        "o": "GL"
+      },
+      {
+        "n": 16,
+        "r": "CRIANCAS",
+        "p": "As donas do feriado de 12 de outubro, junto com a Padroeira",
+        "o": "BR"
+      },
+      {
+        "n": 20,
+        "r": "NOS",
+        "p": "\"___ Bailes da Vida\", canção de Milton Nascimento",
+        "o": "BR"
+      },
+      {
+        "n": 21,
+        "r": "SETE",
+        "p": "Quantidade de ondas que se pula no Réveillon",
+        "o": "BR"
+      },
+      {
+        "n": 22,
+        "r": "ELO",
+        "p": "Cada argola da corrente",
+        "o": "GL"
+      },
+      {
+        "n": 23,
+        "r": "OPOR",
+        "p": "Colocar frente a frente, como Batman e Coringa",
+        "o": "GL"
+      }
+    ],
+    "v": [
+      {
+        "n": 1,
+        "r": "SPA",
+        "p": "Lugar de roupão e pepino nos olhos",
+        "o": "GL"
+      },
+      {
+        "n": 2,
+        "r": "PEP",
+        "p": "Guardiola, para os íntimos",
+        "o": "GL"
+      },
+      {
+        "n": 3,
+        "r": "ACE",
+        "p": "Saque que o adversário só vê passar",
+        "o": "GL"
+      },
+      {
+        "n": 4,
+        "r": "MALALA",
+        "p": "Ativista que ganhou o Nobel da Paz aos 17 anos",
+        "o": "GL"
+      },
+      {
+        "n": 5,
+        "r": "VIDA",
+        "p": "\"É bonita, é bonita e é bonita\", para Gonzaguinha",
+        "o": "BR"
+      },
+      {
+        "n": 6,
+        "r": "IPOD",
+        "p": "Prometia mil músicas no bolso em 2001",
+        "o": "GL"
+      },
+      {
+        "n": 7,
+        "r": "PESO",
+        "p": "Dinheiro que circula no México e na Argentina",
+        "o": "GL"
+      },
+      {
+        "n": 11,
+        "r": "IMENSO",
+        "p": "Enorme, como o Cajueiro de Pirangi",
+        "o": "BR"
+      },
+      {
+        "n": 13,
+        "r": "ACNE",
+        "p": "Espinhas, para o dermatologista",
+        "o": "GL"
+      },
+      {
+        "n": 14,
+        "r": "PROL",
+        "p": "\"Em ___ de\": a favor de",
+        "o": "GL"
+      },
+      {
+        "n": 15,
+        "r": "PISO",
+        "p": "Salário mínimo de uma categoria, como o do magistério",
+        "o": "BR"
+      },
+      {
+        "n": 17,
+        "r": "CEP",
+        "p": "Oito números que levam o carteiro à sua rua (sigla)",
+        "o": "BR"
+      },
+      {
+        "n": 18,
+        "r": "ATO",
+        "p": "Cada divisão de uma ópera",
+        "o": "GL"
+      },
+      {
+        "n": 19,
+        "r": "SER",
+        "p": "Verbo da grande dúvida de Hamlet",
+        "o": "GL"
+      }
+    ]
+  }
+}

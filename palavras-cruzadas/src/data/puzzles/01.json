@@ -1,0 +1,31 @@
+{
+  "id": 1,
+  "titulo": "Bom começo",
+  "tema": null,
+  "faixa": 1,
+  "nivel": "facil",
+  "grade": [
+    "#MES#",
+    "SOLOS",
+    "OTIMO",
+    "METAL",
+    "#LER#"
+  ],
+  "tematicas": [],
+  "pistas": {
+    "h": [
+      {"n":1,"r":"MES","p":"Junho, para quem ama quadrilha e canjica","o":"BR"},
+      {"n":4,"r":"SOLOS","p":"Fazem o guitarrista fechar os olhos no palco","o":"GL"},
+      {"n":6,"r":"OTIMO","p":"Melhor que bom","o":"GL"},
+      {"n":7,"r":"METAL","p":"Gênero musical pesado do Sepultura","o":"BR"},
+      {"n":8,"r":"LER","p":"O que se faz com um gibi da Turma da Mônica","o":"BR"}
+    ],
+    "v": [
+      {"n":1,"r":"MOTEL","p":"Hospedagem de beira de estrada nos filmes americanos","o":"GL"},
+      {"n":2,"r":"ELITE","p":"\"Tropa de ___\", filme do Capitão Nascimento","o":"BR"},
+      {"n":3,"r":"SOMAR","p":"Fazer conta de mais","o":"GL"},
+      {"n":4,"r":"SOM","p":"O que o trio elétrico espalha pela avenida","o":"BR"},
+      {"n":5,"r":"SOL","p":"Estrela que nasce todo dia","o":"GL"}
+    ]
+  }
+}

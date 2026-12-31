@@ -1,0 +1,39 @@
+{
+  "id": 73,
+  "titulo": "Tampa de iogurte",
+  "tema": null,
+  "faixa": 2,
+  "nivel": "medio",
+  "grade": [
+    "#LAPA##",
+    "#ABALAR",
+    "#MURICI",
+    "SBT#VER",
+    "PERFIS#",
+    "AREIAS#",
+    "##SORO#"
+  ],
+  "tematicas": [],
+  "pistas": {
+    "h": [
+      {"n":1,"r":"LAPA","p":"Bairro da zona oeste paulistana com mercadão próprio","o":"BR"},
+      {"n":5,"r":"ABALAR","p":"Fazer tremer, como um terremoto","o":"GL"},
+      {"n":8,"r":"MURICI","p":"Fruta do ditado em que \"cada um cuida de si\"","o":"BR"},
+      {"n":9,"r":"SBT","p":"Emissora do Teleton (sigla)","o":"BR"},
+      {"n":10,"r":"VER","p":"\"___ para crer\"","o":"GL"},
+      {"n":11,"r":"PERFIS","p":"O aplicativo de namoro mostra um atrás do outro","o":"GL"},
+      {"n":13,"r":"AREIAS","p":"As movediças engolem o vilão no filme de aventura","o":"GL"},
+      {"n":14,"r":"SORO","p":"O caseiro leva água, açúcar e sal","o":"BR"}
+    ],
+    "v": [
+      {"n":1,"r":"LAMBER","p":"O que se faz com a tampa do iogurte, sem vergonha nenhuma","o":"BR"},
+      {"n":2,"r":"ABUTRES","p":"Voam em círculos sobre o perdido no deserto","o":"GL"},
+      {"n":3,"r":"PAR","p":"\"___ ou ímpar?\", pergunta que escolhe os times","o":"BR"},
+      {"n":4,"r":"ALIVIAR","p":"O que a compressa promete fazer com a dor","o":"GL"},
+      {"n":6,"r":"ACESSO","p":"O campeão da Série B comemora o seu à Série A","o":"BR"},
+      {"n":7,"r":"RIR","p":"\"___ é o melhor remédio\", diz o ditado","o":"BR"},
+      {"n":9,"r":"SPA","p":"\"___-Francorchamps\", circuito belga da Fórmula 1","o":"GL"},
+      {"n":12,"r":"FIO","p":"O dental chega aonde a escova não alcança","o":"GL"}
+    ]
+  }
+}

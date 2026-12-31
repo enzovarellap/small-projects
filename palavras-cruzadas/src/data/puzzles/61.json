@@ -1,0 +1,31 @@
+{
+  "id": 61,
+  "titulo": "Bom dia, quintal",
+  "tema": null,
+  "faixa": 1,
+  "nivel": "facil",
+  "grade": [
+    "GALOS",
+    "ATIVO",
+    "RUMOS",
+    "RAP##",
+    "ALO##"
+  ],
+  "tematicas": [],
+  "pistas": {
+    "h": [
+      {"n":1,"r":"GALOS","p":"Despertadores do sítio, com crista e tudo","o":"BR"},
+      {"n":6,"r":"ATIVO","p":"Cheio de energia, sempre em movimento","o":"GL"},
+      {"n":7,"r":"RUMOS","p":"Direções a seguir na vida ou no mapa","o":"GL"},
+      {"n":8,"r":"RAP","p":"Emicida faz, rimando em cima da batida","o":"BR"},
+      {"n":9,"r":"ALO","p":"Palavra da vovó ao atender o telefone fixo","o":"BR"}
+    ],
+    "v": [
+      {"n":1,"r":"GARRA","p":"Unha afiada do gavião","o":"GL"},
+      {"n":2,"r":"ATUAL","p":"Do momento, nada antigo","o":"GL"},
+      {"n":3,"r":"LIMPO","p":"Como fica o quintal depois da faxina de sábado","o":"BR"},
+      {"n":4,"r":"OVO","p":"Na Páscoa, é de chocolate e vem com brinde","o":"BR"},
+      {"n":5,"r":"SOS","p":"Chamado de socorro do navio em perigo (sigla)","o":"GL"}
+    ]
+  }
+}

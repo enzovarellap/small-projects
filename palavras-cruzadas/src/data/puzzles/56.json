@@ -1,0 +1,58 @@
+{
+  "id": 56,
+  "tipo": "direta",
+  "titulo": "Boteco e biblioteca",
+  "tema": null,
+  "faixa": 6,
+  "nivel": "superdireta",
+  "grade": [
+    "#T#J#P#B#",
+    "#CHAPOLIN",
+    "#H#CODIGO",
+    "MEDO#IRON",
+    "I###DOIDO",
+    "#VARA#CE#",
+    "#ATENTO#C",
+    "#TESTE#GO",
+    "#ANTERIOR",
+    "#PAO#NOTA",
+    "PASSIONAL"
+  ],
+  "tematicas": [],
+  "pistas": {
+    "h": [
+      {"n":5,"r":"CHAPOLIN","p":"Herói das reprises do SBT","o":"BR","c":[1,0],"s":"d"},
+      {"n":9,"r":"CODIGO","p":"O \"Da Vinci\", de Dan Brown","o":"GL","c":[2,2],"s":"d"},
+      {"n":10,"r":"MEDO","p":"Frio na barriga","o":"GL","c":[2,0],"s":"bd"},
+      {"n":11,"r":"IRON","p":"Ferro, em inglês","o":"GL","c":[3,4],"s":"d"},
+      {"n":12,"r":"DOIDO","p":"Se varrido, é dos bons","o":"BR","c":[4,3],"s":"d"},
+      {"n":13,"r":"VARA","p":"Pesca lambari","o":"BR","c":[5,0],"s":"d"},
+      {"n":16,"r":"CE","p":"UF de Fortaleza (sigla)","o":"BR","c":[5,5],"s":"d"},
+      {"n":17,"r":"ATENTO","p":"De olho vivo","o":"GL","c":[6,0],"s":"d"},
+      {"n":20,"r":"TESTE","p":"Prova para o papel no filme","o":"GL","c":[7,0],"s":"d"},
+      {"n":21,"r":"GO","p":"UF de Caldas Novas (sigla)","o":"BR","c":[6,7],"s":"bd"},
+      {"n":22,"r":"ANTERIOR","p":"Oposto de posterior","o":"GL","c":[8,0],"s":"d"},
+      {"n":24,"r":"PAO","p":"Sai quente da padaria","o":"BR","c":[9,0],"s":"d"},
+      {"n":25,"r":"NOTA","p":"Real de papel","o":"BR","c":[9,4],"s":"d"},
+      {"n":26,"r":"PASSIONAL","p":"Movido pelo coração","o":"GL","c":[9,0],"s":"bd"}
+    ],
+    "v": [
+      {"n":1,"r":"TCHE","p":"Vocativo gaúcho","o":"BR","c":[0,0],"s":"db"},
+      {"n":2,"r":"JACO","p":"Pai de José do Egito","o":"GL","c":[0,2],"s":"db"},
+      {"n":3,"r":"PODIO","p":"Lugar dos três primeiros","o":"GL","c":[0,4],"s":"db"},
+      {"n":4,"r":"BIGODE","p":"Marca de Belchior","o":"BR","c":[0,6],"s":"db"},
+      {"n":6,"r":"PO","p":"Forma do café no pacote","o":"BR","c":[0,4],"s":"b"},
+      {"n":7,"r":"LIRICO","p":"Como o canto da ópera","o":"GL","c":[0,6],"s":"b"},
+      {"n":8,"r":"NONO","p":"Vem após o oitavo","o":"GL","c":[0,8],"s":"b"},
+      {"n":10,"r":"MI","p":"Nota entre ré e fá","o":"GL","c":[2,0],"s":"b"},
+      {"n":12,"r":"DANTE","p":"Poeta guiado por Virgílio","o":"GL","c":[3,4],"s":"b"},
+      {"n":13,"r":"VATAPA","p":"Recheio do acarajé","o":"BR","c":[4,1],"s":"b"},
+      {"n":14,"r":"ATENAS","p":"Cidade da Acrópole","o":"GL","c":[4,2],"s":"b"},
+      {"n":15,"r":"RESTOS","p":"Viram roupa-velha no almoço","o":"BR","c":[4,3],"s":"b"},
+      {"n":18,"r":"TERNO","p":"Traje do Zé Pelintra","o":"BR","c":[5,5],"s":"b"},
+      {"n":19,"r":"CORAL","p":"Cobra listrada do Butantan","o":"BR","c":[5,8],"s":"b"},
+      {"n":21,"r":"GOTA","p":"Pingo de chuva","o":"GL","c":[6,7],"s":"b"},
+      {"n":23,"r":"ION","p":"Sódio, no sal dissolvido","o":"GL","c":[7,6],"s":"b"}
+    ]
+  }
+}

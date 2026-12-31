@@ -1,0 +1,102 @@
+import { lerId, lerMarcas, limparNome, type Jogador } from './duelo';
+import { abrirRecados, TEM_RECADOS } from './recados';
+
+/**
+ * Quem entrou no duelo. Na versão site, fica nos recados (ver recados.ts). No artifact, no banco dele: vale mesmo com as duas pessoas nunca online juntas.
+ * Escreve quem é da organização do dono ou Editor convidado. Quem abre por link público, com login, só lê:
+ * assim vê os tempos de quem criou e se já apareceu para ele.
+ */
+interface Snap {
+  id: string;
+  data(): Record<string, unknown> | undefined;
+}
+interface Colecao {
+  doc(id: string): { set(d: Record<string, unknown>): Promise<void> };
+  onSnapshot(ok: (s: { docs: Snap[] }) => void, erro: (e: unknown) => void): () => void;
+}
+interface Claude {
+  use(nome: 'db'): Promise<{ collection(caminho: string): Colecao } | null>;
+}
+
+export interface NoMural extends Jogador {
+  id: string;
+  /** Ids de quem esta pessoa já vê no placar dela. */
+  viu: string[];
+  /** Direta em jogo agora, ou -1. */
+  rodada: number;
+}
+
+function lerPessoa(id: string, x: Record<string, unknown>, rodadas: number): NoMural[] {
+  return id ? [{
+    id, nome: limparNome(String(x.nome ?? '')), marcas: lerMarcas(x.marcas, rodadas),
+    viu: Array.isArray(x.viu) ? x.viu.map(lerId).filter(Boolean) : [],
+    rodada: typeof x.rodada === 'number' && x.rodada >= 0 && x.rodada < rodadas ? Math.floor(x.rodada) : -1,
+  }] : [];
+}
+
+export function abrirMural(codigo: string, rodadas: number, aoLer: (gente: NoMural[]) => void, aoGravar: (deu: boolean) => void) {
+  if (TEM_RECADOS) {
+    const r = abrirRecados(codigo, (todos) => aoLer(todos.flatMap((x) => lerPessoa(lerId(x.id), x, rodadas))), () => aoGravar(true));
+    return { contar: (eu: NoMural) => r.contar({ ...eu }), sair: r.sair };
+  }
+  let col: Colecao | null = null;
+  let parar: (() => void) | null = null;
+  let saiu = false;
+  let podeGravar = true;
+  let gravando = false;
+  let meu: NoMural | null = null;
+  let gravado = '';
+  let espera = 0;
+
+  const gravar = async () => {
+    if (!col || !meu || gravando || !podeGravar) return;
+    const { id, ...dados } = meu;
+    const texto = JSON.stringify(meu);
+    if (texto === gravado) return;
+    gravando = true;
+    try {
+      await col.doc(id).set(dados);
+      gravado = texto;
+      if (!saiu) aoGravar(true);
+    } catch (e) {
+      const { code } = (e ?? {}) as { code?: string };
+      if (code === 'unavailable' || code === 'resource_exhausted') espera = window.setTimeout(() => void gravar(), 10_000);
+      else {
+        podeGravar = false;
+        if (!saiu) aoGravar(false);
+      }
+      gravando = false;
+      return;
+    }
+    gravando = false;
+    void gravar(); // o que mudou enquanto gravava
+  };
+
+  void (async () => {
+    try {
+      const claude = (globalThis as { claude?: Claude }).claude;
+      const db = await claude?.use?.('db');
+      if (!db || saiu) return;
+      col = db.collection(`duelos/${codigo}/gente`);
+      parar = col.onSnapshot(({ docs }) => {
+        if (saiu) return;
+        aoLer(docs.flatMap((d) => lerPessoa(lerId(d.id), d.data() ?? {}, rodadas)));
+      }, () => {});
+      void gravar();
+    } catch {
+      /* sem banco nesta visita: vale a resposta por mensagem */
+    }
+  })();
+
+  return {
+    contar(eu: NoMural) {
+      meu = eu;
+      void gravar();
+    },
+    sair() {
+      saiu = true;
+      clearTimeout(espera);
+      parar?.();
+    },
+  };
+}

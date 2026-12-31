@@ -1,0 +1,31 @@
+{
+  "id": 63,
+  "titulo": "Prato principal",
+  "tema": null,
+  "faixa": 1,
+  "nivel": "facil",
+  "grade": [
+    "GRAVE",
+    "RIVAL",
+    "AMIGO",
+    "MESA#",
+    "ALO##"
+  ],
+  "tematicas": [],
+  "pistas": {
+    "h": [
+      {"n":1,"r":"GRAVE","p":"Como é a voz de Arnaldo Antunes","o":"BR"},
+      {"n":6,"r":"RIVAL","p":"O que o Coringa é do Batman","o":"GL"},
+      {"n":7,"r":"AMIGO","p":"O \"secreto\" dá presente no fim do ano","o":"BR"},
+      {"n":8,"r":"MESA","p":"Lugar do almoço de domingo","o":"BR"},
+      {"n":9,"r":"ALO","p":"O locutor da rádio envia aos ouvintes de longe","o":"BR"}
+    ],
+    "v": [
+      {"n":1,"r":"GRAMA","p":"Cobre o campo do Maracanã","o":"BR"},
+      {"n":2,"r":"RIMEL","p":"Maquiagem que escurece os cílios","o":"GL"},
+      {"n":3,"r":"AVISO","p":"\"Cuidado com o cão\", na placa do portão","o":"BR"},
+      {"n":4,"r":"VAGA","p":"Espaço que o motorista caça no estacionamento do shopping","o":"BR"},
+      {"n":5,"r":"ELO","p":"União entre duas pessoas queridas","o":"GL"}
+    ]
+  }
+}

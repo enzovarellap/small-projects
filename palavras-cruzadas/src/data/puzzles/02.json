@@ -1,0 +1,31 @@
+{
+  "id": 2,
+  "titulo": "Do brejo ao Olimpo",
+  "tema": null,
+  "faixa": 1,
+  "nivel": "facil",
+  "grade": [
+    "#VACA",
+    "CATAR",
+    "APICE",
+    "NOVAS",
+    "ORAR#"
+  ],
+  "tematicas": [],
+  "pistas": {
+    "h": [
+      {"n":1,"r":"VACA","p":"Animal que \"foi pro brejo\" quando tudo deu errado","o":"BR"},
+      {"n":5,"r":"CATAR","p":"Separar as pedrinhas do feijão antes de cozinhar","o":"BR"},
+      {"n":6,"r":"APICE","p":"O ponto mais alto, o auge","o":"GL"},
+      {"n":7,"r":"NOVAS","p":"Recém-saídas da loja","o":"GL"},
+      {"n":8,"r":"ORAR","p":"Fazer como os romeiros em Aparecida","o":"BR"}
+    ],
+    "v": [
+      {"n":1,"r":"VAPOR","p":"\"___ Barato\", canção gravada por Gal Costa e O Rappa","o":"BR"},
+      {"n":2,"r":"ATIVA","p":"Voz do verbo em \"o gato comeu o peixe\"","o":"GL"},
+      {"n":3,"r":"CACAR","p":"Correr atrás, como o gato faz com o rato","o":"GL"},
+      {"n":4,"r":"ARES","p":"Deus grego da guerra","o":"GL"},
+      {"n":5,"r":"CANO","p":"\"Dar o ___\": faltar ao encontro sem avisar","o":"BR"}
+    ]
+  }
+}

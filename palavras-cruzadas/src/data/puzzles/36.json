@@ -1,0 +1,39 @@
+{
+  "id": 36,
+  "titulo": "Bandeirinha no palco",
+  "tema": "Fé, festa e despedida",
+  "faixa": 2,
+  "nivel": "medio",
+  "grade": [
+    "##RAP##",
+    "#NOTAS#",
+    "FAMOSAS",
+    "ITA#SIA",
+    "MARCADO",
+    "#LINDA#",
+    "##ANO##"
+  ],
+  "tematicas": [],
+  "pistas": {
+    "h": [
+      {"n":1,"r":"RAP","p":"\"Rhythm and poetry\", reza a explicação mais famosa do nome","o":"GL"},
+      {"n":4,"r":"NOTAS","p":"Dó, ré e mi","o":"GL"},
+      {"n":6,"r":"FAMOSAS","p":"Mulheres que os paparazzi perseguem","o":"GL"},
+      {"n":8,"r":"ITA","p":"Instituto de São José dos Campos com vestibular temido (sigla)","o":"BR"},
+      {"n":9,"r":"SIA","p":"Escondia o rosto atrás da franja para cantar \"Chandelier\"","o":"GL"},
+      {"n":10,"r":"MARCADO","p":"\"Cabra ___ para Morrer\", documentário de Eduardo Coutinho","o":"BR"},
+      {"n":12,"r":"LINDA","p":"\"Você É ___\", declaração de Caetano","o":"BR"},
+      {"n":13,"r":"ANO","p":"Ganha um dia extra quando é bissexto","o":"GL"}
+    ],
+    "v": [
+      {"n":1,"r":"ROMARIA","p":"Canção de Renato Teixeira que Elis Regina consagrou","o":"BR"},
+      {"n":2,"r":"ATO","p":"Quando ele termina, a cortina do teatro desce","o":"GL"},
+      {"n":3,"r":"PASSADO","p":"Destino do DeLorean de Marty McFly","o":"GL"},
+      {"n":4,"r":"NATAL","p":"Capital vizinha do maior cajueiro do mundo","o":"BR"},
+      {"n":5,"r":"SAIDA","p":"Placa verde e acesa no escuro do cinema","o":"GL"},
+      {"n":6,"r":"FIM","p":"Título do romance de estreia de Fernanda Torres","o":"BR"},
+      {"n":7,"r":"SAO","p":"Título de João, o dono da festa de Campina Grande","o":"BR"},
+      {"n":11,"r":"CNN","p":"Canal de notícias fundado por Ted Turner em 1980 (sigla)","o":"GL"}
+    ]
+  }
+}

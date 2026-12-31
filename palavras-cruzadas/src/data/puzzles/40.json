@@ -1,0 +1,44 @@
+{
+  "id": 40,
+  "titulo": "Diz que diz",
+  "tema": "Boatos, bichos e suspense",
+  "faixa": 2,
+  "nivel": "medio",
+  "grade": [
+    "###CANIL",
+    "#PSICOSE",
+    "#RUMORES",
+    "LEMA#DNA",
+    "AMA#BICO",
+    "RITMICA#",
+    "GERACAO#",
+    "ARARA###"
+  ],
+  "tematicas": [],
+  "pistas": {
+    "h": [
+      {"n":1,"r":"CANIL","p":"Hotel de cachorro","o":"GL"},
+      {"n":6,"r":"PSICOSE","p":"Depois deste filme, muita gente olhou torto para o chuveiro","o":"GL"},
+      {"n":8,"r":"RUMORES","p":"Correm soltos antes do anúncio oficial","o":"GL"},
+      {"n":9,"r":"LEMA","p":"\"Ordem e Progresso\", na bandeira","o":"BR"},
+      {"n":10,"r":"DNA","p":"Dupla hélice que identifica cada um (sigla)","o":"GL"},
+      {"n":11,"r":"AMA","p":"\"João ___ Teresa\", se Drummond escrevesse no presente","o":"BR"},
+      {"n":12,"r":"BICO","p":"Trabalho extra para fechar o mês","o":"BR"},
+      {"n":13,"r":"RITMICA","p":"Ginástica de fita, bola e arco","o":"GL"},
+      {"n":15,"r":"GERACAO","p":"A Z cresceu com o celular na mão","o":"GL"},
+      {"n":16,"r":"ARARA","p":"Azul, na pele de Blu, estrelou a animação \"Rio\"","o":"BR"}
+    ],
+    "v": [
+      {"n":1,"r":"CIMA","p":"Dar em ___: paquerar","o":"BR"},
+      {"n":2,"r":"ACO","p":"Ferro que ganhou carbono e ficou mais forte","o":"GL"},
+      {"n":3,"r":"NORDICA","p":"Mitologia de Odin, Thor e Loki","o":"GL"},
+      {"n":4,"r":"ISENCAO","p":"Livra o candidato de pagar a taxa do Enem","o":"BR"},
+      {"n":5,"r":"LESAO","p":"Tira o jogador do Brasileirão por algumas rodadas","o":"BR"},
+      {"n":6,"r":"PREMIER","p":"\"___ League\", o campeonato inglês","o":"GL"},
+      {"n":7,"r":"SUMATRA","p":"Ilha indonésia que dá nome a um tigre","o":"GL"},
+      {"n":9,"r":"LARGA","p":"A calça do skatista dos anos 90","o":"BR"},
+      {"n":12,"r":"BICA","p":"Cano de água fresca na beira da estrada mineira","o":"BR"},
+      {"n":14,"r":"MAR","p":"\"Ó ___ salgado\", suspirou Fernando Pessoa","o":"GL"}
+    ]
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "id": 11,
+  "titulo": "Aquele abraço",
+  "tema": null,
+  "faixa": 3,
+  "nivel": "medio-dificil",
+  "grade": [
+    "DADO#LANA",
+    "ANEL#ANOS",
+    "MINA#SOMA",
+    "ALO#IENE#",
+    "##MADRI##",
+    "#LIRA#MAR",
+    "VINI#GALA",
+    "IPAD#ITEM",
+    "RARO#MOMO"
+  ],
+  "tematicas": [],
+  "pistas": {
+    "h": [
+      {"n":1,"r":"DADO","p":"Tem 6 faces no Ludo e 20 nos momentos tensos de \"D&D\"","o":"GL"},
+      {"n":5,"r":"LANA","p":"A Del Rey de \"Summertime Sadness\"","o":"GL"},
+      {"n":9,"r":"ANEL","p":"Era de vidro e se quebrou, na cantiga de roda","o":"BR"},
+      {"n":10,"r":"ANOS","p":"Os 80 tiveram ombreira, laquê e a banda Blitz","o":"BR"},
+      {"n":11,"r":"MINA","p":"Garota, na gíria paulistana","o":"BR"},
+      {"n":12,"r":"SOMA","p":"O todo é maior que a das partes","o":"GL"},
+      {"n":13,"r":"ALO","p":"Gil manda um a Realengo em \"Aquele Abraço\"","o":"BR"},
+      {"n":14,"r":"IENE","p":"Dinheiro para um lámen em Tóquio","o":"GL"},
+      {"n":15,"r":"MADRI","p":"Capital que abriga a \"Guernica\", de Picasso","o":"GL"},
+      {"n":17,"r":"LIRA","p":"Com ela, Orfeu amansava até as feras","o":"GL"},
+      {"n":18,"r":"MAR","p":"\"É doce morrer no ___\", cantou Caymmi","o":"BR"},
+      {"n":21,"r":"VINI","p":"O Jr. eleito melhor do mundo pela Fifa em 2024","o":"BR"},
+      {"n":22,"r":"GALA","p":"\"Met ___\": noite em que a moda perde o juízo em Nova York","o":"GL"},
+      {"n":23,"r":"IPAD","p":"Tablet que Steve Jobs apresentou em 2010","o":"GL"},
+      {"n":24,"r":"ITEM","p":"Cada quesito em julgamento no Festival de Parintins","o":"BR"},
+      {"n":25,"r":"RARO","p":"Como um vinil original de \"Tim Maia Racional\"","o":"BR"},
+      {"n":26,"r":"MOMO","p":"Rei que perde o trono na Quarta-Feira de Cinzas","o":"BR"}
+    ],
+    "v": [
+      {"n":1,"r":"DAMA","p":"\"Grande ___ do teatro\", título informal de Fernanda Montenegro","o":"BR"},
+      {"n":2,"r":"ANIL","p":"Azul que rima com Brasil","o":"BR"},
+      {"n":3,"r":"DENOMINAR","p":"Batizar, sem padre nem água","o":"GL"},
+      {"n":4,"r":"OLA","p":"\"Hello\", se a Adele cantasse em português","o":"GL"},
+      {"n":5,"r":"LASER","p":"Luz que lê CD, apaga tatuagem e enlouquece gato","o":"GL"},
+      {"n":6,"r":"ANONIMATO","p":"Lugar para onde o ex-BBB teme voltar","o":"BR"},
+      {"n":7,"r":"NOME","p":"\"Qual é a sua graça?\" pergunta por ele","o":"BR"},
+      {"n":8,"r":"ASA","p":"Vem aos pares no avião e, diz o anúncio, no energético","o":"GL"},
+      {"n":14,"r":"IDA","p":"\"Jogo de ___\": o primeiro do mata-mata na Copa do Brasil","o":"BR"},
+      {"n":16,"r":"ARIDO","p":"Com \"semi\" na frente, é o clima da Caatinga","o":"BR"},
+      {"n":17,"r":"LIPA","p":"A Dua de \"Levitating\"","o":"GL"},
+      {"n":19,"r":"ALEM","p":"\"Ao infinito e ___!\", brada Buzz Lightyear","o":"GL"},
+      {"n":20,"r":"RAMO","p":"Galho que virou área de atuação?","o":"GL"},
+      {"n":21,"r":"VIR","p":"\"Chega mais!\" é um convite para fazer isso","o":"BR"},
+      {"n":22,"r":"GIM","p":"Destilado do negroni","o":"GL"}
+    ]
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "id": 34,
+  "titulo": "Do tatame ao tribunal",
+  "tema": "Regras, brigas e um trapalhão",
+  "faixa": 1,
+  "nivel": "facil",
+  "grade": [
+    "###VER",
+    "#FAIXA",
+    "DOUTOR",
+    "ERRADO",
+    "DUELO#",
+    "EMA###"
+  ],
+  "tematicas": [],
+  "pistas": {
+    "h": [
+      {"n":1,"r":"VER","p":"Verbo dos olhos","o":"GL"},
+      {"n":4,"r":"FAIXA","p":"A preta é o sonho de quem luta judô","o":"GL"},
+      {"n":6,"r":"DOUTOR","p":"Apelido de Sócrates, o craque da Democracia Corinthiana","o":"BR"},
+      {"n":7,"r":"ERRADO","p":"Marcado com X vermelho na prova","o":"GL"},
+      {"n":8,"r":"DUELO","p":"Briga de dois ao pôr do sol, no faroeste","o":"GL"},
+      {"n":9,"r":"EMA","p":"Maior ave do Brasil, e mesmo assim não voa","o":"BR"}
+    ],
+    "v": [
+      {"n":1,"r":"VITAL","p":"Essencial, como o ar que se respira","o":"GL"},
+      {"n":2,"r":"EXODO","p":"Livro bíblico em que Moisés abre o mar","o":"GL"},
+      {"n":3,"r":"RARO","p":"Difícil de achar, como trevo de quatro folhas","o":"GL"},
+      {"n":4,"r":"FORUM","p":"Prédio onde trabalham juízes e cartórios","o":"BR"},
+      {"n":5,"r":"AUREA","p":"Nome da lei que a princesa Isabel assinou em 1888","o":"BR"},
+      {"n":6,"r":"DEDE","p":"Trapalhão que completava o quarteto com Didi, Mussum e Zacarias","o":"BR"}
+    ]
+  }
+}

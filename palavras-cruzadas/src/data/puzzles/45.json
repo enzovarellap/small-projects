@@ -1,0 +1,62 @@
+{
+  "id": 45,
+  "titulo": "Mensagem na garrafa",
+  "tema": "Ecos, resgates e canções",
+  "faixa": 3,
+  "nivel": "medio-dificil",
+  "grade": [
+    "DUAL##SIM#",
+    "OTTO#GOLEM",
+    "MION#ACESO",
+    "###ADVOGAR",
+    "ACO#RISADA",
+    "LACTEA#LAR",
+    "TREINOS###",
+    "AGATA#TABA",
+    "SONAR#ODOR",
+    "#SOS##PATO"
+  ],
+  "tematicas": [],
+  "pistas": {
+    "h": [
+      {"n":1,"r":"DUAL","p":"Diz-se do celular com dois chips, um para cada operadora","o":"BR"},
+      {"n":5,"r":"SIM","p":"Cartãozinho que dá linha ao celular","o":"GL"},
+      {"n":8,"r":"OTTO","p":"Pernambucano que tocou no Mundo Livre S/A antes da carreira solo","o":"BR"},
+      {"n":9,"r":"GOLEM","p":"Gigante de barro da lenda judaica de Praga","o":"GL"},
+      {"n":11,"r":"MION","p":"Assumiu o \"Caldeirão\" das tardes de sábado em 2021","o":"BR"},
+      {"n":12,"r":"ACESO","p":"Como fica o abajur de quem viu filme de terror","o":"GL"},
+      {"n":13,"r":"ADVOGAR","p":"Ganha-pão de Saul Goodman e de Harvey Specter","o":"GL"},
+      {"n":15,"r":"ACO","p":"\"Flores de ___\", drama com Sally Field e Julia Roberts","o":"GL"},
+      {"n":18,"r":"RISADA","p":"\"Kkkkk\", por extenso","o":"BR"},
+      {"n":19,"r":"LACTEA","p":"A Via em que moramos","o":"GL"},
+      {"n":21,"r":"LAR","p":"Dorothy bate os sapatinhos para voltar ao dela","o":"GL"},
+      {"n":22,"r":"TREINOS","p":"Para Bernardinho, terminavam bem depois do cansaço","o":"BR"},
+      {"n":24,"r":"AGATA","p":"Pedra listrada que o Rio Grande do Sul exporta polida","o":"BR"},
+      {"n":25,"r":"TABA","p":"Aldeia, no vocabulário de Gonçalves Dias","o":"BR"},
+      {"n":29,"r":"SONAR","p":"O submarino usa eco para enxergar com ele","o":"GL"},
+      {"n":30,"r":"ODOR","p":"O chulé, em termos educados","o":"GL"},
+      {"n":31,"r":"SOS","p":"Três pontos, três traços, três pontos","o":"GL"},
+      {"n":32,"r":"PATO","p":"\"O ___ vinha cantando alegremente\", com João Gilberto","o":"BR"}
+    ],
+    "v": [
+      {"n":1,"r":"DOM","p":"Tratamento de Pedro I e de Hélder Câmara","o":"BR"},
+      {"n":2,"r":"UTI","p":"Setor intensivo do hospital, aberto dia e noite (sigla)","o":"BR"},
+      {"n":3,"r":"ATO","p":"O falho faz a alegria de Freud","o":"GL"},
+      {"n":4,"r":"LONA","p":"Teto do circo e destino do nocauteado","o":"GL"},
+      {"n":5,"r":"SOCOS","p":"Rocky treinava os seus em peças de carne","o":"GL"},
+      {"n":6,"r":"ILEGAL","p":"Como a pesca em época de reprodução","o":"GL"},
+      {"n":7,"r":"MESADA","p":"Primeiro salário, pago pelos pais","o":"GL"},
+      {"n":9,"r":"GAVIAO","p":"Ave no nome da maior organizada corintiana","o":"BR"},
+      {"n":10,"r":"MORAR","p":"\"___ de favor\": ocupar o sofá do primo por uns meses","o":"BR"},
+      {"n":14,"r":"DRENAR","p":"O que o aplicativo aberto faz com a bateria","o":"GL"},
+      {"n":15,"r":"ALTAS","p":"Como as ondas de Nazaré, em Portugal","o":"GL"},
+      {"n":16,"r":"CARGOS","p":"São preenchidos por concurso no serviço público","o":"BR"},
+      {"n":17,"r":"OCEANO","p":"\"Amar é um deserto e seus temores\" está nesta canção de Djavan","o":"BR"},
+      {"n":20,"r":"TITAS","p":"Grupo de \"Epitáfio\" e \"Cabeça Dinossauro\"","o":"BR"},
+      {"n":23,"r":"STOP","p":"Adedonha, para quem grita ao terminar a folha","o":"BR"},
+      {"n":26,"r":"ADA","p":"Pianista que não fala, vivida por Holly Hunter em \"O Piano\"","o":"GL"},
+      {"n":27,"r":"BOT","p":"Atende no chat e entende tudo, menos a pergunta?","o":"GL"},
+      {"n":28,"r":"ARO","p":"Oscar Schmidt mirava nele, e a bola obedecia","o":"BR"}
+    ]
+  }
+}

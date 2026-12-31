@@ -1,0 +1,36 @@
+{
+  "name": "entrelinhas-palavras-cruzadas",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "build:artefato": "tsc -b && vite build --mode artefato",
+    "build:site": "tsc -b && vite build --mode site",
+    "preview": "vite preview",
+    "test": "vitest run && node --test scripts/validate-puzzles.test.mjs",
+    "test:e2e": "node e2e/run.mjs",
+    "validate": "node scripts/validate-puzzles.mjs",
+    "icons": "node pwa/gerar-icones.mjs"
+  },
+  "dependencies": {
+    "@fontsource/roboto-condensed": "^6.0.1",
+    "@fontsource/young-serif": "^6.0.0",
+    "@noble/curves": "1.9.7",
+    "@noble/hashes": "1.8.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
+  }
+}

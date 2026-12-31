@@ -1,0 +1,31 @@
+{
+  "id": 65,
+  "titulo": "Antes do padeiro",
+  "tema": null,
+  "faixa": 1,
+  "nivel": "facil",
+  "grade": [
+    "CEDO#",
+    "ATOR#",
+    "OASIS",
+    "##EXU",
+    "##SAL"
+  ],
+  "tematicas": [],
+  "pistas": {
+    "h": [
+      {"n":1,"r":"CEDO","p":"Quando o padeiro acorda","o":"BR"},
+      {"n":5,"r":"ATOR","p":"Lázaro Ramos ou Selton Mello","o":"BR"},
+      {"n":6,"r":"OASIS","p":"Água e palmeiras no meio do deserto","o":"GL"},
+      {"n":8,"r":"EXU","p":"Cidade pernambucana onde nasceu Luiz Gonzaga","o":"BR"},
+      {"n":9,"r":"SAL","p":"Dá gosto à água do mar","o":"GL"}
+    ],
+    "v": [
+      {"n":1,"r":"CAO","p":"O melhor amigo do homem","o":"GL"},
+      {"n":2,"r":"ETA","p":"\"___ trem bão!\", elogia o mineiro","o":"BR"},
+      {"n":3,"r":"DOSES","p":"A caderneta de vacinação registra cada uma delas","o":"BR"},
+      {"n":4,"r":"ORIXA","p":"Iemanjá ou Oxóssi","o":"BR"},
+      {"n":7,"r":"SUL","p":"Região de Gramado e de Florianópolis","o":"BR"}
+    ]
+  }
+}

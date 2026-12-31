@@ -1,0 +1,31 @@
+{
+  "id": 33,
+  "titulo": "Boia e boletim",
+  "tema": "Um passeio pelo cotidiano",
+  "faixa": 1,
+  "nivel": "facil",
+  "grade": [
+    "##VOZ",
+    "#RABO",
+    "LOGIN",
+    "EXATA",
+    "RASO#"
+  ],
+  "tematicas": [],
+  "pistas": {
+    "h": [
+      {"n":1,"r":"VOZ","p":"Instrumento de Milton Nascimento e de Alcione","o":"BR"},
+      {"n":4,"r":"RABO","p":"O cachorro abana quando está feliz","o":"GL"},
+      {"n":5,"r":"LOGIN","p":"Pede usuário e senha","o":"GL"},
+      {"n":6,"r":"EXATA","p":"A matemática, no vestibular, é ciência desse tipo","o":"BR"},
+      {"n":7,"r":"RASO","p":"Lado da piscina para quem ainda usa boia","o":"BR"}
+    ],
+    "v": [
+      {"n":1,"r":"VAGAS","p":"O concurso público oferece, e os candidatos disputam","o":"BR"},
+      {"n":2,"r":"OBITO","p":"Falecimento, na certidão","o":"GL"},
+      {"n":3,"r":"ZONA","p":"Bagunça, na bronca da mãe sobre o quarto","o":"BR"},
+      {"n":4,"r":"ROXA","p":"Cor da boca depois da tigela de açaí","o":"BR"},
+      {"n":5,"r":"LER","p":"O que se faz com livro, placa e legenda","o":"GL"}
+    ]
+  }
+}

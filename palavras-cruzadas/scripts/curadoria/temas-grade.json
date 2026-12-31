@@ -1,0 +1,612 @@
+{
+ "16": [
+  {
+   "nome": "Anatomia popular",
+   "itens": [
+    "OLHODESOGRA",
+    "PEDEMOLEQUE",
+    "DEDODEMOCA",
+    "BOCADELOBO"
+   ]
+  }
+ ],
+ "17": [
+  {
+   "nome": "Zoológico de araque",
+   "itens": [
+    "OVELHANEGRA",
+    "PATINHOFEIO",
+    "AMIGODAONCA",
+    "GATOPINGADO",
+    "OREILEAO",
+    "PEIXEBOI"
+   ]
+  }
+ ],
+ "18": [
+  {
+   "nome": "Paleta de cores",
+   "itens": [
+    "PANTERANEGRA",
+    "BRANCADENEVE",
+    "PURPLERAIN",
+    "VIUVANEGRA",
+    "PINKFLOYD",
+    "BLACKPINK"
+   ]
+  }
+ ],
+ "19": [
+  {
+   "nome": "Tapete vermelho",
+   "itens": [
+    "TROPADEELITE",
+    "CIDADEDEDEUS",
+    "OULTIMOAZUL",
+    "OCANGACEIRO",
+    "OQUATRILHO",
+    "ORFEUNEGRO",
+    "ILHADASFLORES"
+   ]
+  }
+ ],
+ "20": [
+  {
+   "nome": "Passaporte falso",
+   "itens": [
+    "MONTANHARUSSA",
+    "ROLETARUSSA",
+    "SALADARUSSA",
+    "ARROZAGREGA",
+    "MOLHOINGLES",
+    "CHAVEINGLESA",
+    "CHAPEUPANAMA"
+   ]
+  }
+ ],
+ "21": [
+  {
+   "nome": "Ao pé da letra e da música",
+   "itens": [
+    "AGUASDEMARCO",
+    "AQUELEABRACO",
+    "MASQUENADA",
+    "CONSTRUCAO",
+    "EVIDENCIAS",
+    "ASABRANCA",
+    "CARINHOSO",
+    "TREMDASONZE"
+   ]
+  }
+ ],
+ "22": [
+  {
+   "nome": "Patente nacional",
+   "itens": [
+    "CATORZEBIS",
+    "DEMOISELLE",
+    "CAIPIRINHA",
+    "BRIGADEIRO",
+    "FRESCOBOL",
+    "FUTEVOLEI",
+    "BOSSANOVA",
+    "PLANOREAL"
+   ]
+  }
+ ],
+ "23": [
+  {
+   "nome": "Regra do jogo",
+   "itens": [
+    "GOLDEPLACA",
+    "GOLDELETRA",
+    "TIRODEMETA",
+    "BOLADEOURO",
+    "CARTAOVERMELHO",
+    "MARCADOPENALTI",
+    "BOLANATRAVE",
+    "CHUVEIRINHO",
+    "FOLHASECA",
+    "BICICLETA",
+    "GOLCONTRA",
+    "CAMISADEZ"
+   ]
+  }
+ ],
+ "24": [
+  {
+   "nome": "Sessão da meia-noite",
+   "itens": [
+    "OPODEROSOCHEFAO",
+    "LARANJAMECANICA",
+    "CANTANDONACHUVA",
+    "CLUBEDALUTA",
+    "ACORPURPURA",
+    "BLADERUNNER",
+    "OILUMINADO",
+    "TAXIDRIVER"
+   ]
+  }
+ ],
+ "25": [
+  {
+   "nome": "Estante bagunçada",
+   "itens": [
+    "CAPITAESDAAREIA",
+    "VIDASSECAS",
+    "GUERRAEPAZ",
+    "DOMQUIXOTE",
+    "DOMCASMURRO",
+    "OVELHOEOMAR",
+    "OALQUIMISTA",
+    "TORTOARADO",
+    "AMETAMORFOSE",
+    "GRANDESERTAO"
+   ]
+  }
+ ],
+ "46": [
+  {
+   "nome": "Lista de chamada",
+   "itens": [
+    "MARIAFUMACA",
+    "JOAODEBARRO",
+    "VITORIAREGIA",
+    "BANHOMARIA",
+    "JOAOPESSOA",
+    "MARIAMOLE",
+    "ZECARIOCA",
+    "DONABENTA"
+   ]
+  }
+ ],
+ "47": [
+  {
+   "nome": "Previsão do tempo",
+   "itens": [
+    "CHUVADEPRATA",
+    "GUARDACHUVA",
+    "ARCODAVELHA",
+    "BOLADENEVE",
+    "FRENTEFRIA",
+    "QUEBRAGELO",
+    "CATAVENTO",
+    "PARARAIOS"
+   ]
+  }
+ ],
+ "48": [
+  {
+   "nome": "Museu do modem",
+   "itens": [
+    "FITACASSETE",
+    "CAMPOMINADO",
+    "ENCICLOPEDIA",
+    "MIMEOGRAFO",
+    "TAMAGOTCHI",
+    "PACIENCIA",
+    "LANHOUSE",
+    "DISQUETE"
+   ]
+  }
+ ],
+ "49": [
+  {
+   "nome": "Repeteco",
+   "itens": [
+    "PINGUEPONGUE",
+    "QUEBRAQUEBRA",
+    "ZIGUEZAGUE",
+    "LENGALENGA",
+    "TIQUETAQUE",
+    "CORRECORRE",
+    "PEGAPEGA",
+    "BATEBATE"
+   ]
+  }
+ ],
+ "50": [
+  {
+   "nome": "Casal vinte",
+   "itens": [
+    "ROMEUEJULIETA",
+    "BATMANEROBIN",
+    "ARROZEFEIJAO",
+    "QUEIJOEVINHO",
+    "TOMEJERRY",
+    "YINEYANG",
+    "CAOEGATO",
+    "ADAOEEVA"
+   ]
+  },
+  {
+   "nome": "Conta de padaria",
+   "itens": [
+    "MILEUMANOITES",
+    "QUATROQUEIJOS",
+    "TRESPATETAS",
+    "TRESMARIAS",
+    "DOISIRMAOS",
+    "MILFOLHAS",
+    "MEIADUZIA"
+   ]
+  }
+ ],
+ "51": [
+  {
+   "nome": "Dó maior",
+   "itens": [
+    "DOBRADURA",
+    "RELAMPAGO",
+    "MICROFONE",
+    "FAROFEIRO",
+    "SOLTEIRAO",
+    "LABAREDA",
+    "SIMPATIA"
+   ]
+  }
+ ],
+ "52": [
+  {
+   "nome": "Quina de vogais",
+   "itens": [
+    "EDUCATIVO",
+    "EUCALIPTO",
+    "EQUACIONAR",
+    "PNEUMATICO",
+    "EDUCACIONAL",
+    "REPUBLICANO",
+    "AERONAUTICO"
+   ]
+  }
+ ],
+ "53": [
+  {
+   "nome": "Metais pesados",
+   "itens": [
+    "HOMEMDEFERRO",
+    "BODASDEPRATA",
+    "DAMADEFERRO",
+    "GLOBODEOURO",
+    "MINADEOURO",
+    "PEDECHUMBO",
+    "PAPELALUMINIO"
+   ]
+  }
+ ],
+ "54": [
+  {
+   "nome": "Quem matou?",
+   "itens": [
+    "ODETEROITMAN",
+    "SALOMAOAYALA",
+    "LAURAPALMER",
+    "BAKERSTREET",
+    "ARSENELUPIN",
+    "HERCULEPOIROT",
+    "MISSMARPLE",
+    "SCOOBYDOO"
+   ]
+  }
+ ],
+ "55": [
+  {
+   "nome": "Fala tupi",
+   "itens": [
+    "PARANAPIACABA",
+    "GUARATINGUETA",
+    "ANHANGABAU",
+    "ITAPECERICA",
+    "TAMANDUATEI",
+    "IBIRAPUERA",
+    "JABAQUARA"
+   ]
+  },
+  {
+   "nome": "Bicho escondido",
+   "itens": [
+    "ESCAPATORIA",
+    "LABORATORIO",
+    "MEGALOPOLE",
+    "CANTAREIRA",
+    "CINEMATECA",
+    "CONCURSO",
+    "BOICOTAR"
+   ]
+  }
+ ],
+ "91": [
+  {
+   "nome": "Sem CEP",
+   "itens": [
+    "SUCUPIRA",
+    "WESTEROS",
+    "ELDORADO",
+    "ATLANTIDA",
+    "TERRAMEDIA",
+    "GOTHAMCITY",
+    "SPRINGFIELD",
+    "TERRADONUNCA"
+   ]
+  }
+ ],
+ "92": [
+  {
+   "nome": "Desfile literal",
+   "itens": [
+    "TOMARAQUECAIA",
+    "BOCADESINO",
+    "SALTOAGULHA",
+    "FRENTEUNICA",
+    "GOLACANOA",
+    "MEIACALCA",
+    "SAIALAPIS",
+    "GOLAROLE"
+   ]
+  }
+ ],
+ "93": [
+  {
+   "nome": "Direção defensiva",
+   "itens": [
+    "BECOSEMSAIDA",
+    "SINALVERDE",
+    "CONTRAMAO",
+    "PONTOMORTO",
+    "MAODUPLA",
+    "MARCHAARE",
+    "QUEBRAMOLAS",
+    "FREIODEMAO"
+   ]
+  }
+ ],
+ "94": [
+  {
+   "nome": "Fuso brasileiro",
+   "itens": [
+    "SEMANAQUEVEM",
+    "SEGUNDAFEIRA",
+    "FIMDESEMANA",
+    "DAQUIAPOUCO",
+    "ULTIMAHORA",
+    "DEREPENTE",
+    "NUNCAMAIS",
+    "HORAEXTRA"
+   ]
+  }
+ ],
+ "95": [
+  {
+   "nome": "Observatório caseiro",
+   "itens": [
+    "LUADEMEL",
+    "BANHODELUA",
+    "MUNDODALUA",
+    "SOLNASCENTE",
+    "BURACONEGRO",
+    "CHAPEUDESOL",
+    "ESTRELADOMAR",
+    "ESTRELADALVA"
+   ]
+  }
+ ],
+ "96": [
+  {
+   "nome": "Modo de usar",
+   "itens": [
+    "ENGOLIRSAPO",
+    "SEGURARVELA",
+    "CHUTAROBALDE",
+    "RODARABAIANA",
+    "QUEBRAROGALHO",
+    "PAGAROPATO",
+    "PUXARSACO",
+    "PAGARMICO"
+   ]
+  }
+ ],
+ "97": [
+  {
+   "nome": "Faz o que promete",
+   "itens": [
+    "SACAROLHAS",
+    "LAVALOUCAS",
+    "PORTALUVAS",
+    "TIRAMANCHAS",
+    "QUEBRANOZES",
+    "PARABRISA",
+    "LIMPAVIDROS",
+    "GUARDAROUPA"
+   ]
+  }
+ ],
+ "98": [
+  {
+   "nome": "Feriado prolongado",
+   "itens": [
+    "FESTAJUNINA",
+    "MISSADOGALO",
+    "OVODEPASCOA",
+    "AMIGOSECRETO",
+    "TERCAGORDA",
+    "VIRADADOANO",
+    "PAPAINOEL",
+    "DIADEREIS"
+   ]
+  }
+ ],
+ "99": [
+  {
+   "nome": "Recreio sem bateria",
+   "itens": [
+    "CABRACEGA",
+    "AMARELINHA",
+    "CABODEGUERRA",
+    "PASSAANEL",
+    "VIVOOUMORTO",
+    "BOLINHADEGUDE",
+    "PIQUEBANDEIRA"
+   ]
+  }
+ ],
+ "100": [
+  {
+   "nome": "Mapa literal",
+   "itens": [
+    "BELOHORIZONTE",
+    "PORTOALEGRE",
+    "CAMPOGRANDE",
+    "PORTOVELHO",
+    "RIOBRANCO",
+    "BOAVISTA",
+    "MONTESCLAROS",
+    "VOLTAREDONDA"
+   ]
+  }
+ ],
+ "101": [
+  {
+   "nome": "Onde dói?",
+   "itens": [
+    "DESPERTADOR",
+    "AMORTECEDOR",
+    "COMPUTADOR",
+    "COBRADOR",
+    "CORREDOR",
+    "ASPIRADOR",
+    "PRENDEDOR"
+   ]
+  }
+ ],
+ "102": [
+  {
+   "nome": "Tudo redondo",
+   "itens": [
+    "HOROSCOPO",
+    "PROTOCOLO",
+    "MONOLOGO",
+    "CROMOSSOMO",
+    "OLHONOOLHO",
+    "ROCKNROLL",
+    "BOLOFOFO",
+    "DOLOROSO"
+   ]
+  }
+ ],
+ "103": [
+  {
+   "nome": "Almoço de domingo",
+   "itens": [
+    "PRIMAVERA",
+    "IGNORANTE",
+    "FAVORITO",
+    "GARANTIA",
+    "PLANETARIO",
+    "CONFIRMADO",
+    "ESPAIRECER",
+    "CAMPAINHA"
+   ]
+  }
+ ],
+ "104": [
+  {
+   "nome": "Sinal trocado",
+   "itens": [
+    "MORTOVIVO",
+    "PAZARMADA",
+    "GUERRASANTA",
+    "CLAROENIGMA",
+    "AGRIDOCE",
+    "SOLNEGRO"
+   ]
+  }
+ ],
+ "105": [
+  {
+   "nome": "Casal vinte",
+   "itens": [
+    "ROMEUEJULIETA",
+    "BATMANEROBIN",
+    "ARROZEFEIJAO",
+    "QUEIJOEVINHO",
+    "TOMEJERRY",
+    "YINEYANG",
+    "CAOEGATO",
+    "ADAOEEVA"
+   ]
+  }
+ ],
+ "106": [
+  {
+   "nome": "Raio X",
+   "itens": [
+    "COMPULSORIO",
+    "PROTESTANTE",
+    "TESTEMUNHA",
+    "RESPEITOSO",
+    "EMBOCADURA",
+    "CARANGUEJO",
+    "CAPELETTI",
+    "COLOMBIA"
+   ]
+  }
+ ],
+ "107": [
+  {
+   "nome": "Plantão no céu",
+   "itens": [
+    "SAOLONGUINHO",
+    "SANTOANTONIO",
+    "SAOCRISTOVAO",
+    "SAOFRANCISCO",
+    "SANTABARBARA",
+    "SANTACLARA",
+    "SAOJORGE",
+    "SAOPEDRO"
+   ]
+  }
+ ],
+ "108": [
+  {
+   "nome": "Corte sem castelo",
+   "itens": [
+    "REIDOPOP",
+    "REIDOROCK",
+    "REIDOBAIAO",
+    "REIDOFUTEBOL",
+    "PRINCESALEIA",
+    "CONDEDRACULA",
+    "BARAOVERMELHO",
+    "GAMBITODADAMA"
+   ]
+  }
+ ],
+ "109": [
+  {
+   "nome": "Exemplo de si mesmo",
+   "itens": [
+    "PROPAROXITONA",
+    "DICIONARIZADO",
+    "POLISSILABO",
+    "SUBSTANTIVO",
+    "PORTUGUES",
+    "MASCULINO",
+    "ESDRUXULA"
+   ]
+  }
+ ],
+ "110": [
+  {
+   "nome": "Eco no elevador",
+   "itens": [
+    "SAIRPARAFORA",
+    "GANHARGRATIS",
+    "ELODELIGACAO",
+    "VOLTARATRAS",
+    "SUBIRPARACIMA",
+    "FATOREAL",
+    "REPETIRDENOVO"
+   ]
+  }
+ ]
+}

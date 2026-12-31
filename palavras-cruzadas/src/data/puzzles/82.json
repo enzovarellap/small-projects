@@ -1,0 +1,53 @@
+{
+  "id": 82,
+  "titulo": "Rua do pesadelo",
+  "tema": null,
+  "faixa": 3,
+  "nivel": "medio-dificil",
+  "grade": [
+    "FIO###MTV",
+    "BOLO#AURA",
+    "INAUGURAL",
+    "###VEXAME",
+    "ASSIMILAR",
+    "PAINEL###",
+    "ELETRICAS",
+    "GENE#OLMO",
+    "OMA###TAL"
+  ],
+  "tematicas": [],
+  "pistas": {
+    "h": [
+      {"n":1,"r":"FIO","p":"O fone Bluetooth aposentou o dele","o":"GL"},
+      {"n":4,"r":"MTV","p":"Estreou em 1981 com \"Video Killed the Radio Star\" (sigla)","o":"GL"},
+      {"n":7,"r":"BOLO","p":"\"Levar um ___\": esperar sozinho no restaurante","o":"BR"},
+      {"n":9,"r":"AURA","p":"A obra de arte perde a sua na reprodução, para Walter Benjamin","o":"GL"},
+      {"n":10,"r":"INAUGURAL","p":"Como a viagem do Titanic","o":"GL"},
+      {"n":12,"r":"VEXAME","p":"O 7 a 1, para quem estava no Mineirão","o":"BR"},
+      {"n":13,"r":"ASSIMILAR","p":"Especialidade dos Borg em \"Star Trek\"","o":"GL"},
+      {"n":16,"r":"PAINEL","p":"O da rodoviária informa a plataforma e o atraso","o":"BR"},
+      {"n":17,"r":"ELETRICAS","p":"Como as guitarras que a Tropicália levou aos festivais","o":"BR"},
+      {"n":21,"r":"GENE","p":"Simmons, o linguarudo do Kiss","o":"GL"},
+      {"n":22,"r":"OLMO","p":"Árvore no nome original da rua de Freddy Krueger","o":"GL"},
+      {"n":23,"r":"OMA","p":"Sultanato vizinho dos Emirados Árabes","o":"GL"},
+      {"n":24,"r":"TAL","p":"\"Fulano de ___\", o cidadão genérico","o":"BR"}
+    ],
+    "v": [
+      {"n":1,"r":"FBI","p":"J. Edgar Hoover comandou este órgão por décadas (sigla)","o":"GL"},
+      {"n":2,"r":"ION","p":"Partícula com carga elétrica","o":"GL"},
+      {"n":3,"r":"OLA","p":"\"Hello Kitty\", traduzida, seria \"___, gatinha\"","o":"GL"},
+      {"n":4,"r":"MURAL","p":"Obra gigante de Kobra em lateral de prédio","o":"BR"},
+      {"n":5,"r":"TRAMA","p":"Christopher Nolan adora embaralhar a dele","o":"GL"},
+      {"n":6,"r":"VALER","p":"\"Pra ___!\": com toda a vontade","o":"BR"},
+      {"n":8,"r":"OUVINTE","p":"Pede música e manda abraço no programa de rádio","o":"BR"},
+      {"n":9,"r":"AUXILIO","p":"O Emergencial foi pago pelo aplicativo Caixa Tem","o":"BR"},
+      {"n":11,"r":"GEMER","p":"Reclamar da dor sem usar palavras","o":"GL"},
+      {"n":13,"r":"APEGO","p":"Impede a doação da camiseta velha da faculdade","o":"BR"},
+      {"n":14,"r":"SALEM","p":"Palco dos julgamentos que Arthur Miller levou ao teatro","o":"GL"},
+      {"n":15,"r":"SIENA","p":"Cidade toscana da corrida de cavalos chamada Palio","o":"GL"},
+      {"n":18,"r":"CLT","p":"Vargas assinou em um 1º de maio (sigla)","o":"BR"},
+      {"n":19,"r":"AMA","p":"Florentino ___ Fermina em \"O Amor nos Tempos do Cólera\"","o":"GL"},
+      {"n":20,"r":"SOL","p":"\"O ___ nasce para todos\", diz o ditado","o":"BR"}
+    ]
+  }
+}

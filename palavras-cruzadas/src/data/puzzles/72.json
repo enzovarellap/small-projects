@@ -1,0 +1,39 @@
+{
+  "id": 72,
+  "titulo": "Viaduto e viagem",
+  "tema": null,
+  "faixa": 2,
+  "nivel": "medio",
+  "grade": [
+    "#APITO#",
+    "#MOVER#",
+    "COLOMBO",
+    "PRE#PIX",
+    "FOGUETE",
+    "#SAFRA#",
+    "#ARCOS#"
+  ],
+  "tematicas": [],
+  "pistas": {
+    "h": [
+      {"n":1,"r":"APITO","p":"O juiz leva à boca, e metade do estádio reclama","o":"BR"},
+      {"n":6,"r":"MOVER","p":"A fé promete fazer isso com montanhas","o":"GL"},
+      {"n":7,"r":"COLOMBO","p":"Confeitaria espelhada do Centro do Rio","o":"BR"},
+      {"n":9,"r":"PRE","p":"Antes de \"natal\", acompanha a gravidez","o":"GL"},
+      {"n":10,"r":"PIX","p":"Paga o pastel da feira em segundos","o":"BR"},
+      {"n":11,"r":"FOGUETE","p":"Dá carona a satélite e astronauta","o":"GL"},
+      {"n":13,"r":"SAFRA","p":"A do café é celebrada no sul de Minas","o":"BR"},
+      {"n":14,"r":"ARCOS","p":"Os da Lapa sustentam o bondinho de Santa Teresa","o":"BR"}
+    ],
+    "v": [
+      {"n":1,"r":"AMOROSA","p":"Carinhosa como carta de namorado","o":"GL"},
+      {"n":2,"r":"POLEGAR","p":"Dedo do joinha","o":"BR"},
+      {"n":3,"r":"IVO","p":"Viu a uva, na cartilha de alfabetização","o":"BR"},
+      {"n":4,"r":"TEMPERO","p":"Orégano, páprica ou cominho","o":"GL"},
+      {"n":5,"r":"ORBITAS","p":"Caminhos dos planetas em volta do Sol","o":"GL"},
+      {"n":7,"r":"CPF","p":"Virou o número da nova carteira de identidade (sigla)","o":"BR"},
+      {"n":8,"r":"OXE","p":"\"Oxente\" em versão econômica","o":"BR"},
+      {"n":12,"r":"UFC","p":"Universidade federal com sede em Fortaleza (sigla)","o":"BR"}
+    ]
+  }
+}

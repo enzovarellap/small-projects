@@ -1,0 +1,72 @@
+{
+  "id": 92,
+  "titulo": "Desfile literal",
+  "tema": "Peças de roupa cujo nome manda vestir outra coisa",
+  "faixa": 4,
+  "nivel": "dificil",
+  "grade": [
+    "#PRATA#CPI#",
+    "#LOUIS#HALL",
+    "SALTOAGULHA",
+    "ATHOS#OLHAR",
+    "COAR#BROAS#",
+    "####BOO####",
+    "#HANOI#GERE",
+    "NAVAL#REGAR",
+    "FRENTEUNICA",
+    "LEIA#DIETA#",
+    "#MAR#URSOS#"
+  ],
+  "tematicas": [
+    "SALTOAGULHA",
+    "FRENTEUNICA"
+  ],
+  "pistas": {
+    "h": [
+      {"n":1,"r":"PRATA","p":"Metal de Rebeca Andrade no individual geral de Tóquio","o":"BR"},
+      {"n":6,"r":"CPI","p":"Tem relator, depoente e muita câmera ligada (sigla)","o":"BR"},
+      {"n":9,"r":"LOUIS","p":"Primeiro nome do Vuitton das malas","o":"GL"},
+      {"n":10,"r":"HALL","p":"Onde o porteiro guarda a encomenda do 302","o":"BR"},
+      {"n":12,"r":"SALTOAGULHA","p":"Peça pontuda do ateliê que fura o piso, mas não prega botão? (2 palavras)","o":"GL"},
+      {"n":14,"r":"ATHOS","p":"Bulcão que cobriu Brasília de azulejos","o":"BR"},
+      {"n":15,"r":"OLHAR","p":"O que o vendedor do Saara deixa fazer sem compromisso","o":"BR"},
+      {"n":16,"r":"COAR","p":"Passar o café no pano, como na roça","o":"BR"},
+      {"n":17,"r":"BROAS","p":"De fubá, vão bem com café mineiro","o":"BR"},
+      {"n":18,"r":"BOO","p":"Vaia em inglês, ou susto de fantasma","o":"GL"},
+      {"n":19,"r":"HANOI","p":"Capital do Vietnã","o":"GL"},
+      {"n":22,"r":"GERE","p":"O Richard de \"Uma Linda Mulher\"","o":"GL"},
+      {"n":26,"r":"NAVAL","p":"Batalha travada em papel quadriculado","o":"GL"},
+      {"n":27,"r":"REGAR","p":"Matar a sede da samambaia da varanda","o":"BR"},
+      {"n":28,"r":"FRENTEUNICA","p":"Coalizão de verão que dá as costas a todo mundo? (2 palavras)","o":"GL"},
+      {"n":30,"r":"LEIA","p":"Princesa que usa coques e enfrenta Darth Vader","o":"GL"},
+      {"n":31,"r":"DIETA","p":"Promessa de segunda que não resiste à feijoada de sábado","o":"BR"},
+      {"n":32,"r":"MAR","p":"Iemanjá recebe flores nele em 2 de fevereiro","o":"BR"},
+      {"n":33,"r":"URSOS","p":"Passam o inverno dormindo sem levar falta?","o":"GL"}
+    ],
+    "v": [
+      {"n":1,"r":"PLATO","p":"Terreno alto e plano, em palavra vinda do francês","o":"GL"},
+      {"n":2,"r":"ROLHA","p":"Salta no brinde e ninguém a procura depois","o":"GL"},
+      {"n":3,"r":"AUTOR","p":"O que Manoel Carlos foi das Helenas da novela","o":"BR"},
+      {"n":4,"r":"TIOS","p":"Donald e Patinhas, para Huguinho, Zezinho e Luisinho","o":"GL"},
+      {"n":5,"r":"ASA","p":"Cobertor particular do morcego?","o":"GL"},
+      {"n":6,"r":"CHULO","p":"Como o vocabulário de Dercy Gonçalves no palco","o":"BR"},
+      {"n":7,"r":"PALHA","p":"Material de construção reprovado pelo Lobo Mau","o":"GL"},
+      {"n":8,"r":"ILHAS","p":"Marajó e Bananal","o":"BR"},
+      {"n":11,"r":"LAR","p":"O joão-de-barro ergue o seu com o bico","o":"BR"},
+      {"n":12,"r":"SAC","p":"Ouve \"quero cancelar\" o dia inteiro (sigla)","o":"BR"},
+      {"n":13,"r":"GORO","p":"Bebida alcoólica, na gíria do boteco","o":"BR"},
+      {"n":17,"r":"BOI","p":"No Maranhão, é bumba","o":"BR"},
+      {"n":18,"r":"BOLT","p":"Raio jamaicano dos 100 metros","o":"GL"},
+      {"n":19,"r":"HAREM","p":"Ala das mulheres no palácio do sultão","o":"GL"},
+      {"n":20,"r":"AVEIA","p":"Cereal do mingau e do cavalo","o":"GL"},
+      {"n":21,"r":"NANAR","p":"Dormir, antes que a Cuca venha pegar","o":"BR"},
+      {"n":22,"r":"GENES","p":"Culpados pelo nariz igual ao do pai","o":"GL"},
+      {"n":23,"r":"EGITO","p":"País de Cleópatra","o":"GL"},
+      {"n":24,"r":"RACAS","p":"Poodle e beagle, por exemplo","o":"GL"},
+      {"n":25,"r":"ERA","p":"Verbo que vem antes de \"uma vez\"","o":"GL"},
+      {"n":26,"r":"NFL","p":"Liga em que Tom Brady virou lenda (sigla)","o":"GL"},
+      {"n":27,"r":"RUIR","p":"Vir abaixo, como a Casa de Usher de Poe","o":"GL"},
+      {"n":29,"r":"EDU","p":"Parceiro de Chico em \"Beatriz\"","o":"BR"}
+    ]
+  }
+}

@@ -1,0 +1,631 @@
+{
+ "entradas": [
+  {
+   "r": "DANO",
+   "t": "comum",
+   "q": 5,
+   "o": "BR",
+   "obs": "dano: prejuízo"
+  },
+  {
+   "r": "PACO",
+   "t": "comum",
+   "q": 4,
+   "o": "BR",
+   "obs": "paço: palácio imperial no Rio"
+  },
+  {
+   "r": "DOCA",
+   "t": "comum",
+   "q": 4,
+   "o": "GL",
+   "obs": "doca: cais de carga"
+  },
+  {
+   "r": "CHAS",
+   "t": "comum",
+   "q": 5,
+   "o": "GL",
+   "obs": "chás: infusões"
+  },
+  {
+   "r": "PIER",
+   "t": "comum",
+   "q": 5,
+   "o": "BR",
+   "obs": "píer: ponto de embarque"
+  },
+  {
+   "r": "BUFE",
+   "t": "comum",
+   "q": 5,
+   "o": "BR",
+   "obs": "bufê: mesa de festa"
+  },
+  {
+   "r": "SOPE",
+   "t": "comum",
+   "q": 4,
+   "o": "GL",
+   "obs": "sopé: base do morro"
+  },
+  {
+   "r": "AVOS",
+   "t": "comum",
+   "q": 5,
+   "o": "BR",
+   "obs": "avôs: pais dos pais"
+  },
+  {
+   "r": "GALE",
+   "t": "comum",
+   "q": 4,
+   "o": "GL",
+   "obs": "galé: navio a remo"
+  },
+  {
+   "r": "DIVO",
+   "t": "comum",
+   "q": 4,
+   "o": "GL",
+   "obs": "divo: astro da ópera"
+  },
+  {
+   "r": "OLMO",
+   "t": "comum",
+   "q": 4,
+   "o": "GL",
+   "obs": "olmo: árvore europeia"
+  },
+  {
+   "r": "PSIU",
+   "t": "comum",
+   "q": 5,
+   "o": "BR",
+   "obs": "psiu: pedido de silêncio"
+  },
+  {
+   "r": "OGRE",
+   "t": "comum",
+   "q": 4,
+   "o": "GL",
+   "obs": "ogre: monstro como Shrek"
+  },
+  {
+   "r": "ICAR",
+   "t": "comum",
+   "q": 5,
+   "o": "GL",
+   "obs": "içar: erguer a bandeira"
+  },
+  {
+   "r": "CUPE",
+   "t": "comum",
+   "q": 4,
+   "o": "GL",
+   "obs": "cupê: carro de duas portas"
+  },
+  {
+   "r": "ONIX",
+   "t": "comum",
+   "q": 4,
+   "o": "GL",
+   "obs": "ônix: pedra preta"
+  },
+  {
+   "r": "IBIS",
+   "t": "comum",
+   "q": 4,
+   "o": "BR",
+   "obs": "íbis: pássaro e o pior time do mundo"
+  },
+  {
+   "r": "NAGO",
+   "t": "comum",
+   "q": 4,
+   "o": "BR",
+   "obs": "nagô: povo e língua iorubá no Brasil"
+  },
+  {
+   "r": "AGIO",
+   "t": "comum",
+   "q": 4,
+   "o": "BR",
+   "obs": "ágio: valor cobrado a mais"
+  },
+  {
+   "r": "ODRE",
+   "t": "comum",
+   "q": 3,
+   "o": "GL",
+   "obs": "odre: saco de couro para vinho"
+  },
+  {
+   "r": "FUME",
+   "t": "comum",
+   "q": 4,
+   "o": "BR",
+   "obs": "fumê: vidro escuro"
+  },
+  {
+   "r": "ROBE",
+   "t": "comum",
+   "q": 5,
+   "o": "GL",
+   "obs": "robe: roupão"
+  },
+  {
+   "r": "LIPO",
+   "t": "comum",
+   "q": 4,
+   "o": "BR",
+   "obs": "lipo: cirurgia que tira gordura"
+  },
+  {
+   "r": "OPIO",
+   "t": "comum",
+   "q": 4,
+   "o": "GL",
+   "obs": "ópio: droga das guerras entre China e Reino Unido"
+  },
+  {
+   "r": "RAPE",
+   "t": "comum",
+   "q": 4,
+   "o": "BR",
+   "obs": "rapé: tabaco em pó"
+  },
+  {
+   "r": "BIZU",
+   "t": "comum",
+   "q": 4,
+   "o": "BR",
+   "obs": "bizu: dica quente"
+  },
+  {
+   "r": "DEAO",
+   "t": "comum",
+   "q": 3,
+   "o": "GL",
+   "obs": "deão: dignitário eclesiástico"
+  },
+  {
+   "r": "PIOS",
+   "t": "comum",
+   "q": 4,
+   "o": "GL",
+   "obs": "pios: sons de passarinho"
+  },
+  {
+   "r": "HENA",
+   "t": "comum",
+   "q": 4,
+   "o": "GL",
+   "obs": "hena: tintura de tatuagem temporária"
+  },
+  {
+   "r": "BARU",
+   "t": "comum",
+   "q": 4,
+   "o": "BR",
+   "obs": "baru: castanha do cerrado"
+  },
+  {
+   "r": "BUCO",
+   "t": "comum",
+   "q": 4,
+   "o": "BR",
+   "obs": "buço: penugem acima do lábio"
+  },
+  {
+   "r": "ULNA",
+   "t": "comum",
+   "q": 3,
+   "o": "GL",
+   "obs": "ulna: osso do antebraço"
+  },
+  {
+   "r": "PAXA",
+   "t": "comum",
+   "q": 4,
+   "o": "GL",
+   "obs": "paxá: título otomano"
+  },
+  {
+   "r": "ACOR",
+   "t": "comum",
+   "q": 3,
+   "o": "GL",
+   "obs": "açor: ave do arquipélago português"
+  },
+  {
+   "r": "LUGE",
+   "t": "comum",
+   "q": 3,
+   "o": "GL",
+   "obs": "luge: trenó olímpico"
+  },
+  {
+   "r": "TROL",
+   "t": "comum",
+   "q": 4,
+   "o": "GL",
+   "obs": "trol: criatura da lenda escandinava"
+  },
+  {
+   "r": "OLOR",
+   "t": "comum",
+   "q": 3,
+   "o": "GL",
+   "obs": "olor: perfume, na poesia"
+  },
+  {
+   "r": "ORIX",
+   "t": "comum",
+   "q": 3,
+   "o": "GL",
+   "obs": "órix: antílope"
+  },
+  {
+   "r": "COXO",
+   "t": "comum",
+   "q": 4,
+   "o": "GL",
+   "obs": "coxo: manco"
+  },
+  {
+   "r": "MANA",
+   "t": "comum",
+   "q": 4,
+   "o": "GL",
+   "obs": "maná: alimento caído do céu"
+  },
+  {
+   "r": "SARI",
+   "t": "comum",
+   "q": 4,
+   "o": "GL",
+   "obs": "sári: traje indiano"
+  },
+  {
+   "r": "CIMO",
+   "t": "comum",
+   "q": 4,
+   "o": "GL",
+   "obs": "cimo: topo"
+  },
+  {
+   "r": "CUCO",
+   "t": "comum",
+   "q": 5,
+   "o": "GL",
+   "obs": "cuco: ave do relógio"
+  },
+  {
+   "r": "EDIL",
+   "t": "comum",
+   "q": 3,
+   "o": "BR",
+   "obs": "edil: vereador"
+  },
+  {
+   "r": "URDU",
+   "t": "comum",
+   "q": 3,
+   "o": "GL",
+   "obs": "urdu: língua do Paquistão"
+  },
+  {
+   "r": "SATA",
+   "t": "comum",
+   "q": 4,
+   "o": "GL",
+   "obs": "satã: diabo"
+  },
+  {
+   "r": "CADE",
+   "t": "comum",
+   "q": 5,
+   "o": "BR",
+   "obs": "cadê: onde está"
+  },
+  {
+   "r": "HEIN",
+   "t": "comum",
+   "q": 5,
+   "o": "BR",
+   "obs": "hein: como é que é"
+  },
+  {
+   "r": "QUAO",
+   "t": "comum",
+   "q": 4,
+   "o": "GL",
+   "obs": "quão: o quanto"
+  },
+  {
+   "r": "RIOS",
+   "t": "comum",
+   "q": 5,
+   "o": "BR",
+   "obs": "rios: Negro e Solimões"
+  },
+  {
+   "r": "SEXY",
+   "t": "comum",
+   "q": 5,
+   "o": "GL",
+   "obs": "sexy: atraente"
+  },
+  {
+   "r": "POXA",
+   "t": "comum",
+   "q": 5,
+   "o": "BR",
+   "obs": "poxa: interjeição de decepção"
+  },
+  {
+   "r": "TRIZ",
+   "t": "comum",
+   "q": 4,
+   "o": "GL",
+   "obs": "triz: por um fio"
+  },
+  {
+   "r": "IOTA",
+   "t": "comum",
+   "q": 4,
+   "o": "GL",
+   "obs": "iota: letra grega"
+  },
+  {
+   "r": "AGAR",
+   "t": "comum",
+   "q": 3,
+   "o": "GL",
+   "obs": "agar: gelatina de algas"
+  },
+  {
+   "r": "VAOS",
+   "t": "comum",
+   "q": 5,
+   "o": "GL",
+   "obs": "vãos: espaços vazios"
+  },
+  {
+   "r": "SAOS",
+   "t": "comum",
+   "q": 4,
+   "o": "GL",
+   "obs": "sãos: saudáveis"
+  },
+  {
+   "r": "IMBE",
+   "t": "comum",
+   "q": 3,
+   "o": "BR",
+   "obs": "imbé: planta de fibra"
+  },
+  {
+   "r": "TICO",
+   "t": "comum",
+   "q": 4,
+   "o": "BR",
+   "obs": "tico: par do teco"
+  },
+  {
+   "r": "RENO",
+   "t": "comum",
+   "q": 4,
+   "o": "GL",
+   "obs": "reno: rena no singular não"
+  },
+  {
+   "r": "LUIS",
+   "t": "nome",
+   "q": 4,
+   "o": "BR",
+   "obs": "Luís: nome de Camões, com acento"
+  },
+  {
+   "r": "LAOS",
+   "t": "nome",
+   "q": 4,
+   "o": "GL",
+   "obs": "Laos: país asiático"
+  },
+  {
+   "r": "EGEU",
+   "t": "nome",
+   "q": 4,
+   "o": "GL",
+   "obs": "Egeu: mar grego"
+  },
+  {
+   "r": "BONN",
+   "t": "nome",
+   "q": 3,
+   "o": "GL",
+   "obs": "Bonn: antiga capital alemã"
+  },
+  {
+   "r": "RIAD",
+   "t": "nome",
+   "q": 4,
+   "o": "GL",
+   "obs": "Riad: capital saudita"
+  },
+  {
+   "r": "BARI",
+   "t": "nome",
+   "q": 3,
+   "o": "GL",
+   "obs": "Bari: cidade italiana"
+  },
+  {
+   "r": "FIJI",
+   "t": "nome",
+   "q": 4,
+   "o": "GL",
+   "obs": "Fiji: país da Oceania"
+  },
+  {
+   "r": "SADE",
+   "t": "nome",
+   "q": 3,
+   "o": "GL",
+   "obs": "Sade: cantora de Smooth Operator"
+  },
+  {
+   "r": "BECK",
+   "t": "nome",
+   "q": 3,
+   "o": "GL",
+   "obs": "Beck: músico de Loser"
+  },
+  {
+   "r": "BLUR",
+   "t": "nome",
+   "q": 4,
+   "o": "GL",
+   "obs": "Blur: rivais do Oasis"
+  },
+  {
+   "r": "FILA",
+   "t": "nome",
+   "q": 4,
+   "o": "GL",
+   "obs": "Fila: marca esportiva"
+  },
+  {
+   "r": "DELL",
+   "t": "nome",
+   "q": 4,
+   "o": "GL",
+   "obs": "Dell: marca de computador"
+  },
+  {
+   "r": "AUDI",
+   "t": "nome",
+   "q": 5,
+   "o": "GL",
+   "obs": "Audi: marca das quatro argolas"
+  },
+  {
+   "r": "BOAL",
+   "t": "nome",
+   "q": 4,
+   "o": "BR",
+   "obs": "Boal: Augusto, do Teatro do Oprimido"
+  },
+  {
+   "r": "JAVE",
+   "t": "nome",
+   "q": 4,
+   "o": "BR",
+   "obs": "Javé: povoado do filme de Eliane Caffé"
+  },
+  {
+   "r": "LUPO",
+   "t": "nome",
+   "q": 4,
+   "o": "BR",
+   "obs": "Lupo: marca de meias"
+  },
+  {
+   "r": "TATE",
+   "t": "nome",
+   "q": 3,
+   "o": "GL",
+   "obs": "Tate: museu londrino"
+  },
+  {
+   "r": "NANI",
+   "t": "nome",
+   "q": 4,
+   "o": "GL",
+   "obs": "Nani: irmã de Lilo"
+  }
+ ],
+ "temas": [
+  {
+   "titulo": "Sinal trocado",
+   "tema": "Oximoros: pares de palavras que brigam entre si e saem juntas mesmo assim",
+   "nivel": "mestre",
+   "entradas": [
+    {
+     "r": "MORTOVIVO",
+     "o": "GL",
+     "obs": "Morto-vivo: zumbi, na contradição"
+    },
+    {
+     "r": "PAZARMADA",
+     "o": "GL",
+     "obs": "Paz armada: tensão europeia antes de 1914"
+    },
+    {
+     "r": "GUERRASANTA",
+     "o": "GL",
+     "obs": "Guerra santa: conflito com motivo religioso"
+    },
+    {
+     "r": "CLAROENIGMA",
+     "o": "BR",
+     "obs": "Claro enigma: livro de Drummond, 1951"
+    },
+    {
+     "r": "AGRIDOCE",
+     "o": "GL",
+     "obs": "Agridoce: molho que não se decide"
+    },
+    {
+     "r": "SOLNEGRO",
+     "o": "GL",
+     "obs": "Sol negro: imagem da melancolia e do eclipse"
+    }
+   ]
+  },
+  {
+   "titulo": "Eco no elevador",
+   "tema": "Pleonasmos do dia a dia: expressões que dizem a mesma coisa duas vezes",
+   "nivel": "mestre",
+   "entradas": [
+    {
+     "r": "SAIRPARAFORA",
+     "o": "BR",
+     "obs": "Sair para fora: para dentro é que não dá"
+    },
+    {
+     "r": "GANHARGRATIS",
+     "o": "BR",
+     "obs": "Ganhar grátis: quem ganha não paga"
+    },
+    {
+     "r": "ELODELIGACAO",
+     "o": "BR",
+     "obs": "Elo de ligação: todo elo liga"
+    },
+    {
+     "r": "VOLTARATRAS",
+     "o": "BR",
+     "obs": "Voltar atrás: para a frente seria avançar"
+    },
+    {
+     "r": "SUBIRPARACIMA",
+     "o": "BR",
+     "obs": "Subir para cima: para baixo é descer"
+    },
+    {
+     "r": "FATOREAL",
+     "o": "BR",
+     "obs": "Fato real: todo fato é"
+    },
+    {
+     "r": "REPETIRDENOVO",
+     "o": "BR",
+     "obs": "Repetir de novo: mais uma vez, outra vez"
+    }
+   ]
+  }
+ ]
+}

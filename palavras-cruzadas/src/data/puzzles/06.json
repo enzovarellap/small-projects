@@ -1,0 +1,119 @@
+{
+  "id": 6,
+  "titulo": "Relógio mole, morro alto",
+  "tema": null,
+  "faixa": 2,
+  "nivel": "medio",
+  "grade": [
+    "##DALI#",
+    "#COLINA",
+    "RESIDIR",
+    "OLA#ECA",
+    "SUGERIR",
+    "ALEMAO#",
+    "#AMOR##"
+  ],
+  "tematicas": [],
+  "pistas": {
+    "h": [
+      {
+        "n": 1,
+        "r": "DALI",
+        "p": "Pintou relógios derretidos como queijo ao sol",
+        "o": "GL"
+      },
+      {
+        "n": 5,
+        "r": "COLINA",
+        "p": "A Sagrada, em Salvador, é a da Igreja do Bonfim",
+        "o": "BR"
+      },
+      {
+        "n": 7,
+        "r": "RESIDIR",
+        "p": "Morar, no linguajar do cartório",
+        "o": "GL"
+      },
+      {
+        "n": 8,
+        "r": "OLA",
+        "p": "\"___, mundo!\", primeira mensagem de muito programador",
+        "o": "GL"
+      },
+      {
+        "n": 9,
+        "r": "ECA",
+        "p": "O Queirós de \"Os Maias\"",
+        "o": "GL"
+      },
+      {
+        "n": 10,
+        "r": "SUGERIR",
+        "p": "Dar uma ideia, como quem não quer nada",
+        "o": "GL"
+      },
+      {
+        "n": 12,
+        "r": "ALEMAO",
+        "p": "Complexo da zona norte carioca que ganhou teleférico em 2011",
+        "o": "BR"
+      },
+      {
+        "n": 13,
+        "r": "AMOR",
+        "p": "\"___ I Love You\", sucesso de Marisa Monte",
+        "o": "BR"
+      }
+    ],
+    "v": [
+      {
+        "n": 1,
+        "r": "DOSAGEM",
+        "p": "Quantas gotas, segundo a receita",
+        "o": "GL"
+      },
+      {
+        "n": 2,
+        "r": "ALI",
+        "p": "Nem aqui, nem lá longe",
+        "o": "GL"
+      },
+      {
+        "n": 3,
+        "r": "LIDERAR",
+        "p": "Estar no topo da tabela do Brasileirão",
+        "o": "BR"
+      },
+      {
+        "n": 4,
+        "r": "INICIO",
+        "p": "O da Copa de 2014 foi em Itaquera",
+        "o": "BR"
+      },
+      {
+        "n": 5,
+        "r": "CELULA",
+        "p": "Tem na mitocôndria sua usina de energia",
+        "o": "GL"
+      },
+      {
+        "n": 6,
+        "r": "ARAR",
+        "p": "Preparar a terra, como faz o pessoal da roça do Chico Bento",
+        "o": "BR"
+      },
+      {
+        "n": 7,
+        "r": "ROSA",
+        "p": "O Guimarães de \"Grande Sertão: Veredas\"",
+        "o": "BR"
+      },
+      {
+        "n": 11,
+        "r": "EMO",
+        "p": "Tribo da franja no olho que cantava NX Zero",
+        "o": "BR"
+      }
+    ]
+  }
+}

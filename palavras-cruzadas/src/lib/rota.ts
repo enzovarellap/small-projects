@@ -1,0 +1,148 @@
+import { useSyncExternalStore } from 'react';
+import { ARTEFATO } from './ambiente';
+
+export type Modal = 'pistas' | 'ajuda' | 'pausa' | 'vitoria' | 'limpar' | 'recomecar' | 'desistir' | 'banco';
+
+interface EstadoHistorico {
+  modal?: Modal;
+  /** A entrada anterior do histórico é a tela inicial deste app. */
+  veioDaLista?: boolean;
+}
+
+export interface Rota {
+  quadro: number | null;
+  /** Texto do convite depois de "duelo"; '' é a tela de criar. null fora do duelo. */
+  duelo: string | null;
+  modal: Modal | null;
+}
+
+const hist = () => (history.state ?? {}) as EstadoHistorico;
+
+function calcular(): Rota {
+  const d = /^#\/?duelo(?:[-/](.*))?$/.exec(location.hash);
+  const duelo = d ? (d[1] ?? '') : null;
+  if (ARTEFATO) return { quadro: Number(/^#quadro-(\d+)$/.exec(location.hash)?.[1]) || null, duelo, modal: null };
+  const m = /^#\/quadro\/(\d+)$/.exec(location.hash);
+  return { quadro: m ? Number(m[1]) : null, duelo, modal: hist().modal ?? null };
+}
+
+// Recarregar a página não deve reabrir um modal.
+if (!ARTEFATO && hist().modal) history.replaceState({ ...hist(), modal: undefined }, '');
+
+let rota = calcular();
+/** Navegação que espera o modal sair do histórico. */
+let pendente: string | null = null;
+const ouvintes = new Set<() => void>();
+/** history.back() é assíncrono: um segundo toque antes do popstate voltaria duas telas. */
+let voltando = 0;
+
+function voltar() {
+  if (voltando) return;
+  voltando = window.setTimeout(() => (voltando = 0), 500);
+  history.back();
+}
+
+const hashDuelo = (convite: string) => `#duelo${convite && `-${convite}`}`;
+
+/** No artifact o histórico é da página do Claude, não nossa: a rota vive na memória. */
+function irNaMemoria(nova: Rota) {
+  const mudou = nova.quadro !== rota.quadro || nova.duelo !== rota.duelo;
+  rota = nova;
+  if (mudou)
+    try {
+      history.replaceState(null, '', nova.duelo !== null ? hashDuelo(nova.duelo) : nova.quadro ? `#quadro-${nova.quadro}` : '#lista');
+    } catch {
+      /* só um conforto para recarregar no mesmo quadro */
+    }
+  ouvintes.forEach((f) => f());
+}
+
+function atualizar() {
+  if (ARTEFATO) return;
+  if (pendente !== null && !hist().modal) {
+    const destino = pendente;
+    pendente = null;
+    history.replaceState(hist(), '', destino);
+  }
+  const nova = calcular();
+  if (nova.quadro === rota.quadro && nova.duelo === rota.duelo && nova.modal === rota.modal) return;
+  rota = nova;
+  ouvintes.forEach((f) => f());
+}
+addEventListener('popstate', () => {
+  clearTimeout(voltando);
+  voltando = 0;
+  atualizar();
+});
+addEventListener('hashchange', () => {
+  if (!ARTEFATO) return atualizar();
+  // Link de duelo aberto com o jogo já na tela.
+  const nova = calcular();
+  if (nova.duelo !== null && nova.duelo !== rota.duelo) irNaMemoria(nova);
+});
+
+const naLista = () => rota.quadro === null && rota.duelo === null;
+const urlQuadro = (id: number) => `#/quadro/${id}`;
+
+export function abrirQuadro(id: number) {
+  if (ARTEFATO) return irNaMemoria({ quadro: id, duelo: null, modal: null });
+  history.pushState({ veioDaLista: naLista() } satisfies EstadoHistorico, '', urlQuadro(id));
+  atualizar();
+}
+
+/** '' abre a tela de criar duelo. De dentro do duelo, troca sem empilhar histórico. */
+export function abrirDuelo(convite: string) {
+  if (ARTEFATO) return irNaMemoria({ quadro: null, duelo: convite, modal: null });
+  if (naLista()) history.pushState({ veioDaLista: true } satisfies EstadoHistorico, '', hashDuelo(convite));
+  else history.replaceState(hist(), '', hashDuelo(convite));
+  atualizar();
+}
+
+/** Troca o quadro atual por outro: voltar continua levando à lista. */
+export function trocarQuadro(id: number) {
+  if (ARTEFATO) return irNaMemoria({ quadro: id, duelo: null, modal: null });
+  if (rota.modal) {
+    pendente = urlQuadro(id);
+    voltar();
+  } else {
+    history.replaceState(hist(), '', urlQuadro(id));
+    atualizar();
+  }
+}
+
+export function irParaLista() {
+  if (ARTEFATO) return irNaMemoria({ quadro: null, duelo: null, modal: null });
+  if (rota.modal) {
+    pendente = '#/';
+    voltar();
+  } else if (hist().veioDaLista) {
+    voltar();
+  } else {
+    history.replaceState(null, '', '#/');
+    atualizar();
+  }
+}
+
+/** Cada modal é uma entrada no histórico, então o botão voltar do Android o fecha. */
+export function abrirModal(modal: Modal) {
+  if (ARTEFATO) return irNaMemoria({ ...rota, modal });
+  const estado: EstadoHistorico = { ...hist(), modal };
+  if (rota.modal) history.replaceState(estado, '');
+  else history.pushState(estado, '');
+  atualizar();
+}
+
+export function fecharModal() {
+  if (ARTEFATO) return irNaMemoria({ ...rota, modal: null });
+  if (rota.modal) voltar();
+}
+
+export function useRota(): Rota {
+  return useSyncExternalStore(
+    (f) => {
+      ouvintes.add(f);
+      return () => ouvintes.delete(f);
+    },
+    () => rota,
+  );
+}

@@ -1,0 +1,31 @@
+{
+  "id": 31,
+  "titulo": "Pombas e piratas",
+  "tema": "Miudezas do dia a dia",
+  "faixa": 1,
+  "nivel": "facil",
+  "grade": [
+    "##PAZ",
+    "#COPO",
+    "RESTO",
+    "URSO#",
+    "MAE##"
+  ],
+  "tematicas": [],
+  "pistas": {
+    "h": [
+      {"n":1,"r":"PAZ","p":"A pomba branca é o símbolo dela","o":"GL"},
+      {"n":4,"r":"COPO","p":"O americano, apesar do nome, é a cara do boteco brasileiro","o":"BR"},
+      {"n":5,"r":"RESTO","p":"Sobra da divisão que não deu exata","o":"GL"},
+      {"n":6,"r":"URSO","p":"Bicho que passa o inverno dormindo","o":"GL"},
+      {"n":7,"r":"MAE","p":"Ganha almoço e presente no segundo domingo de maio","o":"BR"}
+    ],
+    "v": [
+      {"n":1,"r":"POSSE","p":"Cerimônia em que o presidente recebe a faixa","o":"BR"},
+      {"n":2,"r":"APTO","p":"Liberado no exame médico da autoescola","o":"BR"},
+      {"n":3,"r":"ZOO","p":"Lugar para ver girafa e leão no mesmo passeio","o":"GL"},
+      {"n":4,"r":"CERA","p":"Material da vela e do boneco de museu","o":"GL"},
+      {"n":5,"r":"RUM","p":"Bebida preferida dos piratas","o":"GL"}
+    ]
+  }
+}

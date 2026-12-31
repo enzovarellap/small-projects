@@ -1,0 +1,61 @@
+{
+  "id": 111,
+  "tipo": "direta",
+  "titulo": "Alto astral",
+  "tema": null,
+  "faixa": 6,
+  "nivel": "superdireta",
+  "grade": [
+    "#GO##A#T#",
+    "#R#PISCAR",
+    "GOKU#TATU",
+    "#SPA#ELES",
+    "#SO#ARIAS",
+    "#OPACO#RA",
+    "###SEIS##",
+    "KANT#DONA",
+    "#TORCEDOR",
+    "#AVAI#AVO",
+    "#RALAR#ES"
+  ],
+  "tematicas": [],
+  "pistas": {
+    "h": [
+      {"n":1,"r":"GO","p":"UF de Pirenópolis (sigla)","o":"BR","c":[0,0],"s":"d"},
+      {"n":4,"r":"PISCAR","p":"Paquerar com um olho","o":"GL","c":[0,3],"s":"bd"},
+      {"n":7,"r":"GOKU","p":"Herói de \"Dragon Ball\"","o":"GL","c":[1,0],"s":"bd"},
+      {"n":9,"r":"TATU","p":"Bicho do Fuleco, da Copa de 2014","o":"BR","c":[2,4],"s":"d"},
+      {"n":10,"r":"SPA","p":"Oferece massagem e silêncio","o":"GL","c":[3,0],"s":"d"},
+      {"n":11,"r":"ELES","p":"\"___ Não Usam Black-Tie\"","o":"BR","c":[3,4],"s":"d"},
+      {"n":12,"r":"SO","p":"\"___ no sapatinho\"","o":"BR","c":[4,0],"s":"d"},
+      {"n":13,"r":"ARIAS","p":"Solos de ópera","o":"GL","c":[4,3],"s":"d"},
+      {"n":14,"r":"OPACO","p":"Sem brilho","o":"GL","c":[5,0],"s":"d"},
+      {"n":16,"r":"RA","p":"Parente do sapo","o":"GL","c":[5,6],"s":"d"},
+      {"n":17,"r":"SEIS","p":"\"Meia\", ao telefone","o":"BR","c":[6,2],"s":"d"},
+      {"n":19,"r":"KANT","p":"Immanuel, filósofo","o":"GL","c":[6,0],"s":"bd"},
+      {"n":22,"r":"DONA","p":"\"___ Flor\", de Jorge Amado","o":"BR","c":[7,4],"s":"d"},
+      {"n":25,"r":"TORCEDOR","p":"Sofre na arquibancada","o":"BR","c":[8,0],"s":"d"},
+      {"n":27,"r":"AVAI","p":"Leão da Ilha, em Floripa","o":"BR","c":[9,0],"s":"d"},
+      {"n":28,"r":"AVO","p":"A bisa é mãe dela","o":"GL","c":[9,5],"s":"d"},
+      {"n":29,"r":"RALAR","p":"Preparar o coco da cocada","o":"BR","c":[10,0],"s":"d"},
+      {"n":30,"r":"ES","p":"UF do Convento da Penha (sigla)","o":"BR","c":[10,6],"s":"d"}
+    ],
+    "v": [
+      {"n":1,"r":"GROSSO","p":"\"Mato ___ do Sul\"","o":"BR","c":[0,0],"s":"db"},
+      {"n":2,"r":"ASTEROIDE","p":"Rocha que vaga no espaço","o":"GL","c":[0,4],"s":"db"},
+      {"n":3,"r":"TATEAR","p":"Fazer como a cabra-cega","o":"BR","c":[0,6],"s":"db"},
+      {"n":4,"r":"PUA","p":"Broca manual","o":"GL","c":[0,3],"s":"b"},
+      {"n":5,"r":"CALI","p":"Cidade colombiana da salsa","o":"GL","c":[0,6],"s":"b"},
+      {"n":6,"r":"RUSSA","p":"Montanha ou roleta","o":"GL","c":[0,8],"s":"b"},
+      {"n":8,"r":"KPOP","p":"Som do Blackpink","o":"GL","c":[1,2],"s":"b"},
+      {"n":13,"r":"ACE","p":"Ás, em inglês","o":"GL","c":[3,4],"s":"b"},
+      {"n":15,"r":"ASTRAL","p":"Como o mapa do signo","o":"GL","c":[4,3],"s":"b"},
+      {"n":18,"r":"SODA","p":"A cáustica vai no sabão caseiro","o":"BR","c":[5,6],"s":"b"},
+      {"n":20,"r":"ATAR","p":"Dar nó na fita do Bonfim","o":"BR","c":[6,1],"s":"b"},
+      {"n":21,"r":"NOVA","p":"Bossa de João Gilberto","o":"BR","c":[6,2],"s":"b"},
+      {"n":23,"r":"NOVE","p":"Horário da novela nobre","o":"BR","c":[6,7],"s":"b"},
+      {"n":24,"r":"AROS","p":"Rodas sem os pneus","o":"GL","c":[6,8],"s":"b"},
+      {"n":26,"r":"CIA","p":"Tem sede em Langley (sigla)","o":"GL","c":[7,4],"s":"b"}
+    ]
+  }
+}

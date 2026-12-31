@@ -1,0 +1,72 @@
+{
+  "id": 91,
+  "titulo": "Sem CEP",
+  "tema": "Endereços da ficção e da lenda aonde nenhum carteiro chega",
+  "faixa": 4,
+  "nivel": "dificil",
+  "grade": [
+    "LAMA####PUC",
+    "ERICO#PIABA",
+    "DYLAN#ONTEM",
+    "###SUCUPIRA",
+    "CALO#ACENAR",
+    "ONO#LUA#ABA",
+    "MANHAS#GRAO",
+    "ELDORADO###",
+    "TORPE#VIUVO",
+    "AGEIS#DAVID",
+    "SOS####SAPE"
+  ],
+  "tematicas": [
+    "SUCUPIRA",
+    "ELDORADO"
+  ],
+  "pistas": {
+    "h": [
+      {"n":1,"r":"LAMA","p":"Lembrança que o público do Rock in Rio de 1985 levou no tênis","o":"BR"},
+      {"n":5,"r":"PUC","p":"Tem no Rio, em Minas e em Campinas, sempre com bênção? (sigla)","o":"BR"},
+      {"n":8,"r":"ERICO","p":"Verissimo que pôs Antares no mapa, mas só no dele","o":"BR"},
+      {"n":10,"r":"PIABA","p":"Peixe que não rende nem mentira de pescador?","o":"BR"},
+      {"n":12,"r":"DYLAN","p":"Nobel de Literatura que não apareceu para a cerimônia","o":"GL"},
+      {"n":13,"r":"ONTEM","p":"Prazo de entrega favorito do chefe?","o":"GL"},
+      {"n":14,"r":"SUCUPIRA","p":"Cidade em que faltava um defunto para inaugurar o cemitério","o":"BR"},
+      {"n":16,"r":"CALO","p":"Medalha que o violonista leva na ponta do dedo?","o":"GL"},
+      {"n":19,"r":"ACENAR","p":"Dar tchau sem abrir a boca","o":"GL"},
+      {"n":20,"r":"ONO","p":"Yoko, que protestou pela paz sem sair da cama","o":"GL"},
+      {"n":21,"r":"LUA","p":"Terreno com bandeira, pegadas e nenhum vizinho?","o":"GL"},
+      {"n":22,"r":"ABA","p":"Parte larga do sombreiro","o":"GL"},
+      {"n":23,"r":"MANHAS","p":"Artes de criança que chora sem lágrima","o":"BR"},
+      {"n":25,"r":"GRAO","p":"O de bico não canta nem voa?","o":"BR"},
+      {"n":26,"r":"ELDORADO","p":"Destino dourado que os conquistadores procuraram à toa","o":"GL"},
+      {"n":28,"r":"TORPE","p":"Motivo que pesa contra o réu no tribunal do júri","o":"BR"},
+      {"n":29,"r":"VIUVO","p":"Estado civil de Dom Pedro I antes de se casar com Amélia","o":"BR"},
+      {"n":33,"r":"AGEIS","p":"Como os métodos de trabalho com post-it e reunião em pé","o":"GL"},
+      {"n":34,"r":"DAVID","p":"Venceu o gigante e virou um de mármore em Florença?","o":"GL"},
+      {"n":35,"r":"SOS","p":"___ Mata Atlântica, ONG que defende a floresta","o":"BR"},
+      {"n":36,"r":"SAPE","p":"Telhado de casa caipira que dispensa telha","o":"BR"}
+    ],
+    "v": [
+      {"n":1,"r":"LED","p":"Luz que veio antes do Zeppelin? (sigla)","o":"GL"},
+      {"n":2,"r":"ARY","p":"Toledo, humorista que colecionava piadas","o":"BR"},
+      {"n":3,"r":"MIL","p":"Quanto vale o \"k\" no anúncio de salário?","o":"BR"},
+      {"n":4,"r":"ACASO","p":"Sócio de Fleming na descoberta da penicilina","o":"GL"},
+      {"n":5,"r":"PATINAR","p":"Sair do lugar no rinque do shopping, e não sair no atoleiro?","o":"BR"},
+      {"n":6,"r":"UBERABA","p":"Cidade mineira em que Chico Xavier viveu até 2002","o":"BR"},
+      {"n":7,"r":"CAMARAO","p":"Se dorme, a onda leva","o":"BR"},
+      {"n":9,"r":"ONU","p":"Tem capacetes azuis, mas não tem exército próprio (sigla)","o":"GL"},
+      {"n":10,"r":"POUCA","p":"Com farinha assim, meu pirão primeiro","o":"BR"},
+      {"n":11,"r":"INPE","p":"De São José dos Campos, vigia a Amazônia pelo espaço (sigla)","o":"BR"},
+      {"n":15,"r":"CAUSA","p":"Sempre chega antes do efeito?","o":"GL"},
+      {"n":16,"r":"COMETAS","p":"Visitantes de cauda longa que não vêm para a festa a rigor?","o":"GL"},
+      {"n":17,"r":"ANALOGO","p":"Parecido, quando a semelhança usa gravata","o":"GL"},
+      {"n":18,"r":"LONDRES","p":"Cidade do 221B da Baker Street, onde Sherlock recebia cartas","o":"GL"},
+      {"n":21,"r":"LARES","p":"Doces, segundo o bordado na parede","o":"GL"},
+      {"n":24,"r":"HOPI","p":"___ Hari, parque que se diz um país no interior paulista","o":"BR"},
+      {"n":25,"r":"GOIAS","p":"Estado que cedeu um quadradinho para Brasília","o":"BR"},
+      {"n":27,"r":"DVD","p":"Enterrou a fita e foi enterrado pelo streaming? (sigla)","o":"GL"},
+      {"n":30,"r":"UVA","p":"A raposa jurou que estava verde","o":"GL"},
+      {"n":31,"r":"VIP","p":"Área em que se paga mais para ficar longe do povo? (sigla)","o":"GL"},
+      {"n":32,"r":"ODE","p":"A \"Triunfal\" de Álvaro de Campos celebra máquinas e motores","o":"GL"}
+    ]
+  }
+}

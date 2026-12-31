@@ -1,0 +1,34 @@
+{
+  "id": 67,
+  "titulo": "Prancheta do técnico",
+  "tema": null,
+  "faixa": 1,
+  "nivel": "facil",
+  "grade": [
+    "TATICA",
+    "OTIMAS",
+    "ROMANA",
+    "TRIGO#",
+    "AEDES#",
+    "#SOM##"
+  ],
+  "tematicas": [],
+  "pistas": {
+    "h": [
+      {"n":1,"r":"TATICA","p":"Plano que o técnico desenha na prancheta","o":"BR"},
+      {"n":7,"r":"OTIMAS","p":"Muito boas, excelentes","o":"GL"},
+      {"n":8,"r":"ROMANA","p":"Como a numeração que usa I, V e X","o":"GL"},
+      {"n":9,"r":"TRIGO","p":"Cereal da farinha do pãozinho francês","o":"BR"},
+      {"n":10,"r":"AEDES","p":"Primeiro nome do mosquito da dengue","o":"BR"},
+      {"n":11,"r":"SOM","p":"O do carro do vizinho faz a janela tremer","o":"BR"}
+    ],
+    "v": [
+      {"n":1,"r":"TORTA","p":"Doce de maçã que esfria na janela dos desenhos","o":"GL"},
+      {"n":2,"r":"ATORES","p":"Tony Ramos e Antônio Fagundes, por profissão","o":"BR"},
+      {"n":3,"r":"TIMIDO","p":"Quem fica vermelho ao falar em público","o":"GL"},
+      {"n":4,"r":"IMAGEM","p":"\"Uma ___ vale mais que mil palavras\"","o":"GL"},
+      {"n":5,"r":"CANOS","p":"Levam água até a torneira","o":"GL"},
+      {"n":6,"r":"ASA","p":"\"Arrastar a ___\": estar caidinho por alguém","o":"BR"}
+    ]
+  }
+}

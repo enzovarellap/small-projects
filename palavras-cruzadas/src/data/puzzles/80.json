@@ -1,0 +1,44 @@
+{
+  "id": 80,
+  "titulo": "Alergia a cobertor",
+  "tema": null,
+  "faixa": 2,
+  "nivel": "medio",
+  "grade": [
+    "TACACA##",
+    "AMOLAR##",
+    "MENTORA#",
+    "PIVO#USB",
+    "AXE#BISA",
+    "#ARSENAL",
+    "##SACADA",
+    "##ACAROS"
+  ],
+  "tematicas": [],
+  "pistas": {
+    "h": [
+      {"n":1,"r":"TACACA","p":"Caldo paraense de tucupi, goma e jambu","o":"BR"},
+      {"n":7,"r":"AMOLAR","p":"Afiar a faca ou encher a paciência","o":"GL"},
+      {"n":8,"r":"MENTORA","p":"Conselheira de quem está começando a carreira","o":"GL"},
+      {"n":10,"r":"PIVO","p":"No futsal, joga de costas para o gol","o":"BR"},
+      {"n":11,"r":"USB","p":"Entrada que ganhou o tipo C (sigla)","o":"GL"},
+      {"n":13,"r":"AXE","p":"Música para pular atrás do trio de Daniela Mercury","o":"BR"},
+      {"n":14,"r":"BISA","p":"Mãe da vovó, para os íntimos","o":"BR"},
+      {"n":15,"r":"ARSENAL","p":"Clube londrino de camisa vermelha e mangas brancas","o":"GL"},
+      {"n":17,"r":"SACADA","p":"Varanda de apartamento ou ideia brilhante","o":"GL"},
+      {"n":18,"r":"ACAROS","p":"Vizinhos invisíveis do colchão","o":"GL"}
+    ],
+    "v": [
+      {"n":1,"r":"TAMPA","p":"Toda panela tem a sua, diz o ditado","o":"BR"},
+      {"n":2,"r":"AMEIXA","p":"Fruta escura que coroa o manjar branco","o":"BR"},
+      {"n":3,"r":"CONVERSA","p":"\"___ de Botequim\", samba de Noel Rosa","o":"BR"},
+      {"n":4,"r":"ALTO","p":"Volume preferido do paredão de som","o":"BR"},
+      {"n":5,"r":"CAO","p":"Ideiafix, companheiro de Obelix","o":"GL"},
+      {"n":6,"r":"ARRUINAR","p":"Estragar por completo, como um spoiler","o":"GL"},
+      {"n":9,"r":"ASSADO","p":"Saiu do forno no ponto","o":"GL"},
+      {"n":12,"r":"BALAS","p":"São distribuídas às crianças no dia de Cosme e Damião","o":"BR"},
+      {"n":14,"r":"BECA","p":"Veste preta que cozinha o formando na colação de grau","o":"GL"},
+      {"n":16,"r":"SAC","p":"Só libera o atendente depois do número de protocolo (sigla)","o":"BR"}
+    ]
+  }
+}

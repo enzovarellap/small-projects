@@ -1,0 +1,331 @@
+{
+  "id": 18,
+  "titulo": "Paleta de cores",
+  "tema": "Cultura pop em que a cor já vem no nome",
+  "faixa": 4,
+  "nivel": "dificil",
+  "grade": [
+    "#FADAS#ECA##",
+    "#URUBU#DANOS",
+    "BRANCADENEVE",
+    "ETNA##ANEXAR",
+    "BAH#PAI#LOL#",
+    "ERA#IBAMA###",
+    "###FAUNA#ABA",
+    "#OCA#SEU#LAG",
+    "ORELHA##SAIR",
+    "PANTERANEGRA",
+    "ALTAR#SECAR#",
+    "##ORA#AMARO#"
+  ],
+  "tematicas": [
+    "BRANCADENEVE",
+    "PANTERANEGRA"
+  ],
+  "pistas": {
+    "h": [
+      {
+        "n": 1,
+        "r": "FADAS",
+        "p": "Pagam por dente usado sem exigir nota fiscal?",
+        "o": "GL"
+      },
+      {
+        "n": 6,
+        "r": "ECA",
+        "p": "Português que espalhou os segredos do primo Basílio",
+        "o": "GL"
+      },
+      {
+        "n": 9,
+        "r": "URUBU",
+        "p": "Ofensa dos rivais que o Flamengo adotou como mascote",
+        "o": "BR"
+      },
+      {
+        "n": 10,
+        "r": "DANOS",
+        "p": "Morais, vão parar no juizado de pequenas causas",
+        "o": "BR"
+      },
+      {
+        "n": 13,
+        "r": "BRANCADENEVE",
+        "p": "Princesa pálida com sete colegas de quarto? (3 palavras)",
+        "o": "GL"
+      },
+      {
+        "n": 15,
+        "r": "ETNA",
+        "p": "Siciliano esquentado de mais de 3 mil metros?",
+        "o": "GL"
+      },
+      {
+        "n": 16,
+        "r": "ANEXAR",
+        "p": "Incorporar o território vizinho sem pedir licença",
+        "o": "GL"
+      },
+      {
+        "n": 17,
+        "r": "BAH",
+        "p": "Comentário completo de um gaúcho",
+        "o": "BR"
+      },
+      {
+        "n": 18,
+        "r": "PAI",
+        "p": "O coruja mostra fotos sem ninguém pedir",
+        "o": "BR"
+      },
+      {
+        "n": 20,
+        "r": "LOL",
+        "p": "Risada em inglês ou o jogo de Faker (sigla)",
+        "o": "GL"
+      },
+      {
+        "n": 21,
+        "r": "ERA",
+        "p": "A do Gelo rendeu um esquilo obcecado por uma noz",
+        "o": "GL"
+      },
+      {
+        "n": 22,
+        "r": "IBAMA",
+        "p": "Pede os documentos do papagaio?",
+        "o": "BR"
+      },
+      {
+        "n": 24,
+        "r": "FAUNA",
+        "p": "Boto, tamanduá e mico-leão, no conjunto",
+        "o": "BR"
+      },
+      {
+        "n": 25,
+        "r": "ABA",
+        "p": "Cada uma das 37 que o navegador mantém abertas",
+        "o": "GL"
+      },
+      {
+        "n": 28,
+        "r": "OCA",
+        "p": "Prédio de Niemeyer no Ibirapuera com nome de moradia indígena",
+        "o": "BR"
+      },
+      {
+        "n": 30,
+        "r": "SEU",
+        "p": "Tratamento que Jorge levou para o nome artístico",
+        "o": "BR"
+      },
+      {
+        "n": 31,
+        "r": "LAG",
+        "p": "Desculpa número um de quem perde on-line?",
+        "o": "GL"
+      },
+      {
+        "n": 32,
+        "r": "ORELHA",
+        "p": "Parte do livro que parece ouvir a história?",
+        "o": "GL"
+      },
+      {
+        "n": 34,
+        "r": "SAIR",
+        "p": "Deixar o grupo da família no WhatsApp, ato de coragem?",
+        "o": "BR"
+      },
+      {
+        "n": 35,
+        "r": "PANTERANEGRA",
+        "p": "Rei de Wakanda cujo traje é sempre da mesma cor? (2 palavras)",
+        "o": "GL"
+      },
+      {
+        "n": 38,
+        "r": "ALTAR",
+        "p": "Linha de chegada da noiva?",
+        "o": "GL"
+      },
+      {
+        "n": 39,
+        "r": "SECAR",
+        "p": "Torcer contra com toda a alma",
+        "o": "BR"
+      },
+      {
+        "n": 40,
+        "r": "ORA",
+        "p": "\"___ (direis) ouvir estrelas!\", de Olavo Bilac",
+        "o": "BR"
+      },
+      {
+        "n": 41,
+        "r": "AMARO",
+        "p": "Padre criminoso no romance de 6-Horizontal",
+        "o": "GL"
+      }
+    ],
+    "v": [
+      {
+        "n": 1,
+        "r": "FURTAR",
+        "p": "Levar o alheio sem ameaça, para o Código Penal",
+        "o": "BR"
+      },
+      {
+        "n": 2,
+        "r": "ARANHA",
+        "p": "Dona que subiu pela parede até a chuva derrubar",
+        "o": "BR"
+      },
+      {
+        "n": 3,
+        "r": "DUNA",
+        "p": "Saga de Denis Villeneuve com muita areia e pouca água",
+        "o": "GL"
+      },
+      {
+        "n": 4,
+        "r": "ABC",
+        "p": "Região das montadoras na Grande São Paulo (sigla)",
+        "o": "BR"
+      },
+      {
+        "n": 5,
+        "r": "SUA",
+        "p": "Derrete no ônibus sem ar-condicionado",
+        "o": "BR"
+      },
+      {
+        "n": 6,
+        "r": "EDEN",
+        "p": "Jardim que despejou os primeiros inquilinos?",
+        "o": "GL"
+      },
+      {
+        "n": 7,
+        "r": "CANELA",
+        "p": "Combina com cravo e com Gabriela",
+        "o": "BR"
+      },
+      {
+        "n": 8,
+        "r": "ANEXO",
+        "p": "Falta no e-mail que diz \"segue o arquivo\"",
+        "o": "GL"
+      },
+      {
+        "n": 11,
+        "r": "OVAL",
+        "p": "Como o salão mais famoso de Washington",
+        "o": "GL"
+      },
+      {
+        "n": 12,
+        "r": "SER",
+        "p": "\"À mulher de César não basta ___ honesta\"",
+        "o": "GL"
+      },
+      {
+        "n": 13,
+        "r": "BEBE",
+        "p": "Acorda de três em três horas e tem fama de dormir bem",
+        "o": "GL"
+      },
+      {
+        "n": 14,
+        "r": "DAIANE",
+        "p": "Ginasta que levou Brasileirinho ao solo olímpico",
+        "o": "BR"
+      },
+      {
+        "n": 18,
+        "r": "PIA",
+        "p": "Onde a louça do domingo espera um voluntário",
+        "o": "GL"
+      },
+      {
+        "n": 19,
+        "r": "ABUSAR",
+        "p": "Pedir emprestado o carro, a casa e a senha do streaming",
+        "o": "GL"
+      },
+      {
+        "n": 23,
+        "r": "MAU",
+        "p": "Adjetivo fixo do lobo que derruba casas no sopro",
+        "o": "GL"
+      },
+      {
+        "n": 24,
+        "r": "FALTAR",
+        "p": "O que a moeda de um centavo sempre faz no troco",
+        "o": "BR"
+      },
+      {
+        "n": 25,
+        "r": "ALAGAR",
+        "p": "Encher o banheiro por esquecer a torneira aberta",
+        "o": "GL"
+      },
+      {
+        "n": 26,
+        "r": "BAIRRO",
+        "p": "Itaquera ou Copacabana",
+        "o": "BR"
+      },
+      {
+        "n": 27,
+        "r": "AGRA",
+        "p": "Cidade indiana do Taj Mahal",
+        "o": "GL"
+      },
+      {
+        "n": 28,
+        "r": "ORAL",
+        "p": "Prova em que não dá para copiar do vizinho",
+        "o": "GL"
+      },
+      {
+        "n": 29,
+        "r": "CENTO",
+        "p": "Unidade de medida do brigadeiro de festa",
+        "o": "BR"
+      },
+      {
+        "n": 32,
+        "r": "OPA",
+        "p": "Cumprimento multiuso, entre o susto e o bom-dia",
+        "o": "BR"
+      },
+      {
+        "n": 33,
+        "r": "HERA",
+        "p": "Trepadeira ou esposa traída de Zeus",
+        "o": "GL"
+      },
+      {
+        "n": 34,
+        "r": "SECA",
+        "p": "Tormento de Fabiano e da cachorra Baleia",
+        "o": "BR"
+      },
+      {
+        "n": 36,
+        "r": "ASA",
+        "p": "Com \"delta\", salta da Pedra Bonita, no Rio",
+        "o": "BR"
+      },
+      {
+        "n": 37,
+        "r": "NEM",
+        "p": "\"___ Luxo, ___ Lixo\", de Rita Lee",
+        "o": "BR"
+      }
+    ]
+  }
+}

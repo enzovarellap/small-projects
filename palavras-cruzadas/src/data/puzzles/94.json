@@ -1,0 +1,72 @@
+{
+  "id": 94,
+  "titulo": "Fuso brasileiro",
+  "tema": "Expressões de tempo que nenhum relógio suíço consegue marcar",
+  "faixa": 4,
+  "nivel": "dificil",
+  "grade": [
+    "AMA###PACTO",
+    "MAGMA#ITAIM",
+    "ANOES#TRIOS",
+    "NUNCAMAIS##",
+    "HAIA#ECO###",
+    "ALA#ANO#CEO",
+    "###SET#MASP",
+    "##DEREPENTE",
+    "DRONE#UNTAR",
+    "NICHO#SUICA",
+    "AREAS###LAR"
+  ],
+  "tematicas": [
+    "NUNCAMAIS",
+    "DEREPENTE"
+  ],
+  "pistas": {
+    "h": [
+      {"n":1,"r":"AMA","p":"Confidente de Julieta em Verona","o":"GL"},
+      {"n":4,"r":"PACTO","p":"Acordo de Fausto com o diabo","o":"GL"},
+      {"n":9,"r":"MAGMA","p":"Rocha derretida que ainda não viu o céu","o":"GL"},
+      {"n":12,"r":"ITAIM","p":"Bibi ou Paulista, na capital de São Paulo","o":"BR"},
+      {"n":13,"r":"ANOES","p":"De jardim, vigiam a grama com gorro na cabeça","o":"GL"},
+      {"n":14,"r":"TRIOS","p":"Elétricos, arrastam multidões em Salvador","o":"BR"},
+      {"n":15,"r":"NUNCAMAIS","p":"Prazo da jura feita na ressaca, vencido na sexta seguinte? (2 palavras)","o":"GL"},
+      {"n":17,"r":"HAIA","p":"Cidade em que Rui Barbosa virou águia","o":"BR"},
+      {"n":18,"r":"ECO","p":"Prova de que a sala ainda não tem móveis","o":"GL"},
+      {"n":19,"r":"ALA","p":"Deus, em árabe","o":"GL"},
+      {"n":20,"r":"ANO","p":"Etapa do ensino fundamental, no lugar da antiga série","o":"BR"},
+      {"n":21,"r":"CEO","p":"Executivo no topo do organograma (sigla)","o":"GL"},
+      {"n":24,"r":"SET","p":"Reúne games até alguém fechar a parcial","o":"GL"},
+      {"n":25,"r":"MASP","p":"Prédio suspenso por vigas vermelhas na Paulista (sigla)","o":"BR"},
+      {"n":26,"r":"DEREPENTE","p":"Hora em que do riso se fez o pranto, em Vinicius (2 palavras)","o":"BR"},
+      {"n":28,"r":"DRONE","p":"No réveillon de Copacabana, desenha luz no céu","o":"BR"},
+      {"n":30,"r":"UNTAR","p":"Passar manteiga na fôrma do bolo de fubá","o":"BR"},
+      {"n":31,"r":"NICHO","p":"Fatia de mercado ou vão na estante","o":"GL"},
+      {"n":32,"r":"SUICA","p":"País de Roger Federer","o":"GL"},
+      {"n":33,"r":"AREAS","p":"Romário reinava nas grandes","o":"BR"},
+      {"n":34,"r":"LAR","p":"Aparece duas vezes no bordado da parede da avó, com \"doce\" no meio","o":"BR"}
+    ],
+    "v": [
+      {"n":1,"r":"AMANHA","p":"\"Vai ser outro dia\", garante Chico","o":"BR"},
+      {"n":2,"r":"MANUAL","p":"Folheto lido só quando sobram parafusos","o":"GL"},
+      {"n":3,"r":"AGONIA","p":"Música com que Oswaldo Montenegro venceu o MPB 80","o":"BR"},
+      {"n":4,"r":"PITACO","p":"Palpite que ninguém pediu","o":"BR"},
+      {"n":5,"r":"ATRIO","p":"Cada uma das câmaras superiores do coração","o":"GL"},
+      {"n":6,"r":"CAIS","p":"Canção de Milton Nascimento no \"Clube da Esquina\"","o":"BR"},
+      {"n":7,"r":"TIO","p":"Barnabé, do Sítio, tem esse tratamento","o":"BR"},
+      {"n":8,"r":"OMS","p":"Agência da ONU com sede em Genebra que cuida da saúde (sigla)","o":"GL"},
+      {"n":10,"r":"MECA","p":"Cidade natal de Maomé","o":"GL"},
+      {"n":11,"r":"ASA","p":"\"___ de Águia\", banda de Durval Lelys","o":"BR"},
+      {"n":16,"r":"MENTE","p":"Não diz a verdade, como o pescador na roda de amigos","o":"BR"},
+      {"n":20,"r":"AEREOS","p":"Como os bondinhos do Pão de Açúcar","o":"BR"},
+      {"n":21,"r":"CANTIL","p":"Leva água na trilha da Chapada Diamantina","o":"BR"},
+      {"n":22,"r":"ESTACA","p":"Terror pontudo do Drácula","o":"GL"},
+      {"n":23,"r":"OPERAR","p":"Tirar o apêndice de alguém, se for cirurgião","o":"GL"},
+      {"n":24,"r":"SENHA","p":"Papelzinho de quem espera no cartório","o":"BR"},
+      {"n":25,"r":"MENU","p":"Hoje chega à mesa em QR code","o":"GL"},
+      {"n":26,"r":"DOCE","p":"Brigadeiro, beijinho ou cajuzinho","o":"BR"},
+      {"n":27,"r":"PUS","p":"Botei","o":"GL"},
+      {"n":28,"r":"DNA","p":"Dele se clonou a ovelha Dolly (sigla)","o":"GL"},
+      {"n":29,"r":"RIR","p":"Reação esperada diante de Mussum e Zacarias","o":"BR"}
+    ]
+  }
+}

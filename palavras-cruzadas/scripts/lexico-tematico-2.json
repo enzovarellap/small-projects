@@ -1,0 +1,8604 @@
+{
+ "entradas": [
+  {
+   "r": "TIE",
+   "o": "BR",
+   "t": "comum",
+   "q": 3,
+   "obs": "Tiê: pássaro vermelho"
+  },
+  {
+   "r": "GIZ",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Giz: risca lousa"
+  },
+  {
+   "r": "OAB",
+   "o": "BR",
+   "t": "sigla",
+   "q": 5,
+   "obs": "OAB: ordem dos advogados"
+  },
+  {
+   "r": "PUC",
+   "o": "BR",
+   "t": "sigla",
+   "q": 5,
+   "obs": "PUC: pontifícia universidade"
+  },
+  {
+   "r": "PIB",
+   "o": "BR",
+   "t": "sigla",
+   "q": 5,
+   "obs": "PIB: riqueza do país"
+  },
+  {
+   "r": "MEI",
+   "o": "BR",
+   "t": "sigla",
+   "q": 4,
+   "obs": "MEI: microempreendedor"
+  },
+  {
+   "r": "CRO",
+   "o": "BR",
+   "t": "nome",
+   "q": 4,
+   "obs": "Crô: mordomo de Tereza Cristina"
+  },
+  {
+   "r": "TCC",
+   "o": "BR",
+   "t": "sigla",
+   "q": 4,
+   "obs": "TCC: terror do formando"
+  },
+  {
+   "r": "EJA",
+   "o": "BR",
+   "t": "sigla",
+   "q": 3,
+   "obs": "EJA: ensino de adultos"
+  },
+  {
+   "r": "ITA",
+   "o": "BR",
+   "t": "sigla",
+   "q": 4,
+   "obs": "ITA: faculdade difícil de São José"
+  },
+  {
+   "r": "CID",
+   "o": "BR",
+   "t": "nome",
+   "q": 4,
+   "obs": "Cid: Moreira, voz do JN"
+  },
+  {
+   "r": "TSE",
+   "o": "BR",
+   "t": "sigla",
+   "q": 4,
+   "obs": "TSE: tribunal das urnas"
+  },
+  {
+   "r": "MIS",
+   "o": "BR",
+   "t": "sigla",
+   "q": 4,
+   "obs": "MIS: museu da imagem"
+  },
+  {
+   "r": "UPA",
+   "o": "BR",
+   "t": "sigla",
+   "q": 4,
+   "obs": "UPA: pronto atendimento"
+  },
+  {
+   "r": "CPI",
+   "o": "BR",
+   "t": "sigla",
+   "q": 4,
+   "obs": "CPI: investiga no Congresso"
+  },
+  {
+   "r": "SAC",
+   "o": "BR",
+   "t": "sigla",
+   "q": 4,
+   "obs": "SAC: música de espera"
+  },
+  {
+   "r": "FAB",
+   "o": "BR",
+   "t": "sigla",
+   "q": 4,
+   "obs": "FAB: aviões da Força Aérea"
+  },
+  {
+   "r": "CBF",
+   "o": "BR",
+   "t": "sigla",
+   "q": 4,
+   "obs": "CBF: manda no futebol"
+  },
+  {
+   "r": "MAM",
+   "o": "BR",
+   "t": "sigla",
+   "q": 4,
+   "obs": "MAM: museu moderno"
+  },
+  {
+   "r": "TACA",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Taça: copo do vinho; troféu"
+  },
+  {
+   "r": "FIGO",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Figo: doce de Natal em calda"
+  },
+  {
+   "r": "NABO",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Nabo: raiz branca"
+  },
+  {
+   "r": "BIFE",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Bife: a cavalo leva ovo"
+  },
+  {
+   "r": "CAMA",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Cama: elástica ou de casal"
+  },
+  {
+   "r": "BULE",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Bule: bico de café"
+  },
+  {
+   "r": "RALO",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Ralo: engole água"
+  },
+  {
+   "r": "FACA",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Faca: corta"
+  },
+  {
+   "r": "LUVA",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Luva: protege a mão"
+  },
+  {
+   "r": "BONE",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Boné: aba para trás"
+  },
+  {
+   "r": "MESA",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Mesa: de bar ou redonda"
+  },
+  {
+   "r": "PURE",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Purê: batata amassada"
+  },
+  {
+   "r": "SAGU",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Sagu: bolinhas no vinho gaúcho"
+  },
+  {
+   "r": "SOFA",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Sofá: da Hebe"
+  },
+  {
+   "r": "LAJE",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Laje: churrasco e sol na comunidade"
+  },
+  {
+   "r": "MURO",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Muro: ficar em cima é indeciso"
+  },
+  {
+   "r": "BALA",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Bala: Juquinha, 7 Belo ou de festa"
+  },
+  {
+   "r": "SUCO",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Suco: de caixinha ou natural"
+  },
+  {
+   "r": "VELA",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Vela: ilumina e sobra no encontro"
+  },
+  {
+   "r": "COPO",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Copo: meio cheio ou meio vazio"
+  },
+  {
+   "r": "RODO",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Rodo: puxa a água"
+  },
+  {
+   "r": "RIMA",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Rima: amor com dor"
+  },
+  {
+   "r": "DEDO",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Dedo: podre no amor"
+  },
+  {
+   "r": "BICO",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Bico: trabalho extra; do pato"
+  },
+  {
+   "r": "CALO",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Calo: dói no sapato"
+  },
+  {
+   "r": "BODE",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Bode: expiatório"
+  },
+  {
+   "r": "PREA",
+   "o": "BR",
+   "t": "comum",
+   "q": 3,
+   "obs": "Preá: roedor do sertão"
+  },
+  {
+   "r": "SAPO",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Sapo: não lava o pé"
+  },
+  {
+   "r": "NUCA",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Nuca: arrepia"
+  },
+  {
+   "r": "BOCO",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Bocó: bobo"
+  },
+  {
+   "r": "PAPO",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Papo: furado"
+  },
+  {
+   "r": "NORA",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Nora: mulher do filho"
+  },
+  {
+   "r": "SONO",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Sono: bate depois do almoço"
+  },
+  {
+   "r": "SEBO",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Sebo: livros usados"
+  },
+  {
+   "r": "PITI",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Piti: dar um"
+  },
+  {
+   "r": "VEIA",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Veia: artística"
+  },
+  {
+   "r": "OSSO",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Osso: duro de roer"
+  },
+  {
+   "r": "BOIA",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Boia: salva e alimenta"
+  },
+  {
+   "r": "RUGA",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Ruga: marca do tempo"
+  },
+  {
+   "r": "LELE",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Lelé: da cuca"
+  },
+  {
+   "r": "TEIU",
+   "o": "BR",
+   "t": "comum",
+   "q": 3,
+   "obs": "Teiú: lagartão"
+  },
+  {
+   "r": "JECA",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Jeca: Tatu"
+  },
+  {
+   "r": "ROCA",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Roça: lugar do milho"
+  },
+  {
+   "r": "ZEBU",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Zebu: gado de Uberaba"
+  },
+  {
+   "r": "BOLA",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Bola: quem é dono manda"
+  },
+  {
+   "r": "MANE",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Mané: oposto do malandro"
+  },
+  {
+   "r": "GIBI",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Gibi: revista da Mônica"
+  },
+  {
+   "r": "UNHA",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Unha: e carne"
+  },
+  {
+   "r": "BIAL",
+   "o": "BR",
+   "t": "nome",
+   "q": 5,
+   "obs": "Bial: Pedro, filtro solar"
+  },
+  {
+   "r": "LULU",
+   "o": "BR",
+   "t": "nome",
+   "q": 5,
+   "obs": "Lulu: Santos, de Como uma Onda"
+  },
+  {
+   "r": "BOZO",
+   "o": "BR",
+   "t": "nome",
+   "q": 5,
+   "obs": "Bozo: palhaço da TV brasileira dos anos 80"
+  },
+  {
+   "r": "MAUA",
+   "o": "BR",
+   "t": "nome",
+   "q": 3,
+   "obs": "Mauá: barão das ferrovias"
+  },
+  {
+   "r": "SAMU",
+   "o": "BR",
+   "t": "sigla",
+   "q": 5,
+   "obs": "SAMU: liga 192"
+  },
+  {
+   "r": "CASE",
+   "o": "BR",
+   "t": "nome",
+   "q": 4,
+   "obs": "Casé: Regina, de Que Horas Ela Volta?"
+  },
+  {
+   "r": "JACI",
+   "o": "BR",
+   "t": "nome",
+   "q": 3,
+   "obs": "Jaci: deusa Lua tupi"
+  },
+  {
+   "r": "UFRJ",
+   "o": "BR",
+   "t": "sigla",
+   "q": 4,
+   "obs": "UFRJ: federal do Rio"
+  },
+  {
+   "r": "CNPJ",
+   "o": "BR",
+   "t": "sigla",
+   "q": 4,
+   "obs": "CNPJ: CPF da firma"
+  },
+  {
+   "r": "OTTO",
+   "o": "BR",
+   "t": "nome",
+   "q": 4,
+   "obs": "Otto: pernambucano do manguebeat"
+  },
+  {
+   "r": "INPE",
+   "o": "BR",
+   "t": "sigla",
+   "q": 4,
+   "obs": "INPE: monitora desmatamento"
+  },
+  {
+   "r": "TUPA",
+   "o": "BR",
+   "t": "nome",
+   "q": 4,
+   "obs": "Tupã: trovão tupi"
+  },
+  {
+   "r": "XAMA",
+   "o": "BR",
+   "t": "nome",
+   "q": 4,
+   "obs": "Xamã: rapper de Malvadão, ator de Renascer"
+  },
+  {
+   "r": "CENI",
+   "o": "BR",
+   "t": "nome",
+   "q": 4,
+   "obs": "Ceni: Rogério, goleiro dos 131 gols"
+  },
+  {
+   "r": "SESC",
+   "o": "BR",
+   "t": "sigla",
+   "q": 4,
+   "obs": "SESC: shows e piscina"
+  },
+  {
+   "r": "CAIO",
+   "o": "BR",
+   "t": "nome",
+   "q": 4,
+   "obs": "Caio: Bonfim, prata na marcha atlética em 2024"
+  },
+  {
+   "r": "CACO",
+   "o": "BR",
+   "t": "nome",
+   "q": 4,
+   "obs": "Caco: Antibes odeia pobre"
+  },
+  {
+   "r": "MION",
+   "o": "BR",
+   "t": "nome",
+   "q": 4,
+   "obs": "Mion: Marcos, do Caldeirão"
+  },
+  {
+   "r": "RUTH",
+   "o": "BR",
+   "t": "nome",
+   "q": 4,
+   "obs": "Ruth: Rocha ou de Souza"
+  },
+  {
+   "r": "ZEZE",
+   "o": "BR",
+   "t": "nome",
+   "q": 4,
+   "obs": "Zezé: Motta ou di Camargo"
+  },
+  {
+   "r": "MAJU",
+   "o": "BR",
+   "t": "nome",
+   "q": 4,
+   "obs": "Maju: Coutinho"
+  },
+  {
+   "r": "NINO",
+   "o": "BR",
+   "t": "nome",
+   "q": 4,
+   "obs": "Nino: do Castelo, 300 anos"
+  },
+  {
+   "r": "EDER",
+   "o": "BR",
+   "t": "nome",
+   "q": 4,
+   "obs": "Éder: Jofre, Galinho de Ouro"
+  },
+  {
+   "r": "IPTU",
+   "o": "BR",
+   "t": "sigla",
+   "q": 4,
+   "obs": "IPTU: imposto da casa"
+  },
+  {
+   "r": "SUSI",
+   "o": "BR",
+   "t": "nome",
+   "q": 4,
+   "obs": "Susi: boneca rival da Barbie"
+  },
+  {
+   "r": "CAUA",
+   "o": "BR",
+   "t": "nome",
+   "q": 4,
+   "obs": "Cauã: Reymond, ator"
+  },
+  {
+   "r": "CNPQ",
+   "o": "BR",
+   "t": "sigla",
+   "q": 3,
+   "obs": "CNPQ: bolsas de pesquisa"
+  },
+  {
+   "r": "CLEO",
+   "o": "BR",
+   "t": "nome",
+   "q": 4,
+   "obs": "Cleo: Pires, atriz"
+  },
+  {
+   "r": "CCBB",
+   "o": "BR",
+   "t": "sigla",
+   "q": 4,
+   "obs": "CCBB: centro cultural do banco"
+  },
+  {
+   "r": "ZIZI",
+   "o": "BR",
+   "t": "nome",
+   "q": 4,
+   "obs": "Zizi: Possi, de Asa Morena"
+  },
+  {
+   "r": "IMPA",
+   "o": "BR",
+   "t": "sigla",
+   "q": 3,
+   "obs": "IMPA: matemática de Artur Avila"
+  },
+  {
+   "r": "ICMS",
+   "o": "BR",
+   "t": "sigla",
+   "q": 4,
+   "obs": "ICMS: imposto estadual"
+  },
+  {
+   "r": "MALU",
+   "o": "BR",
+   "t": "nome",
+   "q": 4,
+   "obs": "Malu: Mader ou Mulher"
+  },
+  {
+   "r": "IPCA",
+   "o": "BR",
+   "t": "sigla",
+   "q": 4,
+   "obs": "IPCA: mede inflação"
+  },
+  {
+   "r": "VAGEM",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Vagem: legume comprido verde"
+  },
+  {
+   "r": "RENDA",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Renda: de bilro; salário"
+  },
+  {
+   "r": "ZIPER",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Zíper: emperra na calça"
+  },
+  {
+   "r": "BERCO",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Berço: cama de bebê"
+  },
+  {
+   "r": "AMORA",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Amora: fruta que mancha a calçada"
+  },
+  {
+   "r": "BALDE",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Balde: chutar é desistir"
+  },
+  {
+   "r": "CANJA",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Canja: sopa de galinha para doente"
+  },
+  {
+   "r": "TALHA",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Talha: pote de barro"
+  },
+  {
+   "r": "FOGAO",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Fogão: seis bocas"
+  },
+  {
+   "r": "GARFO",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Garfo: espeta"
+  },
+  {
+   "r": "TERNO",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Terno: roupa de casamento"
+  },
+  {
+   "r": "COLAR",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Colar: de pérolas"
+  },
+  {
+   "r": "CHAVE",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Chave: abre ou é do carro perdida"
+  },
+  {
+   "r": "BOLDO",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Boldo: chá para ressaca"
+  },
+  {
+   "r": "CUPIM",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Cupim: corte e praga da madeira"
+  },
+  {
+   "r": "BANCO",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Banco: da praça ou do dinheiro"
+  },
+  {
+   "r": "SHORT",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Short: curto do verão"
+  },
+  {
+   "r": "TELHA",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Telha: dá na ideia"
+  },
+  {
+   "r": "GORRO",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Gorro: vermelho do Saci"
+  },
+  {
+   "r": "UVAIA",
+   "o": "BR",
+   "t": "comum",
+   "q": 3,
+   "obs": "Uvaia: fruta azeda da Mata Atlântica"
+  },
+  {
+   "r": "PIRAO",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Pirão: caldo com farinha"
+  },
+  {
+   "r": "LEITE",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Leite: derramado não se chora"
+  },
+  {
+   "r": "MISTO",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Misto: quente de presunto e queijo"
+  },
+  {
+   "r": "FORNO",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Forno: assa o bolo"
+  },
+  {
+   "r": "PINHA",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Pinha: fruta-do-conde no Nordeste"
+  },
+  {
+   "r": "PILAO",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Pilão: soca o alho"
+  },
+  {
+   "r": "MELAO",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Melão: fruta de casca amarela"
+  },
+  {
+   "r": "QUIBE",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Quibe: salgado de trigo árabe"
+  },
+  {
+   "r": "BATOM",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Batom: vermelho no colarinho"
+  },
+  {
+   "r": "TIARA",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Tiara: arco de princesa"
+  },
+  {
+   "r": "MAMAO",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Mamão: com açúcar é moleza"
+  },
+  {
+   "r": "CINTO",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Cinto: aperte em crise"
+  },
+  {
+   "r": "SALTO",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Salto: alto dói"
+  },
+  {
+   "r": "ROSCA",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Rosca: pão trançado"
+  },
+  {
+   "r": "LOURO",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Louro: folha do feijão; papagaio"
+  },
+  {
+   "r": "TRICO",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Tricô: duas agulhas da vovó"
+  },
+  {
+   "r": "SUTIA",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Sutiã: primeiro a gente nunca esquece"
+  },
+  {
+   "r": "MILHO",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Milho: pipoca antes de estourar"
+  },
+  {
+   "r": "CUECA",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Cueca: roupa íntima masculina"
+  },
+  {
+   "r": "JARRA",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Jarra: recipiente do suco"
+  },
+  {
+   "r": "BOLSO",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Bolso: furado perde moeda"
+  },
+  {
+   "r": "LINHA",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Linha: com cerol é crime"
+  },
+  {
+   "r": "BLUSA",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Blusa: leva uma, vai esfriar"
+  },
+  {
+   "r": "CHOPE",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Chope: cerveja da pressão"
+  },
+  {
+   "r": "PORTA",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Porta: dos Fundos faz humor"
+  },
+  {
+   "r": "SABAO",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Sabão: limpa e dá bronca"
+  },
+  {
+   "r": "CALCA",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Calça: boca de sino"
+  },
+  {
+   "r": "JAMBO",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Jambo: fruta e cor de pele morena"
+  },
+  {
+   "r": "PUDIM",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Pudim: tremelica com furo no meio"
+  },
+  {
+   "r": "TRUFA",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Trufa: bombom chique, cogumelo raro"
+  },
+  {
+   "r": "PRATO",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Prato: fundo ou raso; de bateria"
+  },
+  {
+   "r": "SONHO",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Sonho: doce de padaria; acontece dormindo"
+  },
+  {
+   "r": "BEDEL",
+   "o": "BR",
+   "t": "comum",
+   "q": 3,
+   "obs": "Bedel: vigia do corredor"
+  },
+  {
+   "r": "PAVAO",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Pavão: misterioso"
+  },
+  {
+   "r": "TROVA",
+   "o": "BR",
+   "t": "comum",
+   "q": 3,
+   "obs": "Trova: quadra popular"
+  },
+  {
+   "r": "CAIXA",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Caixa: de som ou de fósforo"
+  },
+  {
+   "r": "TROCO",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Troco: bala no lugar"
+  },
+  {
+   "r": "CHUVA",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Chuva: de março"
+  },
+  {
+   "r": "APITO",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Apito: mestre de bateria usa"
+  },
+  {
+   "r": "CHUTE",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Chute: na prova ou no gol"
+  },
+  {
+   "r": "LOUSA",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Lousa: quadro do professor"
+  },
+  {
+   "r": "GAMBA",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Gambá: cheiro forte e bêbado"
+  },
+  {
+   "r": "COROA",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Coroa: cara ou; velhote"
+  },
+  {
+   "r": "PROVA",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Prova: surpresa"
+  },
+  {
+   "r": "TOSSE",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Tosse: xarope cura"
+  },
+  {
+   "r": "PEITO",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Peito: do pé de pai Francisco"
+  },
+  {
+   "r": "CABRA",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Cabra: da peste"
+  },
+  {
+   "r": "BRISA",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Brisa: vento leve"
+  },
+  {
+   "r": "NOIVO",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Noivo: espera no altar"
+  },
+  {
+   "r": "TANTA",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Tantã: tambor do pagode; doido"
+  },
+  {
+   "r": "GRANA",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Grana: dinheiro"
+  },
+  {
+   "r": "TITIA",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Titia: ficou para"
+  },
+  {
+   "r": "BAMBA",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Bamba: craque do samba"
+  },
+  {
+   "r": "NARIZ",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Nariz: arrebitado"
+  },
+  {
+   "r": "OSTRA",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Ostra: feliz não faz pérola"
+  },
+  {
+   "r": "CAPIM",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Capim: boi come; santo é chá"
+  },
+  {
+   "r": "TRACA",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Traça: come roupa"
+  },
+  {
+   "r": "FIRMA",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Firma: empresa popular"
+  },
+  {
+   "r": "VERAO",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Verão: estação do calor"
+  },
+  {
+   "r": "ALUNO",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Aluno: da escola"
+  },
+  {
+   "r": "MORRO",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Morro: carioca"
+  },
+  {
+   "r": "CACHE",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Cachê: pagamento do artista"
+  },
+  {
+   "r": "DENGO",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Dengo: carinho baiano"
+  },
+  {
+   "r": "PAIOL",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Paiol: guarda milho"
+  },
+  {
+   "r": "BIRRA",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Birra: criança no chão"
+  },
+  {
+   "r": "PRIMA",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Prima: distante"
+  },
+  {
+   "r": "FIADO",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Fiado: só amanhã"
+  },
+  {
+   "r": "VERSO",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Verso: linha de poema"
+  },
+  {
+   "r": "CURIO",
+   "o": "BR",
+   "t": "comum",
+   "q": 3,
+   "obs": "Curió: passarinho de gaiola"
+  },
+  {
+   "r": "FAROL",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Farol: da Barra"
+  },
+  {
+   "r": "BAGRE",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Bagre: peixe de bigode"
+  },
+  {
+   "r": "GENRO",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Genro: marido da filha"
+  },
+  {
+   "r": "NOIVA",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Noiva: chega atrasada"
+  },
+  {
+   "r": "LAGOA",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Lagoa: dos Patos ou Rodrigo de Freitas"
+  },
+  {
+   "r": "ALBUM",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Álbum: de figurinhas"
+  },
+  {
+   "r": "GRILO",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Grilo: falante, encucação"
+  },
+  {
+   "r": "LAPIS",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Lápis: dois B"
+  },
+  {
+   "r": "GEADA",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Geada: estraga café"
+  },
+  {
+   "r": "GAROA",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Garoa: chuva fina de São Paulo"
+  },
+  {
+   "r": "OMBRO",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Ombro: amigo"
+  },
+  {
+   "r": "BOATO",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Boato: se espalha"
+  },
+  {
+   "r": "JONGO",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Jongo: avô do samba"
+  },
+  {
+   "r": "ROSTO",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Rosto: cara"
+  },
+  {
+   "r": "PORCO",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Porco: mascote do Palmeiras"
+  },
+  {
+   "r": "PERNA",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Perna: curta da mentira"
+  },
+  {
+   "r": "DOIDO",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Doido: varrido"
+  },
+  {
+   "r": "LESMA",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Lesma: lerda"
+  },
+  {
+   "r": "REGUA",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Régua: trinta centímetros"
+  },
+  {
+   "r": "FOICE",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Foice: ferramenta curva"
+  },
+  {
+   "r": "PRIMO",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Primo: pobre; número"
+  },
+  {
+   "r": "LABIA",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Lábia: conversa de malandro"
+  },
+  {
+   "r": "GRIPE",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Gripe: pede canja"
+  },
+  {
+   "r": "BUQUE",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Buquê: noiva joga"
+  },
+  {
+   "r": "FARRA",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Farra: festa"
+  },
+  {
+   "r": "BAILE",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Baile: funk ou da saudade"
+  },
+  {
+   "r": "BOATE",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Boate: casa noturna"
+  },
+  {
+   "r": "DENTE",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Dente: de leite cai"
+  },
+  {
+   "r": "BUMBO",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Bumbo: tambor da fanfarra"
+  },
+  {
+   "r": "POMBO",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Pombo: correio, dança do Richarlison"
+  },
+  {
+   "r": "MANHA",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Manha: dengo de criança"
+  },
+  {
+   "r": "GRAMA",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Grama: do vizinho é mais verde"
+  },
+  {
+   "r": "CARNE",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Carnê: das prestações"
+  },
+  {
+   "r": "BREJO",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Brejo: a vaca vai"
+  },
+  {
+   "r": "BOLSA",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Bolsa: de estudos ou de mão"
+  },
+  {
+   "r": "RONCO",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Ronco: noite do vizinho"
+  },
+  {
+   "r": "CHEFE",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Chefe: manda"
+  },
+  {
+   "r": "TROCA",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Troça: bloco pernambucano"
+  },
+  {
+   "r": "BUSAO",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Busão: ônibus popular"
+  },
+  {
+   "r": "SARDA",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Sarda: pinta ruiva"
+  },
+  {
+   "r": "ANGRA",
+   "o": "BR",
+   "t": "nome",
+   "q": 5,
+   "obs": "Angra: dos Reis"
+  },
+  {
+   "r": "DERCY",
+   "o": "BR",
+   "t": "nome",
+   "q": 4,
+   "obs": "Dercy: Gonçalves, desbocada"
+  },
+  {
+   "r": "RAPPA",
+   "o": "BR",
+   "t": "nome",
+   "q": 4,
+   "obs": "Rappa: o de Pescador de Ilusões"
+  },
+  {
+   "r": "BAURU",
+   "o": "BR",
+   "t": "nome",
+   "q": 4,
+   "obs": "Bauru: cidade e sanduíche"
+  },
+  {
+   "r": "MONZA",
+   "o": "BR",
+   "t": "nome",
+   "q": 4,
+   "obs": "Monza: carro e circuito italiano"
+  },
+  {
+   "r": "BANGU",
+   "o": "BR",
+   "t": "nome",
+   "q": 4,
+   "obs": "Bangu: bairro quente carioca"
+  },
+  {
+   "r": "DALVA",
+   "o": "BR",
+   "t": "nome",
+   "q": 4,
+   "obs": "Dalva: de Oliveira; estrela"
+  },
+  {
+   "r": "MOOCA",
+   "o": "BR",
+   "t": "nome",
+   "q": 4,
+   "obs": "Mooca: bairro italiano, \"belo\""
+  },
+  {
+   "r": "BILAC",
+   "o": "BR",
+   "t": "nome",
+   "q": 4,
+   "obs": "Bilac: Olavo, ora direis ouvir estrelas"
+  },
+  {
+   "r": "OLAVO",
+   "o": "BR",
+   "t": "nome",
+   "q": 4,
+   "obs": "Olavo: Bilac"
+  },
+  {
+   "r": "BRUNA",
+   "o": "BR",
+   "t": "nome",
+   "q": 4,
+   "obs": "Bruna: Marquezine ou Surfistinha"
+  },
+  {
+   "r": "ODAIR",
+   "o": "BR",
+   "t": "nome",
+   "q": 4,
+   "obs": "Odair: José, ídolo brega"
+  },
+  {
+   "r": "ERICO",
+   "o": "BR",
+   "t": "nome",
+   "q": 4,
+   "obs": "Érico: Veríssimo, O Tempo e o Vento"
+  },
+  {
+   "r": "LYGIA",
+   "o": "BR",
+   "t": "nome",
+   "q": 4,
+   "obs": "Lygia: Fagundes Telles, Clark ou Bojunga"
+  },
+  {
+   "r": "JABOR",
+   "o": "BR",
+   "t": "nome",
+   "q": 4,
+   "obs": "Jabor: Arnaldo, Eu Sei que Vou Te Amar"
+  },
+  {
+   "r": "BENTO",
+   "o": "BR",
+   "t": "nome",
+   "q": 3,
+   "obs": "Bento: Carneiro, vampiro brasileiro"
+  },
+  {
+   "r": "TUFAO",
+   "o": "BR",
+   "t": "nome",
+   "q": 4,
+   "obs": "Tufão: marido enganado de Carminha"
+  },
+  {
+   "r": "JOBIM",
+   "o": "BR",
+   "t": "nome",
+   "q": 4,
+   "obs": "Jobim: Antônio Carlos"
+  },
+  {
+   "r": "ARTUR",
+   "o": "BR",
+   "t": "nome",
+   "q": 4,
+   "obs": "Artur: Avila da Medalha Fields"
+  },
+  {
+   "r": "IBEJI",
+   "o": "BR",
+   "t": "nome",
+   "q": 4,
+   "obs": "Ibeji: orixás gêmeos"
+  },
+  {
+   "r": "MARCO",
+   "o": "BR",
+   "t": "nome",
+   "q": 4,
+   "obs": "Marco: Nanini"
+  },
+  {
+   "r": "SINHA",
+   "o": "BR",
+   "t": "nome",
+   "q": 4,
+   "obs": "Sinhá: Moça"
+  },
+  {
+   "r": "NEGRO",
+   "o": "BR",
+   "t": "nome",
+   "q": 4,
+   "obs": "Negro: rio do encontro das águas"
+  },
+  {
+   "r": "AVILA",
+   "o": "BR",
+   "t": "nome",
+   "q": 4,
+   "obs": "Avila: Artur, Medalha Fields 2014"
+  },
+  {
+   "r": "NANDO",
+   "o": "BR",
+   "t": "nome",
+   "q": 4,
+   "obs": "Nando: Reis, ex-Titãs"
+  },
+  {
+   "r": "BUENO",
+   "o": "BR",
+   "t": "nome",
+   "q": 4,
+   "obs": "Bueno: Maria Esther ou Galvão"
+  },
+  {
+   "r": "HILDA",
+   "o": "BR",
+   "t": "nome",
+   "q": 4,
+   "obs": "Hilda: Hilst; Furacão"
+  },
+  {
+   "r": "ATHOS",
+   "o": "BR",
+   "t": "nome",
+   "q": 3,
+   "obs": "Athos: Bulcão dos azulejos; mosqueteiro"
+  },
+  {
+   "r": "ARAXA",
+   "o": "BR",
+   "t": "nome",
+   "q": 4,
+   "obs": "Araxá: água e Dona Beja"
+  },
+  {
+   "r": "ZORRA",
+   "o": "BR",
+   "t": "nome",
+   "q": 4,
+   "obs": "Zorra: Total na TV"
+  },
+  {
+   "r": "HILST",
+   "o": "BR",
+   "t": "nome",
+   "q": 4,
+   "obs": "Hilst: Hilda, A Obscena Senhora D"
+  },
+  {
+   "r": "GRAZI",
+   "o": "BR",
+   "t": "nome",
+   "q": 4,
+   "obs": "Grazi: Massafera, ex-BBB"
+  },
+  {
+   "r": "MAGDA",
+   "o": "BR",
+   "t": "nome",
+   "q": 4,
+   "obs": "Magda: cala a boca!"
+  },
+  {
+   "r": "MAYSA",
+   "o": "BR",
+   "t": "nome",
+   "q": 4,
+   "obs": "Maysa: Meu Mundo Caiu"
+  },
+  {
+   "r": "VARIG",
+   "o": "BR",
+   "t": "sigla",
+   "q": 4,
+   "obs": "Varig: aérea extinta, estrela brasileira"
+  },
+  {
+   "r": "SENAI",
+   "o": "BR",
+   "t": "sigla",
+   "q": 4,
+   "obs": "SENAI: ensina ofício"
+  },
+  {
+   "r": "LELIA",
+   "o": "BR",
+   "t": "nome",
+   "q": 4,
+   "obs": "Lélia: Gonzalez, amefricanidade"
+  },
+  {
+   "r": "CEASA",
+   "o": "BR",
+   "t": "sigla",
+   "q": 4,
+   "obs": "CEASA: atacado de hortifrúti"
+  },
+  {
+   "r": "KOBRA",
+   "o": "BR",
+   "t": "nome",
+   "q": 4,
+   "obs": "Kobra: muralista paulistano"
+  },
+  {
+   "r": "MOEMA",
+   "o": "BR",
+   "t": "nome",
+   "q": 4,
+   "obs": "Moema: bairro paulistano"
+  },
+  {
+   "r": "ELLER",
+   "o": "BR",
+   "t": "nome",
+   "q": 4,
+   "obs": "Eller: Cássia, de O Segundo Sol"
+  },
+  {
+   "r": "SPORT",
+   "o": "BR",
+   "t": "nome",
+   "q": 4,
+   "obs": "Sport: Leão da Ilha"
+  },
+  {
+   "r": "ZELIA",
+   "o": "BR",
+   "t": "nome",
+   "q": 4,
+   "obs": "Zélia: Duncan ou Gattai"
+  },
+  {
+   "r": "MATUE",
+   "o": "BR",
+   "t": "nome",
+   "q": 4,
+   "obs": "Matuê: trap cearense"
+  },
+  {
+   "r": "LOBAO",
+   "o": "BR",
+   "t": "nome",
+   "q": 4,
+   "obs": "Lobão: de Me Chama"
+  },
+  {
+   "r": "FOFAO",
+   "o": "BR",
+   "t": "nome",
+   "q": 4,
+   "obs": "Fofão: levantadora; boneco dos anos 80"
+  },
+  {
+   "r": "FUNAI",
+   "o": "BR",
+   "t": "sigla",
+   "q": 4,
+   "obs": "Funai: povos indígenas"
+  },
+  {
+   "r": "MALTA",
+   "o": "BR",
+   "t": "nome",
+   "q": 4,
+   "obs": "Malta: Sinhozinho de Roque Santeiro"
+  },
+  {
+   "r": "ARACI",
+   "o": "BR",
+   "t": "nome",
+   "q": 4,
+   "obs": "Araci: de Almeida, jurada rabugenta"
+  },
+  {
+   "r": "SIMAO",
+   "o": "BR",
+   "t": "nome",
+   "q": 4,
+   "obs": "Simão: Bacamarte, o alienista"
+  },
+  {
+   "r": "JOFRE",
+   "o": "BR",
+   "t": "nome",
+   "q": 3,
+   "obs": "Jofre: Éder, boxe"
+  },
+  {
+   "r": "GELEIA",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Geleia: fruta no pão"
+  },
+  {
+   "r": "MOCOTO",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Mocotó: caldo forte de pata"
+  },
+  {
+   "r": "PERUCA",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Peruca: careca disfarçada"
+  },
+  {
+   "r": "CROCHE",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Crochê: uma agulha só"
+  },
+  {
+   "r": "ALFACE",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Alface: base da salada"
+  },
+  {
+   "r": "LENCOL",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Lençol: de elástico não se dobra"
+  },
+  {
+   "r": "FILTRO",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Filtro: de barro, orgulho nacional"
+  },
+  {
+   "r": "CANECA",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Caneca: xícara grandona"
+  },
+  {
+   "r": "COALHO",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Coalho: queijo na brasa da praia"
+  },
+  {
+   "r": "ESCADA",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Escada: rolante ou de Uno"
+  },
+  {
+   "r": "RABADA",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Rabada: prato com agrião"
+  },
+  {
+   "r": "PIPOCA",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Pipoca: par do cinema"
+  },
+  {
+   "r": "NOVELO",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Novelo: gato adora"
+  },
+  {
+   "r": "EMPADA",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Empada: salgado que esfarela"
+  },
+  {
+   "r": "COADOR",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Coador: de pano, faz café"
+  },
+  {
+   "r": "JUJUBA",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Jujuba: bala colorida de goma"
+  },
+  {
+   "r": "RICOTA",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Ricota: queijo magro"
+  },
+  {
+   "r": "COLHER",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Colher: de chá é uma ajuda"
+  },
+  {
+   "r": "LICHIA",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Lichia: fruta de casca vermelha áspera"
+  },
+  {
+   "r": "SAPATO",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Sapato: o do outro aperta"
+  },
+  {
+   "r": "CHURRO",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Churro: singular do doce frito"
+  },
+  {
+   "r": "PANELA",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Panela: de pressão chia"
+  },
+  {
+   "r": "BANANA",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Banana: fruta dos Minions, preço baixo"
+  },
+  {
+   "r": "GALETO",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Galeto: frango novo no espeto"
+  },
+  {
+   "r": "XICARA",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Xícara: toma café"
+  },
+  {
+   "r": "TAPETE",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Tapete: puxam o dos outros"
+  },
+  {
+   "r": "MINGAU",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Mingau: quente se come pelas beiradas"
+  },
+  {
+   "r": "JANELA",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Janela: Windows traduzido"
+  },
+  {
+   "r": "ABAJUR",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Abajur: cor de carne, de Ritchie"
+  },
+  {
+   "r": "TRANCA",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Tranca: fecha a porta"
+  },
+  {
+   "r": "AGRIAO",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Agrião: verdura picante da salada"
+  },
+  {
+   "r": "BOTIJA",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Botija: gás ou flagrante"
+  },
+  {
+   "r": "PEPINO",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Pepino: legume e problema"
+  },
+  {
+   "r": "BOMBOM",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Bombom: caixa sorteada na família"
+  },
+  {
+   "r": "BRINCO",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Brinco: argola da orelha"
+  },
+  {
+   "r": "FIVELA",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Fivela: fecha o cinto"
+  },
+  {
+   "r": "FRONHA",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Fronha: veste o travesseiro"
+  },
+  {
+   "r": "RUCULA",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Rúcula: par do tomate seco"
+  },
+  {
+   "r": "BATATA",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Batata: frita, doce ou quente"
+  },
+  {
+   "r": "COLCHA",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Colcha: de retalhos"
+  },
+  {
+   "r": "TIJOLO",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Tijolo: bloco da construção"
+  },
+  {
+   "r": "TOMADA",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Tomada: três pinos brasileiros"
+  },
+  {
+   "r": "ESCOVA",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Escova: progressiva ou de dente"
+  },
+  {
+   "r": "AMEIXA",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Ameixa: fruta do olho de sogra"
+  },
+  {
+   "r": "GAVETA",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Gaveta: guarda meia sem par"
+  },
+  {
+   "r": "QUARTO",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Quarto: de dormir; 1/4"
+  },
+  {
+   "r": "PORTAO",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Portão: fecha a casa"
+  },
+  {
+   "r": "CANUDO",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Canudo: chupa e é proibido de plástico"
+  },
+  {
+   "r": "AGULHA",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Agulha: no palheiro"
+  },
+  {
+   "r": "CASACO",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Casaco: tira e põe Miyagi"
+  },
+  {
+   "r": "TOALHA",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Toalha: molhada na cama dá briga"
+  },
+  {
+   "r": "BATIDA",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Batida: bebida com cachaça; colisão"
+  },
+  {
+   "r": "ACELGA",
+   "o": "BR",
+   "t": "comum",
+   "q": 3,
+   "obs": "Acelga: verdura de folha larga"
+  },
+  {
+   "r": "PIJAMA",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Pijama: uniforme de domingo"
+  },
+  {
+   "r": "CAMISA",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Camisa: dez de Pelé"
+  },
+  {
+   "r": "CONCHA",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Concha: serve feijão; mora na praia"
+  },
+  {
+   "r": "MANGUE",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Mangue: berço do caranguejo"
+  },
+  {
+   "r": "PICADA",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Picada: trilha na mata; de mosquito"
+  },
+  {
+   "r": "OUTONO",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Outono: folhas caem"
+  },
+  {
+   "r": "BOCEJO",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Bocejo: contagia"
+  },
+  {
+   "r": "BIBOCA",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Biboca: lugarzinho ruim"
+  },
+  {
+   "r": "ARRAIA",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Arraia: peixe chato de ferrão"
+  },
+  {
+   "r": "BIRUTA",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Biruta: doido; aponta o vento"
+  },
+  {
+   "r": "MAROLA",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Marola: onda pequena"
+  },
+  {
+   "r": "SOLUCO",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Soluço: susto cura"
+  },
+  {
+   "r": "JABUTI",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Jabuti: não sobe em árvore; prêmio literário"
+  },
+  {
+   "r": "CABELO",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Cabelo: cresce e cai"
+  },
+  {
+   "r": "PARDAL",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Pardal: ave urbana; professor inventor"
+  },
+  {
+   "r": "JOELHO",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Joelho: rala na queda; salgado carioca"
+  },
+  {
+   "r": "LOROTA",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Lorota: mentira divertida"
+  },
+  {
+   "r": "CRAQUE",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Craque: dono da bola"
+  },
+  {
+   "r": "LONTRA",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Lontra: nada de costas"
+  },
+  {
+   "r": "TAMBOR",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Tambor: de crioula"
+  },
+  {
+   "r": "CACULA",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Caçula: mais novo"
+  },
+  {
+   "r": "BAIANO",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Baiano: da Bahia"
+  },
+  {
+   "r": "BALADA",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Balada: noite"
+  },
+  {
+   "r": "BRINDE",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Brinde: tim-tim; presente grátis"
+  },
+  {
+   "r": "BAIACU",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Baiacu: peixe que infla"
+  },
+  {
+   "r": "ZOEIRA",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Zoeira: never ends"
+  },
+  {
+   "r": "RIACHO",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Riacho: rio pequeno"
+  },
+  {
+   "r": "BALAIO",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Balaio: cesto; de gatos"
+  },
+  {
+   "r": "RATEIO",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Rateio: divisão da conta"
+  },
+  {
+   "r": "CARECA",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Careca: dele que elas gostam"
+  },
+  {
+   "r": "PEPITA",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Pepita: ouro bruto"
+  },
+  {
+   "r": "FIGADO",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Fígado: sofre no Carnaval"
+  },
+  {
+   "r": "TAPERA",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Tapera: casa abandonada"
+  },
+  {
+   "r": "UMBIGO",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Umbigo: de vedete"
+  },
+  {
+   "r": "TROUXA",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Trouxa: quem não é bruxo; de roupa"
+  },
+  {
+   "r": "ZOACAO",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Zoação: brincadeira"
+  },
+  {
+   "r": "ESPUMA",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Espuma: do mar"
+  },
+  {
+   "r": "SUFOCO",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Sufoco: aperto"
+  },
+  {
+   "r": "FOFOCA",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Fofoca: corre o bairro"
+  },
+  {
+   "r": "TROVAO",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Trovão: vem depois do raio"
+  },
+  {
+   "r": "PEREBA",
+   "o": "BR",
+   "t": "comum",
+   "q": 3,
+   "obs": "Pereba: jogador ruim"
+  },
+  {
+   "r": "TRAIRA",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Traíra: peixe e traidor"
+  },
+  {
+   "r": "CABACA",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Cabaça: corpo do berimbau"
+  },
+  {
+   "r": "BARATA",
+   "o": "BR",
+   "t": "comum",
+   "q": 4,
+   "obs": "Barata: voadora causa pânico"
+  },
+  {
+   "r": "CAXIAS",
+   "o": "BR",
+   "t": "nome",
+   "q": 5,
+   "obs": "Caxias: duque e cidade; quem estuda demais"
+  },
+  {
+   "r": "ISAURA",
+   "o": "BR",
+   "t": "nome",
+   "q": 5,
+   "obs": "Isaura: escrava de Bernardo Guimarães"
+  },
+  {
+   "r": "DEBRET",
+   "o": "BR",
+   "t": "nome",
+   "q": 3,
+   "obs": "Debret: pintor do Brasil Império"
+  },
+  {
+   "r": "ANATEL",
+   "o": "BR",
+   "t": "sigla",
+   "q": 4,
+   "obs": "Anatel: telefonia"
+  },
+  {
+   "r": "BONNER",
+   "o": "BR",
+   "t": "nome",
+   "q": 4,
+   "obs": "Bonner: William, ex-JN"
+  },
+  {
+   "r": "CAMILA",
+   "o": "BR",
+   "t": "nome",
+   "q": 4,
+   "obs": "Camila: Pitanga ou Queiroz"
+  },
+  {
+   "r": "TORRES",
+   "o": "BR",
+   "t": "nome",
+   "q": 4,
+   "obs": "Torres: Fernanda ou Lima"
+  },
+  {
+   "r": "REGINA",
+   "o": "BR",
+   "t": "nome",
+   "q": 4,
+   "obs": "Regina: Casé ou Duarte"
+  },
+  {
+   "r": "UBALDO",
+   "o": "BR",
+   "t": "nome",
+   "q": 4,
+   "obs": "Ubaldo: João, Viva o Povo Brasileiro"
+  },
+  {
+   "r": "CHORAO",
+   "o": "BR",
+   "t": "nome",
+   "q": 4,
+   "obs": "Chorão: vocalista do Charlie Brown Jr.; árvore"
+  },
+  {
+   "r": "NANINI",
+   "o": "BR",
+   "t": "nome",
+   "q": 4,
+   "obs": "Nanini: Marco, o Lineu"
+  },
+  {
+   "r": "PATAXO",
+   "o": "BR",
+   "t": "nome",
+   "q": 4,
+   "obs": "Pataxó: povo da Bahia"
+  },
+  {
+   "r": "ADEMIR",
+   "o": "BR",
+   "t": "nome",
+   "q": 4,
+   "obs": "Ademir: da Guia, o Divino"
+  },
+  {
+   "r": "SOBRAL",
+   "o": "BR",
+   "t": "nome",
+   "q": 4,
+   "obs": "Sobral: eclipse de 1919 provou Einstein"
+  },
+  {
+   "r": "RUBIAO",
+   "o": "BR",
+   "t": "nome",
+   "q": 3,
+   "obs": "Rubião: herdeiro de Quincas Borba"
+  },
+  {
+   "r": "VANDRE",
+   "o": "BR",
+   "t": "nome",
+   "q": 4,
+   "obs": "Vandré: Pra Não Dizer que Não Falei das Flores"
+  },
+  {
+   "r": "MARCOS",
+   "o": "BR",
+   "t": "nome",
+   "q": 4,
+   "obs": "Marcos: Mion ou Palmeira"
+  },
+  {
+   "r": "XAPURI",
+   "o": "BR",
+   "t": "nome",
+   "q": 3,
+   "obs": "Xapuri: cidade de Chico Mendes"
+  },
+  {
+   "r": "NATURA",
+   "o": "BR",
+   "t": "nome",
+   "q": 4,
+   "obs": "Natura: cosméticos brasileiros"
+  },
+  {
+   "r": "TIJUCA",
+   "o": "BR",
+   "t": "nome",
+   "q": 4,
+   "obs": "Tijuca: bairro e floresta carioca"
+  },
+  {
+   "r": "GURGEL",
+   "o": "BR",
+   "t": "nome",
+   "q": 4,
+   "obs": "Gurgel: carro nacional"
+  },
+  {
+   "r": "MACAPA",
+   "o": "BR",
+   "t": "nome",
+   "q": 4,
+   "obs": "Macapá: capital no meio do mundo"
+  },
+  {
+   "r": "NABUCO",
+   "o": "BR",
+   "t": "nome",
+   "q": 4,
+   "obs": "Nabuco: Joaquim, abolicionista"
+  },
+  {
+   "r": "ATENEU",
+   "o": "BR",
+   "t": "nome",
+   "q": 4,
+   "obs": "Ateneu: colégio de Raul Pompeia"
+  },
+  {
+   "r": "CORCEL",
+   "o": "BR",
+   "t": "nome",
+   "q": 4,
+   "obs": "Corcel: carro e cavalo"
+  },
+  {
+   "r": "HERING",
+   "o": "BR",
+   "t": "nome",
+   "q": 4,
+   "obs": "Hering: camiseta básica"
+  },
+  {
+   "r": "MANOEL",
+   "o": "BR",
+   "t": "nome",
+   "q": 4,
+   "obs": "Manoel: de Barros, das miudezas"
+  },
+  {
+   "r": "NELSON",
+   "o": "BR",
+   "t": "nome",
+   "q": 4,
+   "obs": "Nelson: Rodrigues, óbvio ululante"
+  },
+  {
+   "r": "SABINO",
+   "o": "BR",
+   "t": "nome",
+   "q": 4,
+   "obs": "Sabino: Fernando, O Encontro Marcado"
+  },
+  {
+   "r": "PIXOTE",
+   "o": "BR",
+   "t": "nome",
+   "q": 4,
+   "obs": "Pixote: filme de Babenco e grupo de pagode"
+  },
+  {
+   "r": "NILTON",
+   "o": "BR",
+   "t": "nome",
+   "q": 4,
+   "obs": "Nilton: Santos, Enciclopédia"
+  },
+  {
+   "r": "FALCON",
+   "o": "BR",
+   "t": "nome",
+   "q": 4,
+   "obs": "Falcon: boneco e Millennium"
+  },
+  {
+   "r": "ADELIA",
+   "o": "BR",
+   "t": "nome",
+   "q": 4,
+   "obs": "Adélia: Prado, Bagagem"
+  },
+  {
+   "r": "CHITAO",
+   "o": "BR",
+   "t": "nome",
+   "q": 4,
+   "obs": "Chitão: zinho sem fim"
+  },
+  {
+   "r": "ANISIO",
+   "o": "BR",
+   "t": "nome",
+   "q": 4,
+   "obs": "Anísio: Chico, de 200 personagens"
+  },
+  {
+   "r": "MORAES",
+   "o": "BR",
+   "t": "nome",
+   "q": 4,
+   "obs": "Moraes: Moreira dos Novos Baianos"
+  },
+  {
+   "r": "CHAGAS",
+   "o": "BR",
+   "t": "nome",
+   "q": 4,
+   "obs": "Chagas: Carlos, descobriu a doença"
+  },
+  {
+   "r": "ANGELA",
+   "o": "BR",
+   "t": "nome",
+   "q": 4,
+   "obs": "Ângela: Ro Ro ou Maria"
+  },
+  {
+   "r": "BERTHA",
+   "o": "BR",
+   "t": "nome",
+   "q": 3,
+   "obs": "Bertha: Lutz, voto feminino"
+  },
+  {
+   "r": "ITAPUA",
+   "o": "BR",
+   "t": "nome",
+   "q": 4,
+   "obs": "Itapuã: tarde de Vinicius e Toquinho"
+  },
+  {
+   "r": "ROMERO",
+   "o": "BR",
+   "t": "nome",
+   "q": 4,
+   "obs": "Romero: Britto colorido"
+  },
+  {
+   "r": "CALDAS",
+   "o": "BR",
+   "t": "nome",
+   "q": 4,
+   "obs": "Caldas: Novas de águas quentes"
+  },
+  {
+   "r": "ASTRUD",
+   "o": "BR",
+   "t": "nome",
+   "q": 4,
+   "obs": "Astrud: Gilberto, voz de The Girl from Ipanema"
+  },
+  {
+   "r": "FRESNO",
+   "o": "BR",
+   "t": "nome",
+   "q": 4,
+   "obs": "Fresno: banda emo gaúcha"
+  },
+  {
+   "r": "DIRCEU",
+   "o": "BR",
+   "t": "nome",
+   "q": 3,
+   "obs": "Dirceu: Borboleta"
+  },
+  {
+   "r": "BABALU",
+   "o": "BR",
+   "t": "nome",
+   "q": 4,
+   "obs": "Babalu: Letícia Spiller em Quatro por Quatro"
+  },
+  {
+   "r": "MARABA",
+   "o": "BR",
+   "t": "nome",
+   "q": 4,
+   "obs": "Marabá: cidade paraense"
+  },
+  {
+   "r": "DJALMA",
+   "o": "BR",
+   "t": "nome",
+   "q": 4,
+   "obs": "Djalma: Santos ou Dias"
+  },
+  {
+   "r": "DEBORA",
+   "o": "BR",
+   "t": "nome",
+   "q": 4,
+   "obs": "Débora: Falabella ou Bloch"
+  },
+  {
+   "r": "ITAMAR",
+   "o": "BR",
+   "t": "nome",
+   "q": 4,
+   "obs": "Itamar: Vieira Junior ou Assumpção"
+  },
+  {
+   "r": "TERENA",
+   "o": "BR",
+   "t": "nome",
+   "q": 3,
+   "obs": "Terena: povo do MS"
+  },
+  {
+   "r": "TULIPA",
+   "o": "BR",
+   "t": "nome",
+   "q": 4,
+   "obs": "Tulipa: Ruiz; flor holandesa"
+  },
+  {
+   "r": "XORORO",
+   "o": "BR",
+   "t": "nome",
+   "q": 4,
+   "obs": "Xororó: dupla de Chitãozinho"
+  },
+  {
+   "r": "TORORO",
+   "o": "BR",
+   "t": "nome",
+   "q": 4,
+   "obs": "Tororó: fui beber água"
+  },
+  {
+   "r": "FUVEST",
+   "o": "BR",
+   "t": "sigla",
+   "q": 4,
+   "obs": "FUVEST: vestibular da USP"
+  },
+  {
+   "r": "POATAN",
+   "o": "BR",
+   "t": "nome",
+   "q": 4,
+   "obs": "Poatan: Alex, campeão do UFC"
+  },
+  {
+   "r": "ABAETE",
+   "o": "BR",
+   "t": "nome",
+   "q": 4,
+   "obs": "Abaeté: lagoa escura de Caymmi"
+  },
+  {
+   "r": "CASSIO",
+   "o": "BR",
+   "t": "nome",
+   "q": 4,
+   "obs": "Cássio: goleiro ex-Corinthians"
+  },
+  {
+   "r": "GULLAR",
+   "o": "BR",
+   "t": "nome",
+   "q": 4,
+   "obs": "Gullar: Ferreira, Poema Sujo"
+  },
+  {
+   "r": "MAIARA",
+   "o": "BR",
+   "t": "nome",
+   "q": 4,
+   "obs": "Maiara: dupla de Maraisa"
+  },
+  {
+   "r": "ANVISA",
+   "o": "BR",
+   "t": "sigla",
+   "q": 4,
+   "obs": "Anvisa: libera remédio"
+  },
+  {
+   "r": "NASSAU",
+   "o": "BR",
+   "t": "nome",
+   "q": 3,
+   "obs": "Nassau: Maurício em Recife"
+  },
+  {
+   "r": "CASTRO",
+   "o": "BR",
+   "t": "nome",
+   "q": 4,
+   "obs": "Castro: Alves, poeta dos escravizados"
+  },
+  {
+   "r": "DANIEL",
+   "o": "BR",
+   "t": "nome",
+   "q": 4,
+   "obs": "Daniel: dupla de João Paulo"
+  },
+  {
+   "r": "PATOFU",
+   "o": "BR",
+   "t": "nome",
+   "q": 4,
+   "obs": "Pato Fu: banda de Fernanda Takai"
+  },
+  {
+   "r": "VELOSO",
+   "o": "BR",
+   "t": "nome",
+   "q": 4,
+   "obs": "Veloso: Caetano"
+  },
+  {
+   "r": "CASSIA",
+   "o": "BR",
+   "t": "nome",
+   "q": 4,
+   "obs": "Cássia: Eller, de Malandragem"
+  },
+  {
+   "r": "FAGNER",
+   "o": "BR",
+   "t": "nome",
+   "q": 4,
+   "obs": "Fagner: de Borbulhas de Amor"
+  },
+  {
+   "r": "MOLETOM",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Moletom: roupa de preguiça"
+  },
+  {
+   "r": "ESTANTE",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Estante: mora de livros"
+  },
+  {
+   "r": "CENOURA",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Cenoura: bolo com cobertura de chocolate"
+  },
+  {
+   "r": "COENTRO",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Coentro: tempero que divide o Brasil"
+  },
+  {
+   "r": "JAQUETA",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Jaqueta: couro de roqueiro"
+  },
+  {
+   "r": "TESOURA",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Tesoura: corta papel, perde da pedra"
+  },
+  {
+   "r": "ESPONJA",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Esponja: dura dois meses na pia"
+  },
+  {
+   "r": "GARRAFA",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Garrafa: vira nela a sede"
+  },
+  {
+   "r": "COZINHA",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Cozinha: onde a festa acaba"
+  },
+  {
+   "r": "CORTINA",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Cortina: abre no teatro"
+  },
+  {
+   "r": "BUCHADA",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Buchada: prato de bode"
+  },
+  {
+   "r": "FOSFORO",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Fósforo: queima a cabeça"
+  },
+  {
+   "r": "GRAVATA",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Gravata: borboleta tem"
+  },
+  {
+   "r": "AZULEJO",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Azulejo: cobre a parede do banheiro"
+  },
+  {
+   "r": "TELHADO",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Telhado: gato anda, vidro quebra"
+  },
+  {
+   "r": "OMELETE",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Omelete: ovos batidos"
+  },
+  {
+   "r": "ERVILHA",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Ervilha: bolinha verde da princesa"
+  },
+  {
+   "r": "QUINTAL",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Quintal: fundo onde nasce o samba"
+  },
+  {
+   "r": "PERFUME",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Perfume: não se passa muito"
+  },
+  {
+   "r": "CERVEJA",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Cerveja: estupidamente gelada"
+  },
+  {
+   "r": "LAMPADA",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Lâmpada: ideia nos quadrinhos"
+  },
+  {
+   "r": "CADEADO",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Cadeado: sem chave não abre"
+  },
+  {
+   "r": "HORTELA",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Hortelã: erva do suco de abacaxi"
+  },
+  {
+   "r": "CADEIRA",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Cadeira: dança na brincadeira"
+  },
+  {
+   "r": "LARANJA",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Laranja: fruta e testa de ferro"
+  },
+  {
+   "r": "ABACATE",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Abacate: vitamina brasileira, guacamole deles"
+  },
+  {
+   "r": "REPOLHO",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Repolho: verdura do charuto"
+  },
+  {
+   "r": "BORDADO",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Bordado: arte da linha"
+  },
+  {
+   "r": "TAMANCO",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Tamanco: faz toc-toc"
+  },
+  {
+   "r": "MAMINHA",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Maminha: corte macio de churrasco"
+  },
+  {
+   "r": "ALCATRA",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Alcatra: corte nobre do boi"
+  },
+  {
+   "r": "VARANDA",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Varanda: lugar da rede"
+  },
+  {
+   "r": "GLITTER",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Glitter: sai só na Páscoa"
+  },
+  {
+   "r": "ARMARIO",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Armário: embutido"
+  },
+  {
+   "r": "ESMALTE",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Esmalte: pinta a unha"
+  },
+  {
+   "r": "OREGANO",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Orégano: vai por cima da pizza"
+  },
+  {
+   "r": "ABACAXI",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Abacaxi: fruta coroada; problema difícil"
+  },
+  {
+   "r": "BERMUDA",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Bermuda: entra na praia"
+  },
+  {
+   "r": "MASCARA",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Máscara: cai no baile"
+  },
+  {
+   "r": "CHINELO",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Chinelo: arma de mãe"
+  },
+  {
+   "r": "BISTECA",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Bisteca: corte com osso"
+  },
+  {
+   "r": "RETALHO",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Retalho: pedaço de pano"
+  },
+  {
+   "r": "EDREDOM",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Edredom: movimento suspeito no BBB"
+  },
+  {
+   "r": "MORANGO",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Morango: do amor, virou febre em 2025"
+  },
+  {
+   "r": "CIMENTO",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Cimento: cola da obra"
+  },
+  {
+   "r": "COMINHO",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Cominho: tempero de carne nordestina"
+  },
+  {
+   "r": "ESPELHO",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Espelho: meu, existe alguém?"
+  },
+  {
+   "r": "SUSPIRO",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Suspiro: doce de clara; de apaixonado"
+  },
+  {
+   "r": "RALADOR",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Ralador: queijo sofre nele"
+  },
+  {
+   "r": "LEANDRO",
+   "o": "BR",
+   "t": "nome",
+   "q": 5,
+   "obs": "Leandro: dupla de Leonardo"
+  },
+  {
+   "r": "GRAMADO",
+   "o": "BR",
+   "t": "nome",
+   "q": 5,
+   "obs": "Gramado: festival e Natal Luz"
+  },
+  {
+   "r": "RATINHO",
+   "o": "BR",
+   "t": "nome",
+   "q": 5,
+   "obs": "Ratinho: apresentador; rato pequeno"
+  },
+  {
+   "r": "ROCINHA",
+   "o": "BR",
+   "t": "nome",
+   "q": 5,
+   "obs": "Rocinha: maior favela"
+  },
+  {
+   "r": "NITEROI",
+   "o": "BR",
+   "t": "nome",
+   "q": 5,
+   "obs": "Niterói: museu do disco voador"
+  },
+  {
+   "r": "FLORIPA",
+   "o": "BR",
+   "t": "nome",
+   "q": 4,
+   "obs": "Floripa: ilha da magia"
+  },
+  {
+   "r": "ARLINDO",
+   "o": "BR",
+   "t": "nome",
+   "q": 4,
+   "obs": "Arlindo: Cruz do pagode"
+  },
+  {
+   "r": "MATHEUS",
+   "o": "BR",
+   "t": "nome",
+   "q": 4,
+   "obs": "Matheus: Nachtergaele, o João Grilo"
+  },
+  {
+   "r": "JALAPAO",
+   "o": "BR",
+   "t": "nome",
+   "q": 4,
+   "obs": "Jalapão: dunas douradas do Tocantins"
+  },
+  {
+   "r": "BARRETO",
+   "o": "BR",
+   "t": "nome",
+   "q": 4,
+   "obs": "Barreto: Lima, de Policarpo Quaresma"
+  },
+  {
+   "r": "QUINCAS",
+   "o": "BR",
+   "t": "nome",
+   "q": 4,
+   "obs": "Quincas: Borba ou Berro d'Água"
+  },
+  {
+   "r": "OXUMARE",
+   "o": "BR",
+   "t": "nome",
+   "q": 4,
+   "obs": "Oxumarê: orixá do arco-íris"
+  },
+  {
+   "r": "SCIENCE",
+   "o": "BR",
+   "t": "nome",
+   "q": 4,
+   "obs": "Science: Chico, do manguebeat"
+  },
+  {
+   "r": "CAIPORA",
+   "o": "BR",
+   "t": "nome",
+   "q": 4,
+   "obs": "Caipora: protege a caça"
+  },
+  {
+   "r": "VIDIGAL",
+   "o": "BR",
+   "t": "nome",
+   "q": 4,
+   "obs": "Vidigal: morro da vista"
+  },
+  {
+   "r": "BELLINI",
+   "o": "BR",
+   "t": "nome",
+   "q": 4,
+   "obs": "Bellini: ergueu a taça de 58"
+  },
+  {
+   "r": "ODORICO",
+   "o": "BR",
+   "t": "nome",
+   "q": 4,
+   "obs": "Odorico: Paraguaçu e o cemitério"
+  },
+  {
+   "r": "INEZITA",
+   "o": "BR",
+   "t": "nome",
+   "q": 4,
+   "obs": "Inezita: Barroso, da Viola Minha Viola"
+  },
+  {
+   "r": "DJAMILA",
+   "o": "BR",
+   "t": "nome",
+   "q": 4,
+   "obs": "Djamila: Ribeiro, lugar de fala"
+  },
+  {
+   "r": "MARAISA",
+   "o": "BR",
+   "t": "nome",
+   "q": 4,
+   "obs": "Maraisa: dupla de Maiara"
+  },
+  {
+   "r": "MARMELO",
+   "o": "BR",
+   "t": "nome",
+   "q": 4,
+   "obs": "Marmelo: Marcelo martelo"
+  },
+  {
+   "r": "AURELIO",
+   "o": "BR",
+   "t": "nome",
+   "q": 4,
+   "obs": "Aurélio: Miguel, judô em Seul"
+  },
+  {
+   "r": "GRANADO",
+   "o": "BR",
+   "t": "nome",
+   "q": 4,
+   "obs": "Granado: sabonete de farmácia antiga"
+  },
+  {
+   "r": "NEGRALI",
+   "o": "BR",
+   "t": "nome",
+   "q": 4,
+   "obs": "Negra Li: rapper e cantora paulistana"
+  },
+  {
+   "r": "ROGERIO",
+   "o": "BR",
+   "t": "nome",
+   "q": 4,
+   "obs": "Rogério: Ceni, goleiro artilheiro"
+  },
+  {
+   "r": "BABENCO",
+   "o": "BR",
+   "t": "nome",
+   "q": 4,
+   "obs": "Babenco: Hector, de Carandiru"
+  },
+  {
+   "r": "DJANIRA",
+   "o": "BR",
+   "t": "nome",
+   "q": 3,
+   "obs": "Djanira: pintora de Avaré"
+  },
+  {
+   "r": "DANIELA",
+   "o": "BR",
+   "t": "nome",
+   "q": 4,
+   "obs": "Daniela: Mercury, canto da cidade"
+  },
+  {
+   "r": "UBERABA",
+   "o": "BR",
+   "t": "nome",
+   "q": 4,
+   "obs": "Uberaba: capital do zebu"
+  },
+  {
+   "r": "ULYSSES",
+   "o": "BR",
+   "t": "nome",
+   "q": 4,
+   "obs": "Ulysses: Guimarães, Constituição de 1988"
+  },
+  {
+   "r": "TATIANA",
+   "o": "BR",
+   "t": "nome",
+   "q": 4,
+   "obs": "Tatiana: Weston-Webb, prata no surfe em 2024"
+  },
+  {
+   "r": "GUARUJA",
+   "o": "BR",
+   "t": "nome",
+   "q": 4,
+   "obs": "Guarujá: praia dos paulistanos"
+  },
+  {
+   "r": "UNICAMP",
+   "o": "BR",
+   "t": "sigla",
+   "q": 4,
+   "obs": "Unicamp: universidade de Campinas"
+  },
+  {
+   "r": "TAPAJOS",
+   "o": "BR",
+   "t": "nome",
+   "q": 4,
+   "obs": "Tapajós: rio de Alter do Chão"
+  },
+  {
+   "r": "RODRIGO",
+   "o": "BR",
+   "t": "nome",
+   "q": 4,
+   "obs": "Rodrigo: Santoro ou Faro"
+  },
+  {
+   "r": "MARIETA",
+   "o": "BR",
+   "t": "nome",
+   "q": 4,
+   "obs": "Marieta: Severo, Dona Nenê"
+  },
+  {
+   "r": "CROQUETE",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Croquete: salgado cilíndrico"
+  },
+  {
+   "r": "CALCINHA",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Calcinha: Wando ganhava"
+  },
+  {
+   "r": "CHUVEIRO",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Chuveiro: elétrico dá choque"
+  },
+  {
+   "r": "CAMOMILA",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Camomila: chá calmante"
+  },
+  {
+   "r": "VASSOURA",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Vassoura: transporte de bruxa"
+  },
+  {
+   "r": "LINGUICA",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Linguiça: abre o churrasco"
+  },
+  {
+   "r": "PIRULITO",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Pirulito: doce no palito"
+  },
+  {
+   "r": "ISQUEIRO",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Isqueiro: some na festa"
+  },
+  {
+   "r": "PULSEIRA",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Pulseira: enfeita o braço"
+  },
+  {
+   "r": "TOUCINHO",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Toucinho: do céu ou da feijoada"
+  },
+  {
+   "r": "SANDALIA",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Sandália: da humildade"
+  },
+  {
+   "r": "BARBANTE",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Barbante: liga lata a lata"
+  },
+  {
+   "r": "MELANCIA",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Melancia: fruta da Magali"
+  },
+  {
+   "r": "TORNEIRA",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Torneira: pinga de madrugada"
+  },
+  {
+   "r": "FANTASIA",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Fantasia: roupa de Carnaval"
+  },
+  {
+   "r": "CHICLETE",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Chiclete: masca e gruda"
+  },
+  {
+   "r": "MEXERICA",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Mexerica: tangerina em Minas"
+  },
+  {
+   "r": "TORRESMO",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Torresmo: pururuca do boteco"
+  },
+  {
+   "r": "CHOURICO",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Chouriço: embutido de sangue"
+  },
+  {
+   "r": "SALSINHA",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Salsinha: par da cebolinha"
+  },
+  {
+   "r": "ALFINETE",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Alfinete: pica na costura"
+  },
+  {
+   "r": "LEONARDO",
+   "o": "BR",
+   "t": "nome",
+   "q": 5,
+   "obs": "Leonardo: dupla de Leandro; Da Vinci"
+  },
+  {
+   "r": "BOTAFOGO",
+   "o": "BR",
+   "t": "nome",
+   "q": 5,
+   "obs": "Botafogo: Estrela Solitária"
+  },
+  {
+   "r": "SALVADOR",
+   "o": "BR",
+   "t": "nome",
+   "q": 5,
+   "obs": "Salvador: primeira capital"
+  },
+  {
+   "r": "LONDRINA",
+   "o": "BR",
+   "t": "nome",
+   "q": 5,
+   "obs": "Londrina: cidade paranaense do nome inglês"
+  },
+  {
+   "r": "FLAMENGO",
+   "o": "BR",
+   "t": "nome",
+   "q": 5,
+   "obs": "Flamengo: Mengão"
+  },
+  {
+   "r": "RENASCER",
+   "o": "BR",
+   "t": "nome",
+   "q": 5,
+   "obs": "Renascer: novela do cacau"
+  },
+  {
+   "r": "CAMPINAS",
+   "o": "BR",
+   "t": "nome",
+   "q": 5,
+   "obs": "Campinas: cidade da Unicamp"
+  },
+  {
+   "r": "HOPIHARI",
+   "o": "BR",
+   "t": "nome",
+   "q": 4,
+   "obs": "Hopi Hari: parque de Vinhedo"
+  },
+  {
+   "r": "VARGINHA",
+   "o": "BR",
+   "t": "nome",
+   "q": 4,
+   "obs": "Varginha: cidade do ET"
+  },
+  {
+   "r": "VALETUDO",
+   "o": "BR",
+   "t": "nome",
+   "q": 4,
+   "obs": "Vale Tudo: novela refeita em 2025"
+  },
+  {
+   "r": "BLUMENAU",
+   "o": "BR",
+   "t": "nome",
+   "q": 4,
+   "obs": "Blumenau: Oktoberfest"
+  },
+  {
+   "r": "ITAQUERA",
+   "o": "BR",
+   "t": "nome",
+   "q": 4,
+   "obs": "Itaquera: bairro do Corinthians"
+  },
+  {
+   "r": "FAGUNDES",
+   "o": "BR",
+   "t": "nome",
+   "q": 4,
+   "obs": "Fagundes: Lygia Telles ou Antonio"
+  },
+  {
+   "r": "FERREIRA",
+   "o": "BR",
+   "t": "nome",
+   "q": 4,
+   "obs": "Ferreira: Gullar, Poema Sujo"
+  },
+  {
+   "r": "REBOUCAS",
+   "o": "BR",
+   "t": "nome",
+   "q": 4,
+   "obs": "Rebouças: André, engenheiro abolicionista"
+  },
+  {
+   "r": "MAQUIAGEM",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Maquiagem: antes da selfie"
+  },
+  {
+   "r": "TANGERINA",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Tangerina: mexerica, bergamota"
+  },
+  {
+   "r": "PURPURINA",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Purpurina: brilho do Carnaval"
+  },
+  {
+   "r": "ROCAMBOLE",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Rocambole: bolo enrolado"
+  },
+  {
+   "r": "FRALDINHA",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Fraldinha: corte e troca de bebê"
+  },
+  {
+   "r": "BETERRABA",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Beterraba: tinge tudo de roxo"
+  },
+  {
+   "r": "MADUREIRA",
+   "o": "BR",
+   "t": "nome",
+   "q": 5,
+   "obs": "Madureira: bairro da Portela"
+  },
+  {
+   "r": "FORTALEZA",
+   "o": "BR",
+   "t": "nome",
+   "q": 5,
+   "obs": "Fortaleza: capital cearense"
+  },
+  {
+   "r": "PALMEIRAS",
+   "o": "BR",
+   "t": "nome",
+   "q": 5,
+   "obs": "Palmeiras: Verdão"
+  },
+  {
+   "r": "RACANEGRA",
+   "o": "BR",
+   "t": "nome",
+   "q": 4,
+   "obs": "Raça Negra: Cheia de Manias"
+  },
+  {
+   "r": "VENTILADOR",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Ventilador: espalha notícia ruim"
+  },
+  {
+   "r": "JABUTICABA",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Jabuticaba: nasce no tronco, só no Brasil"
+  },
+  {
+   "r": "DOBRADINHA",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Dobradinha: bucho cozido; vitória dupla"
+  },
+  {
+   "r": "FLUMINENSE",
+   "o": "BR",
+   "t": "nome",
+   "q": 5,
+   "obs": "Fluminense: Tricolor das Laranjeiras"
+  },
+  {
+   "r": "PETROPOLIS",
+   "o": "BR",
+   "t": "nome",
+   "q": 5,
+   "obs": "Petrópolis: cidade imperial"
+  },
+  {
+   "r": "PELOURINHO",
+   "o": "BR",
+   "t": "nome",
+   "q": 5,
+   "obs": "Pelourinho: ladeira de Salvador"
+  },
+  {
+   "r": "TRAVESSEIRO",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Travesseiro: amigo do sono"
+  },
+  {
+   "r": "GONZAGUINHA",
+   "o": "BR",
+   "t": "nome",
+   "q": 4,
+   "obs": "Gonzaguinha: O que É, o que É?"
+  },
+  {
+   "r": "ACHOCOLATADO",
+   "o": "BR",
+   "t": "comum",
+   "q": 5,
+   "obs": "Achocolatado: leite da infância"
+  },
+  {
+   "r": "PAZ",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Paz: pomba branca"
+  },
+  {
+   "r": "LUZ",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Luz: no fim do túnel"
+  },
+  {
+   "r": "IMA",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Imã: atrai ferro"
+  },
+  {
+   "r": "FIO",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Fio: dental"
+  },
+  {
+   "r": "SMS",
+   "o": "GL",
+   "t": "sigla",
+   "q": 5,
+   "obs": "SMS: torpedo"
+  },
+  {
+   "r": "HBO",
+   "o": "GL",
+   "t": "sigla",
+   "q": 5,
+   "obs": "HBO: isso não é TV"
+  },
+  {
+   "r": "MMA",
+   "o": "GL",
+   "t": "sigla",
+   "q": 5,
+   "obs": "MMA: arte marcial mista"
+  },
+  {
+   "r": "LED",
+   "o": "GL",
+   "t": "sigla",
+   "q": 5,
+   "obs": "LED: lâmpada econômica"
+  },
+  {
+   "r": "MTV",
+   "o": "GL",
+   "t": "sigla",
+   "q": 5,
+   "obs": "MTV: clipes musicais"
+  },
+  {
+   "r": "UFC",
+   "o": "GL",
+   "t": "sigla",
+   "q": 5,
+   "obs": "UFC: luta no octógono"
+  },
+  {
+   "r": "FMI",
+   "o": "GL",
+   "t": "sigla",
+   "q": 5,
+   "obs": "FMI: empresta a país"
+  },
+  {
+   "r": "NFL",
+   "o": "GL",
+   "t": "sigla",
+   "q": 5,
+   "obs": "NFL: Super Bowl"
+  },
+  {
+   "r": "CNN",
+   "o": "GL",
+   "t": "sigla",
+   "q": 5,
+   "obs": "CNN: notícia 24 horas"
+  },
+  {
+   "r": "SOS",
+   "o": "GL",
+   "t": "sigla",
+   "q": 5,
+   "obs": "SOS: três pontos, três traços"
+  },
+  {
+   "r": "GPS",
+   "o": "GL",
+   "t": "sigla",
+   "q": 5,
+   "obs": "GPS: recalculando rota"
+  },
+  {
+   "r": "VPN",
+   "o": "GL",
+   "t": "sigla",
+   "q": 4,
+   "obs": "VPN: navega escondido"
+  },
+  {
+   "r": "ALF",
+   "o": "GL",
+   "t": "nome",
+   "q": 4,
+   "obs": "Alf: o ETeimoso"
+  },
+  {
+   "r": "KFC",
+   "o": "GL",
+   "t": "sigla",
+   "q": 4,
+   "obs": "KFC: frango frito"
+  },
+  {
+   "r": "URL",
+   "o": "GL",
+   "t": "sigla",
+   "q": 4,
+   "obs": "URL: endereço da web"
+  },
+  {
+   "r": "BOO",
+   "o": "GL",
+   "t": "nome",
+   "q": 4,
+   "obs": "Boo: menina de Monstros S.A."
+  },
+  {
+   "r": "PDF",
+   "o": "GL",
+   "t": "sigla",
+   "q": 4,
+   "obs": "PDF: arquivo que não edita"
+  },
+  {
+   "r": "CEO",
+   "o": "GL",
+   "t": "sigla",
+   "q": 4,
+   "obs": "CEO: chefão da empresa"
+  },
+  {
+   "r": "LEE",
+   "o": "GL",
+   "t": "nome",
+   "q": 4,
+   "obs": "Lee: Bruce ou Spike"
+  },
+  {
+   "r": "BBC",
+   "o": "GL",
+   "t": "sigla",
+   "q": 4,
+   "obs": "BBC: rádio e TV britânica"
+  },
+  {
+   "r": "MIT",
+   "o": "GL",
+   "t": "sigla",
+   "q": 4,
+   "obs": "MIT: instituto de Massachusetts"
+  },
+  {
+   "r": "OMS",
+   "o": "GL",
+   "t": "sigla",
+   "q": 4,
+   "obs": "OMS: saúde mundial"
+  },
+  {
+   "r": "UFO",
+   "o": "GL",
+   "t": "sigla",
+   "q": 4,
+   "obs": "UFO: ovni em inglês"
+  },
+  {
+   "r": "GIF",
+   "o": "GL",
+   "t": "sigla",
+   "q": 4,
+   "obs": "GIF: imagem animada"
+  },
+  {
+   "r": "TEX",
+   "o": "GL",
+   "t": "nome",
+   "q": 4,
+   "obs": "Tex: Willer dos quadrinhos"
+  },
+  {
+   "r": "COI",
+   "o": "GL",
+   "t": "sigla",
+   "q": 3,
+   "obs": "COI: comitê olímpico"
+  },
+  {
+   "r": "VHS",
+   "o": "GL",
+   "t": "sigla",
+   "q": 4,
+   "obs": "VHS: fita rebobinada"
+  },
+  {
+   "r": "VASO",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Vaso: Ming"
+  },
+  {
+   "r": "JUIZ",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Juiz: apita"
+  },
+  {
+   "r": "LUPA",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Lupa: de Sherlock"
+  },
+  {
+   "r": "PNEU",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Pneu: fura"
+  },
+  {
+   "r": "SACO",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Saco: do Noel"
+  },
+  {
+   "r": "FOCO",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Foco: câmera precisa"
+  },
+  {
+   "r": "RATO",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Rato: Jerry"
+  },
+  {
+   "r": "FOGO",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Fogo: Prometeu roubou"
+  },
+  {
+   "r": "DEUS",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Deus: ex machina"
+  },
+  {
+   "r": "TIME",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Time: onze jogadores"
+  },
+  {
+   "r": "LOGO",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Logo: marca visual; em breve"
+  },
+  {
+   "r": "POTE",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Pote: de ouro"
+  },
+  {
+   "r": "UIVO",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Uivo: do lobo"
+  },
+  {
+   "r": "LIXO",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Lixo: reciclável"
+  },
+  {
+   "r": "DOCE",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Doce: ou travessura"
+  },
+  {
+   "r": "TAXI",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Táxi: amarelo em NY"
+  },
+  {
+   "r": "DATA",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Data: no calendário"
+  },
+  {
+   "r": "MAGO",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Mago: Merlin"
+  },
+  {
+   "r": "JUBA",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Juba: do leão"
+  },
+  {
+   "r": "CAPA",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Capa: Superman usa"
+  },
+  {
+   "r": "FENO",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Feno: no palheiro"
+  },
+  {
+   "r": "CABO",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Cabo: USB"
+  },
+  {
+   "r": "MEDO",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Medo: do escuro"
+  },
+  {
+   "r": "SETA",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Seta: indica direção"
+  },
+  {
+   "r": "FRIO",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Frio: ártico"
+  },
+  {
+   "r": "VOTO",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Voto: secreto"
+  },
+  {
+   "r": "LEMA",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Lema: frase guia"
+  },
+  {
+   "r": "DOSE",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Dose: dupla"
+  },
+  {
+   "r": "JOIA",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Joia: rara"
+  },
+  {
+   "r": "MAPA",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Mapa: do tesouro"
+  },
+  {
+   "r": "CORO",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Coro: canta junto"
+  },
+  {
+   "r": "OBRA",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Obra: de arte"
+  },
+  {
+   "r": "FOTO",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Foto: legenda"
+  },
+  {
+   "r": "PATO",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Pato: Donald"
+  },
+  {
+   "r": "MUDO",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Mudo: cinema de Chaplin"
+  },
+  {
+   "r": "FUSO",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Fuso: da Bela Adormecida; horário"
+  },
+  {
+   "r": "TOGA",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Toga: juiz e romano"
+  },
+  {
+   "r": "XALE",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Xale: vovó usa"
+  },
+  {
+   "r": "TELA",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Tela: do celular"
+  },
+  {
+   "r": "URNA",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Urna: voto"
+  },
+  {
+   "r": "SEDE",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Sede: bebe água"
+  },
+  {
+   "r": "MAIO",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Maiô: peça única"
+  },
+  {
+   "r": "LEME",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Leme: do navio"
+  },
+  {
+   "r": "BAFO",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Bafo: mau hálito"
+  },
+  {
+   "r": "PULO",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Pulo: do gato"
+  },
+  {
+   "r": "MENU",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Menu: do restaurante"
+  },
+  {
+   "r": "MOTO",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Moto: duas rodas"
+  },
+  {
+   "r": "COPA",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Copa: a cada quatro anos"
+  },
+  {
+   "r": "TETO",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Teto: da Capela Sistina"
+  },
+  {
+   "r": "LUXO",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Luxo: ou lixo"
+  },
+  {
+   "r": "FUGA",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Fuga: de Alcatraz"
+  },
+  {
+   "r": "DIVA",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Divã: de Freud"
+  },
+  {
+   "r": "FADA",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Fada: do dente"
+  },
+  {
+   "r": "LOTE",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Lote: de terra"
+  },
+  {
+   "r": "RAIZ",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Raiz: quadrada"
+  },
+  {
+   "r": "CEGO",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Cego: pior é quem não quer ver"
+  },
+  {
+   "r": "GUIA",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Guia: turístico"
+  },
+  {
+   "r": "CUBO",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Cubo: de Rubik"
+  },
+  {
+   "r": "NEVE",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Neve: Olaf"
+  },
+  {
+   "r": "FOME",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Fome: melhor tempero"
+  },
+  {
+   "r": "CURA",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Cura: remédio"
+  },
+  {
+   "r": "PENA",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Pena: leve; de escrever"
+  },
+  {
+   "r": "SEDA",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Seda: vinha pela rota"
+  },
+  {
+   "r": "GATO",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Gato: de Schrödinger"
+  },
+  {
+   "r": "ELMO",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Elmo: capacete; vermelho da Vila Sésamo"
+  },
+  {
+   "r": "LODO",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Lodo: escorrega"
+  },
+  {
+   "r": "JURI",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Júri: doze homens"
+  },
+  {
+   "r": "JATO",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Jato: avião rápido"
+  },
+  {
+   "r": "RUBI",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Rubi: pedra vermelha"
+  },
+  {
+   "r": "JIPE",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Jipe: safári"
+  },
+  {
+   "r": "GELO",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Gelo: no copo"
+  },
+  {
+   "r": "LONA",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Lona: do circo"
+  },
+  {
+   "r": "GEMA",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Gema: do ovo"
+  },
+  {
+   "r": "SELO",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Selo: carta"
+  },
+  {
+   "r": "GOTA",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Gota: d'água"
+  },
+  {
+   "r": "SEUL",
+   "o": "GL",
+   "t": "nome",
+   "q": 5,
+   "obs": "Seul: capital do K-pop"
+  },
+  {
+   "r": "LUNA",
+   "o": "GL",
+   "t": "nome",
+   "q": 4,
+   "obs": "Luna: Lovegood"
+  },
+  {
+   "r": "DARK",
+   "o": "GL",
+   "t": "nome",
+   "q": 4,
+   "obs": "Dark: viagem no tempo alemã"
+  },
+  {
+   "r": "GIZE",
+   "o": "GL",
+   "t": "nome",
+   "q": 4,
+   "obs": "Gizé: pirâmides"
+  },
+  {
+   "r": "CAGE",
+   "o": "GL",
+   "t": "nome",
+   "q": 4,
+   "obs": "Cage: Nicolas"
+  },
+  {
+   "r": "PIAF",
+   "o": "GL",
+   "t": "nome",
+   "q": 4,
+   "obs": "Piaf: La Vie en Rose"
+  },
+  {
+   "r": "NICE",
+   "o": "GL",
+   "t": "nome",
+   "q": 4,
+   "obs": "Nice: bonito em inglês"
+  },
+  {
+   "r": "WATT",
+   "o": "GL",
+   "t": "nome",
+   "q": 4,
+   "obs": "Watt: máquina a vapor"
+  },
+  {
+   "r": "SARA",
+   "o": "GL",
+   "t": "nome",
+   "q": 4,
+   "obs": "Sara: mãe de Isaac"
+  },
+  {
+   "r": "BOND",
+   "o": "GL",
+   "t": "nome",
+   "q": 4,
+   "obs": "Bond: James"
+  },
+  {
+   "r": "DION",
+   "o": "GL",
+   "t": "nome",
+   "q": 4,
+   "obs": "Dion: Celine"
+  },
+  {
+   "r": "BENZ",
+   "o": "GL",
+   "t": "nome",
+   "q": 4,
+   "obs": "Benz: Mercedes-"
+  },
+  {
+   "r": "FUJI",
+   "o": "GL",
+   "t": "nome",
+   "q": 4,
+   "obs": "Fuji: monte sagrado do Japão"
+  },
+  {
+   "r": "JUNO",
+   "o": "GL",
+   "t": "nome",
+   "q": 4,
+   "obs": "Juno: esposa de Júpiter; filme de gravidez"
+  },
+  {
+   "r": "LEON",
+   "o": "GL",
+   "t": "nome",
+   "q": 4,
+   "obs": "Leon: Kennedy ou o profissional"
+  },
+  {
+   "r": "ZULU",
+   "o": "GL",
+   "t": "nome",
+   "q": 4,
+   "obs": "Zulu: povo sul-africano, última letra do alfabeto fonético"
+  },
+  {
+   "r": "IKEA",
+   "o": "GL",
+   "t": "sigla",
+   "q": 4,
+   "obs": "IKEA: móveis suecos"
+  },
+  {
+   "r": "SABA",
+   "o": "GL",
+   "t": "nome",
+   "q": 4,
+   "obs": "Sabá: rainha de"
+  },
+  {
+   "r": "BELL",
+   "o": "GL",
+   "t": "nome",
+   "q": 4,
+   "obs": "Bell: telefone"
+  },
+  {
+   "r": "RYAN",
+   "o": "GL",
+   "t": "nome",
+   "q": 4,
+   "obs": "Ryan: Gosling ou soldado"
+  },
+  {
+   "r": "HUGH",
+   "o": "GL",
+   "t": "nome",
+   "q": 4,
+   "obs": "Hugh: Grant ou Jackman"
+  },
+  {
+   "r": "IGOR",
+   "o": "GL",
+   "t": "nome",
+   "q": 4,
+   "obs": "Igor: ajudante corcunda"
+  },
+  {
+   "r": "SOHO",
+   "o": "GL",
+   "t": "nome",
+   "q": 4,
+   "obs": "Soho: bairro de galerias"
+  },
+  {
+   "r": "IRON",
+   "o": "GL",
+   "t": "nome",
+   "q": 4,
+   "obs": "Iron: Maiden"
+  },
+  {
+   "r": "NASH",
+   "o": "GL",
+   "t": "nome",
+   "q": 4,
+   "obs": "Nash: Mente Brilhante"
+  },
+  {
+   "r": "FORD",
+   "o": "GL",
+   "t": "nome",
+   "q": 4,
+   "obs": "Ford: Harrison ou Modelo T"
+  },
+  {
+   "r": "DOHA",
+   "o": "GL",
+   "t": "nome",
+   "q": 4,
+   "obs": "Doha: capital do Catar"
+  },
+  {
+   "r": "KIEV",
+   "o": "GL",
+   "t": "nome",
+   "q": 4,
+   "obs": "Kiev: capital ucraniana; frango"
+  },
+  {
+   "r": "INCA",
+   "o": "GL",
+   "t": "nome",
+   "q": 4,
+   "obs": "Inca: império de Machu Picchu"
+  },
+  {
+   "r": "JACO",
+   "o": "GL",
+   "t": "nome",
+   "q": 4,
+   "obs": "Jacó: escada; dos Doze"
+  },
+  {
+   "r": "OHIO",
+   "o": "GL",
+   "t": "nome",
+   "q": 4,
+   "obs": "Ohio: meme da geração alfa"
+  },
+  {
+   "r": "TOME",
+   "o": "GL",
+   "t": "nome",
+   "q": 4,
+   "obs": "Tomé: só vendo"
+  },
+  {
+   "r": "WEBB",
+   "o": "GL",
+   "t": "nome",
+   "q": 4,
+   "obs": "Webb: telescópio James"
+  },
+  {
+   "r": "LUDO",
+   "o": "GL",
+   "t": "nome",
+   "q": 4,
+   "obs": "Ludo: tabuleiro de quatro cores"
+  },
+  {
+   "r": "GLEE",
+   "o": "GL",
+   "t": "nome",
+   "q": 4,
+   "obs": "Glee: coral da escola"
+  },
+  {
+   "r": "KATE",
+   "o": "GL",
+   "t": "nome",
+   "q": 4,
+   "obs": "Kate: Winslet"
+  },
+  {
+   "r": "HALO",
+   "o": "GL",
+   "t": "nome",
+   "q": 4,
+   "obs": "Halo: Master Chief; anel de anjo"
+  },
+  {
+   "r": "MAIA",
+   "o": "GL",
+   "t": "nome",
+   "q": 4,
+   "obs": "Maia: previu 2012?"
+  },
+  {
+   "r": "HAIR",
+   "o": "GL",
+   "t": "nome",
+   "q": 4,
+   "obs": "Hair: musical hippie"
+  },
+  {
+   "r": "JOEL",
+   "o": "GL",
+   "t": "nome",
+   "q": 4,
+   "obs": "Joel: pai de The Last of Us"
+  },
+  {
+   "r": "SUEZ",
+   "o": "GL",
+   "t": "nome",
+   "q": 4,
+   "obs": "Suez: canal"
+  },
+  {
+   "r": "YETI",
+   "o": "GL",
+   "t": "nome",
+   "q": 4,
+   "obs": "Yeti: abominável homem das neves"
+  },
+  {
+   "r": "ZORO",
+   "o": "GL",
+   "t": "nome",
+   "q": 4,
+   "obs": "Zoro: espadachim de One Piece"
+  },
+  {
+   "r": "SWAT",
+   "o": "GL",
+   "t": "sigla",
+   "q": 4,
+   "obs": "SWAT: polícia de elite americana"
+  },
+  {
+   "r": "JANE",
+   "o": "GL",
+   "t": "nome",
+   "q": 4,
+   "obs": "Jane: par de Tarzan; Austen"
+  },
+  {
+   "r": "KANE",
+   "o": "GL",
+   "t": "nome",
+   "q": 4,
+   "obs": "Kane: Cidadão; Rosebud"
+  },
+  {
+   "r": "STOP",
+   "o": "GL",
+   "t": "nome",
+   "q": 4,
+   "obs": "Stop: adedanha"
+  },
+  {
+   "r": "CATS",
+   "o": "GL",
+   "t": "nome",
+   "q": 4,
+   "obs": "Cats: musical de gatos"
+  },
+  {
+   "r": "NOITE",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Noite: estrelada"
+  },
+  {
+   "r": "VENTO",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Vento: levou"
+  },
+  {
+   "r": "BARBA",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Barba: Noel tem"
+  },
+  {
+   "r": "GRADE",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Grade: das cruzadas"
+  },
+  {
+   "r": "NORTE",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Norte: da bússola"
+  },
+  {
+   "r": "PRESA",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Presa: do vampiro"
+  },
+  {
+   "r": "DIABO",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Diabo: veste Prada"
+  },
+  {
+   "r": "PONTE",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Ponte: de Londres"
+  },
+  {
+   "r": "NAIPE",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Naipe: copas ou espadas"
+  },
+  {
+   "r": "FLOCO",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Floco: de neve"
+  },
+  {
+   "r": "FLORA",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Flora: plantas"
+  },
+  {
+   "r": "CARTA",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Carta: de amor"
+  },
+  {
+   "r": "MIOPE",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Míope: usa óculos"
+  },
+  {
+   "r": "BRUMA",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Bruma: de Avalon"
+  },
+  {
+   "r": "CLONE",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Clone: cópia genética"
+  },
+  {
+   "r": "FERRO",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Ferro: metal Fe"
+  },
+  {
+   "r": "VILAO",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Vilão: do filme"
+  },
+  {
+   "r": "ASTRO",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Astro: estrela"
+  },
+  {
+   "r": "LEBRE",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Lebre: perdeu da tartaruga"
+  },
+  {
+   "r": "HOTEL",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Hotel: de Hilbert"
+  },
+  {
+   "r": "TUTOR",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Tutor: do pet"
+  },
+  {
+   "r": "ACASO",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Acaso: fortuito"
+  },
+  {
+   "r": "PILAR",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Pilar: coluna; do mar"
+  },
+  {
+   "r": "CIUME",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Ciúme: Otelo sentiu"
+  },
+  {
+   "r": "LANCA",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Lança: de Dom Quixote"
+  },
+  {
+   "r": "JAULA",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Jaula: leão preso"
+  },
+  {
+   "r": "CRISE",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Crise: dos quarenta"
+  },
+  {
+   "r": "LICOR",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Licor: de jabuticaba"
+  },
+  {
+   "r": "CONDE",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Conde: Drácula"
+  },
+  {
+   "r": "VULTO",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Vulto: passa na sombra"
+  },
+  {
+   "r": "ORGAO",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Órgão: de igreja"
+  },
+  {
+   "r": "DUQUE",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Duque: título nobre"
+  },
+  {
+   "r": "COBRA",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Cobra: tentou Eva"
+  },
+  {
+   "r": "POMAR",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Pomar: frutas"
+  },
+  {
+   "r": "MOLHO",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Molho: de tomate"
+  },
+  {
+   "r": "TORTA",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Torta: na cara"
+  },
+  {
+   "r": "PIRES",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Pires: da xícara"
+  },
+  {
+   "r": "RIVAL",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Rival: inimigo"
+  },
+  {
+   "r": "GRUTA",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Gruta: caverna"
+  },
+  {
+   "r": "CAULE",
+   "o": "GL",
+   "t": "comum",
+   "q": 3,
+   "obs": "Caule: da planta"
+  },
+  {
+   "r": "CISNE",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Cisne: ex-patinho feio"
+  },
+  {
+   "r": "TROTE",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Trote: do calouro"
+  },
+  {
+   "r": "BRUXA",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Bruxa: de vassoura"
+  },
+  {
+   "r": "LEQUE",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Leque: abana"
+  },
+  {
+   "r": "ROCHA",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Rocha: pedra"
+  },
+  {
+   "r": "VIDRO",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Vidro: sapatinho"
+  },
+  {
+   "r": "QUEDA",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Queda: livre"
+  },
+  {
+   "r": "SELVA",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Selva: de pedra"
+  },
+  {
+   "r": "MONGE",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Monge: do mosteiro"
+  },
+  {
+   "r": "DUELO",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Duelo: ao pôr do sol"
+  },
+  {
+   "r": "CHATO",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Chato: de galocha"
+  },
+  {
+   "r": "RUINA",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Ruína: de Atenas"
+  },
+  {
+   "r": "NICHO",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Nicho: de mercado"
+  },
+  {
+   "r": "PACTO",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Pacto: com o diabo"
+  },
+  {
+   "r": "PISTA",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Pista: da cruzada"
+  },
+  {
+   "r": "MULTA",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Multa: de trânsito"
+  },
+  {
+   "r": "PILHA",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Pilha: do controle"
+  },
+  {
+   "r": "FORCA",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Forca: jogo de letras"
+  },
+  {
+   "r": "BANHO",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Banho: de lua"
+  },
+  {
+   "r": "VIUVA",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Viúva: negra"
+  },
+  {
+   "r": "CORDA",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Corda: de violão"
+  },
+  {
+   "r": "TINTA",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Tinta: da caneta"
+  },
+  {
+   "r": "METRO",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Metrô: de Londres"
+  },
+  {
+   "r": "CANAL",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Canal: de Suez"
+  },
+  {
+   "r": "DANCA",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Dança: com lobos"
+  },
+  {
+   "r": "PEDAL",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Pedal: da bicicleta"
+  },
+  {
+   "r": "CAPUZ",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Capuz: Chapeuzinho"
+  },
+  {
+   "r": "VACUO",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Vácuo: no espaço"
+  },
+  {
+   "r": "RUIVO",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Ruivo: Rony"
+  },
+  {
+   "r": "GOSTO",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Gosto: não se discute"
+  },
+  {
+   "r": "TENDA",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Tenda: cigana"
+  },
+  {
+   "r": "PADRE",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Padre: confessa"
+  },
+  {
+   "r": "POEMA",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Poema: com rima"
+  },
+  {
+   "r": "CACTO",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Cacto: espinhos do deserto"
+  },
+  {
+   "r": "GIRIA",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Gíria: língua da rua"
+  },
+  {
+   "r": "BARAO",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Barão: título nobre"
+  },
+  {
+   "r": "TEDIO",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Tédio: domingo à noite"
+  },
+  {
+   "r": "PALCO",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Palco: do show"
+  },
+  {
+   "r": "RAIVA",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Raiva: Hulk sente"
+  },
+  {
+   "r": "PULSO",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Pulso: relógio"
+  },
+  {
+   "r": "TECLA",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Tecla: do piano"
+  },
+  {
+   "r": "CINZA",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Cinza: cinquenta tons"
+  },
+  {
+   "r": "NINHO",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Ninho: da ave"
+  },
+  {
+   "r": "NUDEZ",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Nudez: Adão e Eva"
+  },
+  {
+   "r": "TRIGO",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Trigo: do pão"
+  },
+  {
+   "r": "MUNDO",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Mundo: dá voltas"
+  },
+  {
+   "r": "MORSA",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Morsa: Beatles: I Am the Walrus"
+  },
+  {
+   "r": "ROLHA",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Rolha: do vinho"
+  },
+  {
+   "r": "LETAL",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Letal: arma, máquina mortífera"
+  },
+  {
+   "r": "BRAVO",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Bravo: zangado; aplauso"
+  },
+  {
+   "r": "HEROI",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Herói: usa capa"
+  },
+  {
+   "r": "TOCHA",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Tocha: olímpica"
+  },
+  {
+   "r": "GESSO",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Gesso: braço quebrado"
+  },
+  {
+   "r": "TIGRE",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Tigre: de Bengala"
+  },
+  {
+   "r": "CRINA",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Crina: do cavalo"
+  },
+  {
+   "r": "CASAL",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Casal: dois"
+  },
+  {
+   "r": "PREGO",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Prego: martelo acerta"
+  },
+  {
+   "r": "TOSCO",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Tosco: malfeito"
+  },
+  {
+   "r": "VERBO",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Verbo: ação"
+  },
+  {
+   "r": "PESCA",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Pesca: domingo"
+  },
+  {
+   "r": "RADIO",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Rádio: ga ga"
+  },
+  {
+   "r": "BARCO",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Barco: a vela"
+  },
+  {
+   "r": "ZORRO",
+   "o": "GL",
+   "t": "nome",
+   "q": 5,
+   "obs": "Zorro: marca o Z"
+  },
+  {
+   "r": "SPICE",
+   "o": "GL",
+   "t": "nome",
+   "q": 5,
+   "obs": "Spice: Girls"
+  },
+  {
+   "r": "SCRAT",
+   "o": "GL",
+   "t": "nome",
+   "q": 4,
+   "obs": "Scrat: esquilo da noz"
+  },
+  {
+   "r": "JENGA",
+   "o": "GL",
+   "t": "nome",
+   "q": 4,
+   "obs": "Jenga: torre de blocos"
+  },
+  {
+   "r": "MAINE",
+   "o": "GL",
+   "t": "nome",
+   "q": 4,
+   "obs": "Maine: terra de Stephen King"
+  },
+  {
+   "r": "ETHAN",
+   "o": "GL",
+   "t": "nome",
+   "q": 4,
+   "obs": "Ethan: Hunt"
+  },
+  {
+   "r": "VOLTA",
+   "o": "GL",
+   "t": "nome",
+   "q": 4,
+   "obs": "Volta: pilha; retorno"
+  },
+  {
+   "r": "CERES",
+   "o": "GL",
+   "t": "nome",
+   "q": 4,
+   "obs": "Ceres: planeta-anão; deusa dos cereais"
+  },
+  {
+   "r": "GARBO",
+   "o": "GL",
+   "t": "nome",
+   "q": 4,
+   "obs": "Garbo: Greta"
+  },
+  {
+   "r": "JASAO",
+   "o": "GL",
+   "t": "nome",
+   "q": 4,
+   "obs": "Jasão: e os argonautas"
+  },
+  {
+   "r": "GOGOL",
+   "o": "GL",
+   "t": "nome",
+   "q": 3,
+   "obs": "Gogol: O Nariz"
+  },
+  {
+   "r": "GNOMO",
+   "o": "GL",
+   "t": "nome",
+   "q": 4,
+   "obs": "Gnomo: enfeite de jardim"
+  },
+  {
+   "r": "DAMON",
+   "o": "GL",
+   "t": "nome",
+   "q": 4,
+   "obs": "Damon: Matt"
+  },
+  {
+   "r": "TESEU",
+   "o": "GL",
+   "t": "nome",
+   "q": 4,
+   "obs": "Teseu: matou o Minotauro"
+  },
+  {
+   "r": "ASLAN",
+   "o": "GL",
+   "t": "nome",
+   "q": 4,
+   "obs": "Aslan: leão de Nárnia"
+  },
+  {
+   "r": "GODOT",
+   "o": "GL",
+   "t": "nome",
+   "q": 4,
+   "obs": "Godot: não chega nunca"
+  },
+  {
+   "r": "GOLEM",
+   "o": "GL",
+   "t": "nome",
+   "q": 4,
+   "obs": "Golem: gigante de barro"
+  },
+  {
+   "r": "CAMUS",
+   "o": "GL",
+   "t": "nome",
+   "q": 4,
+   "obs": "Camus: O Estrangeiro"
+  },
+  {
+   "r": "DAISY",
+   "o": "GL",
+   "t": "nome",
+   "q": 4,
+   "obs": "Daisy: princesa da outra terra; margarida"
+  },
+  {
+   "r": "DAKAR",
+   "o": "GL",
+   "t": "nome",
+   "q": 4,
+   "obs": "Dakar: rali e capital"
+  },
+  {
+   "r": "TUDOR",
+   "o": "GL",
+   "t": "nome",
+   "q": 4,
+   "obs": "Tudor: dinastia de Henrique VIII"
+  },
+  {
+   "r": "SANSA",
+   "o": "GL",
+   "t": "nome",
+   "q": 4,
+   "obs": "Sansa: Stark mais velha"
+  },
+  {
+   "r": "MOURO",
+   "o": "GL",
+   "t": "nome",
+   "q": 4,
+   "obs": "Mouro: Otelo era"
+  },
+  {
+   "r": "GOHAN",
+   "o": "GL",
+   "t": "nome",
+   "q": 4,
+   "obs": "Gohan: filho de Goku"
+  },
+  {
+   "r": "ZAPPA",
+   "o": "GL",
+   "t": "nome",
+   "q": 4,
+   "obs": "Zappa: Frank"
+  },
+  {
+   "r": "GOMEZ",
+   "o": "GL",
+   "t": "nome",
+   "q": 4,
+   "obs": "Gomez: pai Addams"
+  },
+  {
+   "r": "CABUL",
+   "o": "GL",
+   "t": "nome",
+   "q": 4,
+   "obs": "Cabul: capital afegã"
+  },
+  {
+   "r": "BEZOS",
+   "o": "GL",
+   "t": "nome",
+   "q": 4,
+   "obs": "Bezos: Amazon"
+  },
+  {
+   "r": "PETRA",
+   "o": "GL",
+   "t": "nome",
+   "q": 4,
+   "obs": "Petra: cidade rosa esculpida"
+  },
+  {
+   "r": "PERSA",
+   "o": "GL",
+   "t": "nome",
+   "q": 4,
+   "obs": "Persa: tapete e gato"
+  },
+  {
+   "r": "SMAUG",
+   "o": "GL",
+   "t": "nome",
+   "q": 4,
+   "obs": "Smaug: dragão do Hobbit"
+  },
+  {
+   "r": "DRACO",
+   "o": "GL",
+   "t": "nome",
+   "q": 4,
+   "obs": "Draco: Malfoy"
+  },
+  {
+   "r": "PEPPA",
+   "o": "GL",
+   "t": "nome",
+   "q": 4,
+   "obs": "Peppa: porca inglesa cor-de-rosa"
+  },
+  {
+   "r": "HARRY",
+   "o": "GL",
+   "t": "nome",
+   "q": 4,
+   "obs": "Harry: Styles ou Potter"
+  },
+  {
+   "r": "SMITH",
+   "o": "GL",
+   "t": "nome",
+   "q": 4,
+   "obs": "Smith: Will"
+  },
+  {
+   "r": "LEONE",
+   "o": "GL",
+   "t": "nome",
+   "q": 4,
+   "obs": "Leone: faroeste espaguete"
+  },
+  {
+   "r": "SHIVA",
+   "o": "GL",
+   "t": "nome",
+   "q": 4,
+   "obs": "Shiva: deus hindu da destruição"
+  },
+  {
+   "r": "NIXON",
+   "o": "GL",
+   "t": "nome",
+   "q": 4,
+   "obs": "Nixon: Watergate"
+  },
+  {
+   "r": "BERNA",
+   "o": "GL",
+   "t": "nome",
+   "q": 4,
+   "obs": "Berna: capital suíça"
+  },
+  {
+   "r": "SALEM",
+   "o": "GL",
+   "t": "nome",
+   "q": 4,
+   "obs": "Salem: bruxas"
+  },
+  {
+   "r": "SMURF",
+   "o": "GL",
+   "t": "nome",
+   "q": 4,
+   "obs": "Smurf: azulzinho de gorro branco"
+  },
+  {
+   "r": "BJORK",
+   "o": "GL",
+   "t": "nome",
+   "q": 4,
+   "obs": "Björk: islandesa do cisne"
+  },
+  {
+   "r": "CONGO",
+   "o": "GL",
+   "t": "nome",
+   "q": 4,
+   "obs": "Congo: rio e país"
+  },
+  {
+   "r": "SNAKE",
+   "o": "GL",
+   "t": "nome",
+   "q": 4,
+   "obs": "Snake: cobrinha do Nokia"
+  },
+  {
+   "r": "SHERA",
+   "o": "GL",
+   "t": "nome",
+   "q": 4,
+   "obs": "She-Ra: irmã de He-Man"
+  },
+  {
+   "r": "JONAS",
+   "o": "GL",
+   "t": "nome",
+   "q": 4,
+   "obs": "Jonas: na baleia; Brothers"
+  },
+  {
+   "r": "BRUCE",
+   "o": "GL",
+   "t": "nome",
+   "q": 4,
+   "obs": "Bruce: Lee, Wayne ou Springsteen"
+  },
+  {
+   "r": "BUFFY",
+   "o": "GL",
+   "t": "nome",
+   "q": 4,
+   "obs": "Buffy: caça-vampiros"
+  },
+  {
+   "r": "MOGLI",
+   "o": "GL",
+   "t": "nome",
+   "q": 4,
+   "obs": "Mogli: o Menino Lobo"
+  },
+  {
+   "r": "HIGGS",
+   "o": "GL",
+   "t": "nome",
+   "q": 4,
+   "obs": "Higgs: bóson"
+  },
+  {
+   "r": "FLASH",
+   "o": "GL",
+   "t": "nome",
+   "q": 4,
+   "obs": "Flash: corredor da DC"
+  },
+  {
+   "r": "VILLA",
+   "o": "GL",
+   "t": "nome",
+   "q": 4,
+   "obs": "Villa: Pancho; Lobos"
+  },
+  {
+   "r": "ISAAC",
+   "o": "GL",
+   "t": "nome",
+   "q": 4,
+   "obs": "Isaac: filho de Abraão; Newton"
+  },
+  {
+   "r": "HEIDI",
+   "o": "GL",
+   "t": "nome",
+   "q": 4,
+   "obs": "Heidi: menina dos Alpes"
+  },
+  {
+   "r": "MILEY",
+   "o": "GL",
+   "t": "nome",
+   "q": 4,
+   "obs": "Miley: Cyrus de Flowers"
+  },
+  {
+   "r": "SIOUX",
+   "o": "GL",
+   "t": "nome",
+   "q": 4,
+   "obs": "Sioux: Touro Sentado"
+  },
+  {
+   "r": "PERON",
+   "o": "GL",
+   "t": "nome",
+   "q": 4,
+   "obs": "Perón: marido de Evita"
+  },
+  {
+   "r": "MILES",
+   "o": "GL",
+   "t": "nome",
+   "q": 4,
+   "obs": "Miles: Davis, Kind of Blue"
+  },
+  {
+   "r": "ALLEN",
+   "o": "GL",
+   "t": "nome",
+   "q": 4,
+   "obs": "Allen: Woody"
+  },
+  {
+   "r": "HEMAN",
+   "o": "GL",
+   "t": "nome",
+   "q": 4,
+   "obs": "He-Man: tem a força"
+  },
+  {
+   "r": "TUDUM",
+   "o": "GL",
+   "t": "nome",
+   "q": 4,
+   "obs": "Tudum: som da Netflix"
+  },
+  {
+   "r": "CYNDI",
+   "o": "GL",
+   "t": "nome",
+   "q": 4,
+   "obs": "Cyndi: Lauper"
+  },
+  {
+   "r": "DOORS",
+   "o": "GL",
+   "t": "nome",
+   "q": 4,
+   "obs": "Doors: Light My Fire"
+  },
+  {
+   "r": "ARUBA",
+   "o": "GL",
+   "t": "nome",
+   "q": 4,
+   "obs": "Aruba: ilha do Caribe"
+  },
+  {
+   "r": "SINAI",
+   "o": "GL",
+   "t": "nome",
+   "q": 4,
+   "obs": "Sinai: monte dos mandamentos"
+  },
+  {
+   "r": "CUSCO",
+   "o": "GL",
+   "t": "nome",
+   "q": 4,
+   "obs": "Cusco: capital inca"
+  },
+  {
+   "r": "FAUNO",
+   "o": "GL",
+   "t": "nome",
+   "q": 3,
+   "obs": "Fauno: tem labirinto em Del Toro"
+  },
+  {
+   "r": "PINGU",
+   "o": "GL",
+   "t": "nome",
+   "q": 4,
+   "obs": "Pingu: pinguim da massinha"
+  },
+  {
+   "r": "MANNY",
+   "o": "GL",
+   "t": "nome",
+   "q": 4,
+   "obs": "Manny: mamute da Era do Gelo"
+  },
+  {
+   "r": "JULIO",
+   "o": "GL",
+   "t": "nome",
+   "q": 4,
+   "obs": "Julio: Iglesias"
+  },
+  {
+   "r": "BLUEY",
+   "o": "GL",
+   "t": "nome",
+   "q": 3,
+   "obs": "Bluey: cachorrinha azul australiana"
+  },
+  {
+   "r": "CLINT",
+   "o": "GL",
+   "t": "nome",
+   "q": 4,
+   "obs": "Clint: Eastwood"
+  },
+  {
+   "r": "BABAR",
+   "o": "GL",
+   "t": "nome",
+   "q": 4,
+   "obs": "Babar: elefante rei"
+  },
+  {
+   "r": "CINEMA",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Cinema: sétima arte"
+  },
+  {
+   "r": "DIARIO",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Diário: de Anne"
+  },
+  {
+   "r": "JARDIM",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Jardim: do Éden"
+  },
+  {
+   "r": "SAFIRA",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Safira: pedra azul"
+  },
+  {
+   "r": "CABIDE",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Cabide: pendura roupa"
+  },
+  {
+   "r": "VELUDO",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Veludo: azul"
+  },
+  {
+   "r": "DESEJO",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Desejo: três da lâmpada"
+  },
+  {
+   "r": "GORILA",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Gorila: King Kong"
+  },
+  {
+   "r": "CODIGO",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Código: Da Vinci"
+  },
+  {
+   "r": "CANCAO",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Canção: letra e música"
+  },
+  {
+   "r": "OUVIDO",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Ouvido: absoluto"
+  },
+  {
+   "r": "FICCAO",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Ficção: científica"
+  },
+  {
+   "r": "QUADRO",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Quadro: na parede"
+  },
+  {
+   "r": "CARVAO",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Carvão: desenha e queima"
+  },
+  {
+   "r": "GALOPE",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Galope: do cavalo"
+  },
+  {
+   "r": "PASTOR",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Pastor: e ovelhas"
+  },
+  {
+   "r": "TRILHA",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Trilha: sonora"
+  },
+  {
+   "r": "PUNHAL",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Punhal: faca de drama"
+  },
+  {
+   "r": "REPTIL",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Réptil: cobra"
+  },
+  {
+   "r": "BRONZE",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Bronze: terceiro lugar"
+  },
+  {
+   "r": "ALIVIO",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Alívio: ufa"
+  },
+  {
+   "r": "CHOQUE",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Choque: elétrico"
+  },
+  {
+   "r": "TROFEU",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Troféu: do campeão"
+  },
+  {
+   "r": "ATAQUE",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Ataque: melhor defesa"
+  },
+  {
+   "r": "LEILAO",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Leilão: quem dá mais"
+  },
+  {
+   "r": "LADRAO",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Ladrão: de Bagdá"
+  },
+  {
+   "r": "GLORIA",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Glória: fama"
+  },
+  {
+   "r": "MAGICO",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Mágico: de Oz"
+  },
+  {
+   "r": "ANCORA",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Âncora: prende o navio; de jornal"
+  },
+  {
+   "r": "ENXAME",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Enxame: de abelhas"
+  },
+  {
+   "r": "CASULO",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Casulo: borboleta sai"
+  },
+  {
+   "r": "XAROPE",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Xarope: tosse"
+  },
+  {
+   "r": "POEIRA",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Poeira: ao vento"
+  },
+  {
+   "r": "MIMICA",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Mímica: sem palavras"
+  },
+  {
+   "r": "CAIXAO",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Caixão: cama de Drácula"
+  },
+  {
+   "r": "CEREJA",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Cereja: do bolo"
+  },
+  {
+   "r": "OCULOS",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Óculos: de Harry"
+  },
+  {
+   "r": "PEROLA",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Pérola: da ostra; Jam"
+  },
+  {
+   "r": "AGENDA",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Agenda: cheia de compromissos"
+  },
+  {
+   "r": "TUMULO",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Túmulo: de Tutancâmon"
+  },
+  {
+   "r": "CILADA",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Cilada: armadilha"
+  },
+  {
+   "r": "CAVALO",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Cavalo: L no xadrez"
+  },
+  {
+   "r": "HELICE",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Hélice: gira"
+  },
+  {
+   "r": "MULETA",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Muleta: apoio"
+  },
+  {
+   "r": "ANTENA",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Antena: capta sinal"
+  },
+  {
+   "r": "ESPIAO",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Espião: 007"
+  },
+  {
+   "r": "MARTIR",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Mártir: morre pela causa"
+  },
+  {
+   "r": "SANGUE",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Sangue: Drácula bebe"
+  },
+  {
+   "r": "BROCHE",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Broche: preso na lapela"
+  },
+  {
+   "r": "AGENTE",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Agente: 007"
+  },
+  {
+   "r": "VENENO",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Veneno: de cobra"
+  },
+  {
+   "r": "NOVATO",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Novato: calouro"
+  },
+  {
+   "r": "CABANA",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Cabana: na floresta"
+  },
+  {
+   "r": "CEREAL",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Cereal: com leite"
+  },
+  {
+   "r": "MARFIM",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Marfim: do elefante"
+  },
+  {
+   "r": "ALARME",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Alarme: toca cedo"
+  },
+  {
+   "r": "ESCUDO",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Escudo: do Capitão América"
+  },
+  {
+   "r": "INSETO",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Inseto: seis patas"
+  },
+  {
+   "r": "DECADA",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Década: dez anos"
+  },
+  {
+   "r": "XERIFE",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Xerife: do faroeste"
+  },
+  {
+   "r": "LAPIDE",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Lápide: última placa"
+  },
+  {
+   "r": "SECULO",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Século: cem anos"
+  },
+  {
+   "r": "CHEIRO",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Cheiro: nariz sente"
+  },
+  {
+   "r": "PECADO",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Pecado: capital"
+  },
+  {
+   "r": "SERMAO",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Sermão: da montanha"
+  },
+  {
+   "r": "BOSQUE",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Bosque: Chapeuzinho cruzou"
+  },
+  {
+   "r": "ALTURA",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Altura: girafa tem"
+  },
+  {
+   "r": "BALCAO",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Balcão: Romeu escalou"
+  },
+  {
+   "r": "TEATRO",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Teatro: máscaras"
+  },
+  {
+   "r": "ZANGAO",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Zangão: abelha macho"
+  },
+  {
+   "r": "PAGINA",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Página: virada"
+  },
+  {
+   "r": "ENSAIO",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Ensaio: antes do show"
+  },
+  {
+   "r": "LANCHE",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Lanche: do meio da tarde"
+  },
+  {
+   "r": "APOSTA",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Aposta: cassino"
+  },
+  {
+   "r": "ABISMO",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Abismo: te olha de volta"
+  },
+  {
+   "r": "ARTHUR",
+   "o": "GL",
+   "t": "nome",
+   "q": 5,
+   "obs": "Arthur: rei da Távola Redonda"
+  },
+  {
+   "r": "PEQUIM",
+   "o": "GL",
+   "t": "nome",
+   "q": 5,
+   "obs": "Pequim: capital chinesa"
+  },
+  {
+   "r": "BIBLIA",
+   "o": "GL",
+   "t": "nome",
+   "q": 5,
+   "obs": "Bíblia: livro mais vendido"
+  },
+  {
+   "r": "TARZAN",
+   "o": "GL",
+   "t": "nome",
+   "q": 5,
+   "obs": "Tarzan: rei das selvas"
+  },
+  {
+   "r": "NARNIA",
+   "o": "GL",
+   "t": "nome",
+   "q": 5,
+   "obs": "Nárnia: mundo no guarda-roupa"
+  },
+  {
+   "r": "DRAGAO",
+   "o": "GL",
+   "t": "nome",
+   "q": 5,
+   "obs": "Dragão: cospe fogo"
+  },
+  {
+   "r": "MERLIN",
+   "o": "GL",
+   "t": "nome",
+   "q": 5,
+   "obs": "Merlin: mago de Arthur"
+  },
+  {
+   "r": "BOSTON",
+   "o": "GL",
+   "t": "nome",
+   "q": 4,
+   "obs": "Boston: chá no mar"
+  },
+  {
+   "r": "BOURNE",
+   "o": "GL",
+   "t": "nome",
+   "q": 4,
+   "obs": "Bourne: Jason sem memória"
+  },
+  {
+   "r": "AMELIA",
+   "o": "GL",
+   "t": "nome",
+   "q": 4,
+   "obs": "Amelia: Earhart, aviadora"
+  },
+  {
+   "r": "ZIMMER",
+   "o": "GL",
+   "t": "nome",
+   "q": 4,
+   "obs": "Zimmer: Hans das trilhas"
+  },
+  {
+   "r": "AMELIE",
+   "o": "GL",
+   "t": "nome",
+   "q": 4,
+   "obs": "Amélie: Poulain"
+  },
+  {
+   "r": "WICKED",
+   "o": "GL",
+   "t": "nome",
+   "q": 4,
+   "obs": "Wicked: musical das bruxas de Oz"
+  },
+  {
+   "r": "RAMADA",
+   "o": "GL",
+   "t": "nome",
+   "q": 4,
+   "obs": "Ramadã: mês de jejum"
+  },
+  {
+   "r": "BURTON",
+   "o": "GL",
+   "t": "nome",
+   "q": 4,
+   "obs": "Burton: Tim"
+  },
+  {
+   "r": "MURPHY",
+   "o": "GL",
+   "t": "nome",
+   "q": 4,
+   "obs": "Murphy: Eddie ou Cillian; lei"
+  },
+  {
+   "r": "TRITAO",
+   "o": "GL",
+   "t": "nome",
+   "q": 4,
+   "obs": "Tritão: filho de Poseidon; pai de Ariel"
+  },
+  {
+   "r": "HITMAN",
+   "o": "GL",
+   "t": "nome",
+   "q": 4,
+   "obs": "Hitman: careca do código de barras"
+  },
+  {
+   "r": "SAKURA",
+   "o": "GL",
+   "t": "nome",
+   "q": 4,
+   "obs": "Sakura: cardcaptor ou flor"
+  },
+  {
+   "r": "PERSEU",
+   "o": "GL",
+   "t": "nome",
+   "q": 4,
+   "obs": "Perseu: cortou a Medusa"
+  },
+  {
+   "r": "SULLEY",
+   "o": "GL",
+   "t": "nome",
+   "q": 4,
+   "obs": "Sulley: monstro azul peludo"
+  },
+  {
+   "r": "MORFEU",
+   "o": "GL",
+   "t": "nome",
+   "q": 4,
+   "obs": "Morfeu: deus dos sonhos"
+  },
+  {
+   "r": "VISHNU",
+   "o": "GL",
+   "t": "nome",
+   "q": 4,
+   "obs": "Vishnu: deus hindu que preserva"
+  },
+  {
+   "r": "VIRGEM",
+   "o": "GL",
+   "t": "nome",
+   "q": 4,
+   "obs": "Virgem: signo organizado"
+  },
+  {
+   "r": "MAPUTO",
+   "o": "GL",
+   "t": "nome",
+   "q": 4,
+   "obs": "Maputo: capital moçambicana"
+  },
+  {
+   "r": "HAGRID",
+   "o": "GL",
+   "t": "nome",
+   "q": 4,
+   "obs": "Hagrid: guardião gigante"
+  },
+  {
+   "r": "MAGNUM",
+   "o": "GL",
+   "t": "nome",
+   "q": 4,
+   "obs": "Magnum: bigode e Ferrari"
+  },
+  {
+   "r": "FREDDY",
+   "o": "GL",
+   "t": "nome",
+   "q": 4,
+   "obs": "Freddy: Krueger dos sonhos"
+  },
+  {
+   "r": "BARDEM",
+   "o": "GL",
+   "t": "nome",
+   "q": 4,
+   "obs": "Bardem: Javier"
+  },
+  {
+   "r": "MATEUS",
+   "o": "GL",
+   "t": "nome",
+   "q": 4,
+   "obs": "Mateus: evangelista; primeiro os teus"
+  },
+  {
+   "r": "RUSSIA",
+   "o": "GL",
+   "t": "nome",
+   "q": 4,
+   "obs": "Rússia: maior país"
+  },
+  {
+   "r": "ALDRIN",
+   "o": "GL",
+   "t": "nome",
+   "q": 4,
+   "obs": "Aldrin: Buzz da Lua"
+  },
+  {
+   "r": "GODARD",
+   "o": "GL",
+   "t": "nome",
+   "q": 4,
+   "obs": "Godard: Acossado"
+  },
+  {
+   "r": "XANGAI",
+   "o": "GL",
+   "t": "nome",
+   "q": 4,
+   "obs": "Xangai: metrópole chinesa"
+  },
+  {
+   "r": "NICOLE",
+   "o": "GL",
+   "t": "nome",
+   "q": 4,
+   "obs": "Nicole: Kidman"
+  },
+  {
+   "r": "BASTET",
+   "o": "GL",
+   "t": "nome",
+   "q": 3,
+   "obs": "Bastet: deusa gata"
+  },
+  {
+   "r": "FERGIE",
+   "o": "GL",
+   "t": "nome",
+   "q": 3,
+   "obs": "Fergie: ex-Black Eyed Peas"
+  },
+  {
+   "r": "KIDMAN",
+   "o": "GL",
+   "t": "nome",
+   "q": 4,
+   "obs": "Kidman: Nicole"
+  },
+  {
+   "r": "STEVIE",
+   "o": "GL",
+   "t": "nome",
+   "q": 4,
+   "obs": "Stevie: Wonder"
+  },
+  {
+   "r": "CAPONE",
+   "o": "GL",
+   "t": "nome",
+   "q": 4,
+   "obs": "Capone: Al, gângster"
+  },
+  {
+   "r": "GUETTA",
+   "o": "GL",
+   "t": "nome",
+   "q": 4,
+   "obs": "Guetta: David, DJ"
+  },
+  {
+   "r": "BOVARY",
+   "o": "GL",
+   "t": "nome",
+   "q": 4,
+   "obs": "Bovary: Emma infiel"
+  },
+  {
+   "r": "ABRAAO",
+   "o": "GL",
+   "t": "nome",
+   "q": 4,
+   "obs": "Abraão: quase sacrificou Isaac"
+  },
+  {
+   "r": "CARREY",
+   "o": "GL",
+   "t": "nome",
+   "q": 4,
+   "obs": "Carrey: Jim, o Máskara"
+  },
+  {
+   "r": "PASCOA",
+   "o": "GL",
+   "t": "nome",
+   "q": 4,
+   "obs": "Páscoa: coelho e ovos"
+  },
+  {
+   "r": "CANCUN",
+   "o": "GL",
+   "t": "nome",
+   "q": 4,
+   "obs": "Cancún: caribe mexicano"
+  },
+  {
+   "r": "CALVIN",
+   "o": "GL",
+   "t": "nome",
+   "q": 4,
+   "obs": "Calvin: amigo de Haroldo; Klein"
+  },
+  {
+   "r": "BRAHMA",
+   "o": "GL",
+   "t": "nome",
+   "q": 4,
+   "obs": "Brahma: deus hindu e cerveja"
+  },
+  {
+   "r": "DORIAN",
+   "o": "GL",
+   "t": "nome",
+   "q": 4,
+   "obs": "Dorian: Gray do retrato"
+  },
+  {
+   "r": "BILBAO",
+   "o": "GL",
+   "t": "nome",
+   "q": 4,
+   "obs": "Bilbao: Guggenheim"
+  },
+  {
+   "r": "GIBSON",
+   "o": "GL",
+   "t": "nome",
+   "q": 4,
+   "obs": "Gibson: Coração Valente; guitarra"
+  },
+  {
+   "r": "OLIVER",
+   "o": "GL",
+   "t": "nome",
+   "q": 4,
+   "obs": "Oliver: Twist"
+  },
+  {
+   "r": "ASIMOV",
+   "o": "GL",
+   "t": "nome",
+   "q": 4,
+   "obs": "Asimov: Isaac, das leis da robótica"
+  },
+  {
+   "r": "DEDALO",
+   "o": "GL",
+   "t": "nome",
+   "q": 4,
+   "obs": "Dédalo: fez o labirinto"
+  },
+  {
+   "r": "CRUSOE",
+   "o": "GL",
+   "t": "nome",
+   "q": 4,
+   "obs": "Crusoé: náufrago de Defoe"
+  },
+  {
+   "r": "PISCINA",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Piscina: raia"
+  },
+  {
+   "r": "BENGALA",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Bengala: apoio de House"
+  },
+  {
+   "r": "VESPERA",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Véspera: de Natal"
+  },
+  {
+   "r": "CAVERNA",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Caverna: de Platão"
+  },
+  {
+   "r": "ORGULHO",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Orgulho: e preconceito"
+  },
+  {
+   "r": "RECORDE",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Recorde: de Bolt"
+  },
+  {
+   "r": "SEGREDO",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Segredo: de Victoria"
+  },
+  {
+   "r": "ARQUIVO",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Arquivo: X, série"
+  },
+  {
+   "r": "TEIMOSO",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Teimoso: feito mula"
+  },
+  {
+   "r": "PLANETA",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Planeta: dos Macacos"
+  },
+  {
+   "r": "RESGATE",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Resgate: do soldado Ryan"
+  },
+  {
+   "r": "IMPERIO",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Império: Romano"
+  },
+  {
+   "r": "BILHETE",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Bilhete: só de ida"
+  },
+  {
+   "r": "CANGURU",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Canguru: pula na Austrália"
+  },
+  {
+   "r": "PINGUIM",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Pinguim: de geladeira"
+  },
+  {
+   "r": "CARACOL",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Caracol: casa nas costas"
+  },
+  {
+   "r": "PARAISO",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Paraíso: perdido"
+  },
+  {
+   "r": "DESERTO",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Deserto: Saara"
+  },
+  {
+   "r": "LAGRIMA",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Lágrima: cai"
+  },
+  {
+   "r": "BOLACHA",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Bolacha: ou biscoito"
+  },
+  {
+   "r": "MILAGRE",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Milagre: multiplica pães"
+  },
+  {
+   "r": "PALACIO",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Palácio: de Buckingham"
+  },
+  {
+   "r": "RELOGIO",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Relógio: tique-taque"
+  },
+  {
+   "r": "MARTELO",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Martelo: de Thor"
+  },
+  {
+   "r": "SORRISO",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Sorriso: da Mona Lisa"
+  },
+  {
+   "r": "INCENSO",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Incenso: presente dos magos"
+  },
+  {
+   "r": "CAMPEAO",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Campeão: leva a taça"
+  },
+  {
+   "r": "REMEDIO",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Remédio: amargo"
+  },
+  {
+   "r": "ESTRELA",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Estrela: cadente"
+  },
+  {
+   "r": "CORRIDA",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Corrida: de São Silvestre"
+  },
+  {
+   "r": "PALHACO",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Palhaço: do circo"
+  },
+  {
+   "r": "RIQUEZA",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Riqueza: tesouro"
+  },
+  {
+   "r": "ANFIBIO",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Anfíbio: sapo ou rã"
+  },
+  {
+   "r": "FABRICA",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Fábrica: de chocolate"
+  },
+  {
+   "r": "BAGAGEM",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Bagagem: extraviada"
+  },
+  {
+   "r": "SINATRA",
+   "o": "GL",
+   "t": "nome",
+   "q": 5,
+   "obs": "Sinatra: My Way"
+  },
+  {
+   "r": "SANTANA",
+   "o": "GL",
+   "t": "nome",
+   "q": 5,
+   "obs": "Santana: Carlos, Smooth"
+  },
+  {
+   "r": "BRITNEY",
+   "o": "GL",
+   "t": "nome",
+   "q": 5,
+   "obs": "Britney: oops!"
+  },
+  {
+   "r": "HOLANDA",
+   "o": "GL",
+   "t": "nome",
+   "q": 5,
+   "obs": "Holanda: terra dos moinhos"
+  },
+  {
+   "r": "ESCOCIA",
+   "o": "GL",
+   "t": "nome",
+   "q": 5,
+   "obs": "Escócia: kilt e uísque"
+  },
+  {
+   "r": "IRLANDA",
+   "o": "GL",
+   "t": "nome",
+   "q": 5,
+   "obs": "Irlanda: trevo e Guinness"
+  },
+  {
+   "r": "BOLIVIA",
+   "o": "GL",
+   "t": "nome",
+   "q": 5,
+   "obs": "Bolívia: Salar de Uyuni"
+  },
+  {
+   "r": "COLOMBO",
+   "o": "GL",
+   "t": "nome",
+   "q": 5,
+   "obs": "Colombo: 1492"
+  },
+  {
+   "r": "POKEMON",
+   "o": "GL",
+   "t": "nome",
+   "q": 5,
+   "obs": "Pokémon: temos que pegar"
+  },
+  {
+   "r": "NAPOLES",
+   "o": "GL",
+   "t": "nome",
+   "q": 5,
+   "obs": "Nápoles: pizza e Maradona"
+  },
+  {
+   "r": "URUGUAI",
+   "o": "GL",
+   "t": "nome",
+   "q": 5,
+   "obs": "Uruguai: Maracanazo"
+  },
+  {
+   "r": "PUCCINI",
+   "o": "GL",
+   "t": "nome",
+   "q": 4,
+   "obs": "Puccini: La Bohème"
+  },
+  {
+   "r": "KURIRIN",
+   "o": "GL",
+   "t": "nome",
+   "q": 4,
+   "obs": "Kuririn: careca amigo de Goku"
+  },
+  {
+   "r": "FENICIO",
+   "o": "GL",
+   "t": "nome",
+   "q": 4,
+   "obs": "Fenício: inventou alfabeto"
+  },
+  {
+   "r": "SAITAMA",
+   "o": "GL",
+   "t": "nome",
+   "q": 4,
+   "obs": "Saitama: herói de um soco"
+  },
+  {
+   "r": "BAHAMAS",
+   "o": "GL",
+   "t": "nome",
+   "q": 4,
+   "obs": "Bahamas: ilhas de iates"
+  },
+  {
+   "r": "VOYAGER",
+   "o": "GL",
+   "t": "nome",
+   "q": 4,
+   "obs": "Voyager: disco dourado no espaço"
+  },
+  {
+   "r": "WHITNEY",
+   "o": "GL",
+   "t": "nome",
+   "q": 4,
+   "obs": "Whitney: Houston, O Guarda-Costas"
+  },
+  {
+   "r": "SEATTLE",
+   "o": "GL",
+   "t": "nome",
+   "q": 4,
+   "obs": "Seattle: grunge"
+  },
+  {
+   "r": "SHEERAN",
+   "o": "GL",
+   "t": "nome",
+   "q": 4,
+   "obs": "Sheeran: Ed, Shape of You"
+  },
+  {
+   "r": "MALCOLM",
+   "o": "GL",
+   "t": "nome",
+   "q": 4,
+   "obs": "Malcolm: X; no meio"
+  },
+  {
+   "r": "SCROOGE",
+   "o": "GL",
+   "t": "nome",
+   "q": 4,
+   "obs": "Scrooge: avarento de Dickens"
+  },
+  {
+   "r": "CALIPSO",
+   "o": "GL",
+   "t": "nome",
+   "q": 4,
+   "obs": "Calipso: prendeu Ulisses"
+  },
+  {
+   "r": "CURACAO",
+   "o": "GL",
+   "t": "nome",
+   "q": 4,
+   "obs": "Curaçao: licor azul"
+  },
+  {
+   "r": "ARIZONA",
+   "o": "GL",
+   "t": "nome",
+   "q": 4,
+   "obs": "Arizona: Grand Canyon"
+  },
+  {
+   "r": "DINHEIRO",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Dinheiro: não traz felicidade"
+  },
+  {
+   "r": "COGUMELO",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Cogumelo: faz Mario crescer"
+  },
+  {
+   "r": "CARAVANA",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Caravana: passa, cães ladram"
+  },
+  {
+   "r": "FLORESTA",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Floresta: negra é bolo"
+  },
+  {
+   "r": "MOSTARDA",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Mostarda: amarela no hot dog"
+  },
+  {
+   "r": "CARAVELA",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Caravela: de Colombo"
+  },
+  {
+   "r": "TELEFONE",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Telefone: sem fio"
+  },
+  {
+   "r": "SILENCIO",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Silêncio: dos inocentes"
+  },
+  {
+   "r": "BINOCULO",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Binóculo: vê longe"
+  },
+  {
+   "r": "LANTERNA",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Lanterna: ilumina; último da tabela"
+  },
+  {
+   "r": "PRINCIPE",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Príncipe: encantado"
+  },
+  {
+   "r": "PESADELO",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Pesadelo: de Freddy"
+  },
+  {
+   "r": "SEMAFORO",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Semáforo: verde, amarelo"
+  },
+  {
+   "r": "TROMBONE",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Trombone: de vara"
+  },
+  {
+   "r": "ESPIRITO",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Espírito: do Natal"
+  },
+  {
+   "r": "PIRAMIDE",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Pirâmide: do Egito"
+  },
+  {
+   "r": "ISTAMBUL",
+   "o": "GL",
+   "t": "nome",
+   "q": 5,
+   "obs": "Istambul: entre dois continentes"
+  },
+  {
+   "r": "PARAGUAI",
+   "o": "GL",
+   "t": "nome",
+   "q": 5,
+   "obs": "Paraguai: compras em Ciudad del Este"
+  },
+  {
+   "r": "POSEIDON",
+   "o": "GL",
+   "t": "nome",
+   "q": 5,
+   "obs": "Poseidon: deus grego do mar"
+  },
+  {
+   "r": "AFRODITE",
+   "o": "GL",
+   "t": "nome",
+   "q": 5,
+   "obs": "Afrodite: deusa grega do amor"
+  },
+  {
+   "r": "FLORENCA",
+   "o": "GL",
+   "t": "nome",
+   "q": 5,
+   "obs": "Florença: Davi de Michelangelo"
+  },
+  {
+   "r": "COLTRANE",
+   "o": "GL",
+   "t": "nome",
+   "q": 4,
+   "obs": "Coltrane: A Love Supreme"
+  },
+  {
+   "r": "BRUXELAS",
+   "o": "GL",
+   "t": "nome",
+   "q": 4,
+   "obs": "Bruxelas: capital belga"
+  },
+  {
+   "r": "MIYAZAKI",
+   "o": "GL",
+   "t": "nome",
+   "q": 4,
+   "obs": "Miyazaki: pai de Totoro"
+  },
+  {
+   "r": "MAMMAMIA",
+   "o": "GL",
+   "t": "nome",
+   "q": 4,
+   "obs": "Mamma Mia: musical do Abba"
+  },
+  {
+   "r": "MARSELHA",
+   "o": "GL",
+   "t": "nome",
+   "q": 4,
+   "obs": "Marselha: hino e bandido"
+  },
+  {
+   "r": "BROADWAY",
+   "o": "GL",
+   "t": "nome",
+   "q": 4,
+   "obs": "Broadway: musicais"
+  },
+  {
+   "r": "SOFOCLES",
+   "o": "GL",
+   "t": "nome",
+   "q": 4,
+   "obs": "Sófocles: Édipo Rei"
+  },
+  {
+   "r": "TARTARUGA",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Tartaruga: Ninja"
+  },
+  {
+   "r": "SAPATILHA",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Sapatilha: bailarina"
+  },
+  {
+   "r": "GUERREIRO",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Guerreiro: viking"
+  },
+  {
+   "r": "LABIRINTO",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Labirinto: do Minotauro"
+  },
+  {
+   "r": "UNICORNIO",
+   "o": "GL",
+   "t": "nome",
+   "q": 5,
+   "obs": "Unicórnio: cavalo de um chifre"
+  },
+  {
+   "r": "MAGALHAES",
+   "o": "GL",
+   "t": "nome",
+   "q": 5,
+   "obs": "Magalhães: estreito e volta ao mundo"
+  },
+  {
+   "r": "HALLOWEEN",
+   "o": "GL",
+   "t": "nome",
+   "q": 4,
+   "obs": "Halloween: doces ou travessuras"
+  },
+  {
+   "r": "ESPARTANO",
+   "o": "GL",
+   "t": "nome",
+   "q": 4,
+   "obs": "Espartano: durão"
+  },
+  {
+   "r": "PENNYWISE",
+   "o": "GL",
+   "t": "nome",
+   "q": 4,
+   "obs": "Pennywise: palhaço de It"
+  },
+  {
+   "r": "FRANCISCO",
+   "o": "GL",
+   "t": "nome",
+   "q": 4,
+   "obs": "Francisco: papa argentino (1936-2025) e santo dos bichos"
+  },
+  {
+   "r": "MARINHEIRO",
+   "o": "GL",
+   "t": "comum",
+   "q": 5,
+   "obs": "Marinheiro: Popeye"
+  },
+  {
+   "r": "SAILORMOON",
+   "o": "GL",
+   "t": "nome",
+   "q": 4,
+   "obs": "Sailor Moon: guerreira da Lua"
+  },
+  {
+   "r": "CASSIOPEIA",
+   "o": "GL",
+   "t": "nome",
+   "q": 4,
+   "obs": "Cassiopeia: constelação em W"
+  },
+  {
+   "r": "HELLOKITTY",
+   "o": "GL",
+   "t": "nome",
+   "q": 4,
+   "obs": "Hello Kitty: gatinha japonesa sem boca"
+  },
+  {
+   "r": "RAMAZZOTTI",
+   "o": "GL",
+   "t": "nome",
+   "q": 4,
+   "obs": "Ramazzotti: Eros"
+  },
+  {
+   "r": "ZUCKERBERG",
+   "o": "GL",
+   "t": "nome",
+   "q": 4,
+   "obs": "Zuckerberg: Facebook"
+  },
+  {
+   "r": "TELETUBBIES",
+   "o": "GL",
+   "t": "nome",
+   "q": 4,
+   "obs": "Teletubbies: Tinky Winky e turma"
+  },
+  {
+   "r": "FOOFIGHTERS",
+   "o": "GL",
+   "t": "nome",
+   "q": 4,
+   "obs": "Foo Fighters: Dave Grohl"
+  },
+  {
+   "r": "FRANKENSTEIN",
+   "o": "GL",
+   "t": "nome",
+   "q": 5,
+   "obs": "Frankenstein: criador do monstro"
+  }
+ ],
+ "temas": [
+  {
+   "nivel": "dificil",
+   "titulo": "Repeteco",
+   "tema": "Palavras que se repetem, ou quase: a segunda metade ecoa a primeira",
+   "entradas": [
+    {
+     "r": "PINGUEPONGUE",
+     "o": "GL",
+     "obs": "Pingue-pongue: vai e volta sobre a mesa"
+    },
+    {
+     "r": "QUEBRAQUEBRA",
+     "o": "BR",
+     "obs": "Quebra-quebra: tumulto que dá prejuízo"
+    },
+    {
+     "r": "ZIGUEZAGUE",
+     "o": "GL",
+     "obs": "Zigue-zague: caminho de quem não sabe andar reto"
+    },
+    {
+     "r": "LENGALENGA",
+     "o": "BR",
+     "obs": "Lenga-lenga: conversa que não anda"
+    },
+    {
+     "r": "TIQUETAQUE",
+     "o": "GL",
+     "obs": "Tique-taque: a voz do relógio"
+    },
+    {
+     "r": "CORRECORRE",
+     "o": "BR",
+     "obs": "Corre-corre: véspera de Natal"
+    },
+    {
+     "r": "PEGAPEGA",
+     "o": "BR",
+     "obs": "Pega-pega: brincadeira em que tá com você"
+    },
+    {
+     "r": "BATEBATE",
+     "o": "GL",
+     "obs": "Bate-bate: carrinho do parque de diversões"
+    }
+   ]
+  },
+  {
+   "nivel": "dificil",
+   "titulo": "Conta de padaria",
+   "tema": "Nomes com número: somando tudo, a conta não fecha",
+   "entradas": [
+    {
+     "r": "MILEUMANOITES",
+     "o": "GL",
+     "obs": "Mil e uma noites: as de Sherazade"
+    },
+    {
+     "r": "QUATROQUEIJOS",
+     "o": "GL",
+     "obs": "Quatro queijos: pizza ou molho"
+    },
+    {
+     "r": "TRESPATETAS",
+     "o": "GL",
+     "obs": "Três Patetas: Moe, Larry e Curly"
+    },
+    {
+     "r": "TRESMARIAS",
+     "o": "GL",
+     "obs": "Três Marias: cinturão de Órion"
+    },
+    {
+     "r": "DOISIRMAOS",
+     "o": "BR",
+     "obs": "Dois Irmãos: romance de Milton Hatoum; morro do Vidigal"
+    },
+    {
+     "r": "MILFOLHAS",
+     "o": "GL",
+     "obs": "Mil-folhas: doce francês"
+    },
+    {
+     "r": "MEIADUZIA",
+     "o": "BR",
+     "obs": "Meia dúzia: seis, para quem compra ovos"
+    }
+   ]
+  },
+  {
+   "nivel": "dificil",
+   "titulo": "Previsão do tempo",
+   "tema": "Expressões e objetos com fenômenos do clima",
+   "entradas": [
+    {
+     "r": "CHUVADEPRATA",
+     "o": "BR",
+     "obs": "Chuva de Prata: sucesso de Gal Costa"
+    },
+    {
+     "r": "GUARDACHUVA",
+     "o": "GL",
+     "obs": "Guarda-chuva: abre quando o tempo fecha"
+    },
+    {
+     "r": "ARCODAVELHA",
+     "o": "BR",
+     "obs": "Arco-da-velha: coisas dele são espantosas"
+    },
+    {
+     "r": "BOLADENEVE",
+     "o": "GL",
+     "obs": "Bola de neve: cresce como dívida"
+    },
+    {
+     "r": "FRENTEFRIA",
+     "o": "BR",
+     "obs": "Frente fria: promete derrubar a temperatura"
+    },
+    {
+     "r": "QUEBRAGELO",
+     "o": "GL",
+     "obs": "Quebra-gelo: navio polar ou primeira piada da reunião"
+    },
+    {
+     "r": "CATAVENTO",
+     "o": "GL",
+     "obs": "Cata-vento: gira sem sair do lugar"
+    },
+    {
+     "r": "PARARAIOS",
+     "o": "GL",
+     "obs": "Para-raios: invento atribuído a Benjamin Franklin"
+    }
+   ]
+  },
+  {
+   "nivel": "dificil",
+   "titulo": "Lista de chamada",
+   "tema": "Coisas, bichos e lugares com nome de gente",
+   "entradas": [
+    {
+     "r": "MARIAFUMACA",
+     "o": "BR",
+     "obs": "Maria-fumaça: locomotiva a vapor"
+    },
+    {
+     "r": "JOAODEBARRO",
+     "o": "BR",
+     "obs": "João-de-barro: pássaro construtor"
+    },
+    {
+     "r": "VITORIAREGIA",
+     "o": "BR",
+     "obs": "Vitória-régia: planta aquática gigante da Amazônia"
+    },
+    {
+     "r": "BANHOMARIA",
+     "o": "GL",
+     "obs": "Banho-maria: aquecimento sem pressa"
+    },
+    {
+     "r": "JOAOPESSOA",
+     "o": "BR",
+     "obs": "João Pessoa: capital paraibana"
+    },
+    {
+     "r": "MARIAMOLE",
+     "o": "BR",
+     "obs": "Maria-mole: doce de clara e coco"
+    },
+    {
+     "r": "ZECARIOCA",
+     "o": "BR",
+     "obs": "Zé Carioca: papagaio da Disney, 1942"
+    },
+    {
+     "r": "DONABENTA",
+     "o": "BR",
+     "obs": "Dona Benta: avó do Sítio e livro de receitas"
+    }
+   ]
+  },
+  {
+   "nivel": "dificil",
+   "titulo": "Casal vinte",
+   "tema": "Duplas inseparáveis, com o E no meio",
+   "entradas": [
+    {
+     "r": "ROMEUEJULIETA",
+     "o": "GL",
+     "obs": "Romeu e Julieta: casal de Verona; goiabada com queijo"
+    },
+    {
+     "r": "BATMANEROBIN",
+     "o": "GL",
+     "obs": "Batman e Robin: dupla dinâmica de Gotham"
+    },
+    {
+     "r": "ARROZEFEIJAO",
+     "o": "BR",
+     "obs": "Arroz e feijão: dupla titular do prato"
+    },
+    {
+     "r": "QUEIJOEVINHO",
+     "o": "GL",
+     "obs": "Queijo e vinho: dupla de noite fria"
+    },
+    {
+     "r": "TOMEJERRY",
+     "o": "GL",
+     "obs": "Tom e Jerry: perseguição desde 1940"
+    },
+    {
+     "r": "YINEYANG",
+     "o": "GL",
+     "obs": "Yin e yang: opostos que se completam"
+    },
+    {
+     "r": "CAOEGATO",
+     "o": "GL",
+     "obs": "Cão e gato: brigam por tradição"
+    },
+    {
+     "r": "ADAOEEVA",
+     "o": "GL",
+     "obs": "Adão e Eva: primeiro casal, sem sogra"
+    }
+   ]
+  },
+  {
+   "nivel": "dificil",
+   "titulo": "Museu do modem",
+   "tema": "Relíquias da vida antes do celular",
+   "entradas": [
+    {
+     "r": "FITACASSETE",
+     "o": "GL",
+     "obs": "Fita cassete: pedia uma caneta para rebobinar"
+    },
+    {
+     "r": "CAMPOMINADO",
+     "o": "GL",
+     "obs": "Campo minado: jogo do Windows que explodia"
+    },
+    {
+     "r": "ENCICLOPEDIA",
+     "o": "GL",
+     "obs": "Enciclopédia: ocupava a estante antes da Wikipédia"
+    },
+    {
+     "r": "MIMEOGRAFO",
+     "o": "BR",
+     "obs": "Mimeógrafo: prova da escola com cheiro de álcool"
+    },
+    {
+     "r": "TAMAGOTCHI",
+     "o": "GL",
+     "obs": "Tamagotchi: bichinho virtual de 1996"
+    },
+    {
+     "r": "PACIENCIA",
+     "o": "GL",
+     "obs": "Paciência: cartas no computador da firma; virtude"
+    },
+    {
+     "r": "LANHOUSE",
+     "o": "BR",
+     "obs": "Lan house: Counter-Strike por hora"
+    },
+    {
+     "r": "DISQUETE",
+     "o": "GL",
+     "obs": "Disquete: virou ícone de salvar"
+    }
+   ]
+  },
+  {
+   "nivel": "mestre",
+   "titulo": "Bicho escondido",
+   "tema": "Cada resposta esconde um animal entre as letras",
+   "entradas": [
+    {
+     "r": "ESCAPATORIA",
+     "o": "GL",
+     "obs": "Escapatória: saída; esconde PATO"
+    },
+    {
+     "r": "LABORATORIO",
+     "o": "GL",
+     "obs": "Laboratório: lugar de experiências; esconde RATO"
+    },
+    {
+     "r": "MEGALOPOLE",
+     "o": "GL",
+     "obs": "Megalópole: cidade imensa; esconde GALO"
+    },
+    {
+     "r": "CANTAREIRA",
+     "o": "BR",
+     "obs": "Cantareira: sistema que abastece São Paulo; esconde ANTA"
+    },
+    {
+     "r": "CINEMATECA",
+     "o": "BR",
+     "obs": "Cinemateca: guarda filmes; esconde EMA"
+    },
+    {
+     "r": "CONCURSO",
+     "o": "BR",
+     "obs": "Concurso: sonho da estabilidade; esconde URSO"
+    },
+    {
+     "r": "BOICOTAR",
+     "o": "GL",
+     "obs": "Boicotar: recusar em protesto; esconde BOI"
+    }
+   ]
+  },
+  {
+   "nivel": "mestre",
+   "titulo": "Quina de vogais",
+   "tema": "Cada resposta usa as cinco vogais",
+   "entradas": [
+    {
+     "r": "EDUCATIVO",
+     "o": "BR",
+     "obs": "Educativo: que ensina"
+    },
+    {
+     "r": "EUCALIPTO",
+     "o": "GL",
+     "obs": "Eucalipto: comida de coala"
+    },
+    {
+     "r": "EQUACIONAR",
+     "o": "GL",
+     "obs": "Equacionar: pôr o problema em termos"
+    },
+    {
+     "r": "PNEUMATICO",
+     "o": "GL",
+     "obs": "Pneumático: movido a ar; de borracha"
+    },
+    {
+     "r": "EDUCACIONAL",
+     "o": "BR",
+     "obs": "Educacional: relativo ao ensino"
+    },
+    {
+     "r": "REPUBLICANO",
+     "o": "GL",
+     "obs": "Republicano: avesso ao trono"
+    },
+    {
+     "r": "AERONAUTICO",
+     "o": "BR",
+     "obs": "Aeronáutico: setor da Embraer"
+    }
+   ]
+  },
+  {
+   "nivel": "mestre",
+   "titulo": "Dó maior",
+   "tema": "Respostas que começam, em ordem, com as notas da escala",
+   "entradas": [
+    {
+     "r": "DOBRADURA",
+     "o": "GL",
+     "obs": "Dobradura: origami em bom português"
+    },
+    {
+     "r": "RELAMPAGO",
+     "o": "GL",
+     "obs": "Relâmpago: chega antes do trovão; Marquinhos"
+    },
+    {
+     "r": "MICROFONE",
+     "o": "GL",
+     "obs": "Microfone: amigo do cantor"
+    },
+    {
+     "r": "FAROFEIRO",
+     "o": "BR",
+     "obs": "Farofeiro: leva o almoço à praia"
+    },
+    {
+     "r": "SOLTEIRAO",
+     "o": "BR",
+     "obs": "Solteirão: fugiu do altar por anos"
+    },
+    {
+     "r": "LABAREDA",
+     "o": "GL",
+     "obs": "Labareda: língua de fogo"
+    },
+    {
+     "r": "SIMPATIA",
+     "o": "BR",
+     "obs": "Simpatia: receita de vovó para casar; carisma"
+    }
+   ]
+  },
+  {
+   "nivel": "mestre",
+   "titulo": "Fala tupi",
+   "tema": "Topônimos paulistas pelo sentido tradicionalmente atribuído em tupi",
+   "entradas": [
+    {
+     "r": "PARANAPIACABA",
+     "o": "BR",
+     "obs": "Paranapiacaba: de onde se vê o mar"
+    },
+    {
+     "r": "GUARATINGUETA",
+     "o": "BR",
+     "obs": "Guaratinguetá: muitas garças brancas"
+    },
+    {
+     "r": "ANHANGABAU",
+     "o": "BR",
+     "obs": "Anhangabaú: rio do espírito mau"
+    },
+    {
+     "r": "ITAPECERICA",
+     "o": "BR",
+     "obs": "Itapecerica: pedra escorregadia; da Serra"
+    },
+    {
+     "r": "TAMANDUATEI",
+     "o": "BR",
+     "obs": "Tamanduateí: rio dos tamanduás"
+    },
+    {
+     "r": "IBIRAPUERA",
+     "o": "BR",
+     "obs": "Ibirapuera: árvore que já foi"
+    },
+    {
+     "r": "JABAQUARA",
+     "o": "BR",
+     "obs": "Jabaquara: refúgio de fugitivos; ponta da Linha Azul"
+    }
+   ]
+  },
+  {
+   "nivel": "mestre",
+   "titulo": "Quem matou?",
+   "tema": "Vítimas, detetives e endereços da ficção policial",
+   "entradas": [
+    {
+     "r": "ODETEROITMAN",
+     "o": "BR",
+     "obs": "Odete Roitman: vítima mais famosa da TV brasileira"
+    },
+    {
+     "r": "SALOMAOAYALA",
+     "o": "BR",
+     "obs": "Salomão Ayala: vítima de O Astro (1977)"
+    },
+    {
+     "r": "LAURAPALMER",
+     "o": "GL",
+     "obs": "Laura Palmer: vítima de Twin Peaks"
+    },
+    {
+     "r": "BAKERSTREET",
+     "o": "GL",
+     "obs": "Baker Street: rua de Sherlock Holmes"
+    },
+    {
+     "r": "ARSENELUPIN",
+     "o": "GL",
+     "obs": "Arsène Lupin: ladrão de casaca"
+    },
+    {
+     "r": "HERCULEPOIROT",
+     "o": "GL",
+     "obs": "Hercule Poirot: detetive das células cinzentas"
+    },
+    {
+     "r": "MISSMARPLE",
+     "o": "GL",
+     "obs": "Miss Marple: detetive tricoteira de Agatha Christie"
+    },
+    {
+     "r": "SCOOBYDOO",
+     "o": "GL",
+     "obs": "Scooby-Doo: farejador que trabalha por biscoito"
+    }
+   ]
+  },
+  {
+   "nivel": "mestre",
+   "titulo": "Metais pesados",
+   "tema": "Expressões e apelidos em que há metal na liga",
+   "entradas": [
+    {
+     "r": "HOMEMDEFERRO",
+     "o": "GL",
+     "obs": "Homem de Ferro: Tony Stark"
+    },
+    {
+     "r": "BODASDEPRATA",
+     "o": "GL",
+     "obs": "Bodas de prata: vinte e cinco anos de casamento"
+    },
+    {
+     "r": "DAMADEFERRO",
+     "o": "GL",
+     "obs": "Dama de Ferro: Margaret Thatcher"
+    },
+    {
+     "r": "GLOBODEOURO",
+     "o": "GL",
+     "obs": "Globo de Ouro: prêmio de Fernanda Torres e Wagner Moura"
+    },
+    {
+     "r": "MINADEOURO",
+     "o": "BR",
+     "obs": "Mina de ouro: negócio muito lucrativo"
+    },
+    {
+     "r": "PEDECHUMBO",
+     "o": "BR",
+     "obs": "Pé de chumbo: motorista apressado ou dançarino ruim"
+    },
+    {
+     "r": "PAPELALUMINIO",
+     "o": "GL",
+     "obs": "Papel-alumínio: embrulha a sobra do almoço"
+    }
+   ]
+  }
+ ]
+}

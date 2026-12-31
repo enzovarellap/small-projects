@@ -1,0 +1,53 @@
+{
+  "id": 83,
+  "titulo": "Elfo no Círio",
+  "tema": null,
+  "faixa": 3,
+  "nivel": "medio-dificil",
+  "grade": [
+    "POS###VER",
+    "ONO##MALI",
+    "VIL#GARFO",
+    "OXIGENIO#",
+    "##DUNGA##",
+    "#BARRACOS",
+    "CIRIO#ORC",
+    "AZIA##EBA",
+    "LUA###SER"
+  ],
+  "tematicas": [],
+  "pistas": {
+    "h": [
+      {"n":1,"r":"POS","p":"Prefixo que abre \"graduação\" e \"moderno\"","o":"GL"},
+      {"n":4,"r":"VER","p":"Crer, segundo São Tomé","o":"GL"},
+      {"n":7,"r":"ONO","p":"Yoko, viúva de John","o":"GL"},
+      {"n":8,"r":"MALI","p":"País africano do ouro de Mansa Musa","o":"GL"},
+      {"n":9,"r":"VIL","p":"Desprezível, baixo","o":"GL"},
+      {"n":10,"r":"GARFO","p":"Fica à esquerda do prato, manda a etiqueta","o":"GL"},
+      {"n":11,"r":"OXIGENIO","p":"O elemento O","o":"GL"},
+      {"n":13,"r":"DUNGA","p":"Anão mudo que virou nome de técnico","o":"BR"},
+      {"n":14,"r":"BARRACOS","p":"Escândalos armados em público, do condomínio ao BBB","o":"BR"},
+      {"n":17,"r":"CIRIO","p":"O de Nazaré leva milhões às ruas de Belém","o":"BR"},
+      {"n":18,"r":"ORC","p":"Bicho feio que Legolas derruba às dezenas","o":"GL"},
+      {"n":19,"r":"AZIA","p":"Fogo no estômago depois do torresmo","o":"BR"},
+      {"n":20,"r":"EBA","p":"Comemoração de criança sem dever de casa","o":"BR"},
+      {"n":21,"r":"LUA","p":"Nova, crescente, cheia ou minguante","o":"GL"},
+      {"n":22,"r":"SER","p":"\"___ ou não ___\": dúvida de caveira na mão","o":"GL"}
+    ],
+    "v": [
+      {"n":1,"r":"POVO","p":"Sua voz é a voz de Deus, diz o ditado","o":"BR"},
+      {"n":2,"r":"ONIX","p":"Pedra preta usada em anéis","o":"GL"},
+      {"n":3,"r":"SOLIDARIA","p":"Economia das cooperativas; pessoa que ajuda","o":"BR"},
+      {"n":4,"r":"VARIACOES","p":"As Goldberg, de Bach","o":"GL"},
+      {"n":5,"r":"ELFO","p":"Dobby, para Harry Potter","o":"GL"},
+      {"n":6,"r":"RIO","p":"O Amazonas ou o São Francisco","o":"BR"},
+      {"n":8,"r":"MANGA","p":"Fruta que a lenda proíbe com leite","o":"BR"},
+      {"n":10,"r":"GENRO","p":"Ganhou uma sogra no casamento","o":"GL"},
+      {"n":12,"r":"GURIA","p":"Menina, do Paraná para baixo","o":"BR"},
+      {"n":14,"r":"BIZU","p":"Dica quente do cursinho militar","o":"BR"},
+      {"n":15,"r":"ORBE","p":"Esfera que o rei segura na coroação","o":"GL"},
+      {"n":16,"r":"SCAR","p":"Leão da cicatriz e da inveja","o":"GL"},
+      {"n":17,"r":"CAL","p":"Deixa branca a parede do sítio","o":"BR"}
+    ]
+  }
+}

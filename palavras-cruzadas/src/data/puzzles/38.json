@@ -1,0 +1,44 @@
+{
+  "id": 38,
+  "titulo": "Mesinha na calçada",
+  "tema": "Volta ao mundo sem sair do lugar",
+  "faixa": 2,
+  "nivel": "medio",
+  "grade": [
+    "#CAFES##",
+    "#ATOMICO",
+    "#BANANAS",
+    "DELE#GIL",
+    "ELA#SUCO",
+    "DONZELA#",
+    "ESTELAR#",
+    "##ANORA#"
+  ],
+  "tematicas": [],
+  "pistas": {
+    "h": [
+      {"n":1,"r":"CAFES","p":"Em Paris, têm mesinha na calçada e garçom sem pressa","o":"GL"},
+      {"n":6,"r":"ATOMICO","p":"Relógio que atrasa menos que qualquer outro","o":"GL"},
+      {"n":9,"r":"BANANAS","p":"O lanche favorito dos Minions","o":"GL"},
+      {"n":10,"r":"DELE","p":"Nem meu, nem seu","o":"GL"},
+      {"n":11,"r":"GIL","p":"Compositor de \"Domingo no Parque\"","o":"BR"},
+      {"n":12,"r":"ELA","p":"\"___ Só Pensa em Beijar\", hit de MC Leozinho","o":"BR"},
+      {"n":13,"r":"SUCO","p":"O de caju mancha a roupa e refresca o Nordeste","o":"BR"},
+      {"n":14,"r":"DONZELA","p":"Espera o cavaleiro na torre, nos contos antigos","o":"GL"},
+      {"n":16,"r":"ESTELAR","p":"Como o elenco cheio de nomes de Hollywood","o":"GL"},
+      {"n":17,"r":"ANORA","p":"Filme de Sean Baker em que uma jovem do Brooklyn se casa com um herdeiro russo","o":"GL"}
+    ],
+    "v": [
+      {"n":1,"r":"CABELOS","p":"Serviam de escada na torre de Rapunzel","o":"GL"},
+      {"n":2,"r":"ATALANTA","p":"Corredora grega que perdeu a prova por causa de maçãs de ouro","o":"GL"},
+      {"n":3,"r":"FONE","p":"Vai no ouvido de quem não quer conversa no ônibus","o":"GL"},
+      {"n":4,"r":"EMA","p":"Prima brasileira do avestruz","o":"BR"},
+      {"n":5,"r":"SINGULAR","p":"O contrário de plural","o":"GL"},
+      {"n":7,"r":"CAICARA","p":"Pescador tradicional do litoral paulista","o":"BR"},
+      {"n":8,"r":"OSLO","p":"Cidade onde nasceu o a-ha, de \"Take On Me\"","o":"GL"},
+      {"n":10,"r":"DEDE","p":"O Santana que servia de escada para Didi","o":"BR"},
+      {"n":13,"r":"SELO","p":"O olho de boi, de 1843, é o mais famoso dos nossos","o":"BR"},
+      {"n":15,"r":"ZEN","p":"Jardim japonês de areia riscada com ancinho","o":"GL"}
+    ]
+  }
+}

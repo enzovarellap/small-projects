@@ -1,0 +1,34 @@
+{
+  "id": 70,
+  "titulo": "Na tigela e na torcida",
+  "tema": null,
+  "faixa": 1,
+  "nivel": "facil",
+  "grade": [
+    "TIME##",
+    "IMENSA",
+    "MILTON",
+    "#TERCO",
+    "#ACAI#",
+    "#RARO#"
+  ],
+  "tematicas": [],
+  "pistas": {
+    "h": [
+      {"n":1,"r":"TIME","p":"Onze jogadores com a mesma camisa","o":"GL"},
+      {"n":5,"r":"IMENSA","p":"Muito grande, como a Floresta Amazônica","o":"BR"},
+      {"n":8,"r":"MILTON","p":"Nascimento, voz de \"Canção da América\"","o":"BR"},
+      {"n":9,"r":"TERCO","p":"O católico reza passando as continhas entre os dedos","o":"BR"},
+      {"n":10,"r":"ACAI","p":"Fruto roxo servido gelado na tigela","o":"BR"},
+      {"n":11,"r":"RARO","p":"Que quase nunca acontece","o":"GL"}
+    ],
+    "v": [
+      {"n":1,"r":"TIM","p":"Maia, cantor de \"Gostava Tanto de Você\"","o":"BR"},
+      {"n":2,"r":"IMITAR","p":"Fazer como o papagaio faz com a nossa voz","o":"GL"},
+      {"n":3,"r":"MELECA","p":"Sujeirinha que a criança tira do nariz","o":"BR"},
+      {"n":4,"r":"ENTRAR","p":"O contrário de sair","o":"GL"},
+      {"n":6,"r":"SOCIO","p":"Parceiro de negócios","o":"GL"},
+      {"n":7,"r":"ANO","p":"Começa em janeiro e termina em dezembro","o":"GL"}
+    ]
+  }
+}

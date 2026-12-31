@@ -1,0 +1,62 @@
+{
+  "id": 86,
+  "titulo": "Experimento 626",
+  "tema": null,
+  "faixa": 3,
+  "nivel": "medio-dificil",
+  "grade": [
+    "GALERA#ALF",
+    "PRESAS#BOO",
+    "STITCH#BOT",
+    "#UTAH#CAPO",
+    "#RENATO###",
+    "###DRAMAS#",
+    "GAZE#PURA#",
+    "IZA#TUNICA",
+    "BUG#AMADOR",
+    "ALA#ZELOSO"
+  ],
+  "tematicas": [],
+  "pistas": {
+    "h": [
+      {"n":1,"r":"GALERA","p":"A do fundão chega por último e ri primeiro","o":"BR"},
+      {"n":7,"r":"ALF","p":"Gordon Shumway, para a família Tanner","o":"GL"},
+      {"n":10,"r":"PRESAS","p":"Dentes que entregam o Conde Drácula","o":"GL"},
+      {"n":11,"r":"BOO","p":"Menininha que chama o monstro Sulley de \"gatinho\"","o":"GL"},
+      {"n":12,"r":"STITCH","p":"Alienígena azul que Lilo adota como cachorro","o":"GL"},
+      {"n":13,"r":"BOT","p":"Programa que disputa com você o ingresso do show","o":"GL"},
+      {"n":14,"r":"UTAH","p":"Estado americano de Salt Lake City","o":"GL"},
+      {"n":15,"r":"CAPO","p":"Aberto no acostamento, denuncia o carro que ferveu","o":"BR"},
+      {"n":16,"r":"RENATO","p":"Portaluppi, o Gaúcho dos gramados","o":"BR"},
+      {"n":18,"r":"DRAMAS","p":"Os coreanos fazem o fã chorar com legenda","o":"GL"},
+      {"n":21,"r":"GAZE","p":"Tecido dos curativos e da múmia improvisada no Halloween","o":"GL"},
+      {"n":24,"r":"PURA","p":"Pinga sem limão, sem açúcar e sem gelo","o":"BR"},
+      {"n":25,"r":"IZA","p":"Cantora que já reinou à frente da bateria da Imperatriz","o":"BR"},
+      {"n":26,"r":"TUNICA","p":"Veste que o romano usava por baixo da toga","o":"GL"},
+      {"n":28,"r":"BUG","p":"O do milênio assustou em 1999 e quase não deu as caras","o":"GL"},
+      {"n":29,"r":"AMADOR","p":"Futebol de várzea, sem salário nem contrato","o":"BR"},
+      {"n":30,"r":"ALA","p":"Turma fantasiada entre dois carros alegóricos","o":"BR"},
+      {"n":31,"r":"ZELOSO","p":"Como o pai que só dorme quando ouve a chave na porta","o":"BR"}
+    ],
+    "v": [
+      {"n":1,"r":"GPS","p":"Conversa com satélites para achar a sua rua (sigla)","o":"GL"},
+      {"n":2,"r":"ARTUR","p":"Rei que tirou a espada da pedra","o":"GL"},
+      {"n":3,"r":"LEITE","p":"Vira queijo em Minas e doce em todo o Brasil","o":"BR"},
+      {"n":4,"r":"ESTANDE","p":"Espaço de cada editora na Bienal do Livro","o":"BR"},
+      {"n":5,"r":"RACHAR","p":"Dividir a corrida do aplicativo com os amigos","o":"BR"},
+      {"n":6,"r":"ASH","p":"Ketchum, dono de um rato elétrico","o":"GL"},
+      {"n":7,"r":"ABBA","p":"Venceu o Eurovision de 1974 com \"Waterloo\"","o":"GL"},
+      {"n":8,"r":"LOOP","p":"Volta completa da montanha-russa","o":"GL"},
+      {"n":9,"r":"FOTO","p":"A 3x4 do RG raramente sai boa","o":"BR"},
+      {"n":15,"r":"COMUNAL","p":"Sala ___, ponto de encontro da Grifinória em Hogwarts","o":"GL"},
+      {"n":17,"r":"TAPUME","p":"Muro provisório de madeira em volta da obra","o":"BR"},
+      {"n":19,"r":"ARIDO","p":"Como o deserto do Atacama","o":"GL"},
+      {"n":20,"r":"SACOS","p":"Corrida de festa junina em que se vai pulando","o":"BR"},
+      {"n":21,"r":"GIBA","p":"Ídolo do vôlei, ouro olímpico em Atenas","o":"BR"},
+      {"n":22,"r":"AZUL","p":"Cor da camisa do Brasil na final da Copa de 1958","o":"BR"},
+      {"n":23,"r":"ZAGA","p":"Setor de Aldair e Márcio Santos no tetra","o":"BR"},
+      {"n":26,"r":"TAZ","p":"Fera da Warner que devoraria até esta pista","o":"GL"},
+      {"n":27,"r":"ARO","p":"Parte redonda dos óculos de Harry Potter","o":"GL"}
+    ]
+  }
+}

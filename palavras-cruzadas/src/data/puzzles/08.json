@@ -1,0 +1,50 @@
+{
+  "id": 8,
+  "titulo": "Papo de mineiro",
+  "tema": null,
+  "faixa": 2,
+  "nivel": "medio",
+  "grade": [
+    "RARA#BOT",
+    "ABEL#AVE",
+    "PAJE#RNA",
+    "##EXIBIR",
+    "BAIANA##",
+    "ORC#TREM",
+    "OCA#EITA",
+    "MAO#REAL"
+  ],
+  "tematicas": [],
+  "pistas": {
+    "h": [
+      {"n":1,"r":"RARA","p":"Como a figurinha que ninguém arrisca no bafo","o":"BR"},
+      {"n":5,"r":"BOT","p":"Perfil que curte, comenta e não respira","o":"GL"},
+      {"n":8,"r":"ABEL","p":"Ferreira, técnico que deu três Libertadores ao Palmeiras","o":"BR"},
+      {"n":9,"r":"AVE","p":"\"___ Maria!\", espanto bem nordestino","o":"BR"},
+      {"n":10,"r":"PAJE","p":"Líder espiritual da aldeia","o":"BR"},
+      {"n":11,"r":"RNA","p":"Molécula mensageira de certas vacinas (sigla)","o":"GL"},
+      {"n":12,"r":"EXIBIR","p":"Fazer o que o pavão faz com a cauda","o":"GL"},
+      {"n":14,"r":"BAIANA","p":"Vende acarajé de turbante e saia rodada","o":"BR"},
+      {"n":16,"r":"ORC","p":"Soldado feioso de Mordor","o":"GL"},
+      {"n":17,"r":"TREM","p":"Em Minas, pode ser qualquer coisa","o":"BR"},
+      {"n":20,"r":"OCA","p":"Moradia indígena, em palavra que veio do tupi","o":"BR"},
+      {"n":21,"r":"EITA","p":"Vixe, nossa, caramba!","o":"BR"},
+      {"n":22,"r":"MAO","p":"\"___ de vaca\": quem nunca abre a carteira","o":"BR"},
+      {"n":23,"r":"REAL","p":"Moeda que nasceu em julho de 1994","o":"BR"}
+    ],
+    "v": [
+      {"n":1,"r":"RAP","p":"Gênero de Kendrick Lamar, estrela do intervalo do Super Bowl de 2025","o":"GL"},
+      {"n":2,"r":"ABA","p":"Fica aberta no navegador, à espera de um \"leio depois\"","o":"GL"},
+      {"n":3,"r":"REJEICAO","p":"O fora, em termos psicológicos","o":"GL"},
+      {"n":4,"r":"ALEXA","p":"Assistente da Amazon que atende pelo nome","o":"GL"},
+      {"n":5,"r":"BARBARIE","p":"O contrário de civilização","o":"GL"},
+      {"n":6,"r":"OVNI","p":"Nave que teria visitado Varginha em 1996 (sigla)","o":"BR"},
+      {"n":7,"r":"TEAR","p":"Máquina em que o fio vira pano","o":"GL"},
+      {"n":13,"r":"INTER","p":"O Colorado de Porto Alegre","o":"BR"},
+      {"n":14,"r":"BOOM","p":"Explosão, no gibi ou nas vendas","o":"GL"},
+      {"n":15,"r":"ARCA","p":"Cruzeiro bíblico que só aceitava casais?","o":"GL"},
+      {"n":18,"r":"ETA","p":"\"___, lasqueira!\", exclamação do caipira","o":"BR"},
+      {"n":19,"r":"MAL","p":"O vilão está sempre do lado dele","o":"GL"}
+    ]
+  }
+}

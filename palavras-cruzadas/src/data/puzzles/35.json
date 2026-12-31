@@ -1,0 +1,34 @@
+{
+  "id": 35,
+  "titulo": "Coreto e pombal",
+  "tema": "Cenas de cidade pequena",
+  "faixa": 1,
+  "nivel": "facil",
+  "grade": [
+    "#CAPAZ",
+    "#APELO",
+    "#MUTUO",
+    "MARES#",
+    "PRACA#",
+    "BARAO#"
+  ],
+  "tematicas": [],
+  "pistas": {
+    "h": [
+      {"n":1,"r":"CAPAZ","p":"Quem consegue fazer","o":"GL"},
+      {"n":6,"r":"APELO","p":"Pedido feito com o coração na mão","o":"GL"},
+      {"n":7,"r":"MUTUO","p":"Como o amor em que um gosta e o outro também","o":"GL"},
+      {"n":8,"r":"MARES","p":"Sete, para os piratas","o":"GL"},
+      {"n":9,"r":"PRACA","p":"\"A ___ É Nossa\", humorístico do banco no SBT","o":"BR"},
+      {"n":10,"r":"BARAO","p":"\"___ Vermelho\", banda que revelou Cazuza","o":"BR"}
+    ],
+    "v": [
+      {"n":1,"r":"CAMARA","p":"Casa dos vereadores","o":"BR"},
+      {"n":2,"r":"APURAR","p":"Contar os votos depois da eleição","o":"BR"},
+      {"n":3,"r":"PETECA","p":"Brinquedo de penas que não se deve deixar cair","o":"BR"},
+      {"n":4,"r":"ALUSAO","p":"Referência indireta, sem dar nome aos bois","o":"GL"},
+      {"n":5,"r":"ZOO","p":"Passeio de criança em Sorocaba ou em Brasília, em forma curta","o":"BR"},
+      {"n":8,"r":"MPB","p":"Rótulo de Gal Costa e Chico Buarque nas lojas de discos (sigla)","o":"BR"}
+    ]
+  }
+}
