@@ -47,7 +47,7 @@ function artefato(): Plugin {
   const busca =
     `Jogo de palavras cruzadas em português, com ${total} quadros do 5x5 ao 15x15, do fácil ao mestre, ` +
     'e superdiretas, com as pistas dentro da grade. ' +
-    'A pessoa escolhe um quadro, toca na grade e digita as respostas; pode abrir o banco de palavras, verificar, revelar e usar lápis. Tem duelo por link, de 2 a 6 pessoas. ' +
+    'A pessoa escolhe um quadro, toca na grade e digita as respostas; pode abrir o banco de palavras, verificar, revelar e usar lápis. Tem duelo por link, de 2 a 6 pessoas, e uma direta do dia igual para todos. ' +
     'Visual limpo de jornal, em branco e verde. Também chamado de crossword ou cruzadinha.';
   return {
     name: 'entrelinhas-artefato',

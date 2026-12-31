@@ -88,6 +88,22 @@ Se várias pessoas pedem ao mesmo tempo, todas param no mesmo duelo: vale um que
 
 A ordem do arquivo faz parte do link: diretas novas entram no fim, e as atuais não mudam de lugar.
 
+### Direta do dia
+
+Uma direta por dia, igual para todos, em `#/diaria`. O dia é o do calendário de Brasília, qualquer que seja o fuso do aparelho. A edição nº 1 é a de 1º de janeiro de 2027; antes disso aparece a última da lista, como edição de estreia. Depois da última, a lista recomeça e o número segue crescendo.
+
+O progresso fica ligado ao dia (`diaria:0` a `diaria:6`, a semana mais recente) e o resultado, em `diarias`, por data. Nada disso entra nos contadores, no "Continuar" nem nas estatísticas da lista. A sequência conta dias seguidos concluídos e só zera quando passa um dia inteiro sem jogar. Quem começa antes da meia-noite termina a edição que abriu, e ela vale para aquele dia. Vale o primeiro resultado: a diária não tem "Recomeçar".
+
+Para acrescentar edições:
+
+1. `node scripts/generate-duelos.mjs <lexico.json> grades.json --total=10 --proc=1 --diarias` gera grades 8×10 que evitam as palavras da lista, dos duelos e das edições já escritas.
+2. Escreva `pistas.txt`: cada edição abre com `@3 palavra, palavra` (posição em `grades.json` e as respostas do banco, com acento) e segue com uma linha por resposta, `RESPOSTA|pista|BR` ou `GL`.
+3. `node scripts/monta-diarias.mjs grades.json pistas.txt` confere tudo e acrescenta ao fim de `src/data/diarias.json` e `src/data/banco-diarias.json`.
+4. `node scripts/casas-soltas.mjs <lexico.json>` lista as casas em que outra letra também forma palavra. Leia as pistas uma a uma.
+5. `npm test`.
+
+Edição nova entra sempre no fim, e as que existem não mudam de lugar. O número de edições decide qual grade cai em cada dia depois da primeira volta: acrescente antes de a lista acabar (a primeira volta vai até 31 de janeiro de 2027). Depois disso, publicar muda a grade do dia corrente para quem já a começou.
+
 ## Código
 
 - `src/lib`: regras do jogo, leitura do teclado, armazenamento e rotas, sem React.
@@ -96,4 +112,4 @@ A ordem do arquivo faz parte do link: diretas novas entram no fim, e as atuais n
 
 ### Banco
 
-`src/data/banco.json` traz, por id de quadro (diretas de duelo a partir de 1001), só as respostas mais difíceis: de 2 a 9, escolhidas à mão e com acento. Aparecem como no rodapé das revistas: `3/goa — ian. 4/kent.` Quadro novo precisa de uma linha ali; o teste do banco acusa se faltar.
+`src/data/banco.json` traz, por id de quadro (diretas de duelo a partir de 1001; as do dia, a partir de 2001, em `banco-diarias.json`), só as respostas mais difíceis: de 2 a 9, escolhidas à mão e com acento. Aparecem como no rodapé das revistas: `3/goa — ian. 4/kent.` Quadro novo precisa de uma linha ali; o teste do banco acusa se faltar.

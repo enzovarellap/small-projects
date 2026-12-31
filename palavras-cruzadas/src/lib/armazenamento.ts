@@ -1,3 +1,4 @@
+import { ehDia, numeroDo } from './dia';
 import { juntarRival, lerCodigo, lerDuelo, limparNome, terminou, type Duelo } from './duelo';
 import { lerRegistro, registroDe, type Registros } from './placarGeral';
 import { estadoInicial, type Estado } from './jogo';
@@ -21,6 +22,13 @@ export interface Recorde {
   semAjuda: boolean;
 }
 
+/** Uma direta do dia concluída: tempo, verificações e revelações. */
+export interface Diaria {
+  ms: number;
+  v: number;
+  r: number;
+}
+
 type Deposito = Pick<Storage, 'getItem' | 'setItem' | 'removeItem'>;
 
 function depositoPadrao(): Deposito | null {
@@ -34,6 +42,9 @@ function depositoPadrao(): Deposito | null {
 const numero = (x: unknown) => (typeof x === 'number' && Number.isFinite(x) && x >= 0 ? x : 0);
 const objeto = (x: unknown): Record<string, unknown> | null =>
   x && typeof x === 'object' && !Array.isArray(x) ? (x as Record<string, unknown>) : null;
+
+/** Só a semana mais recente fica com as letras; o resultado de cada dia está em "diarias", que não se apaga. */
+const chaveDoQuadro = (q: Quadro) => (q.dia ? `diaria:${numeroDo(q.dia) % 7}` : `quadro:${q.id}`);
 
 const bits = (v: boolean[]) => v.map((b) => (b ? '1' : '0')).join('');
 const deBits = (x: unknown, letras: string[]) =>
@@ -75,7 +86,8 @@ export class Armazenamento {
   }
 
   salvarQuadro(q: Quadro, e: Estado, ms: number): boolean {
-    return this.gravar(`quadro:${q.id}`, {
+    return this.gravar(chaveDoQuadro(q), {
+      dia: q.dia,
       hash: q.hash,
       letras: q.solucao.map((_, i) => e.letras[i] || '.').join(''),
       lapis: bits(e.lapis),
@@ -93,8 +105,8 @@ export class Armazenamento {
 
   /** null quando não há progresso, está corrompido ou é de outra versão da grade. */
   lerQuadro(q: Quadro): Salvo | null {
-    const s = objeto(this.ler(`quadro:${q.id}`));
-    if (!s || s.hash !== q.hash || typeof s.letras !== 'string') return null;
+    const s = objeto(this.ler(chaveDoQuadro(q)));
+    if (!s || s.hash !== q.hash || s.dia !== q.dia || typeof s.letras !== 'string') return null;
     const texto = s.letras;
     const letras = q.solucao.map((sol, i) => (sol && /^[A-Z]$/.test(texto[i] ?? '') ? texto[i]! : ''));
     const reveladas = deBits(s.reveladas, letras).map((r, i) => r && letras[i] === q.solucao[i]);
@@ -144,7 +156,21 @@ export class Armazenamento {
     return mapa;
   }
 
+  /** Diretas do dia concluídas, por dia. */
+  lerDiarias(): Map<string, Diaria> {
+    return new Map(Object.entries(objeto(this.ler('diarias')) ?? {}).flatMap(([dia, x]): [string, Diaria][] => {
+      const d = objeto(x);
+      return d && ehDia(dia) ? [[dia, { ms: numero(d.ms), v: numero(d.v), r: numero(d.r) }]] : [];
+    }));
+  }
+
   registrarConclusao(q: Quadro, e: Estado, ms: number) {
+    if (q.dia) {
+      // Vale o primeiro resultado do dia, e nada disso entra nos recordes da lista.
+      const feitas = this.lerDiarias();
+      if (!feitas.has(q.dia)) this.gravar('diarias', { ...Object.fromEntries(feitas), [q.dia]: { ms: Math.round(ms), v: e.verificacoes, r: e.revelacoes } });
+      return;
+    }
     const todos = objeto(this.ler('recordes')) ?? {};
     const antes = this.lerRecordes([q]).get(q.id);
     const valido = e.revelacoes === 0 ? Math.round(ms) : null;

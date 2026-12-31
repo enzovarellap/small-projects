@@ -16,6 +16,7 @@ import { Modal } from './Modal';
 import { Relogio } from './Relogio';
 import { useEntradaNativa } from './useEntradaNativa';
 import { Vitoria } from './Vitoria';
+import { VitoriaDiaria } from './VitoriaDiaria';
 
 /** Quadros em visão geral. Vive fora do componente para durar entre idas e voltas à lista. */
 const emVisaoGeral = new Set<number>();
@@ -69,7 +70,11 @@ export interface JogoDuelo {
   onSair: () => void;
 }
 
-export function Jogo({ quadro, modal, duelo }: { quadro: Quadro; modal: NomeModal | null; duelo?: JogoDuelo }) {
+export function Jogo({ quadro, modal, duelo, onHoje }: {
+  quadro: Quadro; modal: NomeModal | null; duelo?: JogoDuelo;
+  /** Só na direta do dia, quando a aberta já não é a de hoje. */
+  onHoje?: () => void;
+}) {
   const [partida] = useState(
     () => new Partida(quadro, deposito, duelo && new Cronometro(Math.max(0, Date.now() - duelo.inicio), Date.now)),
   );
@@ -136,7 +141,7 @@ export function Jogo({ quadro, modal, duelo }: { quadro: Quadro; modal: NomeModa
 
   // De layout, para salvar o tempo antes de a lista (que monta no mesmo commit) ler os cartões.
   useLayoutEffect(() => {
-    if (!noDuelo.current) deposito.gravarUltimo(quadro.id);
+    if (!noDuelo.current && !quadro.dia) deposito.gravarUltimo(quadro.id);
     const aoEsconder = () => document.hidden && partida.salvar();
     window.addEventListener('pagehide', partida.salvar);
     document.addEventListener('visibilitychange', aoEsconder);
@@ -145,7 +150,7 @@ export function Jogo({ quadro, modal, duelo }: { quadro: Quadro; modal: NomeModa
       window.removeEventListener('pagehide', partida.salvar);
       document.removeEventListener('visibilitychange', aoEsconder);
     };
-  }, [partida, quadro.id]);
+  }, [partida, quadro]);
 
   const concluidoAntes = useRef(concluido);
   useEffect(() => {
@@ -304,7 +309,8 @@ export function Jogo({ quadro, modal, duelo }: { quadro: Quadro; modal: NomeModa
                 <span>Concluído em <b className="tabular-nums">{formatarTempo(partida.cronometro.ms)}</b></span>
                 <span className="flex">
                   <button type="button" data-testid="result-btn" onClick={() => abrirModal('vitoria')} className="h-11 px-3 font-semibold text-verde">Resultado</button>
-                  <button type="button" data-testid="restart-btn" onClick={() => abrirModal('recomecar')} className="h-11 px-3 font-semibold text-verde">Recomeçar</button>
+                  {!quadro.dia && <button type="button" data-testid="restart-btn" onClick={() => abrirModal('recomecar')} className="h-11 px-3 font-semibold text-verde">Recomeçar</button>}
+                  {onHoje && <button type="button" data-testid="today-btn" onClick={onHoje} className="h-11 px-3 font-semibold text-verde">A de hoje</button>}
                 </span>
               </div>
             )}
@@ -389,7 +395,7 @@ export function Jogo({ quadro, modal, duelo }: { quadro: Quadro; modal: NomeModa
         <div className="surge absolute inset-0 z-20 bg-fundo" style={{ '--veu': 'transparent' } as CSSProperties}>
           <Modal titulo="Jogo pausado" onFechar={fechar} tipo="centro" testid="pause-modal">
             <p className="px-5 text-[15px] text-suave">
-              Nº {quadro.id}, {quadro.titulo}. Seu tempo até aqui: <b className="text-texto tabular-nums">{formatarTempo(partida.cronometro.ms)}</b>
+              {!quadro.dia && `Nº ${quadro.id}, `}{quadro.titulo}. Seu tempo até aqui: <b className="text-texto tabular-nums">{formatarTempo(partida.cronometro.ms)}</b>
             </p>
             <div className="p-5">
               <button type="button" data-testid="resume-btn" onClick={fechar} className="h-12 w-full rounded-full bg-verde font-semibold text-no-verde">Voltar ao jogo</button>
@@ -397,8 +403,9 @@ export function Jogo({ quadro, modal, duelo }: { quadro: Quadro; modal: NomeModa
           </Modal>
         </div>
       )}
-      {modal === 'vitoria' && concluido && (
-        <Vitoria quadro={quadro} estado={estado} ms={partida.cronometro.ms} onFechar={fechar} />
+      {modal === 'vitoria' && concluido && (quadro.dia
+        ? <VitoriaDiaria quadro={quadro} estado={estado} ms={partida.cronometro.ms} onFechar={fechar} onHoje={onHoje} />
+        : <Vitoria quadro={quadro} estado={estado} ms={partida.cronometro.ms} onFechar={fechar} />
       )}
     </div>
   );
