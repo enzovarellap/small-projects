@@ -1,7 +1,7 @@
 import { ehDia, numeroDo } from './dia';
 import { juntarRival, lerCodigo, lerDuelo, limparNome, terminou, type Duelo } from './duelo';
 import { lerRegistro, registroDe, type Registros } from './placarGeral';
-import { estadoInicial, type Estado } from './jogo';
+import { dicasAbertas, estadoInicial, type Estado } from './jogo';
 import { palavraEm, type Faixa, type Quadro } from './quadro';
 
 const PREFIXO = 'entrelinhas:v1:';
@@ -27,6 +27,8 @@ export interface Diaria {
   ms: number;
   v: number;
   r: number;
+  /** Dicas sobre a palavra; ausente quando não houve. */
+  d?: number;
 }
 
 type Deposito = Pick<Storage, 'getItem' | 'setItem' | 'removeItem'>;
@@ -99,6 +101,7 @@ export class Armazenamento {
       modoLapis: e.modoLapis,
       verificacoes: e.verificacoes,
       revelacoes: e.revelacoes,
+      dicas: e.dicas.join(''),
       ms: Math.round(ms),
     });
   }
@@ -126,6 +129,7 @@ export class Armazenamento {
         modoLapis: s.modoLapis === true,
         verificacoes: numero(s.verificacoes),
         revelacoes: numero(s.revelacoes),
+        dicas: base.dicas.map((_, i) => (typeof s.dicas === 'string' && /[12]/.test(s.dicas[i] ?? '') ? Number(s.dicas[i]) : 0)),
         // Derivado das letras: não dá para o arquivo dizer "concluído" com grade errada.
         concluido: letras.every((l, i) => l === q.solucao[i]),
       },
@@ -160,7 +164,7 @@ export class Armazenamento {
   lerDiarias(): Map<string, Diaria> {
     return new Map(Object.entries(objeto(this.ler('diarias')) ?? {}).flatMap(([dia, x]): [string, Diaria][] => {
       const d = objeto(x);
-      return d && ehDia(dia) ? [[dia, { ms: numero(d.ms), v: numero(d.v), r: numero(d.r) }]] : [];
+      return d && ehDia(dia) ? [[dia, { ms: numero(d.ms), v: numero(d.v), r: numero(d.r), ...(numero(d.d) && { d: numero(d.d) }) }]] : [];
     }));
   }
 
@@ -168,7 +172,7 @@ export class Armazenamento {
     if (q.dia) {
       // Vale o primeiro resultado do dia, e nada disso entra nos recordes da lista.
       const feitas = this.lerDiarias();
-      if (!feitas.has(q.dia)) this.gravar('diarias', { ...Object.fromEntries(feitas), [q.dia]: { ms: Math.round(ms), v: e.verificacoes, r: e.revelacoes } });
+      if (!feitas.has(q.dia)) this.gravar('diarias', { ...Object.fromEntries(feitas), [q.dia]: { ms: Math.round(ms), v: e.verificacoes, r: e.revelacoes, ...(dicasAbertas(e) && { d: dicasAbertas(e) }) } });
       return;
     }
     const todos = objeto(this.ler('recordes')) ?? {};
@@ -179,7 +183,7 @@ export class Armazenamento {
       hash: q.hash,
       ms: Math.round(ms),
       melhor: melhores.length ? Math.min(...melhores) : null,
-      semAjuda: (antes?.semAjuda ?? false) || e.verificacoes + e.revelacoes === 0,
+      semAjuda: (antes?.semAjuda ?? false) || e.verificacoes + e.revelacoes + dicasAbertas(e) === 0,
     };
     this.gravar('recordes', { ...todos, [q.id]: novo });
   }

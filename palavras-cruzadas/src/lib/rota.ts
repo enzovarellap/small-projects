@@ -1,7 +1,7 @@
 import { useSyncExternalStore } from 'react';
 import { ARTEFATO } from './ambiente';
 
-export type Modal = 'pistas' | 'ajuda' | 'pausa' | 'vitoria' | 'limpar' | 'recomecar' | 'desistir' | 'banco';
+export type Modal = 'pistas' | 'ajuda' | 'pausa' | 'vitoria' | 'limpar' | 'recomecar' | 'desistir' | 'banco' | 'dica';
 
 interface EstadoHistorico {
   modal?: Modal;

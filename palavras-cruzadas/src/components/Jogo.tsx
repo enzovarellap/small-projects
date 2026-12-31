@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react';
 import { Cronometro, formatarTempo } from '../lib/cronometro';
 import { deposito } from '../lib/deposito';
+import { custoDaDica } from '../lib/dicas';
 import { custoPalavra, errosDaGrade, palavraAtiva, preenchimento, type Acao } from '../lib/jogo';
 import { Partida } from '../lib/loja';
 import type { Dir, Palavra, Quadro } from '../lib/quadro';
@@ -12,6 +13,7 @@ import { Grade } from './Grade';
 import { IcAjuda, IcAmpliar, IcBandeira, IcLapis, IcReduzir, IcVoltar } from './Icones';
 import { ListaPistas, NOME_DIR } from './ListaPistas';
 import { MenuAjuda, MenuDicas } from './MenuAjuda';
+import { MenuDicasDaPalavra } from './MenuDicasDaPalavra';
 import { Modal } from './Modal';
 import { Relogio } from './Relogio';
 import { useEntradaNativa } from './useEntradaNativa';
@@ -219,6 +221,16 @@ export function Jogo({ quadro, modal, duelo, onHoje }: {
     setAviso(`Dica: +${formatarTempo(custo)}`);
     auxiliar({ tipo: 'revelar', alcance });
   };
+  const temDica = !concluido && (!duelo || porLetra > 0);
+  const abertas = estado.dicas[quadro.palavras.indexOf(palavra)] ?? 0;
+  const custoDica = custoDaDica(abertas, porLetra);
+  const abrirDica = () => {
+    if (custoDica) {
+      partida.cronometro.somar(custoDica);
+      duelo?.onCusto(custoDica);
+    }
+    partida.jogar({ tipo: 'dica' });
+  };
   useEffect(() => {
     if (!aviso.startsWith('Dica')) return;
     const t = setTimeout(() => setAviso(''), 2000);
@@ -324,6 +336,7 @@ export function Jogo({ quadro, modal, duelo, onHoje }: {
                 onPasso={(passo) => comando({ tipo: 'pista', passo })}
                 onGirar={() => comando({ tipo: 'girar' })}
                 onBanco={temBanco ? () => abrirModal('banco') : undefined}
+                onDica={temDica ? () => abrirModal('dica') : undefined}
                 onLista={() => {
                   setAba(palavra.dir);
                   abrirModal('pistas');
@@ -359,6 +372,9 @@ export function Jogo({ quadro, modal, duelo, onHoje }: {
       )}
       {modal === 'banco' && temBanco && (
         <Banco quadro={quadro} onFechar={fechar} />
+      )}
+      {modal === 'dica' && temDica && (
+        <MenuDicasDaPalavra palavra={palavra} abertas={abertas} custo={custoDica} onAbrir={abrirDica} onFechar={fechar} />
       )}
       {modal === 'ajuda' && duelo && porLetra > 0 && !concluido && (
         <MenuDicas

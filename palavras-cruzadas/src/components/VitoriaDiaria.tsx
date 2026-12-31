@@ -4,7 +4,7 @@ import { formatarTempo } from '../lib/cronometro';
 import { deposito } from '../lib/deposito';
 import { diaDe, faltaParaProxima } from '../lib/dia';
 import { ajudaUsada, LINK_DIARIA, sequencias, textoDiaria } from '../lib/diaria';
-import type { Estado } from '../lib/jogo';
+import { dicasAbertas, type Estado } from '../lib/jogo';
 import type { Quadro } from '../lib/quadro';
 import { irParaLista } from '../lib/rota';
 import { Miniatura } from './Miniatura';
@@ -23,7 +23,7 @@ export function VitoriaDiaria({ quadro, estado, ms, onFechar, onHoje }: {
   const falta = useAgora(faltaParaProxima);
   const { atual, recorde } = sequencias(feitas.keys(), hoje);
   const tudoRevelado = quadro.solucao.every((s, i) => !s || estado.reveladas[i]);
-  const ajuda = ajudaUsada({ v: estado.verificacoes, r: estado.revelacoes });
+  const ajuda = ajudaUsada({ v: estado.verificacoes, r: estado.revelacoes, d: dicasAbertas(estado) });
 
   const enviar = async () => setBotao(RETORNO[await compartilhar(textoDiaria(quadro, estado, ms, atual, LINK_DIARIA()))]);
 

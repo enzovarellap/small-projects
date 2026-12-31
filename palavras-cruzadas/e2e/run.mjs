@@ -1246,6 +1246,90 @@ teste('banco: um toque mostra as palavras difíceis no formato das revistas, em 
   await ver(1001);
 });
 
+teste('dicas da palavra: até duas, ficam guardadas e contam como ajuda', async (u) => {
+  const { p, T } = u;
+  for (const id of [1, 105]) {
+    await u.abrir(id);
+    const [w, x] = quadro(id).palavras;
+    await u.irPara(w);
+    await u.toque('clue-hint-btn');
+    assert.equal(await T('clue-hint-1').count(), 0, 'abrir o menu ainda não gasta');
+    await u.toque('clue-hint-open');
+    const primeira = await T('clue-hint-1').innerText();
+    assert.ok(!primeira.includes(w.pista));
+    assert.match(await T('clue-hint-open').innerText(), /^Ver a 2ª dica$/);
+    await u.toque('clue-hint-open');
+    assert.match(await T('clue-hint-2').innerText(), w.r.length > 3 ? new RegExp(`Começa com ${w.r[0]} e termina com ${w.r.at(-1)}`) : /Termina com/);
+    assert.equal(await T('clue-hint-open').count(), 0, 'não há terceira');
+    await p.waitForTimeout(300);
+    if (fotos) await p.screenshot({ path: join(fotos, `dicas-${id}.png`) });
+    await u.toque('clue-hint-done');
+    await T('clue-hint-menu').waitFor({ state: 'detached' });
+    if (fotos) await p.screenshot({ path: join(fotos, `dicas-barra-${id}.png`) });
+    for (const b of ['clue-hint-btn', 'clue-prev']) {
+      const { height, width } = await T(b).boundingBox();
+      assert.ok(height >= 35 && width >= 40, `${b}: ${width}x${height}`);
+    }
+    await u.irPara(x);
+    await u.toque('clue-hint-btn');
+    assert.equal(await T('clue-hint-1').count(), 0, 'cada palavra tem as suas');
+    await p.goBack();
+    await T('clue-hint-menu').waitFor({ state: 'detached' });
+    await p.reload();
+    await u.irPara(w);
+    await u.toque('clue-hint-btn');
+    assert.equal(await T('clue-hint-1').innerText(), primeira);
+    assert.equal(await T('clue-hint-2').count(), 1);
+    await u.toque('clue-hint-done');
+    await T('clue-hint-menu').waitFor({ state: 'detached' });
+  }
+  await u.abrir(1);
+  for (const w of quadro(1).palavras.filter((w) => w.dir === 'h')) {
+    await u.irPara(w);
+    await p.keyboard.type(w.r);
+  }
+  await T('win-modal').waitFor();
+  assert.match(await T('win-help').innerText(), /e 2 dicas$/);
+  await u.toque('modal-close');
+  assert.equal(await T('clue-hint-btn').count(), 0, 'concluído não tem mais dica');
+});
+
+teste('duelo: dicas da palavra custam meia letra e uma letra, só uma vez, e somem sem dica', async (u) => {
+  const { p, T } = u;
+  const entrar = async (codigo) => {
+    await p.goto(`${URL_APP}#duelo-${codigo}`);
+    await T('duel-accept').waitFor();
+    if (codigo === 'm201habc') assert.match(await T('duel-status').textContent(), /As duas dicas sobre a palavra somam 15 s e 30 s/);
+    await T('duel-name').fill('Ana');
+    await u.toque('duel-accept');
+    await u.toque('duel-later');
+    await u.toque('duel-play');
+    await T('grid').waitFor();
+  };
+  await entrar('m201habc');
+  await u.toque('clue-hint-btn');
+  assert.match(await T('clue-hint-open').innerText(), /1ª dica \(\+0:15\)/);
+  await u.toque('clue-hint-open');
+  assert.match(await T('clue-hint-open').innerText(), /2ª dica \(\+0:30\)/);
+  if (fotos) await p.screenshot({ path: join(fotos, 'dicas-duelo.png') });
+  await u.toque('clue-hint-open');
+  await u.toque('clue-hint-done');
+  await p.waitForTimeout(400);
+  const s1 = await u.segundos();
+  assert.ok(s1 >= 45 && s1 < 60, `${s1}s`);
+  await p.reload();
+  await u.toque('duel-play');
+  await T('grid').waitFor();
+  await u.toque('clue-hint-btn');
+  assert.equal(await T('clue-hint-2').count(), 1, 'a já paga segue aberta');
+  await u.toque('clue-hint-done');
+  await p.waitForTimeout(400);
+  const s2 = await u.segundos();
+  assert.ok(s2 >= 45 && s2 < 75, `${s2}s`);
+  await entrar('m201eabd');
+  assert.equal(await T('clue-hint-btn').count(), 0);
+});
+
 teste('duelo: dica de letra e de palavra somam no relógio, e o tempo fica depois de recarregar', async (u) => {
   const { p, T } = u;
   await p.goto(`${URL_APP}#duelo-m201habc`);

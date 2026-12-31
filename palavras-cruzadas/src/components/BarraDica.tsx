@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 import type { Estado } from '../lib/jogo';
 import type { Palavra } from '../lib/quadro';
 import { NOME_SETA, SetaPista } from './SetaPista';
-import { IcAvancar, IcBanco, IcLista, IcVoltar } from './Icones';
+import { IcAvancar, IcBanco, IcLampada, IcLista, IcVoltar } from './Icones';
 
 interface Props {
   palavra: Palavra;
@@ -13,6 +13,8 @@ interface Props {
   /** Sem ele (duelo sem banco) o botão não aparece. */
   onBanco?: () => void;
   onCelula: (cel: number) => void;
+  /** Sem ele (duelo sem dicas, quadro concluído) o botão não aparece. */
+  onDica?: () => void;
 }
 
 function Botao({ rotulo, testid, onClick, children }: { rotulo: string; testid: string; onClick: () => void; children: ReactNode }) {
@@ -26,7 +28,7 @@ function Botao({ rotulo, testid, onClick, children }: { rotulo: string; testid: 
   );
 }
 
-export function BarraDica({ palavra, estado, onPasso, onGirar, onLista, onBanco, onCelula }: Props) {
+export function BarraDica({ palavra, estado, onPasso, onGirar, onLista, onBanco, onCelula, onDica }: Props) {
   const n = palavra.pista.length;
   const corpo = n > 105 ? 'text-[13px] leading-[1.22] sm:text-[16px]' : n > 70 ? 'text-[14px] leading-[1.25] sm:text-[16px]' : 'text-[16px] leading-[1.25]';
   return (
@@ -37,7 +39,10 @@ export function BarraDica({ palavra, estado, onPasso, onGirar, onLista, onBanco,
       onMouseDown={(e) => e.preventDefault()}
       className={`flex shrink-0 items-center bg-[var(--palavra)] text-texto select-none ${palavra.seta ? 'h-[80px]' : 'h-[70px]'}`}
     >
-      <div className="flex flex-col self-stretch"><Botao rotulo="Pista anterior" testid="clue-prev" onClick={() => onPasso(-1)}><IcVoltar /></Botao></div>
+      <div className="flex flex-col self-stretch">
+        {onDica && <Botao rotulo="Dica sobre a palavra" testid="clue-hint-btn" onClick={onDica}><IcLampada /></Botao>}
+        <Botao rotulo="Pista anterior" testid="clue-prev" onClick={() => onPasso(-1)}><IcVoltar /></Botao>
+      </div>
       <div className="flex min-w-0 flex-1 flex-col self-stretch">
       <button
         type="button"

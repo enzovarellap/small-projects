@@ -2,7 +2,7 @@ import type { Diaria } from './armazenamento';
 import { ARTEFATO, LINK } from './ambiente';
 import { formatarTempo } from './cronometro';
 import { numeroDo, type Dia } from './dia';
-import type { Estado } from './jogo';
+import { dicasAbertas, type Estado } from './jogo';
 import { montarQuadro, type Quadro, type QuadroCru } from './quadro';
 
 const arquivo = import.meta.glob<Pick<QuadroCru, 'grade' | 'pistas'>[]>('../data/diarias.json', { eager: true, import: 'default' });
@@ -42,9 +42,9 @@ export function sequencias(feitas: Iterable<Dia>, hoje: Dia): { atual: number; r
 export const diasSeguidos = (n: number) => `${n} ${n === 1 ? 'dia' : 'dias'}`;
 const vezes = (n: number, um: string, varios: string) => `${n} ${n === 1 ? um : varios}`;
 
-export function ajudaUsada({ v, r }: Pick<Diaria, 'v' | 'r'>): string {
-  const usos = [v && vezes(v, 'verificação', 'verificações'), r && vezes(r, 'revelação', 'revelações')].filter(Boolean);
-  return usos.length ? `com ajuda (${usos.join(' e ')})` : 'sem ajuda';
+export function ajudaUsada({ v, r, d = 0 }: Pick<Diaria, 'v' | 'r' | 'd'>): string {
+  const usos = [v && vezes(v, 'verificação', 'verificações'), r && vezes(r, 'revelação', 'revelações'), d && vezes(d, 'dica', 'dicas')].filter(Boolean);
+  return usos.length ? `com ajuda (${usos.join(', ').replace(/, (?=[^,]*$)/, ' e ')})` : 'sem ajuda';
 }
 
 /** Dez quadradinhos para a grade toda: os amarelos são a parte das letras que foi revelada. */
@@ -62,7 +62,7 @@ export function textoDiaria(q: Quadro, e: Estado, ms: number, sequencia: number,
   const revelouTudo = q.solucao.every((s, i) => !s || e.reveladas[i]);
   return [
     `Entrelinhas: direta do dia, ${nomeDaEdicao(q.dia!)}`,
-    `${formatarTempo(ms)}, ${revelouTudo ? 'com a grade revelada' : ajudaUsada({ v: e.verificacoes, r: e.revelacoes })}`,
+    `${formatarTempo(ms)}, ${revelouTudo ? 'com a grade revelada' : ajudaUsada({ v: e.verificacoes, r: e.revelacoes, d: dicasAbertas(e) })}`,
     quadradinhos(q, e),
     ...(sequencia > 1 ? [`Sequência: ${diasSeguidos(sequencia)}`] : []),
     link,

@@ -97,7 +97,7 @@ const NOTAS: Record<Nivel, string> = {
 };
 const descrever = (regras: Regras) => descreverRegras(regras, TEMAS_DAS_DIRETAS);
 const ajudas = ({ dica, banco }: Regras) =>
-  `${banco ? 'Com' : 'Sem'} banco de palavras. ${dica ? `Cada letra de dica soma ${dica} s; a palavra toda, até ${dica * 3} s.` : 'Sem dicas.'}`;
+  `${banco ? 'Com' : 'Sem'} banco de palavras. ${dica ? `Cada letra de dica soma ${dica} s; a palavra toda, até ${dica * 3} s. As duas dicas sobre a palavra somam ${dica / 2} s e ${dica} s.` : 'Sem dicas.'}`;
 
 function resumo(d: Duelo, pessoas: number): string {
   if (!d.aceito) return 'Convite por aceitar';
@@ -136,7 +136,7 @@ function Criar({ incompleto }: { incompleto: boolean }) {
       <Escolha titulo="Quantas pessoas, com você" id="duel-people" opcoes={numeros(2, MAX_PESSOAS)} valor={pessoas} onEscolher={setPessoas} />
       <Escolha
         titulo="Cada letra de dica soma no tempo" id="duel-hint" opcoes={DICAS.map((s): [number, string] => [s, s ? `+${s} s` : 'Sem dica'])} valor={dica} onEscolher={setDica}
-        nota={dica ? `A palavra toda custa até ${dica * 3} segundos.` : 'Ninguém pode pedir dica.'}
+        nota={dica ? `A palavra toda custa até ${dica * 3} segundos. As duas dicas sobre a palavra, ${dica / 2} e ${dica}.` : 'Ninguém pode pedir dica.'}
       />
       <Escolha titulo="Banco de palavras" id="duel-bank" opcoes={[['sim', 'Com banco'], ['nao', 'Sem banco']]} valor={banco} onEscolher={setBanco} nota="Algumas das respostas mais difíceis, como no rodapé das revistas." />
       <CampoNome

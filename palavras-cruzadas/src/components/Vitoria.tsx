@@ -4,7 +4,7 @@ import { calcularEstatisticas } from '../lib/armazenamento';
 import { compartilhar, type ResultadoPartilha } from '../lib/compartilhar';
 import { formatarTempo } from '../lib/cronometro';
 import { deposito } from '../lib/deposito';
-import type { Estado } from '../lib/jogo';
+import { dicasAbertas, type Estado } from '../lib/jogo';
 import type { Quadro } from '../lib/quadro';
 import { FAIXAS, ORDEM_FAIXAS, QUADROS } from '../lib/quadros';
 import { irParaLista, trocarQuadro } from '../lib/rota';
@@ -35,9 +35,10 @@ export function Vitoria({ quadro, estado, ms, onFechar }: { quadro: Quadro; esta
   const est = calcularEstatisticas(QUADROS, recordes);
   const { verificacoes, revelacoes } = estado;
   const tudoRevelado = quadro.solucao.every((s, i) => !s || estado.reveladas[i]);
-  const ajuda = verificacoes + revelacoes === 0
+  const dicas = dicasAbertas(estado);
+  const ajuda = verificacoes + revelacoes + dicas === 0
     ? 'Sem nenhuma ajuda'
-    : `${vezes(verificacoes, 'verificação', 'verificações')} e ${vezes(revelacoes, 'revelação', 'revelações')}`;
+    : `${vezes(verificacoes, 'verificação', 'verificações')}${dicas ? ',' : ' e'} ${vezes(revelacoes, 'revelação', 'revelações')}${dicas ? ` e ${vezes(dicas, 'dica', 'dicas')}` : ''}`;
 
   // O próximo ainda por fazer, dando a volta; se todos já foram, simplesmente o seguinte.
   const i = QUADROS.indexOf(quadro);

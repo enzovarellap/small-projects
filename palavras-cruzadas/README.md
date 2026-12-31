@@ -84,7 +84,7 @@ Com `--tema`, as palavras da lista saem quase de graça e as outras pagam `--pux
 
 Não há servidor. O link leva o código (`m2010203gabc`: nível, pessoas, dois dígitos por direta, uma letra para as ajudas, dica e banco de palavras, e três que separam duelos iguais) e, para cada pessoa conhecida, nome, id e tempos em décimos de segundo na base 36 (`-ana-kfzq-1k-x-0`), com conferência no fim. Aceitar também é mandar um link, com os tempos zerados. O relógio é de parede: não pausa nem com o app fechado. No artifact, quem o Claude deixa entrar na sala (`room`: gente da organização ou convidada por e-mail) aparece na hora; quem abre por link público não entra, e o aceite vai por mensagem. O banco do artifact (`duelos/<código>/gente`) guarda apelido e tempos de quem pode gravar (organização e Editores convidados), para o aceite valer com o outro fora do ar; quem tem o link e login consegue ler.
 
-Dica no duelo recua o início da direta: soma no relógio e sobrevive a recarregar.
+Dica no duelo recua o início da direta: soma no relógio e sobrevive a recarregar. Das dicas sobre a palavra, a primeira custa meia letra e a segunda, uma; a já aberta não se paga de novo.
 
 Na versão site, o que faz o papel do banco são os recados em relays Nostr (`src/lib/recados.ts`): cada pessoa assina o seu, com apelido, tempos, direta em jogo e quem ela já vê.
 
@@ -117,6 +117,10 @@ Edição nova entra sempre no fim, e as que existem não mudam de lugar. O núme
 - `src/lib`: regras do jogo, leitura do teclado, armazenamento e rotas, sem React.
 - `src/components`: telas.
 - `pwa/`: modelo do service worker e gerador de ícones.
+
+### Dicas da palavra
+
+`src/data/dicas.json` vai da resposta à primeira dica: um texto escrito à mão ou, nas palavras com várias pistas, duas delas (vale a que não for a pista impressa). A segunda dica, com as letras das pontas, sai de `src/lib/dicas.ts`. Resposta nova precisa de uma linha ali; `src/test/dicas.test.ts` acusa se faltar.
 
 ### Banco
 

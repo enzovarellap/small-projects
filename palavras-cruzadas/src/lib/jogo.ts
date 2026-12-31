@@ -1,4 +1,5 @@
 import { normalizar } from './normalizar';
+import { MAX_DICAS } from './dicas';
 import { outra, palavraEm, type Dir, type Palavra, type Quadro } from './quadro';
 
 export type Alcance = 'letra' | 'palavra' | 'grade';
@@ -18,6 +19,8 @@ export interface Estado extends Posicao {
   /** Quantas vezes o jogador usou cada tipo de auxílio. */
   verificacoes: number;
   revelacoes: number;
+  /** Quantas dicas já foram abertas em cada palavra do quadro. */
+  dicas: number[];
   concluido: boolean;
   /** Onde caíram as últimas letras digitadas, para o IME poder corrigi-las. */
   rastro: Posicao[];
@@ -41,6 +44,7 @@ export type Acao =
   | { tipo: 'alternarLapis' }
   | { tipo: 'verificar'; alcance: Alcance }
   | { tipo: 'revelar'; alcance: Alcance }
+  | { tipo: 'dica' }
   | { tipo: 'limpar'; alcance: 'palavra' | 'grade' }
   | { tipo: 'recomecar' };
 
@@ -68,6 +72,7 @@ export function estadoInicial(q: Quadro): Estado {
     modoLapis: false,
     verificacoes: 0,
     revelacoes: 0,
+    dicas: q.palavras.map(() => 0),
     concluido: false,
     cursor: p.celulas[0]!,
     dir: p.dir,
@@ -77,6 +82,7 @@ export function estadoInicial(q: Quadro): Estado {
 }
 
 export const palavraAtiva = (q: Quadro, e: Posicao): Palavra => palavraEm(q, e.cursor, e.dir);
+export const dicasAbertas = (e: Pick<Estado, 'dicas'>) => e.dicas.reduce((a, n) => a + n, 0);
 export const palavraCheia = (e: Estado, p: Palavra) => p.celulas.every((c) => e.letras[c]);
 export const faltamNaPalavra = (e: Estado, p: Palavra) => p.celulas.filter((c) => !e.letras[c]).length;
 /** Quantas letras vale revelar a palavra inteira num duelo: nunca mais que três. */
@@ -280,6 +286,10 @@ function aplicar(q: Quadro, e: Estado, a: Acao): Estado {
       return verificar(q, e, a.alcance);
     case 'revelar':
       return revelar(q, e, a.alcance);
+    case 'dica': {
+      const i = q.palavras.indexOf(palavraAtiva(q, e));
+      return e.dicas[i]! < MAX_DICAS ? { ...e, dicas: e.dicas.map((n, k) => (k === i ? n + 1 : n)) } : e;
+    }
     case 'limpar': {
       let n = e;
       for (const c of celulasDe(q, e, a.alcance)) n = escrever(n, c, '');
