@@ -3,7 +3,7 @@ import { flushSync } from 'react-dom';
 import { ARTEFATO, LINK } from '../lib/ambiente';
 import { compartilhar } from '../lib/compartilhar';
 import { deposito } from '../lib/deposito';
-import { diretaDuelo, TOTAL_DIRETAS } from '../lib/diretasDuelo';
+import { diretaDuelo, TEMAS_DAS_DIRETAS, TOTAL_DIRETAS } from '../lib/diretasDuelo';
 import {
   acharConvite, DICAS, formatarMarca, juntarRival, lerCodigo, lerConvite, limparNome, MAX_DIRETAS, MAX_PESSOAS, montarCodigo, montarConvite,
   mostrarNome, NIVEIS, novoDuelo, placar, proximaRodada, sortearDiretas, terminou, vencedorDa,
@@ -115,7 +115,7 @@ function Criar({ incompleto }: { incompleto: boolean }) {
   const [dica, setDica] = useState(20);
   const [banco, setBanco] = useState('sim');
   const criar = () => {
-    const codigo = montarCodigo({ diretas: sortearDiretas(TOTAL_DIRETAS, nivel, quantas, duelos.map(([c]) => c)), nivel, pessoas, dica, banco: banco === 'sim' });
+    const codigo = montarCodigo({ diretas: sortearDiretas(TEMAS_DAS_DIRETAS, { nivel, quantas }, duelos.map(([c]) => c)), nivel, pessoas, dica, banco: banco === 'sim' });
     deposito.gravarDuelo(codigo, novoDuelo(Date.now(), quantas, true));
     abrirDuelo(codigo);
   };

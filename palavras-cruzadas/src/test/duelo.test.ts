@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { Armazenamento } from '../lib/armazenamento';
-import { diretaDuelo, TOTAL_DIRETAS } from '../lib/diretasDuelo';
+import { diretaDuelo, TEMAS_DAS_DIRETAS, TOTAL_DIRETAS } from '../lib/diretasDuelo';
 import {
   acharConvite, juntarDuelo, juntarRival, lerCodigo, lerConvite, lerDuelo, limparNome, montarCodigo, montarConvite, novoDuelo, placar,
   sortearDiretas, vencedorDa, type Marca,
@@ -117,8 +117,8 @@ describe('duelo guardado', () => {
   const novo = (quando: number) => ({ ...novoDuelo(quando, 3, true), id: 'eueu' });
   it('sorteia primeiro as diretas que ainda não saíram, só do nível pedido', () => {
     const jogados = Array.from({ length: 9 }, (_, i) => montarCodigo({ diretas: [i * 3 + 1, i * 3 + 2, i * 3 + 3], nivel: 'm', pessoas: 2, dica: 20, banco: true }));
-    expect(sortearDiretas(TOTAL_DIRETAS, 'f', 3, jogados).sort((a, b) => a - b)).toEqual([28, 29, 30]);
-    const dificeis = sortearDiretas(TOTAL_DIRETAS, 'd', 5, jogados);
+    expect(sortearDiretas(TEMAS_DAS_DIRETAS, { nivel: 'f', quantas: 3 }, jogados).sort((a, b) => a - b)).toEqual([28, 29, 30]);
+    const dificeis = sortearDiretas(TEMAS_DAS_DIRETAS, { nivel: 'd', quantas: 5 }, jogados);
     expect(dificeis).toHaveLength(5);
     expect(Math.min(...dificeis)).toBeGreaterThan(30);
   });

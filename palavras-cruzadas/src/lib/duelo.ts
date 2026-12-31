@@ -5,7 +5,7 @@ export type Nivel = 'f' | 'm' | 'd';
 export const NIVEIS: Record<Nivel, string> = { f: 'Fácil', m: 'Médio', d: 'Difícil' };
 export const MAX_DIRETAS = 5;
 export const MAX_PESSOAS = 6;
-/** Em duelos.json, as diretas depois desta são as do nível difícil. */
+/** Em duelos.json, as diretas sem tema depois desta são as do nível difícil. */
 export const FIM_NORMAIS = 30;
 
 export interface Regras {
@@ -77,12 +77,19 @@ export function lerCodigo(codigo: string, total: number): Regras | null {
   return { diretas, nivel: (m[1] ?? 'm') as Nivel, pessoas: Number(m[2] ?? 2), dica: DICAS[ajudas % 4]!, banco: ajudas >= 4 };
 }
 
-/** Sorteia primeiro entre as que saíram menos vezes nos duelos já jogados aqui. */
-export function sortearDiretas(total: number, nivel: Nivel, quantas: number, jogados: string[], sorte: () => number = Math.random): number[] {
+/** Tema comum a todas as diretas de um duelo; null se misturado. */
+export function temaDoDuelo(diretas: number[], temas: readonly (string | null)[]): string | null {
+  const tema = temas[diretas[0]! - 1] ?? null;
+  return diretas.every((d) => (temas[d - 1] ?? null) === tema) ? tema : null;
+}
+
+/** `temas` tem o tema de cada direta. Sorteia primeiro entre as que saíram menos vezes nos duelos já jogados aqui. */
+export function sortearDiretas(temas: readonly (string | null)[], { nivel, quantas, tema = null }: { nivel: Nivel; quantas: number; tema?: string | null }, jogados: string[], sorte: () => number = Math.random): number[] {
+  const total = temas.length;
   const usos = new Map<number, number>();
   for (const c of jogados) for (const d of lerCodigo(c, total)?.diretas ?? []) usos.set(d, (usos.get(d) ?? 0) + 1);
   return Array.from({ length: total }, (_, i) => i + 1)
-    .filter((d) => (nivel === 'd' ? d > FIM_NORMAIS : d <= FIM_NORMAIS))
+    .filter((d) => (temas[d - 1] ?? null) === tema && (tema !== null || (nivel === 'd' ? d > FIM_NORMAIS : d <= FIM_NORMAIS)))
     .map((d) => ({ d, peso: (usos.get(d) ?? 0) + sorte() * 0.999 }))
     .sort((a, b) => a.peso - b.peso)
     .slice(0, quantas)
