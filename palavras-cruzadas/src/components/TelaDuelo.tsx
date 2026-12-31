@@ -3,10 +3,10 @@ import { flushSync } from 'react-dom';
 import { ARTEFATO, LINK } from '../lib/ambiente';
 import { compartilhar } from '../lib/compartilhar';
 import { deposito } from '../lib/deposito';
-import { diretaDuelo, TEMAS_DAS_DIRETAS, TOTAL_DIRETAS } from '../lib/diretasDuelo';
+import { diretaDuelo, TEMAS, TEMAS_DAS_DIRETAS, TOTAL_DIRETAS } from '../lib/diretasDuelo';
 import {
-  acharConvite, DICAS, formatarMarca, juntarRival, lerCodigo, lerConvite, limparNome, MAX_DIRETAS, MAX_PESSOAS, montarCodigo, montarConvite,
-  mostrarNome, NIVEIS, novoDuelo, placar, proximaRodada, sortearDiretas, terminou, vencedorDa,
+  acharConvite, descreverRegras, DICAS, formatarMarca, juntarRival, lerCodigo, lerConvite, limparNome, MAX_DIRETAS, MAX_PESSOAS, montarCodigo, montarConvite,
+  mostrarNome, NIVEIS, nivelCom, novoDuelo, placar, proximaRodada, sortearDiretas, terminou, vencedorDa,
   type Convite, type Duelo, type Jogador, type Marca, type Nivel, type Regras,
 } from '../lib/duelo';
 import { estadoComIniciais, estadoInicial } from '../lib/jogo';
@@ -14,6 +14,7 @@ import { abrirMural, type NoMural } from '../lib/mural';
 import { TEM_RECADOS } from '../lib/recados';
 import { abrirDuelo, irParaLista, type Modal } from '../lib/rota';
 import { entrarNaSala, NINGUEM, type Presentes } from '../lib/sala';
+import { EscolhaTema } from './EscolhaTema';
 import { IcCerto, IcVoltar } from './Icones';
 import { Jogo } from './Jogo';
 
@@ -92,9 +93,7 @@ const NOTAS: Record<Nivel, string> = {
   m: 'Diretas curtas, sem nenhuma letra.',
   d: 'Diretas maiores, com pistas mais duras.',
 };
-const plural = (n: number, um: string, mais: string) => `${n} ${n === 1 ? um : mais}`;
-const descrever = ({ diretas, nivel, pessoas }: Regras) =>
-  `${plural(diretas.length, 'direta', 'diretas')}, nível ${NIVEIS[nivel].toLowerCase()}, ${pessoas} pessoas`;
+const descrever = (regras: Regras) => descreverRegras(regras, TEMAS_DAS_DIRETAS);
 const ajudas = ({ dica, banco }: Regras) =>
   `${banco ? 'Com' : 'Sem'} banco de palavras. ${dica ? `Cada letra de dica soma ${dica} s; a palavra toda, até ${dica * 3} s.` : 'Sem dicas.'}`;
 
@@ -110,12 +109,14 @@ function Criar({ incompleto }: { incompleto: boolean }) {
   const [nome, setNome] = useState(() => deposito.lerNome());
   const [duelos] = useState(() => deposito.lerDuelos());
   const [quantas, setQuantas] = useState(3);
-  const [nivel, setNivel] = useState<Nivel>('m');
+  const [tema, setTema] = useState<string | null>(null);
+  const [nivelPedido, setNivel] = useState<Nivel>('m');
+  const nivel = nivelCom(tema, nivelPedido);
   const [pessoas, setPessoas] = useState(2);
   const [dica, setDica] = useState(20);
   const [banco, setBanco] = useState('sim');
   const criar = () => {
-    const codigo = montarCodigo({ diretas: sortearDiretas(TEMAS_DAS_DIRETAS, { nivel, quantas }, duelos.map(([c]) => c)), nivel, pessoas, dica, banco: banco === 'sim' });
+    const codigo = montarCodigo({ diretas: sortearDiretas(TEMAS_DAS_DIRETAS, { nivel, quantas, tema }, duelos.map(([c]) => c)), nivel, pessoas, dica, banco: banco === 'sim' });
     deposito.gravarDuelo(codigo, novoDuelo(Date.now(), quantas, true));
     abrirDuelo(codigo);
   };
@@ -128,7 +129,8 @@ function Criar({ incompleto }: { incompleto: boolean }) {
         As mesmas diretas para todo mundo. Quem terminar mais rápido leva a rodada. Não tem pausa.
       </p>
       <Escolha titulo="Quantas diretas" id="duel-count" opcoes={numeros(1, MAX_DIRETAS)} valor={quantas} onEscolher={setQuantas} />
-      <Escolha titulo="Dificuldade" id="duel-level" opcoes={Object.entries(NIVEIS) as [Nivel, string][]} valor={nivel} onEscolher={setNivel} nota={NOTAS[nivel]} />
+      <EscolhaTema temas={TEMAS} valor={tema} onEscolher={setTema} />
+      <Escolha titulo="Dificuldade" id="duel-level" opcoes={(Object.entries(NIVEIS) as [Nivel, string][]).filter(([n]) => nivelCom(tema, n) === n)} valor={nivel} onEscolher={setNivel} nota={`${NOTAS[nivel]}${tema ? ' O difícil só existe no misturado.' : ''}`} />
       <Escolha titulo="Quantas pessoas, com você" id="duel-people" opcoes={numeros(2, MAX_PESSOAS)} valor={pessoas} onEscolher={setPessoas} />
       <Escolha
         titulo="Cada letra de dica soma no tempo" id="duel-hint" opcoes={DICAS.map((s): [number, string] => [s, s ? `+${s} s` : 'Sem dica'])} valor={dica} onEscolher={setDica}

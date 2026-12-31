@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import { Armazenamento } from '../lib/armazenamento';
-import { diretaDuelo, TEMAS_DAS_DIRETAS, TOTAL_DIRETAS } from '../lib/diretasDuelo';
+import { diretaDuelo, TEMAS, TEMAS_DAS_DIRETAS, TOTAL_DIRETAS } from '../lib/diretasDuelo';
 import {
-  acharConvite, juntarDuelo, juntarRival, lerCodigo, lerConvite, lerDuelo, limparNome, montarCodigo, montarConvite, novoDuelo, placar,
-  sortearDiretas, vencedorDa, type Marca,
+  acharConvite, descreverRegras, juntarDuelo, juntarRival, lerCodigo, lerConvite, lerDuelo, limparNome, montarCodigo, montarConvite, novoDuelo, placar,
+  nivelCom, sortearDiretas, temaDoDuelo, vencedorDa, type Marca,
 } from '../lib/duelo';
 import { custoPalavra, estadoComIniciais, estadoInicial, reduzir } from '../lib/jogo';
 import { BANCO, bancoDe } from '../lib/banco';
@@ -15,7 +15,18 @@ const j = (nome: string, ...marcas: Marca[]) => ({ nome, marcas });
 
 describe('diretas do duelo', () => {
   const todas = Array.from({ length: TOTAL_DIRETAS }, (_, i) => diretaDuelo(i + 1));
-  it('30 normais e 10 difíceis', () => expect(TOTAL_DIRETAS).toBe(40));
+  it('30 normais, 10 difíceis e 8 de cada tema, nesta ordem', () => {
+    expect(TOTAL_DIRETAS).toBe(64);
+    expect(TEMAS).toEqual(['Música BR', 'Futebol', 'Anime e Games']);
+    expect(TEMAS_DAS_DIRETAS).toEqual([...Array(40).fill(null), ...TEMAS.flatMap((t) => Array(8).fill(t))]);
+    for (const q of todas.slice(40)) expect([q.larg, q.alt]).toEqual([8, 10]);
+  });
+  it('dentro de um tema, resposta de 4 letras ou mais não se repete', () => {
+    for (const t of TEMAS) {
+      const r = todas.filter((q) => q.tema === t).flatMap((q) => q.palavras.map((p) => p.resposta)).filter((x) => x.length > 3);
+      expect(r.filter((x, i) => r.indexOf(x) !== i), t).toEqual([]);
+    }
+  });
   it('toda palavra tem pista curta, casa e seta, e nenhuma casa fica vazia', () => {
     for (const q of todas) {
       for (const p of q.palavras) {
@@ -113,6 +124,41 @@ describe('placar', () => {
   });
 });
 
+describe('duelo por tema', () => {
+  const sortear = (nivel: 'f' | 'm' | 'd', tema: string | null, quantas = 5, jogados: string[] = []) => sortearDiretas(TEMAS_DAS_DIRETAS, { nivel, quantas, tema }, jogados);
+  it('com tema, só saem diretas dele, no fácil e no médio', () => {
+    for (const t of TEMAS) for (const n of ['f', 'm'] as const) {
+      const ds = sortear(n, t);
+      expect(new Set(ds).size).toBe(5);
+      expect(ds.map((d) => diretaDuelo(d).tema)).toEqual(Array(5).fill(t));
+      expect(temaDoDuelo(ds, TEMAS_DAS_DIRETAS)).toBe(t);
+    }
+  });
+  it('misturado e difícil nunca trazem direta temática', () => {
+    for (const n of ['f', 'm', 'd'] as const) {
+      const ds = sortear(n, null, TOTAL_DIRETAS);
+      expect(ds).toHaveLength(n === 'd' ? 10 : 30);
+      expect(ds.every((d) => TEMAS_DAS_DIRETAS[d - 1] === null)).toBe(true);
+    }
+  });
+  it('dentro do tema, saem primeiro as que ainda não foram jogadas', () => {
+    const jogado = montarCodigo({ diretas: [49, 50, 51, 52, 53], nivel: 'm', pessoas: 2, dica: 0, banco: false });
+    expect(sortear('m', 'Futebol', 3, [jogado]).sort((a, b) => a - b)).toEqual([54, 55, 56]);
+  });
+  it('o tema aparece na descrição, sai das diretas e não muda o link', () => {
+    const regras = { nivel: 'm', pessoas: 2, dica: 20, banco: true } as const;
+    expect(descreverRegras({ ...regras, diretas: [49, 50, 51] }, TEMAS_DAS_DIRETAS)).toBe('3 diretas de Futebol, nível médio, 2 pessoas');
+    expect(descreverRegras({ ...regras, diretas: [64] }, TEMAS_DAS_DIRETAS)).toBe('1 direta de Anime e Games, nível médio, 2 pessoas');
+    expect(descreverRegras({ ...regras, diretas: [1, 2, 3] }, TEMAS_DAS_DIRETAS)).toBe('3 diretas, nível médio, 2 pessoas');
+    expect(descreverRegras({ ...regras, diretas: [1, 49] }, TEMAS_DAS_DIRETAS)).toBe('2 diretas, nível médio, 2 pessoas');
+    expect(montarCodigo({ ...regras, diretas: [49, 50, 51] }, 'abc')).toBe('m2495051gabc');
+  });
+  it('tema não tem difícil: o pedido vira médio', () => {
+    expect((['f', 'm', 'd'] as const).map((n) => nivelCom('Futebol', n))).toEqual(['f', 'm', 'm']);
+    expect(nivelCom(null, 'd')).toBe('d');
+  });
+});
+
 describe('duelo guardado', () => {
   const novo = (quando: number) => ({ ...novoDuelo(quando, 3, true), id: 'eueu' });
   it('sorteia primeiro as diretas que ainda não saíram, só do nível pedido', () => {
@@ -153,7 +199,8 @@ describe('duelo guardado', () => {
     expect(lerDuelo(3)).toBeNull();
   });
   it('no fácil a primeira letra de cada palavra já vem, e a grade não vem pronta', () => {
-    for (let n = 1; n <= 30; n++) {
+    for (let n = 1; n <= TOTAL_DIRETAS; n++) {
+      if (n > 30 && n <= 40) continue; // as difíceis não têm o nível fácil
       const q = diretaDuelo(n);
       const e = estadoComIniciais(q);
       expect(q.palavras.every((p) => e.letras[p.celulas[0]!] === p.resposta[0])).toBe(true);
