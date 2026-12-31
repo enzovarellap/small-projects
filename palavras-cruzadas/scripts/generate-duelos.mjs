@@ -1,4 +1,4 @@
-// Gera as diretas curtas do duelo: node scripts/generate-duelos.mjs <lexico.json> <saida.json> [--total=48] [--tempo=35] [--proc=3] [--dificeis]
+// Gera as diretas curtas do duelo: node scripts/generate-duelos.mjs <lexico.json> <saida.json> [--total=48] [--tempo=35] [--proc=3] [--dificeis] [--diarias]
 // Mesmo motor das superdiretas. Palavra que ja saiu nos quadros da lista ou em outro duelo fica cara: o duelo deve ser novidade para os dois.
 import fs from 'node:fs'
 import path from 'node:path'
@@ -20,6 +20,8 @@ else {
   const banidas = new Set(fs.readFileSync(path.join(AQUI, 'curadoria/banidas-grade.txt'), 'utf8').split(/\s+/).filter(Boolean))
   const pz = path.join(AQUI, '../src/data/puzzles'), pub = fs.readdirSync(pz).map((f) => JSON.parse(fs.readFileSync(path.join(pz, f))).grade)
   if (DIFICEIS) pub.push(...JSON.parse(fs.readFileSync(path.join(AQUI, '../src/data/duelos.json'))).slice(0, 30).map((d) => d.grade))
+  // A direta do dia evita tambem todas as do duelo e as edicoes ja escritas.
+  if (args.includes('--diarias')) for (const f of ['duelos', 'diarias']) { const a = path.join(AQUI, `../src/data/${f}.json`); if (fs.existsSync(a)) pub.push(...JSON.parse(fs.readFileSync(a)).map((d) => d.grade)) }
   const est = fs.existsSync(saida) ? JSON.parse(fs.readFileSync(saida)) : []
   const faz = async () => {
     const usadas = new Map(), mesma = new Set(), evita = new Set()

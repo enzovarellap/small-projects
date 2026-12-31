@@ -48,6 +48,8 @@ export interface Quadro {
   /** Índice em `palavras` por célula e direção; -1 quando não há palavra. */
   indice: Record<Dir, number[]>;
   direta: boolean;
+  /** Só na direta do dia: "2027-01-01". O progresso fica ligado ao dia, porque a grade um dia se repete. */
+  dia?: string;
   /** Só nas diretas: índices em `palavras` das pistas de cada casa, de cima para baixo. */
   casas: Map<number, number[]>;
   hash: string;

@@ -8,6 +8,7 @@ import type { Faixa, Quadro } from '../lib/quadro';
 import { FAIXAS, ORDEM_FAIXAS, QUADROS } from '../lib/quadros';
 import { abrirDuelo, abrirQuadro } from '../lib/rota';
 import { BotaoTema } from './BotaoTema';
+import { CartaoDiaria } from './CartaoDiaria';
 import { IcCerto } from './Icones';
 import { Miniatura } from './Miniatura';
 
@@ -154,6 +155,8 @@ export function Inicio() {
           Este navegador está bloqueando o armazenamento: o progresso vale só enquanto a página estiver aberta.
         </p>
       )}
+
+      <CartaoDiaria />
 
       {continuar && (
         <button

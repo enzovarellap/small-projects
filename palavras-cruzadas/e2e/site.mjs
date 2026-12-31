@@ -128,6 +128,14 @@ try {
   await b.T('duel-person-0').getByText('jogando a direta 1').waitFor({ timeout: 15000 });
   console.log('ok  mostra quem está jogando agora');
 
+  // 4. O link da direta do dia abre nela, em subpasta e na primeira visita, e "voltar" leva à lista.
+  const d = await (await pessoa('dora')).abrir(`${URL_SITE}#/diaria`);
+  await d.T('grid').waitFor();
+  assert.match(await d.p.locator('h1').innerText(), /^Direta do dia/);
+  await d.T('back-btn').tap();
+  assert.equal(await d.T('daily-btn').getAttribute('data-status'), 'novo');
+  console.log('ok  link da direta do dia');
+
   if (!real) {
     // A conexão de Ana e de Beto morre calada, como no celular que dormiu. Beto desiste, e os dois se acertam ao voltar.
     await a.T('back-btn').tap();

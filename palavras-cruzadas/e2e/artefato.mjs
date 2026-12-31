@@ -183,13 +183,13 @@ try {
   console.log('ok  vitória, próximo quadro e conclusão persistida');
 
   // Duelo: ao vivo entre convidados, e só pelo link para quem está de fora.
-  const novaPagina = async (quem, hash) => {
+  const novaPagina = async (quem, hash, espera = 'duel-people') => {
     const c = await nav.newContext({ permissions: ['clipboard-read', 'clipboard-write'], viewport: { width: 412, height: 780 }, hasTouch: true, isMobile: true });
     const p = await c.newPage();
     p.on('pageerror', (e) => erros.push(`${quem}: ${e}`));
     await p.goto(`http://127.0.0.1:${srv.address().port}/?${quem}#${hash}`);
     const g = p.frameLocator('iframe');
-    await g.getByTestId('duel-people').waitFor();
+    await g.getByTestId(espera).waitFor();
     return { p, g };
   };
   const diretas = JSON.parse(readFileSync(new URL('src/data/duelos.json', raiz), 'utf8'));
@@ -205,6 +205,27 @@ try {
       }
     await g.getByTestId('duel-table').waitFor();
   };
+  // Direta do dia: rota na memória, progresso por dia no banco e link do artifact no texto.
+  const diaria = await novaPagina('dora', 'diaria', 'grid');
+  assert.match(await diaria.g.locator('h1').innerText(), /^Direta do dia/);
+  await diaria.g.getByTestId('back-btn').tap();
+  await diaria.g.getByTestId('daily-btn').tap();
+  await diaria.g.getByTestId('help-btn').tap();
+  await diaria.g.getByTestId('reveal-grid').tap();
+  await diaria.g.getByTestId('win-modal').waitFor();
+  assert.deepEqual(await diaria.g.getByTestId('win-streak').locator('dd').allTextContents(), ['1', '1', '1']);
+  await diaria.g.getByTestId('win-share').tap();
+  await diaria.g.getByTestId('win-share').getByText('Resultado copiado!').waitFor();
+  assert.ok((await diaria.p.evaluate(() => navigator.clipboard.readText())).endsWith('\nhttps://claude.ai/artifact/RbxnLsZJuQimzTYLYCYmnA#diaria'));
+  await diaria.p.waitForTimeout(2500);
+  assert.ok(banco.has('data/users/dora/diarias') && [...banco.keys()].some((k) => /dora\/diaria-\d$/.test(k)), 'subiu para o banco');
+  await diaria.p.close();
+  const depois = await novaPagina('dora', 'lista', 'daily-btn');
+  assert.equal(await depois.g.getByTestId('daily-btn').getAttribute('data-status'), 'concluido');
+  assert.match(await depois.g.getByTestId('daily-btn').innerText(), /Sequência: 1 dia/);
+  await depois.p.close();
+  console.log('ok  direta do dia: link, voltar, resultado e sequência guardados no banco');
+
   const ana = await novaPagina('ana', 'duelo-m3040506gabc');
   await ana.g.getByTestId('duel-name').fill('Ana');
   await ana.g.getByTestId('duel-accept').tap();

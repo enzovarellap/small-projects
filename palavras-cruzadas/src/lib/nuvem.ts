@@ -58,7 +58,7 @@ let colecao: Colecao | null = null;
 let relogio = 0;
 let subindo = false;
 
-const sincroniza = (k: string) => /^entrelinhas:v1:(quadro:\d+|recordes|ultimo|duelos|nome)$/.test(k);
+const sincroniza = (k: string) => /^entrelinhas:v1:(quadro:\d+|diaria:\d|diarias|recordes|ultimo|duelos|nome)$/.test(k);
 const idDoc = (k: string) => k.slice(PREFIXO.length).replace(':', '-');
 const chaveDe = (id: string) => PREFIXO + id.replace('-', ':');
 
@@ -113,7 +113,7 @@ export const nuvem = {
     const antes = nuvem.getItem(k) ?? undefined;
     if (antes === v) return;
     guardar(k, v, Date.now());
-    const prazo = Date.now() + (k.includes('quadro:') && semTempo(antes) === semTempo(v) ? PAUSA_TEMPO : PAUSA);
+    const prazo = Date.now() + (/quadro:|diaria:/.test(k) && semTempo(antes) === semTempo(v) ? PAUSA_TEMPO : PAUSA);
     sujas.set(k, Math.min(prazo, sujas.get(k) ?? Infinity));
     agendar();
   },
@@ -136,7 +136,7 @@ function receber(docs: Snap[]) {
     vistas.add(k);
     const local = nuvem.getItem(k);
     const meu = local === null ? -1 : (carimbos[k] ?? 0);
-    if (/recordes$|duelos$/.test(k) && local !== null && local !== v) {
+    if (/recordes$|duelos$|diarias$/.test(k) && local !== null && local !== v) {
       // Dois aparelhos podem ter concluído quadros diferentes: junta os dois.
       const [velho, novo] = t > meu ? [local, v] : [v, local];
       const junto = { ...json(velho), ...json(novo) };

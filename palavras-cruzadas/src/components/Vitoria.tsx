@@ -13,14 +13,14 @@ import { Modal } from './Modal';
 
 const vezes = (n: number, um: string, varios: string) => `${n} ${n === 1 ? um : varios}`;
 
-const RETORNO: Record<ResultadoPartilha, string> = {
+export const RETORNO: Record<ResultadoPartilha, string> = {
   compartilhado: 'Compartilhado!',
   copiado: 'Resultado copiado!',
   cancelado: 'Compartilhar',
   falhou: 'Não deu para copiar',
 };
 
-function Dado({ valor, nome }: { valor: string; nome: string }) {
+export function Dado({ valor, nome }: { valor: string; nome: string }) {
   return (
     <div className="flex-1 text-center">
       <dd className="font-titulo text-xl tabular-nums">{valor}</dd>

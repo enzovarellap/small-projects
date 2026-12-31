@@ -184,7 +184,8 @@ describe('ajudas', () => {
       }
       expect(grupos.map(([n]) => n)).toEqual(grupos.map(([n]) => n).sort((a, b) => a - b));
     }
-    expect(Object.keys(BANCO)).toHaveLength(todos.length);
+    // De 2001 em diante são as diretas do dia, conferidas em diaria.test.ts.
+    expect(Object.keys(BANCO).filter((id) => Number(id) <= 2000)).toHaveLength(todos.length);
   });
   it('a palavra custa no máximo três letras, e menos quando falta menos', () => {
     const p = q.palavras.find((x) => x.celulas.length > 4)!;

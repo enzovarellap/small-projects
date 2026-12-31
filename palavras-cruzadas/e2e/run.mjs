@@ -1309,6 +1309,166 @@ teste('PWA: offline recarrega, abre quadro nunca visitado e salva', async (u) =>
   await ctx.setOffline(false);
 });
 
+// ---------- direta do dia ----------
+const diarias = JSON.parse(readFileSync(join(RAIZ, 'src/data/diarias.json'), 'utf8')).map((d, i) => montar({ ...d, id: 2001 + i, tipo: 'direta', faixa: 6 }));
+const vaiPara = async (u, iso) => {
+  await u.p.clock.setSystemTime(new Date(iso));
+  await u.p.evaluate(() => document.dispatchEvent(new Event('visibilitychange')));
+};
+const cartaoDia = (u) => u.T('daily-btn').evaluate((e) => [e.dataset.dia, e.dataset.status]);
+const sequencia = (u) => u.T('win-streak').locator('dd').allTextContents();
+
+teste('diária: vence, compartilha, recarrega, vira o dia, faz sequência, pula um dia e zera; a lista não muda', async (u) => {
+  const { p, T } = u;
+  await u.ctx.grantPermissions(['clipboard-read', 'clipboard-write']);
+  await soTexto(u);
+  // 23h30 de 5 de janeiro em Brasília já é dia 6 em UTC.
+  await p.clock.install({ time: new Date('2027-01-05T23:30:00-03:00') });
+  await u.home();
+  const lista = () => p.evaluate(() => [document.querySelector('[data-testid=home-summary]').textContent, document.querySelectorAll('[data-testid^=puzzle-card-]').length,
+    [...document.querySelectorAll('[data-testid^=puzzle-card-]')].filter((e) => e.dataset.status !== 'novo').length, !!document.querySelector('[data-testid=continue-btn]')]);
+  const antes = await lista();
+  assert.deepEqual(await cartaoDia(u), ['2027-01-05', 'novo']);
+  assert.match(await T('daily-btn').innerText(), /Nº 5 · 5 de jan/);
+  await u.toque('daily-btn');
+  assert.equal(await p.evaluate(() => location.hash), '#/diaria');
+  assert.equal(await u.foco(), 'native-input');
+  await p.keyboard.press(diarias[4].palavras[0].r[0]);
+  await u.toque('pause-btn');
+  assert.match(await T('pause-modal').innerText(), /Direta do dia, nº\s5\./);
+  await p.goBack();
+  await T('pause-modal').waitFor({ state: 'detached' });
+  await p.goBack();
+  await T('daily-btn').waitFor();
+  assert.deepEqual(await cartaoDia(u), ['2027-01-05', 'andamento']);
+  assert.deepEqual(await lista(), antes, 'nem "continuar" nem contadores');
+  await u.toque('daily-btn');
+  // Retoma com a primeira letra no lugar: revela uma e digita o resto.
+  await u.auxilio('reveal-cell');
+  for (const w of diarias[4].palavras) {
+    if ((await u.letras(w.cels)) === w.r) continue;
+    await u.irPara(w);
+    await p.keyboard.type(w.r);
+  }
+  await T('win-modal').waitFor();
+  assert.deepEqual(await sequencia(u), ['1', '1', '1']);
+  assert.equal(await T('win-help').textContent(), 'Com ajuda (1 revelação)');
+  const tempo = await T('win-time').textContent();
+  await u.toque('win-share');
+  await u.ate('copiou', () => T('win-share').textContent(), 'Resultado copiado!');
+  assert.equal(await p.evaluate(() => navigator.clipboard.readText()),
+    `Entrelinhas: direta do dia, nº 5\n${tempo}, com ajuda (1 revelação)\n${'🟩'.repeat(9)}🟨\n${URL_APP}#/diaria`);
+  if (fotos) await p.screenshot({ path: join(fotos, 'diaria-vitoria.png') });
+
+  await p.reload();
+  assert.match(await T('done-strip').innerText(), new RegExp(`Concluído em ${tempo}`));
+  assert.equal(await T('restart-btn').count(), 0);
+  await u.toque('back-btn');
+  assert.deepEqual(await cartaoDia(u), ['2027-01-05', 'concluido']);
+  assert.match(await T('daily-done').innerText(), new RegExp(`Feita em ${tempo}, próxima em \\d+ min`));
+  assert.deepEqual(await lista(), antes);
+
+  // Vira com a lista aberta: cartão novo, sequência mantida.
+  await vaiPara(u, '2027-01-06T00:00:05-03:00');
+  await u.ate('cartão virou', () => cartaoDia(u), ['2027-01-06', 'novo']);
+  assert.equal(await T('daily-streak').innerText(), 'Sequência: 1 dia');
+  await u.toque('daily-btn');
+  await u.resolver(diarias[5]);
+  await T('win-modal').waitFor();
+  assert.deepEqual(await sequencia(u), ['2', '2', '2']);
+  assert.equal(await T('win-help').textContent(), 'Sem ajuda');
+  await u.toque('win-share');
+  await u.ate('copiou', () => T('win-share').textContent(), 'Resultado copiado!');
+  assert.match(await p.evaluate(() => navigator.clipboard.readText()), /nº 6\n[\d:]+, sem ajuda\n🟩{10}\nSequência: 2 dias\n/u);
+  await u.toque('win-home');
+
+  // Dia 7 inteiro sem jogar ainda segura a sequência; no 8 ela zera, e o recorde fica.
+  await vaiPara(u, '2027-01-07T23:59:00-03:00');
+  await u.ate('segura', () => T('daily-streak').innerText(), 'Sequência: 2 dias');
+  await vaiPara(u, '2027-01-08T00:01:00-03:00');
+  await u.ate('zerou', () => T('daily-streak').count(), 0);
+  await u.toque('daily-btn');
+  await u.resolver(diarias[7]);
+  await T('win-modal').waitFor();
+  assert.deepEqual(await sequencia(u), ['1', '2', '3']);
+  await u.toque('win-home');
+  assert.deepEqual(await lista(), antes);
+  await u.abrir(1);
+  await u.resolver(quadro(1));
+  await T('win-modal').waitFor();
+  assert.match(await T('win-modal').innerText(), new RegExp(`1/${Q.length}`), 'as estatísticas da lista só contam a lista');
+});
+
+teste('diária: link abre direto na primeira visita, funciona offline e atravessa a meia-noite', async (u) => {
+  const { p, T, ctx } = u;
+  // Fuso do aparelho diferente não muda a edição: o relógio marca 1º de fevereiro só em Brasília.
+  await p.clock.install({ time: new Date('2027-02-01T03:30:00Z') });
+  await p.goto(`${URL_APP}#/diaria`);
+  await T('grid').waitFor();
+  assert.equal(await p.locator('h1').innerText(), 'Direta do dia, nº\u00a032');
+  assert.ok((await T('clue-text').innerText()).replaceAll('\u00ad', '').includes(diarias[0].palavras[0].pista), 'deu a volta na lista');
+  await p.evaluate(() => navigator.serviceWorker.ready);
+  await u.ate('SW no controle', () => p.evaluate(() => navigator.serviceWorker.controller?.state), 'activated');
+  await ctx.setOffline(true);
+  await p.reload();
+  const [w] = diarias[0].palavras;
+  await p.keyboard.type(w.r);
+  assert.equal(await u.letras(w.cels), w.r);
+  await u.toque('bank-btn');
+  await T('bank-text').waitFor();
+  await p.goBack();
+  await T('word-bank').waitFor({ state: 'detached' });
+  // Vira o dia com a página aberta, e o Android ainda a recarrega: continua a de ontem, e conta para ontem.
+  await vaiPara(u, '2027-02-02T00:20:00-03:00');
+  assert.equal(await u.letras(w.cels), w.r);
+  await p.reload();
+  assert.equal(await p.locator('h1').innerText(), 'Direta do dia, nº\u00a032');
+  for (const x of diarias[0].palavras) {
+    if ((await u.letras(x.cels)) === x.r) continue;
+    await u.irPara(x);
+    await p.keyboard.type(x.r);
+  }
+  await T('win-modal').waitFor();
+  assert.deepEqual(await sequencia(u), ['1', '1', '1']);
+  await u.toque('win-today');
+  await T('win-modal').waitFor({ state: 'detached' });
+  await u.ate('edição de hoje', () => p.locator('h1').innerText(), 'Direta do dia, nº\u00a033');
+  assert.equal(await p.locator('.letra').count(), 0);
+  // Aberta e não começada: quem volta no dia seguinte já encontra a nova.
+  await vaiPara(u, '2027-02-03T08:00:00-03:00');
+  await u.ate('trocou sozinha', () => p.locator('h1').innerText(), 'Direta do dia, nº\u00a034');
+  await u.toque('back-btn');
+  await T('daily-btn').waitFor();
+  assert.deepEqual(await p.evaluate(() => Object.keys(JSON.parse(localStorage['entrelinhas:v1:diarias']))), ['2027-02-01']);
+  await ctx.setOffline(false);
+});
+
+teste('diária: com o armazenamento bloqueado joga, vence e lembra enquanto a página está aberta', async (u) => {
+  const { p, T } = u;
+  await p.clock.install({ time: new Date('2026-12-31T12:00:00-03:00') });
+  await p.addInitScript(() => Object.defineProperty(window, 'localStorage', { get() { throw new DOMException('bloqueado', 'SecurityError'); } }));
+  await u.home();
+  assert.match(await T('daily-btn').innerText(), /Edição de estreia · 31 de dez/);
+  await u.toque('daily-btn');
+  await u.resolver(diarias.at(-1));
+  await T('win-modal').waitFor();
+  assert.deepEqual(await sequencia(u), ['1', '1', '1']);
+  await u.toque('win-home');
+  await u.ate('feita', () => cartaoDia(u), ['2026-12-31', 'concluido']);
+});
+
+teste('diária: pistas inteiras e legíveis em 360px, em todas as edições', async (u) => {
+  const { p, T } = u;
+  await p.clock.install({ time: new Date('2027-01-01T12:00:00-03:00') });
+  for (const [i, q] of diarias.entries()) {
+    await p.clock.setSystemTime(Date.UTC(2027, 0, 1 + i, 15));
+    await u.home();
+    await u.toque('daily-btn');
+    await T('grid').waitFor();
+    await conferirCasas(u, q);
+  }
+});
+
 // ---------- execução ----------
 const PARALELOS = 3;
 let falhas = 0;

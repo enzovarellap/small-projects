@@ -7,12 +7,16 @@ interface EstadoHistorico {
   modal?: Modal;
   /** A entrada anterior do histórico é a tela inicial deste app. */
   veioDaLista?: boolean;
+  /** Edição aberta na rota da direta do dia. */
+  dia?: string;
 }
 
 export interface Rota {
   quadro: number | null;
   /** Texto do convite depois de "duelo"; '' é a tela de criar. null fora do duelo. */
   duelo: string | null;
+  /** Direta do dia. */
+  diaria?: boolean;
   modal: Modal | null;
 }
 
@@ -21,13 +25,18 @@ const hist = () => (history.state ?? {}) as EstadoHistorico;
 function calcular(): Rota {
   const d = /^#\/?duelo(?:[-/](.*))?$/.exec(location.hash);
   const duelo = d ? (d[1] ?? '') : null;
+  if (/^#\/?diaria$/.test(location.hash)) return { quadro: null, duelo, diaria: true, modal: ARTEFATO ? null : (hist().modal ?? null) };
   if (ARTEFATO) return { quadro: Number(/^#quadro-(\d+)$/.exec(location.hash)?.[1]) || null, duelo, modal: null };
   const m = /^#\/quadro\/(\d+)$/.exec(location.hash);
   return { quadro: m ? Number(m[1]) : null, duelo, modal: hist().modal ?? null };
 }
 
 // Recarregar a página não deve reabrir um modal.
-if (!ARTEFATO && hist().modal) history.replaceState({ ...hist(), modal: undefined }, '');
+if (!ARTEFATO && hist().modal) {
+  history.replaceState({ ...hist(), modal: undefined }, '');
+  // Sai também da entrada que era do modal; senão o primeiro "voltar" cairia nesta mesma tela.
+  history.back();
+}
 
 let rota = calcular();
 /** Navegação que espera o modal sair do histórico. */
@@ -46,11 +55,11 @@ const hashDuelo = (convite: string) => `#duelo${convite && `-${convite}`}`;
 
 /** No artifact o histórico é da página do Claude, não nossa: a rota vive na memória. */
 function irNaMemoria(nova: Rota) {
-  const mudou = nova.quadro !== rota.quadro || nova.duelo !== rota.duelo;
+  const mudou = nova.quadro !== rota.quadro || nova.duelo !== rota.duelo || !nova.diaria !== !rota.diaria;
   rota = nova;
   if (mudou)
     try {
-      history.replaceState(null, '', nova.duelo !== null ? hashDuelo(nova.duelo) : nova.quadro ? `#quadro-${nova.quadro}` : '#lista');
+      history.replaceState(null, '', nova.diaria ? '#diaria' : nova.duelo !== null ? hashDuelo(nova.duelo) : nova.quadro ? `#quadro-${nova.quadro}` : '#lista');
     } catch {
       /* só um conforto para recarregar no mesmo quadro */
     }
@@ -65,7 +74,7 @@ function atualizar() {
     history.replaceState(hist(), '', destino);
   }
   const nova = calcular();
-  if (nova.quadro === rota.quadro && nova.duelo === rota.duelo && nova.modal === rota.modal) return;
+  if (nova.quadro === rota.quadro && nova.duelo === rota.duelo && !nova.diaria === !rota.diaria && nova.modal === rota.modal) return;
   rota = nova;
   ouvintes.forEach((f) => f());
 }
@@ -76,12 +85,12 @@ addEventListener('popstate', () => {
 });
 addEventListener('hashchange', () => {
   if (!ARTEFATO) return atualizar();
-  // Link de duelo aberto com o jogo já na tela.
+  // Link aberto com o jogo já na tela.
   const nova = calcular();
-  if (nova.duelo !== null && nova.duelo !== rota.duelo) irNaMemoria(nova);
+  if ((nova.diaria && !rota.diaria) || (nova.duelo !== null && nova.duelo !== rota.duelo)) irNaMemoria(nova);
 });
 
-const naLista = () => rota.quadro === null && rota.duelo === null;
+const naLista = () => rota.quadro === null && rota.duelo === null && !rota.diaria;
 const urlQuadro = (id: number) => `#/quadro/${id}`;
 
 export function abrirQuadro(id: number) {
@@ -96,6 +105,18 @@ export function abrirDuelo(convite: string) {
   if (naLista()) history.pushState({ veioDaLista: true } satisfies EstadoHistorico, '', hashDuelo(convite));
   else history.replaceState(hist(), '', hashDuelo(convite));
   atualizar();
+}
+
+export function abrirDiaria() {
+  if (ARTEFATO) return irNaMemoria({ quadro: null, duelo: null, diaria: true, modal: null });
+  history.pushState({ veioDaLista: naLista() } satisfies EstadoHistorico, '', '#/diaria');
+  atualizar();
+}
+
+/** Fica na entrada do histórico, que sobrevive a recarregar; um link aberto de novo começa sem ele. */
+export const diaGuardado = (): string | null => (!ARTEFATO && typeof hist().dia === 'string' ? hist().dia! : null);
+export function guardarDia(dia: string) {
+  if (!ARTEFATO && rota.diaria && hist().dia !== dia) history.replaceState({ ...hist(), dia }, '');
 }
 
 /** Troca o quadro atual por outro: voltar continua levando à lista. */
