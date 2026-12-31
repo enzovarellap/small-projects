@@ -62,7 +62,7 @@ export function useOrigem({ codigo, regras, duelo, setDuelo, nome, mural }: {
   const [outra, setOutra] = useState<string | null>(null);
   const [origemFechada, setOrigemFechada] = useState(false);
   const ligacao = useRef<Mural>(null);
-  const joguei = comecou(duelo);
+  const jogueiAqui = comecou(duelo);
   const ligada = !!de && !(origemFechada && duelo.rivais.length >= regras.pessoas - 1 && terminou(duelo.marcas));
 
   useEffect(() => {
@@ -77,6 +77,7 @@ export function useOrigem({ codigo, regras, duelo, setDuelo, nome, mural }: {
   useEffect(() => {
     const guardado = de && ligada ? deposito.lerDuelo(de) : null;
     if (!guardado || !de) return;
+    const joguei = jogueiAqui || jaJogo(codigo); // talvez em outra aba
     let o = gente.reduce((x, { id, nome: n, marcas }) => juntarRival(x, { id, nome: n, marcas }, regras.pessoas), guardado);
     const meu = o.revanche === codigo ? null : meuPedido(o);
     const aqui = aceito && (joguei || !revanche) ? { comecou: joguei } : null;
@@ -96,7 +97,7 @@ export function useOrigem({ codigo, regras, duelo, setDuelo, nome, mural }: {
     if (o.revanche) ligacao.current?.contar(meuRecado(de, o, nome));
     setOutra(vale);
     setOrigemFechada(o.rivais.length >= regras.pessoas - 1 && o.rivais.every((r) => terminou(r.marcas)));
-  }, [de, ligada, gente, codigo, joguei, aceito, revanche, nome]);
+  }, [de, ligada, gente, codigo, jogueiAqui, aceito, revanche, nome]);
 
   return {
     /** O pedido já está guardado onde os outros leem. */
@@ -153,7 +154,7 @@ export function BotaoRevanche({ codigo, duelo, setDuelo, nome, gente, mural, top
   const ir = () => {
     const alvo = alvoDe(comRevanche(codigo, duelo));
     const jogados = [...new Set([...deposito.lerDuelos().flatMap(([c, d]) => (trocado(d) ? [] : [c])), ...Object.keys(deposito.lerPlacar())])].sort();
-    const novo = alvo ?? criarRevanche(codigo, TEMAS_DAS_DIRETAS, jogados);
+    const novo = alvo ?? criarRevanche(codigo, TEMAS_DAS_DIRETAS, jogados, [duelo.id, ...duelo.rivais.flatMap((r) => r.id ?? [])]);
     // Na hora: a tela vai embora, e o que ela ainda fosse guardar apagaria o código. O `quando` novo o mantém entre os guardados.
     flushSync(() => setDuelo((d) => ({ ...d, quando: Date.now(), revanche: novo })));
     mural.current?.contar(meuRecado(codigo, { ...duelo, revanche: novo }, nome));

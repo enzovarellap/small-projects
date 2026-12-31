@@ -36,7 +36,7 @@ export interface NoMural extends Jogador {
 function lerPessoa(codigo: string, id: string, x: Record<string, unknown>, rodadas: number): NoMural[] {
   const [revanche, de] = [x.revanche, x.de].map((c) => lerPedido(c, codigo, TOTAL_DIRETAS));
   return id ? [{
-    id, nome: limparNome(String(x.nome ?? '')), marcas: lerMarcas(x.marcas, rodadas),
+    id, nome: limparNome(typeof x.nome === 'string' ? x.nome : ''), marcas: lerMarcas(x.marcas, rodadas),
     viu: Array.isArray(x.viu) ? x.viu.map(lerId).filter(Boolean) : [],
     rodada: typeof x.rodada === 'number' && x.rodada >= 0 && x.rodada < rodadas ? Math.floor(x.rodada) : -1,
     ...(revanche && { revanche, comecou: x.comecou === true }), ...(de && { de }),

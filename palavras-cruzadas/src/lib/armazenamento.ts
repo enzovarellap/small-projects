@@ -1,4 +1,4 @@
-import { lerCodigo, lerDuelo, limparNome, terminou, type Duelo } from './duelo';
+import { juntarRival, lerCodigo, lerDuelo, limparNome, terminou, type Duelo } from './duelo';
 import { lerRegistro, registroDe, type Registros } from './placarGeral';
 import { estadoInicial, type Estado } from './jogo';
 import { palavraEm, type Faixa, type Quadro } from './quadro';
@@ -41,6 +41,8 @@ const deBits = (x: unknown, letras: string[]) =>
 
 export class Armazenamento {
   private readonly dep: Deposito | null;
+  /** O que o navegador recusou guardar: vale até a página fechar. */
+  private readonly memoria = new Map<string, string>();
 
   constructor(dep: Deposito | null = depositoPadrao()) {
     this.dep = dep;
@@ -48,16 +50,19 @@ export class Armazenamento {
 
   private ler(chave: string): unknown {
     try {
-      return JSON.parse(this.dep?.getItem(PREFIXO + chave) ?? 'null');
+      return JSON.parse(this.memoria.get(chave) ?? this.dep?.getItem(PREFIXO + chave) ?? 'null');
     } catch {
       return null;
     }
   }
 
   private gravar(chave: string, valor: unknown): boolean {
+    const texto = JSON.stringify(valor);
+    this.memoria.set(chave, texto);
     try {
       if (!this.dep) return false;
-      this.dep.setItem(PREFIXO + chave, JSON.stringify(valor));
+      this.dep.setItem(PREFIXO + chave, texto);
+      this.memoria.delete(chave);
       return true;
     } catch {
       return false; // cota estourada ou armazenamento bloqueado: o jogo segue em memória
@@ -163,10 +168,24 @@ export class Armazenamento {
       .sort((a, b) => b[1].quando - a[1].quando);
   }
 
+  /** `d` com o que outra aba já guardou: sem isso, a aba parada apagaria tempos, relógio e revanche. O mesmo objeto se nada muda. */
+  comGuardado(codigo: string, d: Duelo): Duelo {
+    const antes = this.lerDuelo(codigo);
+    if (!antes || antes.id !== d.id || antes.marcas.length !== d.marcas.length) return d;
+    const falta = d.marcas.some((m, i) => m === null && antes.marcas[i] !== null);
+    const sobra = d.marcas.some((m, i) => m !== null && antes.marcas[i] === null);
+    const marcas = falta ? d.marcas.map((m, i) => m ?? antes.marcas[i]!) : d.marcas;
+    // O relógio só para quando a direta ganha marca.
+    const inicio = falta ? antes.inicio : sobra ? d.inicio : (d.inicio ?? antes.inicio);
+    const revanche = (terminou(marcas) ? antes.revanche : undefined) ?? d.revanche;
+    const aceito = d.aceito || antes.aceito;
+    const mudou = falta || inicio !== d.inicio || revanche !== d.revanche || aceito !== d.aceito;
+    const pessoas = lerCodigo(codigo, 99)?.pessoas;
+    return antes.rivais.reduce((x, r) => juntarRival(x, r, pessoas), mudou ? { ...d, marcas, inicio, aceito, ...(revanche && { revanche }) } : d);
+  }
+
   gravarDuelo(codigo: string, novo: Duelo) {
-    // Outra aba aberta no duelo que acabou não sabe da revanche e a apagaria.
-    const revanche = novo.revanche ?? (terminou(novo.marcas) ? this.lerDuelo(codigo)?.revanche : undefined);
-    const d = revanche ? { ...novo, revanche } : novo;
+    const d = { ...this.comGuardado(codigo, novo), ...(novo.revanche && { revanche: novo.revanche }) };
     const todos: [string, Duelo][] = [[codigo, d], ...this.lerDuelos().filter(([c]) => c !== codigo)];
     this.registrar(todos); // antes de os mais velhos saírem
     this.gravar('duelos', Object.fromEntries(todos.slice(0, 40)));

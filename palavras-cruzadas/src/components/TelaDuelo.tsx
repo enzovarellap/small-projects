@@ -12,7 +12,7 @@ import {
 import { estadoComIniciais, estadoInicial } from '../lib/jogo';
 import { abrirMural, type NoMural } from '../lib/mural';
 import { TEM_RECADOS } from '../lib/recados';
-import { trocado } from '../lib/revanche';
+import { meuIdCom, trocado } from '../lib/revanche';
 import { abrirDuelo, irParaLista, type Modal } from '../lib/rota';
 import { entrarNaSala, NINGUEM, type Presentes } from '../lib/sala';
 import { IcCerto, IcVoltar } from './Icones';
@@ -251,7 +251,9 @@ function Disputa({ convite, modal }: { convite: Convite; modal: Modal | null }) 
   const [nome, setNome] = useState(() => deposito.lerNome());
   const [pedirNome] = useState(!nome);
   const [duelo, setDuelo] = useState((): Duelo => {
-    const d = deposito.lerDuelos().find(([c]) => c === codigo)?.[1] ?? novoDuelo(Date.now(), rodadas, false);
+    const guardados = deposito.lerDuelos();
+    const novo = novoDuelo(Date.now(), rodadas, false);
+    const d = guardados.find(([c]) => c === codigo)?.[1] ?? { ...novo, id: meuIdCom(convite.jogadores, guardados) ?? novo.id };
     // Abrir o próprio link de volta não cria um rival. O link antigo não traz id: compara nome e tempos.
     const eu = (j: Jogador) => !j.id && j.nome === deposito.lerNome() && j.marcas.every((m, i) => m === null || m === arredondar(d.marcas[i]!));
     // Fechou a página logo depois de completar a direta: o resultado guardado na grade ainda vale.
@@ -272,6 +274,18 @@ function Disputa({ convite, modal }: { convite: Convite; modal: Modal | null }) 
   const [guarda] = useState(() => deposito.disponivel());
 
   useEffect(() => deposito.gravarDuelo(codigo, duelo), [codigo, duelo]);
+  useEffect(() => {
+    // O mesmo duelo em outra aba: esta acompanha, senão contaria aos outros um estado velho.
+    const acompanhar = (e: Event) => {
+      if (!(e instanceof StorageEvent) || e.key?.endsWith(':duelos')) setDuelo((d) => deposito.comGuardado(codigo, d));
+    };
+    addEventListener('storage', acompanhar);
+    document.addEventListener('visibilitychange', acompanhar);
+    return () => {
+      removeEventListener('storage', acompanhar);
+      document.removeEventListener('visibilitychange', acompanhar);
+    };
+  }, [codigo]);
   useEffect(() => {
     sala.current = entrarNaSala(codigo, rodadas, (p) => {
       setPresentes(p);

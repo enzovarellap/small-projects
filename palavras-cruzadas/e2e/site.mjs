@@ -322,6 +322,79 @@ try {
       console.log(`ok  revanche: os dois tocam juntos e caem no mesmo duelo${comecou ? ', no que já começou' : ''}`);
     }
 
+  if (!real) {
+    // Beto entra na revanche pelo link da mensagem, e não pelo duelo antigo. Ana volta a ela pelo antigo.
+    const { gente, x, y, antigo } = await duplaPronta();
+    await y.p.close();
+    await x.T('duel-rematch').tap();
+    await x.T('duel-share').tap();
+    await x.T('duel-notice').getByText('Link copiado').waitFor();
+    const link = /https?:\S+/.exec(await x.p.evaluate(() => navigator.clipboard.readText()))[0];
+    const novo = codigoDe(x);
+    await x.p.waitForTimeout(800); // o recado de Ana na revanche saiu: Beto descobre de que duelo ela é
+    await x.p.close();
+    const y2 = await gente[1].abrir(link);
+    await y2.p.waitForTimeout(800);
+    await y2.T('duel-accept').tap();
+    await y2.T('duel-play').tap();
+    await desistir(y2);
+    await y2.p.waitForTimeout(1200);
+    const x2 = await gente[0].abrir(`${URL_SITE}#duelo-${antigo}`);
+    await x2.T('duel-rematch').getByText('Ir para a revanche').waitFor();
+    await x2.p.waitForTimeout(1200); // o recado de Beto no antigo já chegou
+    await x2.T('duel-rematch').tap();
+    assert.equal(codigoDe(x2), novo);
+    await x2.T('duel-person-0').getByText('terminou').waitFor({ timeout: 5000 });
+    for (const g of gente) await g.ctx.close();
+    console.log('ok  revanche: quem entra pelo link é a mesma pessoa do duelo antigo');
+  }
+  if (!real) {
+    // Ana tem o antigo em duas abas, pede revanche numa e a fecha: a que ficou não pode apagar o pedido do relay.
+    const { gente, x, y, antigo } = await duplaPronta();
+    await y.p.close();
+    const aba = await gente[0].abrir(`${URL_SITE}#duelo-${antigo}`);
+    await aba.T('duel-overall').waitFor();
+    await aba.p.waitForTimeout(800);
+    await x.T('duel-rematch').tap();
+    const novo = codigoDe(x);
+    await x.p.close();
+    await aba.p.waitForTimeout(1500);
+    assert.ok([...guardados.values()].some((e) => e.tags[0][1] === `entrelinhas-${antigo}` && JSON.parse(e.content).revanche === novo), 'o pedido continua no relay');
+    const aberta = await gente[0].abrir(`${URL_SITE}#duelo-${novo}`);
+    await aberta.T('duel-play').waitFor();
+    // Agora a mesma revanche em duas abas: joga numa e a fecha; a outra não apaga o resultado quando Beto entra.
+    const joga = await gente[0].abrir(`${URL_SITE}#duelo-${novo}`);
+    await joga.T('duel-play').tap();
+    await desistir(joga);
+    await joga.p.close();
+    const y2 = await gente[1].abrir(`${URL_SITE}#duelo-${antigo}`);
+    await y2.T('rematch-ask').getByText('Ana quer revanche').waitFor({ timeout: 5000 });
+    await y2.T('duel-rematch').tap();
+    await aberta.T('duel-joined').getByText('Todos entraram (2)').waitFor({ timeout: 5000 });
+    await aberta.p.waitForTimeout(800);
+    const marcas = await aberta.p.evaluate((c) => JSON.parse(localStorage.getItem('entrelinhas:v1:duelos'))[c].marcas, novo);
+    assert.deepEqual(marcas, ['x']);
+    await y2.T('duel-person-0').getByText('terminou').waitFor({ timeout: 5000 });
+    for (const g of gente) await g.ctx.close();
+    console.log('ok  revanche: aba esquecida não apaga pedido nem resultado');
+  }
+  if (!real) {
+    // Navegador que não guarda nada: a revanche segue em memória, já aceita e com o mesmo nome.
+    const { gente, x, y } = await duplaPronta();
+    await x.p.evaluate(() => {
+      localStorage.clear();
+      Storage.prototype.setItem = () => {
+        throw new Error('cheio');
+      };
+    });
+    await x.T('duel-rematch').tap();
+    await x.T('duel-play').waitFor({ timeout: 5000 });
+    await y.T('duel-rematch').getByText('Entrar na revanche').tap();
+    await x.T('duel-joined').getByText('Todos entraram (2)').waitFor({ timeout: 5000 });
+    for (const g of gente) await g.ctx.close();
+    console.log('ok  revanche: funciona sem armazenamento');
+  }
+
   // 4. Offline depois da primeira visita, na subpasta.
   await b.p.goto(URL_SITE);
   await b.p.evaluate(() => navigator.serviceWorker.ready);

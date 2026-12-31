@@ -25,11 +25,12 @@ export function lerPedido(x: unknown, codigo: string, total: number): string | u
 /**
  * Código da revanche. O acaso sai do código do duelo que acabou: dois aparelhos com o mesmo histórico chegam
  * ao mesmo duelo, até sem conexão. Com históricos diferentes, quem resolve é `escolher`.
+ * O código da primeira versão só tem as diretas, igual para muita gente: `quem` separa uma dupla da outra.
  */
-export function criarRevanche(codigo: string, temas: readonly (string | null)[], jogados: string[]): string {
+export function criarRevanche(codigo: string, temas: readonly (string | null)[], jogados: string[], quem: string[] = []): string {
   const { diretas, ...regras } = lerCodigo(codigo, temas.length)!;
   let h = 2166136261;
-  for (const c of codigo) h = Math.imul(h ^ c.charCodeAt(0), 16777619);
+  for (const c of /^\d/.test(codigo) ? codigo + [...quem].sort().join('') : codigo) h = Math.imul(h ^ c.charCodeAt(0), 16777619);
   const sorte = () => {
     h = (h + 0x6d2b79f5) | 0;
     let t = Math.imul(h ^ (h >>> 15), 1 | h);
@@ -58,6 +59,10 @@ export function outroVale(codigo: string, aqui: { comecou: boolean } | null, meu
   const vale = escolher([...(aqui ? [{ codigo, ...aqui }] : []), ...(meu ? [meu] : []), ...deles]);
   return vale === codigo ? null : vale;
 }
+
+/** Convite de quem já jogou comigo: sigo com o mesmo id, senão a revanche aberta pelo link me contaria como outra pessoa. */
+export const meuIdCom = (jogadores: { id?: string }[], guardados: [string, Duelo][]): string | undefined =>
+  guardados.find(([, d]) => d.rivais.some((r) => r.id && jogadores.some((j) => j.id === r.id)))?.[1].id;
 
 /** O duelo que acabou, de onde este saiu: `de` só vale se eu o joguei com quem está dizendo isso. */
 export function origemDe(gente: { id: string; de?: string }[], guardados: [string, Duelo][]): string | null {

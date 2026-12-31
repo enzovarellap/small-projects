@@ -3,7 +3,7 @@ import { Armazenamento } from '../lib/armazenamento';
 import { TEMAS_DAS_DIRETAS, TOTAL_DIRETAS } from '../lib/diretasDuelo';
 import { juntarDuelo, lerCodigo, lerDuelo, novoDuelo, type Duelo, type Marca } from '../lib/duelo';
 import { lerRegistro, registroDe, somar } from '../lib/placarGeral';
-import { criarRevanche, escolher, lerPedido, origemDe, outroVale, pedidosDe, trocado, type Pedido } from '../lib/revanche';
+import { criarRevanche, escolher, lerPedido, meuIdCom, origemDe, outroVale, pedidosDe, trocado, type Pedido } from '../lib/revanche';
 
 const O = 'm2010203gabc';
 const X = 'm2040506gaaa';
@@ -31,6 +31,16 @@ describe('código da revanche', () => {
     const novo = criarRevanche('m20304gabc', temas, ['m20304gabc']);
     expect([...lerCodigo(novo, 7)!.diretas].sort()).toEqual([5, 6]);
     expect(lerCodigo(criarRevanche('m2030405gabc', temas, ['m2030405gabc']), 7)!.diretas).toHaveLength(3);
+  });
+  it('na primeira versão o código é igual para todos: duplas diferentes não caem na mesma revanche', () => {
+    const da = (...quem: string[]) => criarRevanche('010203', TEMAS_DAS_DIRETAS, ['010203'], quem);
+    expect(da('anaa', 'beto')).toBe(da('beto', 'anaa'));
+    expect(da('anaa', 'beto')).not.toBe(da('caio', 'dora'));
+  });
+  it('convite de quem já jogou comigo mantém meu id', () => {
+    const g: [string, Duelo][] = [[O, duelo('euuu', [1], [['beto', 'beto', [1]]])]];
+    expect(meuIdCom([{ id: 'beto' }], g)).toBe('euuu');
+    expect(meuIdCom([{ id: 'caio' }, {}], g)).toBeUndefined();
   });
   it('sai também de link da primeira versão', () => expect(lerCodigo(criarRevanche('010203', TEMAS_DAS_DIRETAS, []), TOTAL_DIRETAS)).toMatchObject({ nivel: 'm', pessoas: 2, dica: 0, banco: false }));
 });
@@ -124,6 +134,31 @@ describe('revanche guardada', () => {
     a.gravarDuelo(Y, duelo('euuu', [null]));
     expect(a.lerDuelo(Y)!.revanche).toBeUndefined();
   });
+  it('aba parada não apaga o que outra jogou, e quem está à frente vale', () => {
+    const a = new Armazenamento(deposito());
+    a.gravarDuelo(O, duelo('euuu', [100, 200, null], [['beto', 'beto', [1, null, null]]]));
+    a.gravarDuelo(O, { ...duelo('euuu', [100, null, null]), inicio: 5 });
+    expect(a.lerDuelo(O)).toMatchObject({ marcas: [100, 200, null], inicio: null, rivais: [{ id: 'beto' }] });
+    a.gravarDuelo(O, { ...a.lerDuelo(O)!, inicio: 50 });
+    a.gravarDuelo(O, { ...a.lerDuelo(O)!, inicio: 40 }); // custo de dica
+    expect(a.lerDuelo(O)!.inicio).toBe(40);
+    a.gravarDuelo(O, { ...a.lerDuelo(O)!, inicio: null, marcas: [100, 200, 300] });
+    expect(a.lerDuelo(O)).toMatchObject({ marcas: [100, 200, 300], inicio: null });
+    const d = a.lerDuelo(O)!;
+    expect(a.comGuardado(O, d)).toBe(d);
+    // A revanche trocou enquanto esta aba estava parada: ela segue a troca, e quem troca consegue gravar.
+    a.gravarDuelo(O, { ...d, revanche: Y });
+    a.gravarDuelo(O, { ...d, revanche: X });
+    expect(a.comGuardado(O, { ...d, revanche: Y }).revanche).toBe(X);
+  });
+  it('sem armazenamento, o duelo e o placar valem enquanto a página está aberta', () => {
+    const cheio = { ...deposito(), setItem: () => { throw new Error('cheio'); } };
+    for (const a of [new Armazenamento(null), new Armazenamento(cheio)]) {
+      a.gravarDuelo(O, duelo('euuu', [100], [['beto', 'beto', [200]]]));
+      expect(a.lerDuelo(O)!.id).toBe('euuu');
+      expect(somar(a.lerPlacar())[0]).toMatchObject({ nome: 'beto', v: 1 });
+    }
+  });
   it('trocado é só o que perdeu a vez sem ninguém jogar', () => {
     expect(trocado({ ...duelo('euuu', [null]), revanche: X })).toBe(true);
     expect(trocado({ ...duelo('euuu', [100]), revanche: X })).toBe(false);
@@ -151,6 +186,10 @@ describe('placar geral', () => {
     expect(somar({
       a: r(venci('beto', 'aaaa', 1)), b: r(perdi('beto', 'bbbb', 2)), c: r(venci('betao', 'bbbb', 5)), d: r(venci('leo', 'llll', 4)),
     })).toEqual([{ nome: 'betao', v: 2, d: 1, e: 0 }, { nome: 'leo', v: 1, d: 0, e: 0 }]);
+  });
+  it('dois rivais com o mesmo apelido num grupo não viram um só com duas vitórias', () => {
+    const r = registroDe(duelo('euuu', [100], [['aaaa', 'ana', [200]], ['bbbb', 'ana', [300]]]), 3)!;
+    expect(somar({ a: r })).toEqual([{ nome: 'ana', v: 1, d: 0, e: 0 }, { nome: 'ana', v: 1, d: 0, e: 0 }]);
   });
   const codigo = (i: number) => `m201g${String.fromCharCode(97 + Math.floor(i / 26))}${String.fromCharCode(97 + (i % 26))}a`;
   it('não encolhe quando a lista de duelos descarta os antigos, nem soma duas vezes', () => {

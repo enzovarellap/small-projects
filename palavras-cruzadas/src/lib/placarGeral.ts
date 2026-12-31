@@ -46,15 +46,19 @@ export interface Contra {
 export function somar(registros: Registros): Contra[] {
   const chaves = new Map<string, Contra>();
   const ordem = new Set<Contra>();
-  for (const { rivais } of Object.values(registros).sort((a, b) => a.quando - b.quando))
+  for (const { rivais } of Object.values(registros).sort((a, b) => a.quando - b.quando)) {
+    // Dois rivais com o mesmo apelido no mesmo duelo são duas pessoas.
+    const usados = new Set<Contra>();
     for (const { id, nome, r } of rivais) {
       const minhas = [id && `#${id}`, nome].filter(Boolean) as string[];
-      const c = minhas.map((k) => chaves.get(k)).find(Boolean) ?? { nome, v: 0, d: 0, e: 0 };
+      const c = minhas.map((k) => chaves.get(k)).find((x) => x && !usados.has(x)) ?? { nome, v: 0, d: 0, e: 0 };
       minhas.forEach((k) => chaves.set(k, c));
       c.nome = nome || c.nome;
       c[r]++;
+      usados.add(c);
       ordem.delete(c);
       ordem.add(c);
     }
+  }
   return [...ordem].reverse();
 }

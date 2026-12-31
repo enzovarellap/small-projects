@@ -937,9 +937,14 @@ teste('após a vitória: grade travada, compartilhar, recomeçar', async (u) => 
 const diretasDuelo = JSON.parse(readFileSync(join(RAIZ, 'src/data/duelos.json'), 'utf8')).map((d, i) => montar({ ...d, id: 1001 + i, tipo: 'direta', faixa: 6 }));
 const soTexto = (u) => u.p.addInitScript(() => Object.defineProperty(navigator, 'share', { value: undefined }));
 const copiarLink = async (u) => {
-  await u.toque('duel-share');
-  await u.ate('avisou da cópia', () => u.T('duel-notice').textContent(), 'Link copiado. Cole na conversa.');
-  return /https?:\S+/.exec(await u.p.evaluate(() => navigator.clipboard.readText()))[0];
+  const codigo = /duelo-[a-z0-9]+/.exec(u.p.url())[0];
+  // A área de transferência é uma só para os testes em paralelo: outro pode ter copiado no meio.
+  for (let vez = 0; ; vez++) {
+    await u.toque('duel-share');
+    await u.ate('avisou da cópia', () => u.T('duel-notice').textContent(), 'Link copiado. Cole na conversa.');
+    const link = /https?:\S+/.exec(await u.p.evaluate(() => navigator.clipboard.readText()))?.[0] ?? '';
+    if (link.includes(codigo) || vez === 5) return link;
+  }
 };
 
 teste('duelo: cria, joga, manda o link, o rival responde e os dois veem o mesmo vencedor', async (a) => {
