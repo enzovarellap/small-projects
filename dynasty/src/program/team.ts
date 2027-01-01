@@ -1,5 +1,5 @@
 import { TEAMS } from '../data/teams';
-import { clamp, miles, prestigeStars } from '../core/util';
+import { clamp, miles, money, prestigeStars } from '../core/util';
 import type { Depth, FacilityTier, Strategy, TeamSeed, TeamState, World } from '../core/types';
 import type { Rng } from '../core/rng';
 import { EQUIPMENT, STAFF, modsFor, staffTierCost } from './mods';
@@ -47,7 +47,7 @@ export function initTeam(seed: TeamSeed, ratings: { ovr: number; off: number; de
 /* ---------- Money. Every function returns a reason when it refuses, or null. ---------- */
 type Spend = keyof TeamState['dpSpent'];
 export function spend(t: TeamState, amount: number, where: Spend): string | null {
-  if (amount > t.dp) return `Not enough Dynasty Points: needs ${amount}, has ${t.dp}`;
+  if (amount > t.dp) return `Not enough money: needs ${money(amount)}, has ${money(t.dp)}`;
   t.dp -= amount; t.dpSpent[where] += amount; return null;
 }
 const refund = (t: TeamState, amount: number, where: Spend) => { t.dp += amount; t.dpSpent[where] = Math.max(0, t.dpSpent[where] - amount); };
@@ -113,7 +113,7 @@ export function openFacilities(world: World): void {
 export function setRosterNil(world: World, playerId: number, amount: number): string | null {
   const p = world.players[playerId]; if (!p) return 'Player not found';
   const t = world.teams[p.teamId]; if (!t) return 'Player has no team';
-  if (world.phase !== 'recap') return 'Roster NIL is set at the End of Season Recap';
+  if (world.phase !== 'recap') return 'Roster pay is set at the End of Season Recap';
   if (!Number.isFinite(amount) || amount < 0) return 'Invalid amount';
   amount = Math.round(amount);
   const max = Math.max(20, p.nilExpected * 2);

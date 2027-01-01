@@ -78,10 +78,10 @@ describe('money', () => {
   });
   it('refuses with a reason and changes nothing', () => {
     const t = w.teams[w.userTeam]!; t.dp = 0; const before = JSON.stringify(t);
-    expect(P.hireStaff(w, t.id, 'recruiting', 1)).toMatch(/Dynasty Points/); expect(P.hireStaff(w, t.id, 'nope', 1)).toMatch(/Unknown/); expect(P.buyEquipment(w, t.id, 'film')).toMatch(/Dynasty Points/); expect(P.requestFacility(w, t.id, 1)).toMatch(/Recap/);
+    expect(P.hireStaff(w, t.id, 'recruiting', 1)).toMatch(/Not enough money/); expect(P.hireStaff(w, t.id, 'nope', 1)).toMatch(/Unknown/); expect(P.buyEquipment(w, t.id, 'film')).toMatch(/Not enough money/); expect(P.requestFacility(w, t.id, 1)).toMatch(/Recap/);
     w.phase = 'regular'; expect(P.hireStaff(w, t.id, 'recruiting', 1)).toMatch(/preseason/); expect(P.fireStaff(w, t.id, 'recruiting')).toMatch(/preseason/);
-    w.phase = 'recap'; expect(P.requestFacility(w, t.id, 1)).toMatch(/Dynasty Points|top tier/);
-    const p = Object.values(w.players).find((x) => x.teamId === t.id)!; p.nil = 0; expect(P.setRosterNil(w, p.id, 10)).toMatch(/Dynasty Points/); expect(P.setRosterNil(w, p.id, -5)).toMatch(/Invalid/); expect(P.setRosterNil(w, p.id, NaN)).toMatch(/Invalid/);
+    w.phase = 'recap'; expect(P.requestFacility(w, t.id, 1)).toMatch(/Not enough money|top tier/);
+    const p = Object.values(w.players).find((x) => x.teamId === t.id)!; p.nil = 0; expect(P.setRosterNil(w, p.id, 10)).toMatch(/Not enough money/); expect(P.setRosterNil(w, p.id, -5)).toMatch(/Invalid/); expect(P.setRosterNil(w, p.id, NaN)).toMatch(/Invalid/);
     w.phase = 'preseason'; expect(JSON.stringify(t)).toBe(before);
   });
   it('slots, one per type, and facility build flow', () => {
@@ -139,13 +139,13 @@ describe('leavers and draft', () => {
     const by: Record<string, number> = {}; for (const l of w.leavers) by[l.reason] = (by[l.reason] ?? 0) + 1; console.log(by);
     const tr = w.leavers.filter((l) => l.reason.startsWith('Transfer')).length; expect(tr).toBeGreaterThan(1400); expect(tr).toBeLessThan(2500);
     for (const p of Object.values(w.players)) if (p.year === 3) expect(w.leavers.some((l) => l.playerId === p.id)).toBe(true);
-    const target = w.leavers.find((l) => l.persuadable)!, t = w.teams[target.teamId]!; const r = P.persuade(w, target.playerId, rng, t.dp + 1); expect(r.error).toMatch(/Dynasty Points/); expect(P.persuade(w, target.playerId, rng).error).toBeNull(); expect(P.persuade(w, target.playerId, rng).error).toMatch(/already/);
+    const target = w.leavers.find((l) => l.persuadable)!, t = w.teams[target.teamId]!; const r = P.persuade(w, target.playerId, rng, t.dp + 1); expect(r.error).toMatch(/Not enough money/); expect(P.persuade(w, target.playerId, rng).error).toBeNull(); expect(P.persuade(w, target.playerId, rng).error).toMatch(/already/);
     const list = P.runDraft(w, w.leavers, rng); expect(list.length).toBe(224); expect(new Set(list.map((d) => d.playerId)).size).toBe(224); expect(list[223]!.round).toBe(7);
     const portal = P.removeLeavers(w); expect(portal.length).toBeGreaterThan(1300); const n = P.rosterIndex(w); for (const r2 of n) expect(r2.length).toBeGreaterThanOrEqual(40);
     for (const x of w.teams) for (const pos of POSITIONS) for (const id of x.depth[pos]) expect(w.players[id]).toBeTruthy();
   });
   it('money, playing time and dealbreakers drive the risk', () => {
-    const t = w.teams[5]!, star = w.players[t.depth.WR[0]!]!; star.dealbreaker = null; star.nilExpected = 80; star.nil = 80; const ok = P.leavingRisk(w, star).risk; star.nil = 0; const poor = P.leavingRisk(w, star); expect(poor.risk).toBeGreaterThan(ok + 0.15); expect(poor.reason).toBe('Transfer: NIL');
+    const t = w.teams[5]!, star = w.players[t.depth.WR[0]!]!; star.dealbreaker = null; star.nilExpected = 80; star.nil = 80; const ok = P.leavingRisk(w, star).risk; star.nil = 0; const poor = P.leavingRisk(w, star); expect(poor.risk).toBeGreaterThan(ok + 0.15); expect(poor.reason).toBe('Transfer: money');
     star.nil = 80; star.dealbreaker = { key: 'conferencePrestige', min: 100 }; expect(P.leavingRisk(w, star).reason).toBe('Transfer: dealbreaker');
   });
   it('cuts to 85 keeping specialists', () => { addRoster(w, rng, 7); w.teams[7]!.depth = { ...w.teams[7]!.depth }; P.cutDown(w, 7); const l = Object.values(w.players).filter((p) => p.teamId === 7); expect(l.length).toBe(85); expect(l.filter((p) => p.pos === 'QB').length).toBeGreaterThanOrEqual(2); expect(l.some((p) => p.pos === 'K')).toBe(true); });

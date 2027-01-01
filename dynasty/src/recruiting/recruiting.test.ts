@@ -26,7 +26,7 @@ describe('user actions', () => {
     expect(R.toggleAction(w, U, r.id, 'house')).toBeNull(); expect(R.toggleAction(w, U, r.id, 'dm')).toMatch(/50 hours/);
     const dp = s.dp; r.nilExpected = 100;
     expect(R.setNil(w, U, r.id, 100)).toBeNull(); expect(s.dp).toBe(dp - 100); expect(R.setNil(w, U, r.id, 9999)).toMatch(/most/);
-    s.dp = 0; expect(R.setNil(w, U, r.id, 101)).toMatch(/no Dynasty Points/); s.dp = dp - 100;
+    s.dp = 0; expect(R.setNil(w, U, r.id, 101)).toMatch(/no money/); s.dp = dp - 100;
     R.removeFromBoard(w, U, r.id); expect(s.dp).toBe(dp); expect(s.dpSpent.recruitNil).toBe(0);
     for (const x of all().filter((x) => x.id !== r.id).slice(-35)) expect(R.addToBoard(w, U, x.id)).toBeNull();
     expect(R.addToBoard(w, U, r.id)).toMatch(/full/);

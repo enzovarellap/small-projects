@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type ReactNode } from 'react';
 import type { Game as GameT, World } from '../core/types';
 import { CONFS, TEAMS, team } from '../data/teams';
 import { ARCHETYPES } from '../program';
-import { advance, gameToCall, nextLabel, newWorld, openGame } from '../world';
+import { advance, gameToCall, moment, nextLabel, newWorld, openGame } from '../world';
 import { Ceremony, slides, type Slide } from './Ceremony';
 import { starters } from './field';
 import { DraftShow } from './Draft';
@@ -25,7 +25,7 @@ export function App() {
   return <>{w ? <Game /> : <Menu />}<div role="status" aria-live="polite" className="pointer-events-none fixed inset-x-0 top-16 z-50 grid justify-items-center px-4">{t ? <p popover="manual" ref={(e) => { try { e?.showPopover(); } catch { /* already open */ } }} key={t.id} className={`rise fixed inset-x-0 bottom-auto top-16 m-auto mt-0 w-fit max-w-[92vw] rounded-md border px-4 py-2.5 text-sm text-ink shadow-lg ${t.bad ? 'border-bad bg-[#3a1d1a]' : 'border-line bg-raised'}`}>{t.text}</p> : null}</div></>;
 }
 const paint = () => new Promise<void>((r) => requestAnimationFrame(() => setTimeout(r, 0)));
-type Stage = { kind: 'live' } | { kind: 'show'; list: Slide[] } | { kind: 'draft'; year: number } | { kind: 'game'; g: GameT } | { kind: 'run'; rows: Row[]; busy: boolean; why: string };
+type Stage = { kind: 'live' } | { kind: 'show'; list: Slide[] } | { kind: 'draft'; year: number } | { kind: 'game'; g: GameT } | { kind: 'run'; rows: Row[]; busy: boolean; why: string; note?: string; more?: () => void };
 function Game() {
   const w = useWorld(), nav = useNav(); const [busy, setBusy] = useState(false), [menu, setMenu] = useState(false), [far, setFar] = useState(false), [stage, setStage] = useState<Stage | null>(() => (w.live ? { kind: 'live' } : null)); const halt = useRef(false);
   const a = accent(w.userTeam), p = paper(w.userTeam), t = w.teams[w.userTeam]!, done = w.phase === 'training' && w.year - w.startYear + 1 >= 30;
@@ -36,7 +36,7 @@ function Game() {
     let err: string | null = null; if (!act((x) => (err = advance(x))) || err) return null;
     const game = off ? null : gamesOf(w, w.userTeam).find((g) => g.week === wk && g.played) ?? null, upTo = w.news.indexOf(first!), fresh = (upTo < 0 ? w.news : w.news.slice(0, upTo)).filter((n) => n.teamId === w.userTeam && (n.kind === 'injury' || n.kind === 'recruit'));
     const hurt = [...eleven].map((i) => w.players[i]).filter((x) => x?.injury), deciding = [...close].map((i) => w.recruiting.recruits[+i]).filter((r) => r && ['top3', 'verbal'].includes(r.stage) && r.top.includes(w.userTeam)), r = loadRules();
-    const stop = r.loss && game && !won(game, w.userTeam) ? 'Stopped after a loss' : r.hurt && hurt.length ? `Stopped: ${hurt[0]!.last} is hurt` : r.recruit && !w.autoRecruit && deciding.length ? `Stopped: ${deciding[0]!.player.last} is close to deciding` : '';
+    const stop = r.loss && game && !won(game, w.userTeam) ? 'We lost' : r.hurt && hurt.length ? `${hurt[0]!.last} is hurt` : r.recruit && !w.autoRecruit && deciding.length ? `${deciding[0]!.player.last} is close to deciding` : '';
     return { label, game, off, notes: [...new Set([...hurt.map((x) => `${x!.pos} ${x!.last} is out ${x!.injury!.weeks}w`), ...deciding.map((x) => `${x!.player.pos} ${x!.player.last} is close to deciding`), ...fresh.filter((n) => n.kind === 'recruit').map((n) => n.text)])], stop };
   };
   /** The draft plays before the other ceremonies of its step. */
@@ -48,10 +48,10 @@ function Game() {
     setBusy(true);
     try { const r = await tick(); if (called) setStage(null); if (r) { go('home'); if (r.game && !called && !calm()) setStage({ kind: 'game', g: r.game }); else if (r.off || w.phase === 'recap') show(); } } catch (e) { console.error(e); say('Something broke while simulating. Reload to go back to your last save.', true); } finally { setBusy(false); }
   };
-  const run = async (until: (x: World) => boolean) => {
-    if (busy) return; setMenu(false); setFar(false); setBusy(true); halt.current = false; const rows: Row[] = []; let why = ''; setStage({ kind: 'run', rows, busy: true, why });
-    try { for (let i = 0; i < 60; i++) { const at = w.phase, r = await tick(); if (!r) { why = 'Stopped. Something needs you first'; break; } rows.push(r); setStage({ kind: 'run', rows: [...rows], busy: true, why: '' }); if (until(w) || (at !== w.phase && w.phase === 'preseason')) break; if (w.fired && w.phase === 'recap') { why = 'Stopped: you were let go'; break; } if (halt.current) { why = 'Stopped'; break; } if (r.stop && at === 'regular') { why = r.stop; break; } if (loadRules().slow && !calm()) await new Promise((f) => setTimeout(f, 420)); } }
-    catch (e) { console.error(e); say('Something broke while simulating. Reload to go back to your last save.', true); } finally { setBusy(false); setStage({ kind: 'run', rows: [...rows], busy: false, why }); go('home'); }
+  const run = async (until: (x: World) => boolean, before: Row[] = []) => {
+    if (busy) return; setMenu(false); setFar(false); setBusy(true); halt.current = false; const rows: Row[] = [...before]; let why = '', note = '', go_on = true; setStage({ kind: 'run', rows, busy: true, why });
+    try { for (let i = 0; i < 60; i++) { const at = w.phase, r = await tick(); if (!r) { why = 'Something needs you first'; go_on = false; break; } rows.push(r); setStage({ kind: 'run', rows: [...rows], busy: true, why: '' }); if (until(w) || (at !== w.phase && w.phase === 'preseason')) break; if (w.fired && w.phase === 'recap') { why = 'You were let go'; note = 'Pick your next job.'; go_on = false; break; } if (halt.current) { why = 'You stopped here'; break; } const big = loadRules().key ? moment(w) : null; if (big) { why = big.title; note = [r.stop ? `${r.stop}.` : '', big.why].filter(Boolean).join(' '); break; } if (r.stop && at === 'regular') { why = r.stop; break; } if (loadRules().slow && !calm()) await new Promise((f) => setTimeout(f, 420)); } }
+    catch (e) { console.error(e); say('Something broke while simulating. Reload to go back to your last save.', true); } finally { setBusy(false); setStage({ kind: 'run', rows: [...rows], busy: false, why, note, ...(why && go_on ? { more: () => void run(until, rows) } : {}) }); go('home'); }
   };
   const set = (tab: string) => go(nav.page, tab);
   return <><div inert={!!stage} className="mx-auto min-h-dvh max-w-7xl pb-[calc(var(--bug)+1rem+env(safe-area-inset-bottom))] md:pb-24 md:pl-24">
@@ -61,7 +61,7 @@ function Game() {
     <Scorebug w={w} busy={busy} done={done} step={() => void step()} far={() => setFar(true)} />
     <nav aria-label="Main" className="fixed inset-x-0 bottom-0 z-20 grid grid-cols-5 bg-panel pb-[env(safe-area-inset-bottom)] md:inset-y-0 md:right-auto md:w-20 md:grid-cols-1 md:content-start md:gap-2 md:pt-4">{PAGES.map(([k, l, icon]) => <button key={k} aria-current={nav.page === k ? 'page' : undefined} onClick={() => go(k)} className={`grid h-14 place-items-center content-center gap-0.5 text-xs md:h-16 ${nav.page === k ? 'font-semibold text-[var(--team)]' : 'text-dim hover:text-ink'}`}><svg aria-hidden viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" strokeLinecap="round">{icon}</svg>{l}</button>)}</nav>
     <Sheets w={w} />{far ? <SimSheet w={w} go={(u) => void run(u)} close={() => setFar(false)} /> : null}</div>
-    {stage?.kind === 'draft' ? <DraftShow w={w} year={stage.year} done={() => { if (!(stage.year === w.year && show(true))) setStage(null); }} /> : stage?.kind === 'live' ? <GameDay w={w} finish={() => void step(true)} /> : stage?.kind === 'show' ? <Ceremony list={stage.list} close={() => setStage(null)} /> : stage?.kind === 'game' ? <Reveal g={stage.g} done={() => setStage(null)} /> : stage ? <Ticker w={w} rows={stage.rows} busy={stage.busy} why={stage.why} stop={() => { halt.current = true; }} close={() => setStage(null)} /> : null}</>;
+    {stage?.kind === 'draft' ? <DraftShow w={w} year={stage.year} done={() => { if (!(stage.year === w.year && show(true))) setStage(null); }} /> : stage?.kind === 'live' ? <GameDay w={w} finish={() => void step(true)} /> : stage?.kind === 'show' ? <Ceremony list={stage.list} close={() => setStage(null)} /> : stage?.kind === 'game' ? <Reveal g={stage.g} done={() => setStage(null)} /> : stage ? <Ticker w={w} rows={stage.rows} busy={stage.busy} why={stage.why} note={stage.note ?? ''} more={stage.more} stop={() => { halt.current = true; }} close={() => setStage(null)} /> : null}</>;
 }
 /** The TV bar that never leaves: my team, this week's opponent, and the one button that moves time. */
 function Scorebug({ w, busy, done, step, far }: { w: World; busy: boolean; done: boolean; step: () => void; far: () => void }) {

@@ -11,8 +11,8 @@ export const noMods = (): Mods => ({
 export const STAFF: { type: string; name: string; desc: string; key: keyof Mods; values: [number, number, number, number] }[] = [
   { type: 'recruiting', name: 'Recruiting Staff', desc: 'More recruiting hours every week', key: 'recruitHours', values: [30, 60, 95, 140] },
   { type: 'analyst', name: 'Player Development Analyst', desc: 'More offseason XP', key: 'offseasonXp', values: [2, 4, 7, 10] },
-  { type: 'fundraising', name: 'Fundraising Team', desc: 'More Dynasty Points at the annual refresh', key: 'dpIncome', values: [3, 5, 8, 12] },
-  { type: 'agent', name: 'NIL Liaison', desc: 'Lower NIL expectations', key: 'nilDiscount', values: [3, 6, 10, 14] },
+  { type: 'fundraising', name: 'Fundraising Team', desc: 'Bigger budget every year', key: 'dpIncome', values: [3, 5, 8, 12] },
+  { type: 'agent', name: 'Player Agent Liaison', desc: 'Players ask for less money', key: 'nilDiscount', values: [3, 6, 10, 14] },
   { type: 'trainer', name: 'Athletic Trainers', desc: 'Less wear and tear', key: 'wearReduction', values: [5, 10, 16, 22] },
   { type: 'medical', name: 'Medical Team', desc: 'Fewer injuries', key: 'injuryReduction', values: [5, 10, 16, 22] },
   { type: 'graduate', name: 'Graduate Assistants', desc: 'More XP from weekly practice', key: 'practiceXp', values: [4, 8, 13, 18] },

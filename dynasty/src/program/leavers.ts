@@ -1,4 +1,4 @@
-import { clamp } from '../core/util';
+import { clamp, money } from '../core/util';
 import { TEAMS } from '../data/teams';
 import type { Leaver, Player, Pos, SeasonArchive, World } from '../core/types';
 import type { Rng } from '../core/rng';
@@ -10,7 +10,7 @@ import { willRedshirt } from '../players/progress';
 
 export const PORTAL_TARGET = 2000;
 const ROSTER_FLOOR = 46;
-type Why = 'Transfer: playing time' | 'Transfer: dealbreaker' | 'Transfer: NIL';
+type Why = 'Transfer: playing time' | 'Transfer: dealbreaker' | 'Transfer: money';
 
 export const canGoPro = (p: Player) => p.year === 2 || (p.year === 1 && p.redshirt);
 /** Transfer risk. NFL risk depends on the national pool, see computeLeavers. */
@@ -24,7 +24,7 @@ export function leavingRisk(world: World, p: Player): { risk: number; reason: Wh
   const raised = p.nilExpected > 0 && p.nil > p.nilExpected ? clamp(p.nil / p.nilExpected - 1, 0, 1) * 0.5 : 0;
   const risk = (1 - (1 - time) * (1 - deal) * (1 - nil)) * (1 - raised) * (1 - modsFor(world, t.id).retention / 100);
   const top = Math.max(time, deal, nil);
-  return { risk: clamp(risk, 0, 0.95), reason: top === deal && deal > 0 ? 'Transfer: dealbreaker' : top === nil && nil > 0 ? 'Transfer: NIL' : 'Transfer: playing time' };
+  return { risk: clamp(risk, 0, 0.95), reason: top === deal && deal > 0 ? 'Transfer: dealbreaker' : top === nil && nil > 0 ? 'Transfer: money' : 'Transfer: playing time' };
 }
 
 const DRAFT_POS: Partial<Record<Pos, number>> = { QB: 3, LT: 2, LE: 2, RE: 2, CB: 1.5, WR: 1.5, RT: 1, DT: 1, FB: -7, K: -14, P: -15, TE: -0.5, LG: -1, RG: -1, C: -1 };
@@ -83,7 +83,7 @@ export function persuade(world: World, playerId: number, rng: Rng, extraNil = 0)
   if (l.attempted) return no('You already talked to this player');
   if (world.leavers.filter((x) => x.teamId === l.teamId && x.attempted).length >= PERSUASIONS) return no(`Only ${PERSUASIONS} conversations per year`);
   extraNil = Math.max(0, Math.round(extraNil));
-  const t = world.teams[l.teamId]!; if (extraNil > t.dp) return no(`Not enough Dynasty Points: needs ${extraNil}, has ${t.dp}`);
+  const t = world.teams[l.teamId]!; if (extraNil > t.dp) return no(`Not enough money: needs ${money(extraNil)}, has ${money(t.dp)}`);
   l.attempted = true; l.persuaded = rng.chance(persuadeChance(world, l, extraNil));
   if (l.persuaded) { spend(t, extraNil, 'rosterNil'); p.nil += extraNil; }
   return { error: null, stayed: l.persuaded };

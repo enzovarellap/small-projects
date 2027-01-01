@@ -10,6 +10,7 @@ import { cpuBoards, openPortal, recruitingWeek, setRecruitingDeps, signClass, st
 import { STARTERS, assign, carousel, coachXp, computeLeavers, cutDown, endOfYearProgram, evaluateGoals, generateCoach, gradeFor, initTeam, modsFor, refreshBudgets, refreshGrades, removeLeavers, runDraft, staffTeams, startSeasonProgram, tickEquipment, updateGoals } from '../program';
 import { induct, recordTrophies } from './legacy';
 export * from './legacy';
+export * from './guide';
 
 setRecruitingDeps({ modsFor, gradeFor, generateRecruitClass, computeOvr });
 export const LAST_SEASONS = 30;

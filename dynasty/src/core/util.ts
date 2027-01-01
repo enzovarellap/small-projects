@@ -8,6 +8,12 @@ export function addStats(into: StatLine, from: StatLine): StatLine {
 /** 0..100 -> letter. F < 20, then twelve equal-ish steps from D- to A+. */
 const LETTERS = ['D-', 'D', 'D+', 'C-', 'C', 'C+', 'B-', 'B', 'B+', 'A-', 'A', 'A+'] as const;
 export const letter = (v: number): string => (v < 20 ? 'F' : LETTERS[Math.min(11, Math.floor((v - 20) / (80 / 12)))]!);
+/** One budget point is ten thousand dollars. The engine keeps whole points; people only ever see dollars. */
+export const DOLLARS = 10000;
+export function money(points: number): string {
+  const d = Math.round(points) * DOLLARS, a = Math.abs(d), s = d < 0 ? '-' : '';
+  return a >= 1e6 ? `${s}$${+(a / 1e6).toFixed(2)}M` : a ? `${s}$${a / 1000}K` : '$0';
+}
 export const prestigeStars = (p: number): number => clamp(Math.round(p / 10) / 2, 0.5, 5);
 export function miles(aLat: number, aLon: number, bLat: number, bLon: number): number {
   const r = Math.PI / 180, dLat = (bLat - aLat) * r, dLon = (bLon - aLon) * r;

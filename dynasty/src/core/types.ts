@@ -240,7 +240,7 @@ export type Phase =
   | 'signing'    // national signing day
   | 'training';  // training results, then a new year
 export interface JobOffer { teamId: number; points: number; years: number }
-export interface Leaver { playerId: number; teamId: number; reason: 'Graduated' | 'NFL Draft' | 'Transfer: playing time' | 'Transfer: dealbreaker' | 'Transfer: NIL' | 'Cut'; persuadable: boolean; persuaded?: boolean | undefined; attempted?: boolean }
+export interface Leaver { playerId: number; teamId: number; reason: 'Graduated' | 'NFL Draft' | 'Transfer: playing time' | 'Transfer: dealbreaker' | 'Transfer: money' | 'Cut'; persuadable: boolean; persuaded?: boolean | undefined; attempted?: boolean }
 export interface TrainingResult { playerId: number; before: number; after: number; xp: number; devBefore: Dev; devAfter: Dev }
 export interface NewsItem { year: number; week: number; kind: 'game' | 'recruit' | 'award' | 'coach' | 'injury' | 'program' | 'poll'; text: string; teamId?: number; big?: boolean }
 

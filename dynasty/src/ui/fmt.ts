@@ -17,6 +17,6 @@ export const kindName = (g: Game) => g.name ?? ({ reg: g.rivalry ?? '', ccg: 'Co
 export const gamesOf = (w: World, t: number) => w.schedule.filter((g) => g.home === t || g.away === t).sort((a, b) => a.week - b.week);
 export const record = (w: World, t: number) => `${w.teams[t]!.w}-${w.teams[t]!.l}`;
 export const teamLabel = (t: number) => TEAMS[t]?.name ?? '';
-export const money = (n: number) => `${Math.round(n).toLocaleString('en-US')} DP`;
+export { money } from '../core/util';
 /** absolute week of the season, used to find "this week's" games */
 export const absWeek = (w: World) => (w.phase === 'regular' ? w.week : w.phase === 'ccg' ? 14 : w.phase === 'bowls' ? 15 + w.step : w.phase === 'preseason' ? 0 : 18);

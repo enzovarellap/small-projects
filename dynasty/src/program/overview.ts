@@ -1,5 +1,5 @@
 import type { Motivation, World } from '../core/types';
-import { letter, MOTIVATION_LABEL } from '../core/util';
+import { letter, money, MOTIVATION_LABEL } from '../core/util';
 import { budgetFrom, FACILITY, PAYOUT } from './economy';
 import { expectedWins } from './goals';
 import { gradeFor } from './grades';
@@ -42,15 +42,15 @@ export function decisions(w: World): Decision[] {
   const open = staffSlots(t) - t.staff.length;
   if (w.phase === 'preseason' && open > 0) {
     const pick = (['recruiting', 'analyst', 'agent', 'graduate', 'fundraising'] as const).find((k) => !t.staff.some((s) => s.type === k)), d = STAFF.find((s) => s.type === pick), tier = ([4, 3, 2, 1] as const).find((n) => staffCost(w, t.id, n) <= (t.dp * 0.5) / open);
-    add({ key: 'staff', title: `Fill ${open} staff ${open === 1 ? 'slot' : 'slots'}`, why: `Hiring closes at kickoff. ${d && tier ? `You can afford ${STAFF_TIER[tier]} ${d.name}: ${d.desc.toLowerCase()}.` : 'An empty slot gives you nothing all year.'}`, cost: tier ? `${staffCost(w, t.id, tier)} DP` : '', tab: 'staff', urgent: true });
+    add({ key: 'staff', title: `Fill ${open} staff ${open === 1 ? 'slot' : 'slots'}`, why: `Hiring closes at kickoff. ${d && tier ? `You can afford ${STAFF_TIER[tier]} ${d.name}: ${d.desc[0]!.toLowerCase()}${d.desc.slice(1)}.` : 'An empty slot gives you nothing all year.'}`, cost: tier ? money(staffCost(w, t.id, tier)) : '', tab: 'staff', urgent: true });
   }
-  for (const [id, n] of [[t.oc, 'offensive'], [t.dc, 'defensive']] as const) if (id === null && !['preseason', 'regular'].includes(w.phase)) add({ key: n, title: `Hire ${n === 'offensive' ? 'an' : 'a'} ${n} coordinator`, why: 'The chair is empty. Free agents cost nothing.', cost: 'From 0 DP', tab: 'staff', urgent: true });
+  for (const [id, n] of [[t.oc, 'offensive'], [t.dc, 'defensive']] as const) if (id === null && !['preseason', 'regular'].includes(w.phase)) add({ key: n, title: `Hire ${n === 'offensive' ? 'an' : 'a'} ${n} coordinator`, why: 'The chair is empty. Free agents cost nothing.', cost: 'Free and up', tab: 'staff', urgent: true });
   const up = FACILITY[t.facility];
-  if (w.phase === 'recap' && up && !t.pendingFacility) { const more = up.maintenance - FACILITY[t.facility - 1]!.maintenance; add({ key: 'build', title: t.dp >= up.upgrade ? `Build ${up.name} facilities?` : `${up.name} facilities are out of reach`, why: `${t.dp >= up.upgrade ? 'This is the only time of the year you can.' : `You have ${t.dp}.`} Upkeep goes up ${more} DP a year.`, cost: `${up.upgrade} DP`, tab: 'facilities', urgent: t.dp >= up.upgrade }); }
+  if (w.phase === 'recap' && up && !t.pendingFacility) { const more = up.maintenance - FACILITY[t.facility - 1]!.maintenance; add({ key: 'build', title: t.dp >= up.upgrade ? `Build ${up.name} facilities?` : `${up.name} facilities are out of reach`, why: `${t.dp >= up.upgrade ? 'This is the only time of the year you can.' : `You have ${money(t.dp)}.`} Upkeep goes up ${money(more)} a year.`, cost: money(up.upgrade), tab: 'facilities', urgent: t.dp >= up.upgrade }); }
   const room = equipmentSlots(t) - t.equipment.length;
   if (season && room > 0) {
     const e = EQUIPMENT.filter((x) => x.cost <= t.dp && x.weeks >= 16 && !t.equipment.some((y) => y.key === x.key)).sort((a, b) => b.grade - a.grade || a.cost - b.cost)[0];
-    if (e) { const g = facilityGrade(t.facility, t.equipment), then = facilityGrade(t.facility, [...t.equipment, { key: e.key, weeks: e.weeks }]); add({ key: 'gear', title: `${room} equipment ${room === 1 ? 'slot is' : 'slots are'} empty`, why: `Best buy: ${e.name}. ${e.desc}.${letter(then) !== letter(g) ? ` Facilities go from ${letter(g)} to ${letter(then)}.` : ''}`, cost: `${e.cost} DP`, tab: 'facilities', urgent: false }); }
+    if (e) { const g = facilityGrade(t.facility, t.equipment), then = facilityGrade(t.facility, [...t.equipment, { key: e.key, weeks: e.weeks }]); add({ key: 'gear', title: `${room} equipment ${room === 1 ? 'slot is' : 'slots are'} empty`, why: `Best buy: ${e.name}. ${e.desc}.${letter(then) !== letter(g) ? ` Facilities go from ${letter(g)} to ${letter(then)}.` : ''}`, cost: money(e.cost), tab: 'facilities', urgent: false }); }
   }
   if (c.points >= 15) add({ key: 'points', title: `Spend ${c.points} Coach Points`, why: 'They do nothing until you buy an ability.', cost: `${c.points} CP`, tab: 'coach', urgent: false });
   if (w.phase === 'recap') add({ key: 'nil', title: 'Check your roster deals', why: 'Players paid under what they expect may leave. Deals close after the recap.', cost: '', tab: 'roster', urgent: true });
@@ -69,14 +69,14 @@ export const CALENDAR: { what: string; when: string; phases: readonly World['pha
   { what: 'Show interest in other jobs', when: 'Championship week and bowls', phases: ['ccg', 'bowls'] },
   { what: 'Hire coordinators', when: 'Championship week to training', phases: ['ccg', 'bowls', 'recap', 'leaving', 'portal', 'signing', 'training'] },
   { what: 'Upgrade facilities', when: 'Season recap', phases: ['recap'] },
-  { what: 'Set roster NIL', when: 'Season recap', phases: ['recap'] },
+  { what: 'Set roster pay', when: 'Season recap', phases: ['recap'] },
   { what: 'Spend Coach Points', when: 'Any time', phases: ['preseason', 'regular', 'ccg', 'bowls', 'recap', 'leaving', 'portal', 'signing', 'training'] },
 ];
 /** The rules in the numbers the engine really uses. */
 export function programRules(w: World): [string, string[]][] {
   const t = w.teams[w.userTeam]!;
   return [
-    ['Dynasty Points', ['You get one budget a year, at the season recap. What you do not spend is lost.', 'The budget comes from four grades: conference prestige, brand exposure, stadium atmosphere and program tradition.', `On top of it: ${PAYOUT.bowlWin} for a bowl win, ${PAYOUT.confTitle} for a conference title, ${PAYOUT.cfpGame} for each playoff game, ${PAYOUT.title} for the national title, and what your goals pay.`, 'Upkeep, staff and roster deals come out first. Recruiting NIL uses what is left.']],
+    ['Money', ['You get one budget a year, at the season recap. What you do not spend is lost.', 'The budget comes from four grades: conference prestige, brand exposure, stadium atmosphere and program tradition.', `On top of it: ${money(PAYOUT.bowlWin)} for a bowl win, ${money(PAYOUT.confTitle)} for a conference title, ${money(PAYOUT.cfpGame)} for each playoff game, ${money(PAYOUT.title)} for the national title, and what your goals pay.`, 'Upkeep, staff and roster deals come out first. Offers to recruits use what is left.']],
     ['Facilities', ['The tier sets the letter: tier 5 is an A, tier 1 an F. Equipment only moves you inside that letter.', `Each tier adds an equipment slot and upkeep. You are at tier ${t.facility}, with ${equipmentSlots(t)} ${equipmentSlots(t) === 1 ? 'slot' : 'slots'}.`, 'An upgrade opens the next preseason. If you cannot pay upkeep, you drop a tier.']],
     ['Staff', [`Slots follow your program stars. You have ${staffSlots(t)}.`, 'Salaries come out of the budget every year until you let them go. Letting someone go returns half.', 'Coordinators give half of what the same ability gives you as head coach.']],
     ['Job security', ['An expected goal is worth 7 points. Missing one costs 11, more with an impatient athletic director. A stretch goal is worth 9 and costs 3.', `Every win over the expected total adds 3, every win under takes 4. With this roster and schedule that total is ${expectedWins(w, t.id).toFixed(1)}.`, 'Under 20% at the recap you are let go. With an expired contract the line is 35%.']],

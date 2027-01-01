@@ -1,6 +1,6 @@
 import type { Recruit, RecruitAction, World } from '../core/types';
 import { DEV_NAMES } from '../core/types';
-import { clamp } from '../core/util';
+import { clamp, money } from '../core/util';
 import { PITCHES } from '../players/pitches';
 import { deps } from './deps';
 import { ACTION_HOURS, BOARD_MAX, RECRUIT_CAP, SCHOLARSHIP_HOURS, SCOUT_HOURS, actionHours, dropPlan, emptyPlan, hoursLeft, isOpenSeason, isPreseason, nilExpectedFor, planOf, rosterRoom, state, visitHours, visitsAllowed } from './rules';
@@ -98,8 +98,8 @@ export function setNil(w: World, t: number, id: number, amount: number): Result 
   const v = Math.round(amount), expected = nilExpectedFor(w, t, r), max = Math.max(10, expected * 2);
   if (v > max) return `The most you can offer him is ${max} (twice what he expects).`;
   const diff = v - plan.nil;
-  if (diff > 0 && s.dp <= 0) return 'You have no Dynasty Points left.';
-  if (diff > s.dp) return `Not enough Dynasty Points: needs ${diff}, you have ${s.dp}.`;
+  if (diff > 0 && s.dp <= 0) return 'You have no money left.';
+  if (diff > s.dp) return `Not enough money: needs ${money(diff)}, you have ${money(s.dp)}.`;
   if (diff < 0 && plan.nil > 0 && v < Math.max(expected, plan.nil)) // taking money back hurts
     r.influence[t] = clamp((r.influence[t] ?? 0) - clamp((-diff / Math.max(10, expected)) * 10, 1, 12), 0, 100);
   s.dp -= diff; s.dpSpent.recruitNil = Math.max(0, s.dpSpent.recruitNil + diff); plan.nil = v; return null;
