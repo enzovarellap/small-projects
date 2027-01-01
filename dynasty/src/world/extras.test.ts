@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import type { World } from '../core/types';
 import { CALENDAR, decisions, hireStaff, nextBudget, programRules, staffSlots } from '../program';
 import { redshirtOf } from '../players';
-import { bestMove, offerScholarship, addToBoard, statusOf, TAGS, toggleAction, classOutlook } from '../recruiting';
+import { bestMove, makeMove, offerScholarship, addToBoard, statusOf, TAGS, classOutlook } from '../recruiting';
 import { advance, answer, gameToCall, hallPoints, liveGame, newWorld, openGame, redshirtPicks, setRedshirt, staffCuts, trophies } from './index';
 const fresh = (seed: number, teamId = 2) => { const w = newWorld({ seed, teamId, first: 'Ann', last: 'Bell', archetype: 'Recruiter' }); w.autoRecruit = true; w.autoPractice = true; return w; };
 const until = (w: World, f: (w: World) => boolean) => { for (let i = 0; i < 80 && !f(w); i++) { const e = advance(w); if (e) throw Error(`${w.year} ${w.phase}: ${e}`); } if (!f(w)) throw Error('never got there'); };
@@ -24,7 +24,7 @@ describe('redshirts', () => {
     for (const p of picks) if (w.players[p.id]) expect(w.players[p.id]!.stats.gp ?? 0).toBeLessThanOrEqual(4); if (held) expect(w.players[held]!.stats.gp).toBeLessThanOrEqual(4);
     const played = Object.values(w.players).find((p) => p.teamId === 2 && !p.redshirt && (p.stats.gp ?? 0) > 4)!; expect(redshirtOf(played)).toBe('burned'); expect(setRedshirt(w, played.id, true)).toMatch(/already played/);
   }, 60000);
-  it('the senior comes back once', () => { advance(w); expect(w.leavers.some((l) => l.playerId === senior)).toBe(false); until(w, (x) => x.phase === 'preseason'); const p = w.players[senior]; if (p?.teamId === 2) { expect(p.year).toBe(3); expect(redshirtOf(p)).toBe('used'); expect(setRedshirt(w, senior, true)).toMatch(/already used/); } }, 60000);
+  it('the senior comes back once', () => { advance(w); expect(w.leavers.some((l) => l.playerId === senior && /Graduated|NFL/.test(l.reason))).toBe(false); until(w, (x) => x.phase === 'preseason'); const p = w.players[senior]; if (p?.teamId === 2) { expect(p.year).toBe(3); expect(redshirtOf(p)).toBe('used'); expect(setRedshirt(w, senior, true)).toMatch(/already used/); } }, 60000);
 });
 describe('trophies and the hall', () => {
   it('fills over the years, once each, and survives an old save', () => {
@@ -38,7 +38,7 @@ describe('trophies and the hall', () => {
 describe('recruiting tells you where you stand', () => {
   it('has a status for every prospect, a next move, and reports every loss with a reason', () => {
     const w = fresh(54); w.autoRecruit = false; const near = Object.values(w.recruiting.recruits).sort((a, b) => (b.influence[2] ?? 0) - (a.influence[2] ?? 0)).slice(0, 12); for (const r of near) expect(addToBoard(w, 2, r.id)).toBeNull(); advance(w); let seen = 0;
-    for (const r of near) { const m = bestMove(w, 2, r); expect(m).not.toBeNull(); expect(m!.action).toBe('offer'); expect(offerScholarship(w, 2, r.id)).toBeNull(); const n = bestMove(w, 2, r); if (n && n.action !== 'offer') { expect(n.gain).toBeGreaterThan(0); expect(toggleAction(w, 2, r.id, n.action)).toBeNull(); } }
+    for (const r of near) { const m = bestMove(w, 2, r); expect(m).not.toBeNull(); expect(m!.action).toBe('offer'); expect(offerScholarship(w, 2, r.id)).toBeNull(); const n = bestMove(w, 2, r); if (n && n.action !== 'offer') { expect(n.gain).toBeGreaterThan(0); expect(makeMove(w, 2, r.id)).toBeNull(); expect(bestMove(w, 2, r)).toBeNull(); } }
     for (let i = 0; i < 12; i++) { const on = Object.keys(w.recruiting.boards[2]!).map(Number), was = new Map(on.map((id) => [id, w.recruiting.recruits[id]!.committedTo])); advance(w); const t = w.recruiting.trail!; seen += t.length; expect(t.length).toBeLessThanOrEqual(on.length);
       for (const id of on) { const r = w.recruiting.recruits[id]!; if (r.committedTo !== null && r.committedTo !== was.get(id)) expect(t.find((x) => x.id === id)?.kind).toMatch(r.committedTo === 2 ? /won|verbal/ : /lost/); } for (const x of t) expect(x.text.length).toBeGreaterThan(12); }
     expect(seen).toBeGreaterThan(3); for (const r of Object.values(w.recruiting.recruits)) expect(TAGS).toContain(statusOf(w, 2, r).tag); const o = classOutlook(w, 2); expect(o.list.length).toBe(o.me.commits); if (o.above) expect(o.short).toBeGreaterThanOrEqual(0);

@@ -1,6 +1,6 @@
 /** Every Dynasty Point price and formula. EA does not publish these: they are our own estimates. */
 import { TEAMS } from '../data/teams';
-import { clamp } from '../core/util';
+import { clamp, meets } from '../core/util';
 import type { Motivation, Player, Pos, Recruit, TeamState, World } from '../core/types';
 import { modsFor } from './mods';
 
@@ -44,7 +44,7 @@ export function rosterNilExpected(world: World, p: Player): number {
   if (p.year === 1 || p.year === 2) v *= 1.1;
   if (p.dealbreaker?.key === 'brandExposure') v *= 1.2;
   v *= 1 + 0.15 * Math.min(3, p.awards.length);
-  if (p.dealbreaker && p.dealbreaker.key !== 'playingTime' && p.dealbreaker.key !== 'proximityToHome' && t.grades[p.dealbreaker.key] < p.dealbreaker.min) v *= 1.2;
+  if (p.dealbreaker && p.dealbreaker.key !== 'playingTime' && p.dealbreaker.key !== 'proximityToHome' && !meets(t.grades[p.dealbreaker.key], p.dealbreaker.min)) v *= 1.2;
   v *= 1 - modsFor(world, t.id).nilDiscount / 100;
   // A past deal is a partial floor: players get used to what they earned.
   return Math.round(clamp(Math.max(v, p.nil * 0.85), 0, 600));

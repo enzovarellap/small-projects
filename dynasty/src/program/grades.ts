@@ -51,12 +51,15 @@ export function gradesFor(world: World, teamId: number): Record<Motivation, numb
 }
 
 /** Chance to play, seen by this player. Roster players use their spot, prospects are measured against who returns. */
-export function playingTimeGrade(world: World, teamId: number, p: Like): number {
-  const t = world.teams[teamId]!, list = t.depth[p.pos], need = STARTERS[p.pos];
+export const playingTimeFrom = (ahead: number, need: number): number => clamp(ahead < need ? 97 - ahead * 3 : 72 - (ahead - need) * 17, 5, 100);
+export const playingTimeGrade = (world: World, teamId: number, p: Like): number => playingTimeFrom(playingTimeAhead(world, teamId, p), STARTERS[p.pos]);
+/** How many players stand between him and the field. */
+export function playingTimeAhead(world: World, teamId: number, p: Like): number {
+  const t = world.teams[teamId]!, list = t.depth[p.pos];
   let ahead = 0;
   if (p.teamId === teamId) { const i = list.indexOf(p.id); ahead = i < 0 ? 4 : i; }
   else for (const id of list) { const q = world.players[id]; if (q && q.year < 3 && q.ovr + 2 >= p.ovr) ahead++; } // +2: returning players develop too
-  return clamp(ahead < need ? 97 - ahead * 3 : 72 - (ahead - need) * 17, 5, 100);
+  return ahead;
 }
 
 export function gradeFor(world: World, teamId: number, p: Like, key: Motivation): number {

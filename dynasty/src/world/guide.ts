@@ -1,7 +1,7 @@
 import type { Game, Pos, World } from '../core/types';
 import { money } from '../core/util';
 import { TEAMS } from '../data/teams';
-import { equipmentSlots, EQUIPMENT, FACILITY, PERSUASIONS, STARTERS, staffSlots } from '../program';
+import { equipmentSlots, FOCUS_MAX, EQUIPMENT, FACILITY, PERSUASIONS, STARTERS, staffSlots } from '../program';
 import { REDSHIRT_GAMES, redshirtOf } from '../players';
 import { hoursLeft, isOpenSeason } from '../recruiting';
 import { overLimit, redshirtPicks } from './index';
@@ -20,7 +20,7 @@ export function guide(w: World): Guide {
   const add = (key: string, title: string, why: string, done: boolean, to: Task['to'], last = false) => tasks.push({ key, title, why, done, last, to });
   const recruit = () => {
     if (w.autoRecruit) { add('hours', 'Recruiting is with your staff', 'Turn it off on the Recruit screen to run it yourself.', true, ['recruiting', 'board']); return; }
-    const live = board.filter((r) => r.stage !== 'committed'); if (!live.length) { add('board', 'Put recruits on your board', 'You can only work on players who are on it.', false, ['recruiting', 'find']); return; }
+    const live = board.filter((r) => r.stage !== 'committed'); if (!live.length) { add('board', 'Put recruits on your board', 'You can only work on players who are on it.', false, ['recruiting', 'advice']); return; }
     const h = Math.max(0, hoursLeft(w, w.userTeam)); add('hours', 'Spend your recruiting hours', h >= 50 ? `${h} hours are free. They do not carry over.` : 'They repeat each week until you change them.', h < 50, ['recruiting', 'board']);
   };
   const coordinators = () => { if (t.oc === null || t.dc === null) add('coordinator', 'Hire a coordinator', 'A chair is empty. He adds half of his abilities to yours.', false, ['program', 'staff']); };
@@ -33,7 +33,8 @@ export function guide(w: World): Guide {
       add('staff', 'Hire support staff', free > 0 ? `${list(free, 'slot')} open, and ${money(t.dp)} to spend.` : 'Every slot is filled.', free <= 0, ['program', 'staff'], true);
       const room = equipmentSlots(t) - t.equipment.length, buy = EQUIPMENT.some((e) => e.cost <= t.dp && !t.equipment.some((x) => x.key === e.key));
       add('gear', 'Buy equipment', room > 0 && buy ? `${list(room, 'slot')} empty. It raises your facility grade.` : room > 0 ? 'Nothing left that you can afford.' : 'Every slot is filled.', room <= 0 || !buy, ['program', 'facilities']);
-      if (w.autoRecruit) recruit(); else add('board', 'Build your recruiting board', board.length >= 10 ? `${board.length} on it. Scout them before week 1.` : `${board.length} on it. Aim for at least 10.`, board.length >= 10, ['recruiting', 'find']);
+      if (w.autoRecruit) recruit(); else add('board', 'Build your recruiting board', board.length >= 10 ? `${board.length} on it. Scout them before week 1.` : `${board.length} on it. Aim for at least 10.`, board.length >= 10, ['recruiting', 'advice']);
+      const f = t.focus?.length ?? 0; add('focus', 'Choose your focus states', f < FOCUS_MAX ? `${f} of ${FOCUS_MAX} picked. Influence grows faster there.` : 'All three are picked.', f >= FOCUS_MAX, ['recruiting', 'pipes']);
       add('redshirt', 'Choose your redshirts', red ? `${list(red, 'freshman', 'freshmen')} will hardly play. Save their year.` : 'Nobody else should sit out.', !red, ['team', 'redshirt']);
       add('depth', 'Check your depth chart', t.autoDepth ? 'Your staff keeps the best order.' : 'You set the order yourself.', true, ['team', 'depth']); points(); break;
     }

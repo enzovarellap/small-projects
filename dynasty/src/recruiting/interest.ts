@@ -9,7 +9,7 @@ import { PITCHES } from '../players/pitches';
 const PIPE_INTEREST = [0, 2, 4, 6, 10, 14];
 /** Program prestige a prospect of each star level looks for. */
 const WANTS = [0, 0, 18, 42, 68, 86];
-export const pipelineLevel = (s: TeamState, p: Player) => clamp(Math.round(s.pipelines[p.state] ?? 0), 0, 5);
+export const pipelineLevel = (s: TeamState, p: Player) => clamp(Math.round(s.pipelines[p.state] ?? 0) + (s.focus?.includes(p.state) ? 1 : 0), 0, 5);
 /** 1.1 when the program is as big as he hopes, down to 0.3 when far below. */
 export function prestigeFit(prestige: number, stars: number): number {
   return clamp(1.1 - Math.max(0, WANTS[stars]! - prestige) / 60, 0.3, 1.1);

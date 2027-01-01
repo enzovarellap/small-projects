@@ -1,33 +1,14 @@
-import type { Motivation, World } from '../core/types';
+import type { World } from '../core/types';
 import { letter, money, MOTIVATION_LABEL } from '../core/util';
 import { budgetFrom, FACILITY, PAYOUT } from './economy';
 import { expectedWins } from './goals';
-import { gradeFor } from './grades';
+import { dealRows } from './deals';
 import { EQUIPMENT, facilityGrade, modsFor, STAFF, STAFF_TIER } from './mods';
 import { equipmentSlots, staffCost, staffSlots } from './team';
 
-export type ProgramTab = 'facilities' | 'staff' | 'coach' | 'school' | 'jobs';
-/** What moves each grade, in the order it matters. Null means you cannot change it from here. */
-export const RAISE: Record<Motivation, string | null> = {
-  athleticFacilities: 'Upgrade the tier, or add equipment.', proPotential: 'Get more players drafted. It counts the last four years.', championshipContender: 'Climb the polls, raise your overall and sign four and five stars.',
-  brandExposure: 'Win titles and playoff games. Program prestige follows.', coachPrestige: 'Win more games than expected.', coachStability: 'Raise job security and keep years on your contract.',
-  playingStyle: 'Make your offense or your defense better.', stadiumAtmosphere: 'Win more often. Stadium size is fixed.', conferencePrestige: 'Mostly your league. Strong members help a little.',
-  playingTime: 'Clear the depth chart ahead of him.', programTradition: 'Only titles add to it.', academicPrestige: null, campusLifestyle: null, proximityToHome: null,
-};
+export type ProgramTab = 'facilities' | 'staff' | 'coach' | 'deals' | 'jobs';
 /** One thing worth deciding now, most urgent first. */
 export interface Decision { key: string; title: string; why: string; cost: string; tab: ProgramTab | 'roster' | 'board'; urgent: boolean }
-
-/** Grades that cost you people today: how many on your roster and board want more than you have. */
-export function weakGrades(w: World): { key: Motivation; have: number; need: number; roster: number; board: number }[] {
-  const t = w.userTeam, m = new Map<Motivation, { key: Motivation; have: number; need: number; roster: number; board: number }>();
-  const look = (p: World['players'][number], where: 'roster' | 'board') => {
-    const d = p.dealbreaker; if (!d) return; const have = gradeFor(w, t, p, d.key); if (have >= d.min) return;
-    const x = m.get(d.key) ?? { key: d.key, have, need: 0, roster: 0, board: 0 }; x[where]++; x.have = Math.min(x.have, have); x.need = Math.max(x.need, d.min); m.set(d.key, x);
-  };
-  for (const id in w.players) { const p = w.players[id]!; if (p.teamId === t && p.year < 3) look(p, 'roster'); }
-  for (const id in w.recruiting.boards[t] ?? {}) { const r = w.recruiting.recruits[id]; if (r && r.stage !== 'committed') look(r.player, 'board'); }
-  return [...m.values()].sort((a, b) => b.roster + b.board - a.roster - a.board);
-}
 
 /** What next year's budget would be with today's grades, before bonuses and roster deals. */
 export function nextBudget(w: World) {
@@ -54,8 +35,8 @@ export function decisions(w: World): Decision[] {
   }
   if (c.points >= 15) add({ key: 'points', title: `Spend ${c.points} Coach Points`, why: 'They do nothing until you buy an ability.', cost: `${c.points} CP`, tab: 'coach', urgent: false });
   if (w.phase === 'recap') add({ key: 'nil', title: 'Check your roster deals', why: 'Players paid under what they expect may leave. Deals close after the recap.', cost: '', tab: 'roster', urgent: true });
-  const weak = weakGrades(w).find((g) => RAISE[g.key]);
-  if (weak && weak.roster + weak.board >= 2) add({ key: 'grade', title: `${MOTIVATION_LABEL[weak.key]} is costing you`, why: `You have ${letter(weak.have)}. It is a dealbreaker for ${[weak.roster ? `${weak.roster} on your roster` : '', weak.board ? `${weak.board} on your board` : ''].filter(Boolean).join(' and ')}. ${RAISE[weak.key]}`, cost: '', tab: weak.key === 'athleticFacilities' ? 'facilities' : 'school', urgent: false });
+  const weak = dealRows(w).find((x) => x.path?.can && x.roster.length + x.board.length >= 2);
+  if (weak) add({ key: 'grade', title: `${MOTIVATION_LABEL[weak.key]} is costing you`, why: `A dealbreaker you miss for ${[weak.roster.length ? `${weak.roster.length} on your roster` : '', weak.board.length ? `${weak.board.length} on your board` : ''].filter(Boolean).join(' and ')}. ${weak.path!.how}`, cost: '', tab: 'deals', urgent: false });
   const firm = t.ad.goals.find((g) => g.firm && g.status === 'active' && g.key === 'wins');
   if (firm && w.phase === 'regular') { const left = w.schedule.filter((g) => !g.played && g.kind === 'reg' && (g.home === t.id || g.away === t.id)).length; if (firm.progress + left < firm.target) add({ key: 'wins', title: 'You can no longer reach the win goal', why: 'Missing it costs job security. Stretch goals can still win some back.', cost: '', tab: 'jobs', urgent: c.security < 45 }); }
   if (c.security < 35 && !w.fired) add({ key: 'seat', title: 'Your job is at risk', why: 'Under 20% at the recap you are let go. Wins over what is expected raise it fastest.', cost: '', tab: 'jobs', urgent: true });

@@ -1,6 +1,6 @@
 import type { Motivation, Player, Pos, Recruit, RecruitAction, RecruitPlan, TeamState, World } from '../core/types';
 import { POSITIONS } from '../core/types';
-import { clamp, miles, prestigeStars } from '../core/util';
+import { clamp, meets, miles, prestigeStars } from '../core/util';
 import { team as seed } from '../data/teams';
 import { PITCHES } from '../players/pitches';
 import { deps } from './deps';
@@ -55,7 +55,7 @@ export function nilExpectedFor(w: World, t: number, r: Recruit): number {
 export const DEALBREAKER_CAP = 74;
 export function dealbreakerOk(w: World, t: number, r: Recruit): boolean {
   const d = r.player.dealbreaker;
-  return !d || deps().gradeFor(w, t, r.player, d.key) >= d.min;
+  return !d || meets(deps().gradeFor(w, t, r.player, d.key), d.min);
 }
 
 export const talentStars = (r: Recruit): number => r.kind !== 'transfer' ? r.player.stars : r.player.ovr >= 88 ? 5 : r.player.ovr >= 82 ? 4 : r.player.ovr >= 74 ? 3 : r.player.ovr >= 66 ? 2 : 1;

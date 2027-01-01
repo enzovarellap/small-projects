@@ -129,7 +129,7 @@ export function takeJob(world: World, teamId: number, rng: Rng): string | null {
   const o = world.jobOffers.find((x) => x.teamId === teamId); if (!o) return 'This team has not offered you a job';
   const u = world.coaches[world.userCoach]!, old = world.userTeam;
   assign(world, u, teamId, 'HC'); u.contract = o.years; u.security = 65; u.points += o.points;
-  world.userTeam = teamId; world.fired = false; world.jobOffers = []; world.interestedIn = [];
+  delete world.teams[old]!.focus; world.userTeam = teamId; world.fired = false; world.jobOffers = []; world.interestedIn = [];
   fillAll(world, rng);
   for (const id of [teamId, old]) world.teams[id]!.ad.goals = []; // next preseason sets new ones
   news(world, `${coachName(u)} takes over at ${TEAMS[teamId]!.name}`, teamId, true); return null;

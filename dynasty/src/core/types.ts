@@ -189,6 +189,7 @@ export interface Coach {
   w: number; l: number; titles: number; confTitles: number; history: { year: number; teamId: number; role: Role; w: number; l: number }[];
 }
 export interface ADGoal { key: string; text: string; firm: boolean; target: number; progress: number; by: number /* year due */; dp: number; status: 'active' | 'done' | 'failed' }
+export type HelpLevel = 'full' | 'some' | 'light';
 export interface TeamState {
   id: number;
   /** program prestige 0..100; stars = prestigeStars() */ prestige: number;
@@ -205,6 +206,7 @@ export interface TeamState {
   /** last five seasons, newest last */ recent: { year: number; w: number; l: number; rank: number | null; cfpGames: number; title: boolean; confTitle: boolean; drafted: number }[];
   allTime: { w: number; l: number; titles: number; confTitles: number; cfp: number; drafted: number; no1Classes: number };
   pipelines: Record<string, number>; // state code -> level 0..5
+  /** states the user chose to work on: each counts one level higher */ focus?: string[];
 }
 
 /** Everything the other nodes need from coaches, staff, facility and equipment, already added up. Percent unless noted. */
@@ -259,6 +261,7 @@ export interface World {
   lastClass: { teamId: number; rank: number; points: number; signees: number[]; commits: number; nil: number; stars: number[] }[];
   fired?: boolean;
   trophies?: Trophy[]; hall?: HallEntry[];
+  /** how much the recruiting staff tells the user */ help?: HelpLevel;
   /** this week's game while the user is calling it: its own dice and his answers, so it can always be replayed */ live?: { game: number; rng: number[]; answers: number[] };
   /** staff runs the user's board / practice */ autoRecruit?: boolean; autoPractice?: boolean;
 }

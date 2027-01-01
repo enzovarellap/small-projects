@@ -1,4 +1,4 @@
-import { clamp, money } from '../core/util';
+import { clamp, meets, money } from '../core/util';
 import { TEAMS } from '../data/teams';
 import type { Leaver, Player, Pos, SeasonArchive, World } from '../core/types';
 import type { Rng } from '../core/rng';
@@ -19,7 +19,7 @@ export function leavingRisk(world: World, p: Player): { risk: number; reason: Wh
   const i = t.depth[p.pos]?.indexOf(p.id) ?? -1, bench = (i < 0 ? 3 : i) - STARTERS[p.pos] + 1;
   const time = bench <= 0 ? 0.03 : (p.year === 0 ? 0.12 : p.year === 1 ? 0.24 : 0.3) * (bench === 1 ? 0.75 : 1) * (p.stars >= 4 ? 1.25 : 1);
   let deal = 0;
-  if (p.dealbreaker) { const g = gradeFor(world, t.id, p, p.dealbreaker.key); if (g < p.dealbreaker.min) deal = clamp(0.15 + (p.dealbreaker.min - g) * 0.012, 0.15, 0.5); }
+  if (p.dealbreaker) { const g = gradeFor(world, t.id, p, p.dealbreaker.key); if (!meets(g, p.dealbreaker.min)) deal = clamp(0.15 + (p.dealbreaker.min - g) * 0.012, 0.15, 0.5); }
   const nil = p.nilExpected >= 5 ? clamp(1 - p.nil / p.nilExpected, 0, 1) * clamp(0.1 + p.nilExpected / 250, 0.1, 0.45) : 0;
   const raised = p.nilExpected > 0 && p.nil > p.nilExpected ? clamp(p.nil / p.nilExpected - 1, 0, 1) * 0.5 : 0;
   const risk = (1 - (1 - time) * (1 - deal) * (1 - nil)) * (1 - raised) * (1 - modsFor(world, t.id).retention / 100);

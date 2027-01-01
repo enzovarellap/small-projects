@@ -7,7 +7,7 @@ import { defaultStrategy, playLive, simGame, type LiveGame } from '../engine';
 import { REDSHIRT_GAMES, advanceYear, autoDepth, redshirtOf, CAMP_MIN, computeOvr, gameXp, generateRecruitClass, generateRoster, giveXp, movePlayer, offseasonTraining, teamRatings, walkOn, weeklyPractice } from '../players';
 import { advancePostseason, applyResult, archiveSeason, buildSchedule, finalAwards, heismanWatch, initRecords, makeConfChampionships, makePostseason, updatePoll, updateRecords } from '../season';
 import { cpuBoards, openPortal, recruitingWeek, setRecruitingDeps, signClass, startClass } from '../recruiting';
-import { STARTERS, assign, carousel, coachXp, computeLeavers, cutDown, endOfYearProgram, evaluateGoals, generateCoach, gradeFor, initTeam, modsFor, refreshBudgets, refreshGrades, removeLeavers, runDraft, staffTeams, startSeasonProgram, tickEquipment, updateGoals } from '../program';
+import { STARTERS, assign, carousel, coachXp, computeLeavers, cutDown, endOfYearProgram, evaluateGoals, generateCoach, gradeFor, initTeam, growPipelines, modsFor, refreshBudgets, refreshGrades, removeLeavers, runDraft, staffTeams, startSeasonProgram, tickEquipment, updateGoals } from '../program';
 import { induct, recordTrophies } from './legacy';
 export * from './legacy';
 export * from './guide';
@@ -18,7 +18,7 @@ export const rngOf = (w: World) => new Rng(w.rng); // shares the array, so the s
 const rosters = (w: World): Player[][] => { const out: Player[][] = w.teams.map(() => []); for (const k in w.players) { const p = w.players[k]!; out[p.teamId]?.push(p); } return out; };
 const first = { '4-3': 0, '3-4': 1, '4-2-5': 2, '3-3-5': 3, multiple: 4 } as const;
 
-export interface NewGame { seed: number; teamId: number; first: string; last: string; archetype: string; almaMater?: number | null }
+export interface NewGame { seed: number; teamId: number; first: string; last: string; archetype: string; almaMater?: number | null; /** home pipeline of the coach: one level up and a focus from day one */ pipeline?: string }
 export function newWorld(o: NewGame): World {
   const w: World = {
     version: 1, seed: o.seed, rng: Rng.fromSeed(o.seed).s, year: 2026, startYear: 2026, phase: 'preseason', week: 0, step: 0, userTeam: o.teamId, userCoach: -1, nextId: 1000,
@@ -34,6 +34,7 @@ export function newWorld(o: NewGame): World {
   const t = w.teams[o.teamId]!;
   const me = generateCoach(rng, id, { role: 'HC', teamId: o.teamId, prestige: clamp(t.prestige * 0.7, 10, 70), offense: t.strategy.offense, defense: t.strategy.defense, first: o.first, last: o.last, age: 38, almaMater: o.almaMater ?? null });
   Object.assign(me, { isUser: true, archetype: o.archetype, abilities: {}, level: 1, xp: 0, points: 40, contract: 5, security: 65, w: 0, l: 0, titles: 0, confTitles: 0, history: [] });
+  if (o.pipeline && t.pipelines) { me.pipeline = o.pipeline; t.pipelines[o.pipeline] = Math.min(5, (t.pipelines[o.pipeline] ?? 0) + 1); if (t.pipelines[o.pipeline]! < 5) t.focus = [o.pipeline]; }
   w.coaches[me.id] = me; w.userCoach = me.id; assign(w, me, o.teamId, 'HC'); me.contract = 5; me.security = 65;
   staffTeams(w, rng); refreshGrades(w); refreshBudgets(w);
   openYear(w, rng); return w;
@@ -203,7 +204,7 @@ function recap(w: World, rng: Rng): void {
 }
 function sign(w: World, rng: Rng): void {
   w.phase = 'signing'; w.step = 0;
-  const signed = signClass(w, rng); const a = w.archive.at(-1); if (a) a.classRanks = w.lastClass.map((c) => c.teamId);
+  const signed = signClass(w, rng); growPipelines(w, signed); const a = w.archive.at(-1); if (a) a.classRanks = w.lastClass.map((c) => c.teamId);
   const n: Record<number, number> = {}; for (const p of signed) n[p.teamId] = (n[p.teamId] ?? 0) + 1;
   for (const t in n) { const c = w.coaches[w.teams[t]!.hc]; if (c) coachXp(w, c, 'recruitSigned', n[t]); }
   const best = w.lastClass[0]; if (best) { w.teams[best.teamId]!.allTime.no1Classes++; w.news.unshift({ year: w.year, week: 20, kind: 'recruit', text: `${TEAMS[best.teamId]!.name} signs the No. 1 class of ${w.year}`, teamId: best.teamId, big: true }); }

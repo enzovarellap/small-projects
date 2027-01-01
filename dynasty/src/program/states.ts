@@ -6,3 +6,6 @@ export const STATES: Record<string, [number, number, number]> = {
   NM: [34.7, -106.5, 0.3], NY: [41.5, -74.5, 1], NC: [35.6, -79.5, 3.1], ND: [46.9, -98.5, 0.1], OH: [40.2, -82.7, 4.2], OK: [35.5, -97, 1.4], OR: [44.6, -122.9, 0.5], PA: [40.4, -77.5, 2.1], RI: [41.7, -71.5, 0.05], SC: [33.9, -80.9, 2.5],
   SD: [43.6, -97.5, 0.1], TN: [35.7, -86.6, 2.3], TX: [31, -97, 14.5], UT: [40.5, -111.9, 1], VT: [44.2, -72.7, 0.02], VA: [37.4, -77.8, 2.4], WA: [47.4, -122, 1.2], WV: [38.6, -81, 0.3], WI: [43.6, -89.3, 0.9], WY: [42.5, -106, 0.05],
 };
+const NAMES = 'Alabama|Alaska|Arizona|Arkansas|California|Colorado|Connecticut|Delaware|Florida|Georgia|Hawaii|Idaho|Illinois|Indiana|Iowa|Kansas|Kentucky|Louisiana|Maine|Maryland|Massachusetts|Michigan|Minnesota|Mississippi|Missouri|Montana|Nebraska|Nevada|New Hampshire|New Jersey|New Mexico|New York|North Carolina|North Dakota|Ohio|Oklahoma|Oregon|Pennsylvania|Rhode Island|South Carolina|South Dakota|Tennessee|Texas|Utah|Vermont|Virginia|Washington|West Virginia|Wisconsin|Wyoming'.split('|');
+/** Same order as the table above. */
+export const STATE_NAME: Record<string, string> = Object.fromEntries(Object.keys(STATES).map((code, i) => [code, NAMES[i]!]));

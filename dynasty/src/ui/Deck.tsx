@@ -43,7 +43,7 @@ function plan(w: World): string[] {
   if (next) s.push('game'); else if (w.phase !== 'preseason') s.push('over');
   if (w.phase !== 'preseason' && next?.week === wk) { if (advice(w)) s.push('plan'); if (!w.autoPractice) { if (starters(w).some((p) => p.health < 55 && (p.practice === 'full' || p.practice === 'limited'))) s.push('rest'); if (starters(w).some((p) => p.health > 85 && p.practice === 'none')) s.push('fresh'); } }
   if (!w.autoRecruit && !myBoard(w).length) s.push('board');
-  if (contact(w)) for (const r of targets(w)) s.push(`r${r.id}`);
+  if (contact(w) && R.helpOf(w) !== 'light') for (const r of targets(w)) s.push(`r${r.id}`);
   s.push('go'); return s;
 }
 const LATE = { open: 0, top5: 1, top3: 2, verbal: 3, committed: 9 };
@@ -67,7 +67,7 @@ function card(w: World, k: string, advance: () => void, far: () => void): Card {
   if (k === 'redshirt') { const ps = redshirtPicks(w); if (ps.length) return { t: mine, kicker: 'Redshirts', title: `Save a year for ${ps.length} ${ps.length === 1 ? 'player' : 'players'}`, body: <><p>They are behind your top two. Redshirted, they play four games at most, keep training, and stay one year longer.</p><Names ps={ps} /></>, choices: [{ label: 'Redshirt them', run: () => act((W) => { for (const p of redshirtPicks(W)) setRedshirt(W, p.id, true); }, `${ps.length} players will redshirt`) }, { label: 'Not now', run: () => {} }], link: ['Choose one by one', () => go('team', 'redshirt')] }; }
   if (k === 'four') { const ps = atFour(w); if (ps.length) return { t: mine, kicker: 'Redshirts', title: ps.length === 1 ? `${ps[0]!.last} has played four games` : `${ps.length} freshmen have played four games`, body: <><p>One more game and this season counts.</p><Names ps={ps} /></>, choices: [{ label: 'Redshirt and sit', run: () => act((W) => { for (const p of ps) setRedshirt(W, p.id, true); }, 'They keep the year') }, { label: 'Let them play', run: () => {} }], link: ['All redshirts', () => go('team', 'redshirt')] }; }
   if (k === 'points') return { t: mine, kicker: 'Your coach', title: <><span className="num">{w.coaches[w.userCoach]!.points}</span> Coach Points to spend</>, body: 'Grow a branch of your skill tree.', choices: [{ label: 'Open the skill tree', run: () => go('program', 'coach') }] };
-  if (k === 'board') return { t: mine, kicker: 'Recruiting', title: 'Your board is empty', body: 'Start with players near home at the positions you lose this year.', choices: [{ label: 'Find recruits', run: () => go('recruiting', 'find') }, { label: 'Let my staff recruit', run: () => act((W) => { W.autoRecruit = true; }, 'Your staff runs the board') }] };
+  if (k === 'board') return { t: mine, kicker: 'Recruiting', title: 'Your board is empty', body: 'Start with players near home at the positions you lose this year.', choices: [{ label: 'Find recruits', run: () => go('recruiting', R.helpOf(w) === 'light' ? 'find' : 'advice') }, { label: 'Let my staff recruit', run: () => act((W) => { W.autoRecruit = true; }, 'Your staff runs the board') }] };
   if (k === 'over') return { t: DARK, kicker: weekName(wk), title: `You finished ${t.w}-${t.l}`, body: 'The rest of the country is still playing, and recruits are still deciding.', choices: [{ label: 'Work on recruiting', run: () => go('recruiting', 'board') }] };
   if (k === 'game' && next) {
     const home = next.home === u, opp = home ? next.away : next.home, o = w.teams[opp]!, d = duo(u, opp), bye = next.week !== wk, rk = o.rank ? `No. ${o.rank} ` : '', gm = groups(w, u), go2 = groups(w, opp);

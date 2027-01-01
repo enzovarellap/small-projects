@@ -8,6 +8,11 @@ export function addStats(into: StatLine, from: StatLine): StatLine {
 /** 0..100 -> letter. F < 20, then twelve equal-ish steps from D- to A+. */
 const LETTERS = ['D-', 'D', 'D+', 'C-', 'C', 'C+', 'B-', 'B', 'B+', 'A-', 'A', 'A+'] as const;
 export const letter = (v: number): string => (v < 20 ? 'F' : LETTERS[Math.min(11, Math.floor((v - 20) / (80 / 12)))]!);
+/** 0 for an F up to 12 for an A+. Two grades with the same letter are the same grade to a player. */
+export const gradeStep = (v: number): number => (v < 20 ? 0 : 1 + Math.min(11, Math.floor((v - 20) / (80 / 12) + 1e-9)));
+/** The lowest number that still earns the letter of `v`. */
+export const gradeFloor = (v: number): number => (gradeStep(v) ? 20 + (gradeStep(v) - 1) * (80 / 12) : 0);
+export const meets = (have: number, need: number): boolean => gradeStep(have) >= gradeStep(need);
 /** One budget point is ten thousand dollars. The engine keeps whole points; people only ever see dollars. */
 export const DOLLARS = 10000;
 export function money(points: number): string {

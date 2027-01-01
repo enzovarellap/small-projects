@@ -54,7 +54,7 @@ export function endOfYearProgram(world: World, rng: Rng, goalDp: number[] = []):
     t.allTime.w += t.w; t.allTime.l += t.l; if (f.title) t.allTime.titles++; if (f.confTitle) t.allTime.confTitles++; if (f.cfpGames) t.allTime.cfp++;
     // Results move prestige, and a weaker pull toward the historic level stops a runaway over 30 years.
     t.prestige = clamp(t.prestige + (perf - t.prestige) * 0.13 + (seedPrestige(TEAMS[t.id]!) - t.prestige) * 0.05, 2, 100);
-    for (const code in STATES) { const lv = t.pipelines[code] ?? 0, roll = rng.next(); if (lv > 0 && lv < 5 && roll < (perf > t.prestige + 4 ? 0.05 : 0.015)) t.pipelines[code] = lv + 1; else if (lv > 1 && code !== TEAMS[t.id]!.state && roll > (perf < t.prestige - 4 ? 0.95 : 0.985)) t.pipelines[code] = lv - 1; }
+    for (const code in STATES) { const lv = t.pipelines[code] ?? 0, roll = rng.next(); if (t.id === world.userTeam) continue; if (lv > 0 && lv < 5 && roll < (perf > t.prestige + 4 ? 0.05 : 0.015)) t.pipelines[code] = lv + 1; else if (lv > 1 && code !== TEAMS[t.id]!.state && roll > (perf < t.prestige - 4 ? 0.95 : 0.985)) t.pipelines[code] = lv - 1; }
   }
   for (const c of Object.values(world.coaches)) if (c.teamId === null) { c.age++; c.prestige = Math.max(1, c.prestige - 1); }
   const ups = refreshGrades(world);
