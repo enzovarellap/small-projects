@@ -20,7 +20,7 @@ export function production(p: Player): number {
   return (v('rushYds') * 0.1 + v('rushTD') * 6 + v('recYds') * 0.1 + v('recTD') * 6 + v('rec') * 0.35 + (v('krYds') + v('prYds')) * 0.02 + (v('krTD') + v('prTD')) * 6) / g;
 }
 /** What an outstanding season is worth per game, and how much voters care about the position. */
-const NORM: Partial<Record<Pos, [number, number]>> = { QB: [27, 1], HB: [29, 0.95], FB: [20, 0.6], WR: [19, 0.9], TE: [13, 0.75] };
+const NORM: Partial<Record<Pos, [number, number]>> = { QB: [24.8, 1], HB: [29.5, 0.94], FB: [20, 0.6], WR: [19, 0.9], TE: [13, 0.75] };
 const teamFactor = (world: World, id: number) => { const t = world.teams[id]!; return winPct(t.w, t.l) * 12 + (t.rank ? (26 - t.rank) * 0.45 : 0); };
 const label = (p: Player) => `${p.first} ${p.last}, ${p.pos}`;
 const regular = (world: World, p: Player) => { const t = world.teams[p.teamId]; return !!t && (p.stats.gp ?? 0) >= Math.max(1, (t.w + t.l) * 0.6); };

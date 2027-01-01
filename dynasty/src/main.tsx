@@ -6,4 +6,5 @@ import '@fontsource/barlow-condensed/700.css';
 import './ui/app.css';
 import { createRoot } from 'react-dom/client';
 import { App } from './ui/App';
-createRoot(document.getElementById('root')!).render(<App />);
+import { Guard } from './ui/Guard';
+createRoot(document.getElementById('root')!).render(<Guard><App /></Guard>);

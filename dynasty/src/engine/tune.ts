@@ -11,6 +11,7 @@ export const T = {
   yac: [7.2, 3.4, 3.0, 4.2] as const, yacK: 0.018, yacBreak: 0.05,
   // runs
   blockK: 0.055, stuff: -1.5, stuffPush: -1, gain: 3.6, gainPush: 0.42, breakTackle: 0.165, breakaway: 0.24,
+  optionRead: 0.72, // the triple option hides the ball: a defense never fully sells out to stop the run
   expectRun: 0.9, expectPass: 0.55, // how much a predictable call costs
   // ball security
   fumRush: 0.011, fumRec: 0.011, fumSack: 0.1, fumLost: 0.5,

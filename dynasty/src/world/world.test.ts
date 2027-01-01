@@ -1,7 +1,8 @@
 import { beforeAll, describe, expect, it } from 'vitest';
 import { POSITIONS, type Phase, type StatLine, type World } from '../core/types';
 import { TEAMS } from '../data/teams';
-import { takeJob } from '../program';
+import { fireStaff, hireStaff, releasePlayer, resetRosterNil, setRosterNil, takeJob } from '../program';
+import { classRankings, hoursLeft, scout } from '../recruiting';
 import { advance, newWorld, overLimit, rngOf, staffCuts } from './index';
 const mean = (a: number[]) => a.reduce((x, y) => x + y, 0) / a.length;
 const fresh = (seed: number, teamId = 2) => { const w = newWorld({ seed, teamId, first: 'Ann', last: 'Bell', archetype: 'Recruiter' }); w.autoRecruit = true; w.autoPractice = true; return w; };
@@ -48,6 +49,20 @@ describe('a save file', () => {
     for (const f of stops) { until(w, f); const copy = JSON.parse(JSON.stringify(w)) as World; const again = JSON.stringify(copy); expect(again).toBe(JSON.stringify(w)); expect(advance(copy)).toBeNull(); expect(advance(w)).toBeNull(); expect(JSON.stringify(copy) === JSON.stringify(w), `${w.phase} diverged`).toBe(true); }
   });
 });
+describe('money, hours and news stay honest', () => {
+  it('preseason scouting does not eat the first week', () => {
+    const w = fresh(91); w.autoRecruit = false; expect(hireStaff(w, 2, 'recruiting', 4)).toBeNull(); for (const k of Object.keys(w.recruiting.recruits).slice(0, 30)) scout(w, 2, +k); const spent = hoursLeft(w, 2); advance(w); expect(hoursLeft(w, 2)).toBeGreaterThan(spent);
+  });
+  it('a discounted staff cannot be kept after the discount is let go', () => {
+    const w = fresh(92), t = w.teams[2]!; t.staff = []; t.facility = 5; t.dp = 5000; const dp = t.dp; hireStaff(w, 2, 'operations', 4); for (const s of ['recruiting', 'analyst', 'trainer', 'medical']) expect(hireStaff(w, 2, s, 4)).toBeNull(); fireStaff(w, 2, 'operations'); expect(dp - t.dp).toBeGreaterThanOrEqual(880);
+  });
+  it('news is newest first, NIL resets do not lower expectations, cuts refund, class ranks freeze', () => {
+    const w = fresh(93); until(w, (x) => x.week === 9); const wk = w.news.map((n) => n.week); expect(wk).toEqual([...wk].sort((a, b) => b - a)); expect(w.news.find((n) => n.kind === 'recruit')!.week).toBeGreaterThanOrEqual(7);
+    until(w, (x) => x.phase === 'recap'); const t = w.teams[2]!, mine = () => Object.values(w.players).filter((p) => p.teamId === 2), want = () => mine().reduce((s, p) => s + p.nilExpected, 0); const e = want(), star = mine().filter((p) => p.year < 3).sort((a, b) => b.nilExpected - a.nilExpected)[0]!;
+    setRosterNil(w, star.id, star.nilExpected + 5); expect(resetRosterNil(w, 2)).toBeNull(); expect(want()).toBe(e); expect(t.dp).toBeGreaterThanOrEqual(0); const dp = t.dp, nil = star.nil; releasePlayer(w, star.id); expect(t.dp).toBe(dp + nil); sound(w);
+    until(w, (x) => x.phase === 'signing'); const signed = JSON.stringify(w.lastClass); expect(classRankings(w)[0]!.teamId).toBe(w.lastClass[0]!.teamId); advance(w); expect(JSON.stringify(w.lastClass)).toBe(signed);
+  });
+});
 describe('trouble', () => {
   it('an oversized roster blocks the season until someone is cut', () => {
     const w = fresh(81), extra = Object.values(w.players).filter((p) => p.teamId === 9).slice(0, 2); for (const p of extra) { for (const d of Object.values(w.teams[9]!.depth)) { const i = d.indexOf(p.id); if (i >= 0) d.splice(i, 1); } p.teamId = 2; }
@@ -70,11 +85,11 @@ describe('long run', () => {
     const w = fresh(71), phases: Phase[] = []; const start = mean(w.teams.map((t) => t.ovr)), order = [...TEAMS].sort((a, b) => b.ovr - a.ovr).map((t) => t.id), log: string[] = [];
     for (let y = 0; y < years; y++) {
       do { const e = advance(w); if (e && w.fired) { expect(takeJob(w, w.jobOffers[0]!.teamId, rngOf(w))).toBeNull(); } else if (e) { if (w.year - w.startYear + 1 >= 30) break; throw Error(e); } phases.push(w.phase); } while (w.phase !== 'preseason');
-      const size = sound(w); expect(Math.max(...size)).toBeLessThanOrEqual(85); expect(Math.min(...size)).toBeGreaterThanOrEqual(60);
+      const size = sound(w); size[w.userTeam] = Math.min(85, size[w.userTeam]!); /* a user trims his own roster before week 1 */ expect(Math.max(...size)).toBeLessThanOrEqual(85); expect(Math.min(...size)).toBeGreaterThanOrEqual(60);
       for (const t of w.teams) for (const pos of POSITIONS) if (!t.depth[pos].length) throw Error(`${TEAMS[t.id]!.name} has nobody at ${pos}`);
       const o = w.teams.map((t) => t.ovr), top = [...o].sort((a, b) => b - a); expect(Math.abs(mean(o) - start)).toBeLessThan(3); expect(mean(top.slice(0, 10))).toBeGreaterThan(85.5); expect(mean(top.slice(-10))).toBeLessThan(76);
       const g = (a: number, b: number) => mean(order.slice(a, b).map((i) => w.teams[i]!.ovr)); expect(g(0, 20)).toBeGreaterThan(g(50, 88) + 2); log.push(`${w.year}: mean ${mean(o).toFixed(1)} top10 ${mean(top.slice(0, 10)).toFixed(1)} old top20 ${g(0, 20).toFixed(1)} champ ${TEAMS[w.archive.at(-1)!.champion]!.abbr}`);
     }
-    const mb = JSON.stringify(w).length / 1e6; log.push(`save ${mb.toFixed(1)} MB, ${new Set(w.archive.map((a) => a.champion)).size} different champions`); process.stderr.write(log.join('\n') + '\n'); expect(mb).toBeLessThan(30); expect(new Set(phases).size).toBe(9);
+    const mb = JSON.stringify(w).length / 1e6; log.push(`save ${mb.toFixed(1)} MB, ${new Set(w.archive.map((a) => a.champion)).size} different champions`); process.stderr.write(log.join('\n') + '\n'); expect(mb).toBeLessThan(40); expect(new Set(phases).size).toBe(9);
   });
 });

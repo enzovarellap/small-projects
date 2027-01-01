@@ -63,7 +63,7 @@ function visitDelta(g: Game, t: number, stadium: number, rng: Rng): number {
 
 const say = (w: World, r: Recruit, text: string, t: number | undefined, big: boolean) => {
   r.news.push(text); if (r.news.length > 8) r.news.shift();
-  w.news.push({ year: w.year, week: w.week, kind: 'recruit', text, ...(t === undefined ? {} : { teamId: t }), big });
+  w.news.unshift({ year: w.year, week: w.week, kind: 'recruit', text, ...(t === undefined ? {} : { teamId: t }), big });
 };
 const title = (r: Recruit) => `${talentStars(r)}★ ${r.player.pos} ${r.player.first} ${r.player.last}`;
 

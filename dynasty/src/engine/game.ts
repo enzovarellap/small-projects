@@ -197,8 +197,9 @@ export class Sim {
 
   /* ---------- overtime ---------- */
   startOvertime() { this.ot = 1; this.box[0].q[4] = 0; this.box[1].q[4] = 0; this.clock = 0; this.running = false; }
+  otFirst: 0 | 1 = 0;
   overtime() {
-    const first: 0 | 1 = this.ot % 2 ? (this.r.chance(0.5) ? 0 : 1) : 0;
+    const first: 0 | 1 = this.otFirst = this.ot === 1 ? (this.r.chance(0.5) ? 0 : 1) : this.otFirst ? 0 : 1; // coin toss, then teams trade who goes first
     for (const side of [first, (first ? 0 : 1) as 0 | 1]) {
       if (this.ot >= 3) { this.poss = side; this.twoPoint(side); continue; }
       const mine = this.box[side].points, theirs = this.box[side ? 0 : 1].points;
@@ -240,7 +241,7 @@ export class Sim {
     if (this.ot) return second ? (diff < -3 ? 'go' : 'fg') : d <= 1 && s.aggression > 60 && y > 2 ? 'go' : 'fg';
     if (this.q === 4 && left < 300 && diff < 0) {
       if (diff >= -3 && fg > 0.42 && (left < 120 || d > 3)) return 'fg';
-      if (left < 200 || (diff < -8 && left < 420)) return diff >= -11 && diff < -8 && fg > 0.7 && d > 4 ? 'fg' : 'go';
+      if (left < 200 || (diff < -8 && left < 420)) return diff >= -11 && diff < -8 && fg > 0.7 && d > 4 && left > 30 ? 'fg' : 'go';
     }
     if (this.q === 4 && left < 420 && diff > 0 && diff <= 8 && y > 45) return 'punt';
     if (this.q === 2 && left < 25 && fg > 0.25) return 'fg';
@@ -256,7 +257,7 @@ export class Sim {
     const r = this.r, off = this.poss, def = (off ? 0 : 1) as 0 | 1, diff = this.diff, box = this.box[off];
     if (!this.ot) {
       // victory formation: can the snaps left drain the clock?
-      const drain = (4 - this.down) * 40 - this.to[def]! * 36 + 6;
+      const drain = (4 - this.down) * 38 - this.to[def]! * 36 + 2;
       if (this.q === 4 && diff > 0 && this.clock <= Math.max(0, drain) && this.ytg < 97) return this.kneel();
       if (this.q === 2 && this.clock < 28 && this.ytg > 65) return this.kneel();
       if (this.clock < 9 && this.ytg <= 40 && ((this.q === 4 && diff <= 0 && diff >= -3) || this.q === 2)) { this.fieldGoal(); return; }
@@ -312,8 +313,8 @@ export class Sim {
     let name: string, yds: number, auto = false;
     if (mine) [name, yds] = y < 0.42 ? ['False start', 5] : y < 0.5 ? ['Delay of game', 5] : y < 0.9 ? ['Offensive holding', 10] : ['Unsportsmanlike conduct', 15];
     else [name, yds, auto] = y < 0.34 ? ['Offside', 5, false] : y < 0.5 ? ['Defensive holding', 10, true] : y < 0.76 ? ['Pass interference', Math.min(15, Math.max(1, this.ytg - 2)), true] : ['Personal foul', 15, true];
-    const room = mine ? 99 - this.ytg : this.ytg; yds = Math.max(1, Math.min(yds, Math.floor(room / 2) || 1)); if (mine && this.ytg >= 99) yds = 0;
-    if (yds === 0) return false;
+    const room = mine ? 99 - this.ytg : this.ytg; yds = Math.min(yds, Math.floor(room / 2)); // half the distance, and never onto the goal line
+    if (yds === 0 && !auto) return false;
     const b = this.box[side]; b.penalties++; b.penYds += yds;
     if (this.g.log) this.say('flag', `Penalty ${this.sq[side].t.abbr}: ${name}, ${yds} yards`);
     this.running = false;
@@ -322,7 +323,7 @@ export class Sim {
       if (auto || this.dist <= 0) { this.down = 1; this.dist = Math.min(10, this.ytg); this.box[off].firstDowns++; }
       this.redzone();
     }
-    if (!this.ot) this.tick(3);
+    if (!this.ot && (mine || this.clock > 3)) this.tick(3); // a half cannot end on a defensive foul
     return true;
   }
   hurt(off: 0 | 1, def: 0 | 1) {
@@ -378,7 +379,7 @@ export class Sim {
       if (r.next() < sig(T.sens * T.blockK * (a - e - (i >= 5 ? -6 : 0)))) { wins++; bump(b, 'rbWins'); }
     }
     for (const b of f.d) tak += at(b, 'tak'); tak /= f.d.length;
-    const push = (wins / blk.length - 0.5) * 2, blitz = r.chance(ds.blitz * 0.005), read = (pPass - 0.5) * T.expectRun - (ds.boxFocus - 50) * 0.011 - (this.ytg <= 5 ? 0.25 : 0);
+    const push = (wins / blk.length - 0.5) * 2, blitz = r.chance(ds.blitz * 0.005), read = (Math.max(pPass, sch.fbRun > 0.2 ? T.optionRead : 0) - 0.5) * T.expectRun - (ds.boxFocus - 50) * 0.011 - (this.ytg <= 5 ? 0.25 : 0);
     const vis = (at(c, 'bcv') - tak) * T.sens, power = (at(c, 'btk') * 0.5 + at(c, 'elu') * 0.5 - tak) * T.sens;
     let y: number;
     if (r.next() < sig(T.stuff + T.stuffPush * push - 0.022 * vis - read * 0.8 + (blitz ? 0.3 : 0) - (option ? 0.1 : 0))) y = r.weighted([0, -1, -2, -3, -4, -6], (_, i) => [34, 25, 19, 12, 7, 3][i]!);
@@ -415,7 +416,7 @@ export class Sim {
     if (blitz) { const c = lbs.filter((b) => !rush.includes(b)); extra = c.length ? r.pick(c) : f.d[f.d.length - 1]!; rush.push(extra); }
     let sum = 0; const w: number[] = [], who: Body[] = [];
     for (let i = 0; i < rush.length; i++) {
-      const v = rush[i]!, b = f.ol[RUSH_MAP[i % 5]!]!;
+      const v = rush[i]!, b = f.ol[i === 3 && rush.length < 5 && r.chance(0.4) ? 2 : RUSH_MAP[i % 5]!]!; // centers pick up a tackle too
       const a = at(v, 'pmv') * 0.7 + (v.p.pos === 'DT' ? at(v, 'str') : at(v, 'acc')) * 0.3, e = at(b, 'pbk') * 0.8 + at(b, 'str') * 0.1 + at(b, 'awr') * 0.1;
       const z = T.sens * (a - e); sum += z; w.push(Math.exp(z * 0.06) * (v.p.pos === 'DT' ? 0.62 : v === extra ? 0.8 : 1)); who.push(b);
     }
@@ -494,7 +495,7 @@ export class Sim {
     if (r.next() >= sig(cl)) {
       const y = r.next(), drop = 0.1 * Math.exp((76 - at(rc, 'cth')) * 0.04) * (1 + this.wet * 0.4);
       if (y < drop) { bump(rc, 'drops'); this.last = `${qn} pass dropped by ${nm(rc)}`; }
-      else if (y < drop + 0.3 * Math.exp((tg.cov - 77) * 0.02)) { bump(cv, 'pd'); this.last = `${qn} pass to ${nm(rc)} broken up by ${nm(cv)}`; }
+      else if (y < drop + 0.25 * Math.exp((tg.cov - 77) * 0.02)) { bump(cv, 'pd'); this.last = `${qn} pass to ${nm(rc)} broken up by ${nm(cv)}`; }
       else this.last = `${qn} incomplete to ${nm(rc)}`;
       return { yards: 0, stop: true, kind: 'incomplete', ball: cv };
     }
@@ -506,7 +507,7 @@ export class Sim {
     bump(qb, 'passCmp'); bump(qb, 'passYds', y); best(qb, 'passLong', y); bump(rc, 'rec'); bump(rc, 'recYds', y); best(rc, 'recLong', y);
     bx.passCmp++; bx.passYds += y; bx.yards += y;
     if (td) { bump(qb, 'passTD'); bump(rc, 'recTD'); this.last = `${nm(rc)} ${y} yd pass from ${qn}`; return { yards: y, stop: true, scored: 'off', kind: 'pass', ball: rc }; }
-    let t: Body; if (r.chance(0.55) && cv.p.pos !== 'LE') { t = cv; bump(t, 'tkl'); } else t = this.stopper(f.d, y);
+    let t: Body; if (r.chance(cv.p.pos === 'CB' ? 0.34 : 0.55) && cv.p.pos !== 'LE') { t = cv; bump(t, 'tkl'); } else t = this.stopper(f.d, y);
     if (y < 0) bump(t, 'tfl');
     this.last = `${qn} pass to ${nm(rc)} for ${y} yards (${nm(t)})`;
     const fb = this.fumble(rc, T.fumRec, this.ytg - y, f.d, t);

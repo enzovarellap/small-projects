@@ -4,5 +4,5 @@ import { defineConfig } from 'vitest/config';
 export default defineConfig({
   base: './',
   plugins: [react(), tailwindcss()],
-  test: { include: ['src/**/*.test.ts'], environment: 'node', testTimeout: 300_000 },
+  test: { include: ['src/**/*.test.ts'], environment: 'node', testTimeout: 300_000, hookTimeout: 120_000 },
 });

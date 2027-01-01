@@ -113,7 +113,7 @@ export function runDraft(world: World, leavers: Leaver[], rng: Rng): SeasonArchi
     return { pick: i + 1, round, playerId: p.id, name: `${p.first} ${p.last}`, pos: p.pos, teamId: p.teamId, ovr: p.ovr };
   });
   const arch = world.archive.find((a) => a.year === world.year); if (arch) arch.draft = list;
-  const first = list[0]; if (first) world.news.push({ year: world.year, week: world.week, kind: 'program', text: `${first.name} (${first.pos}, ${TEAMS[first.teamId]!.name}) goes first in the NFL Draft`, teamId: first.teamId, big: true });
+  const first = list[0]; if (first) world.news.unshift({ year: world.year, week: world.week, kind: 'program', text: `${first.name} (${first.pos}, ${TEAMS[first.teamId]!.name}) goes first in the NFL Draft`, teamId: first.teamId, big: true });
   return list;
 }
 
@@ -127,8 +127,14 @@ export function cutList(world: World, teamId: number, limit = 85): number[] {
   for (const strict of [true, false]) for (const p of sorted) { if (cut.length >= over) break; if (cut.includes(p.id) || (strict && count[p.pos]! <= KEEP[p.pos])) continue; cut.push(p.id); count[p.pos]!--; }
   return cut;
 }
+/** Lets a player go: his NIL comes back and he leaves every depth list. */
+export function releasePlayer(world: World, id: number): void {
+  const p = world.players[id]; if (!p) return; const t = world.teams[p.teamId];
+  if (t) { t.dp += p.nil; t.dpSpent.rosterNil = Math.max(0, t.dpSpent.rosterNil - p.nil); for (const pos in t.depth) { const d = t.depth[pos as Pos], i = d.indexOf(id); if (i >= 0) d.splice(i, 1); } }
+  delete world.players[id];
+}
 export function cutDown(world: World, teamId: number, limit = 85): number[] {
-  const cut = cutList(world, teamId, limit), t = world.teams[teamId]!;
-  for (const id of cut) { const p = world.players[id]!; t.dp += p.nil; const d = t.depth[p.pos], i = d.indexOf(id); if (i >= 0) d.splice(i, 1); delete world.players[id]; }
+  const cut = cutList(world, teamId, limit);
+  for (const id of cut) releasePlayer(world, id);
   return cut;
 }

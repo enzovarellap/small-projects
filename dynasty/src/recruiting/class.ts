@@ -106,7 +106,7 @@ export function signClass(w: World, rng: Rng): Player[] {
   }
   for (const t in rec.boards) for (const id in rec.boards[t]) refund(w, Number(t), rec.boards[t as unknown as number]![id as unknown as number]!);
   rec.boards = Object.fromEntries(w.teams.map((t) => [t.id, {}])); rec.hoursUsed = {}; rec.portalOpen = false;
-  w.lastClass = classRankings(w).map(({ teamId, rank, points, signees }) => ({ teamId, rank, points, signees }));
+  w.lastClass = classRankings(w);
   for (const k in rec.recruits) if (!rec.recruits[k]!.signed) delete rec.recruits[k]; // the rest walk on elsewhere
   return signed;
 }

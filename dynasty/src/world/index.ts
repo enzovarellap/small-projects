@@ -79,7 +79,7 @@ function playWeek(w: World, rng: Rng, week: number): void {
       p.health = clamp(p.health - (s.snaps ?? 0) * 0.09 * (1 - modsFor1(p.teamId).wearReduction / 100), 0, 100);
       giveXp(p, gameXp(p.pos, s, inGame.get(p.teamId)!));
     }
-    for (const i of res.injuries) { const p = w.players[i.playerId]!; p.injury = { name: i.name, weeks: i.weeks }; if (p.teamId === w.userTeam || (p.ovr >= 88 && i.weeks >= 4)) news('injury', `${TEAMS[p.teamId]!.abbr} ${p.pos} ${p.first} ${p.last} is out ${i.weeks} ${i.weeks === 1 ? 'week' : 'weeks'}: ${i.name.toLowerCase()}`, p.teamId); }
+    for (const i of res.injuries) { const p = w.players[i.playerId]!; p.injury = { name: i.name, weeks: i.weeks + 1 }; /* this week's recovery takes one off below */ if (p.teamId === w.userTeam || (p.ovr >= 88 && i.weeks >= 4)) news('injury', `${TEAMS[p.teamId]!.abbr} ${p.pos} ${p.first} ${p.last} is out ${i.weeks} ${i.weeks === 1 ? 'week' : 'weeks'}: ${i.name.toLowerCase()}`, p.teamId); }
     for (const [t, won] of [[h, g.hs > g.as], [a, g.as > g.hs]] as const) { const c = w.coaches[t.hc]; if (c) { coachXp(w, c, won ? 'win' : 'loss'); if (won && g.kind.startsWith('cfp') || won && g.kind === 'natty') coachXp(w, c, 'cfpWin'); } }
     const win = g.hs > g.as ? 0 : 1, wT = win ? g.away : g.home, lT = win ? g.home : g.away, wr = ranks[win], lr = ranks[1 - win], sc = `${Math.max(g.hs, g.as)}-${Math.min(g.hs, g.as)}`;
     const nm = (t: number, r: number | null | undefined) => `${r ? `No. ${r} ` : ''}${TEAMS[t]!.name}`;
@@ -123,7 +123,7 @@ export function advance(w: World): string | null {
     case 'preseason': {
       const over = overLimit(w); if (over && !w.autoRecruit) return `Your roster is ${over} over the limit of 85. Cut ${over === 1 ? 'a player' : 'players'} first.`;
       if (over) { cutDown(w, w.userTeam); rate(w, true); }
-      w.phase = 'regular'; w.week = 0; return null;
+      w.recruiting.hoursUsed = {}; /* scouting hours of the preseason are their own */ w.phase = 'regular'; w.week = 0; return null;
     }
     case 'regular':
       playWeek(w, rng, w.week); w.week++;
@@ -137,7 +137,6 @@ export function advance(w: World): string | null {
       w.leavers = computeLeavers(w, rng); w.phase = 'leaving'; return null;
     case 'leaving': {
       const a = w.archive.at(-1); const draft = runDraft(w, w.leavers.filter((l) => !l.persuaded), rng); if (a) a.draft = draft;
-      for (const d of draft) { const c = w.coaches[w.teams[d.teamId]!.hc]; if (c) coachXp(w, c, 'drafted'); }
       const from = new Map(w.leavers.map((l) => [l.playerId, l.teamId])), movers = removeLeavers(w); for (const p of movers) p.teamId = from.get(p.id)!;
       w.phase = 'portal'; w.step = 0; openPortal(w, movers, rng); rate(w, true); return null;
     }

@@ -248,7 +248,7 @@ export interface World {
   recruiting: RecruitingState;
   leavers: Leaver[]; training: TrainingResult[]; jobOffers: JobOffer[]; interestedIn: number[];
   archive: SeasonArchive[]; recordBook: RecordEntry[]; news: NewsItem[];
-  lastClass: { teamId: number; rank: number; points: number; signees: number[] }[];
+  lastClass: { teamId: number; rank: number; points: number; signees: number[]; commits: number; nil: number; stars: number[] }[];
   fired?: boolean;
   /** staff runs the user's board / practice */ autoRecruit?: boolean; autoPractice?: boolean;
 }

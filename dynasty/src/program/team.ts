@@ -67,7 +67,10 @@ export function fireStaff(world: World, teamId: number, type: string): string | 
   const t = world.teams[teamId]!, i = t.staff.findIndex((s) => s.type === type);
   if (world.phase !== 'preseason') return 'Support staff can only change in the preseason';
   if (i < 0) return 'Nobody to release in this role';
-  refund(t, Math.floor(t.staff[i]!.cost * STAFF_REFUND), 'staff'); t.staff.splice(i, 1); return null;
+  const s = t.staff.splice(i, 1)[0]!;
+  // The discount goes away with the person who earned it.
+  let owed = 0; if (type === 'operations') for (const x of t.staff) { const full = staffCost(world, teamId, x.tier); owed += Math.max(0, full - x.cost); x.cost = Math.max(x.cost, full); }
+  refund(t, Math.max(0, Math.floor(s.cost * STAFF_REFUND) - owed), 'staff'); return null;
 }
 export function buyEquipment(world: World, teamId: number, key: string): string | null {
   const t = world.teams[teamId]!, e = EQUIPMENT.find((x) => x.key === key);
@@ -110,7 +113,7 @@ export function openFacilities(world: World): void {
 export function setRosterNil(world: World, playerId: number, amount: number): string | null {
   const p = world.players[playerId]; if (!p) return 'Player not found';
   const t = world.teams[p.teamId]; if (!t) return 'Player has no team';
-  if (world.phase !== 'recap' && world.phase !== 'leaving') return 'Roster NIL is set at the End of Season Recap';
+  if (world.phase !== 'recap') return 'Roster NIL is set at the End of Season Recap';
   if (!Number.isFinite(amount) || amount < 0) return 'Invalid amount';
   amount = Math.round(amount);
   const max = Math.max(20, p.nilExpected * 2);
@@ -137,6 +140,14 @@ export function defaultRosterNil(world: World, teamId: number, ids: number[], sh
   }
 }
 
+/** Puts every deal back at what the player already expects, best players first. Expectations do not move. */
+export function resetRosterNil(world: World, teamId: number): string | null {
+  const t = world.teams[teamId]!; if (world.phase !== 'recap') return 'Roster deals are set at the season recap';
+  const list = Object.values(world.players).filter((p) => p.teamId === teamId).sort((a, b) => b.ovr - a.ovr || a.id - b.id);
+  for (const p of list) { refund(t, p.nil, 'rosterNil'); p.nil = 0; }
+  for (const p of list) if (p.year < 3 && p.nilExpected <= t.dp) { p.nil = p.nilExpected; spend(t, p.nil, 'rosterNil'); }
+  return null;
+}
 /** End of season: the old budget is gone, a new one arrives, maintenance and contracts are paid, roster NIL is set. */
 export function refreshBudgets(world: World, extra: number[] = [], rosterNil = true): void {
   const idx = rosterNil ? rosterIndex(world) : null;
@@ -145,7 +156,8 @@ export function refreshBudgets(world: World, extra: number[] = [], rosterNil = t
     t.dp = t.dpBudget; t.dpSpent = { staff: 0, facilities: 0, recruitNil: 0, rosterNil: 0 };
     if (spend(t, FACILITY[t.facility - 1]!.maintenance, 'facilities')) t.facility = Math.max(1, t.facility - 1) as FacilityTier;
     t.staff.length = Math.min(t.staff.length, staffSlots(t));
-    t.staff = t.staff.filter((s) => spend(t, s.cost, 'staff') === null);
+    const price = t.staff.map((s) => staffCost(world, t.id, s.tier)); // this year's prices
+    t.staff.forEach((s, i) => { s.cost = price[i]!; }); t.staff = t.staff.filter((s) => spend(t, s.cost, 'staff') === null);
     t.equipment.length = Math.min(t.equipment.length, equipmentSlots(t));
     if (idx) defaultRosterNil(world, t.id, idx[t.id]!);
   }

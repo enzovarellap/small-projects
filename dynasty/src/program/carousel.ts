@@ -4,13 +4,12 @@ import type { Coach, Role, TeamState, World } from '../core/types';
 import type { Rng } from '../core/rng';
 import { coordinatorCost, INTEREST_HIT } from './economy';
 import { coachName, contractPoints, generateCoach, isFirstYear, justHired } from './coaches';
-import { makeGoals } from './goals';
 import { spend } from './team';
 import { recordCoachSeasons } from './year';
 
 const ids = (world: World) => () => world.nextId++;
 const slot = (r: Role) => (r === 'HC' ? 'hc' : r === 'OC' ? 'oc' : 'dc') as 'hc' | 'oc' | 'dc';
-const news = (world: World, text: string, teamId: number, big = false) => { world.news.push({ year: world.year, week: world.week, kind: 'coach', text, teamId, big }); };
+const news = (world: World, text: string, teamId: number, big = false) => { world.news.unshift({ year: world.year, week: world.week, kind: 'coach', text, teamId, big }); };
 
 /** The only way a coach changes jobs: keeps both sides of the link in step. */
 export function assign(world: World, c: Coach, teamId: number | null, role: Role): void {
@@ -132,7 +131,7 @@ export function takeJob(world: World, teamId: number, rng: Rng): string | null {
   assign(world, u, teamId, 'HC'); u.contract = o.years; u.security = 65; u.points += o.points;
   world.userTeam = teamId; world.fired = false; world.jobOffers = []; world.interestedIn = [];
   fillAll(world, rng);
-  for (const id of [teamId, old]) { world.teams[id]!.ad.goals = []; makeGoals(world, id, rng); }
+  for (const id of [teamId, old]) world.teams[id]!.ad.goals = []; // next preseason sets new ones
   news(world, `${coachName(u)} takes over at ${TEAMS[teamId]!.name}`, teamId, true); return null;
 }
 

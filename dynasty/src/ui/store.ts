@@ -58,6 +58,6 @@ export function exportFile() {
 }
 export async function importFile(f: File, n: number) {
   let w: World; try { w = JSON.parse(await f.text()) as World; } catch { throw new Error('That file is not a dynasty save.'); }
-  if (w?.version !== 1 || !Array.isArray(w.teams) || w.teams.length !== 138 || !w.players || !w.recruiting) throw new Error('That file is not a dynasty save.');
+  if (w?.version !== 1 || !Array.isArray(w.teams) || w.teams.length !== 138 || !w.players || !w.recruiting?.boards || !w.recruiting.recruits || !w.coaches?.[w.userCoach] || !w.teams[w.userTeam] || ![w.schedule, w.news, w.archive, w.rng, w.training, w.leavers, w.jobOffers, w.lastClass].every(Array.isArray)) throw new Error('That file is not a dynasty save.');
   start(w, n);
 }

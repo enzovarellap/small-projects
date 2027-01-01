@@ -32,7 +32,9 @@ export function fullRanking(world: World): { teamId: number; score: number }[] {
   }
   const prev = new Map(world.poll.map((p) => [p.teamId, p.rank]));
   const fresh = !world.schedule.some((g) => g.played);
-  return world.teams.map((t) => ({ teamId: t.id, score: r[t.id]! * 0.6 + resume[t.id]! * 6.5 + (fresh ? 0 : Math.max(0, 26 - (prev.get(t.id) ?? 26)) * 0.12) })).sort((a, b) => b.score - a.score || a.teamId - b.teamId);
+  const natty = world.schedule.find((g) => g.kind === 'natty' && g.played), champ = natty ? (natty.hs > natty.as ? natty.home : natty.away) : -1;
+  return world.teams.map((t) => ({ teamId: t.id, score: r[t.id]! * 0.6 + resume[t.id]! * 6.5 + (fresh ? 0 : Math.max(0, 26 - (prev.get(t.id) ?? 26)) * 0.12) })).map((e, _, l) => (e.teamId === champ ? { ...e, score: Math.max(...l.map((x) => x.score)) + 1 } : e)) /* the champion finishes No. 1 */
+    .sort((a, b) => b.score - a.score || a.teamId - b.teamId);
 }
 export function updatePoll(world: World): void {
   const all = fullRanking(world); const fresh = !world.schedule.some((g) => g.played);

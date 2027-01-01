@@ -25,3 +25,10 @@ Progression and recruiting numbers come from data mining of CFB 27 and are not v
 ## Graph
 
 `data -> players -> engine -> season -> recruiting -> program -> world -> ui`. Each node has one builder and one separate validator (`src/<node>/*.test.ts`, run in order by `npm run graph`). A failing node blocks the ones after it and only that node goes back.
+
+## Changes made while building
+
+- 4 and 5 star recruits start about 2 overall points above the published averages. With the original numbers the top programs lost their edge over 30 seasons.
+- A defense never fully reads the triple option (`optionRead`). Without it, flexbone teams lost a touchdown a game.
+- Heisman voting weighs position, so quarterbacks win most years.
+- Walk-ons fill any position left empty after the offseason.
