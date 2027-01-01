@@ -1,0 +1,20 @@
+import type { Motivation, StatLine, StatKey } from './types';
+export const clamp = (v: number, lo: number, hi: number) => (v < lo ? lo : v > hi ? hi : v);
+const MAX_KEYS = new Set<StatKey>(['passLong', 'rushLong', 'recLong', 'fgLong']);
+export function addStats(into: StatLine, from: StatLine): StatLine {
+  for (const k in from) { const key = k as StatKey; const v = from[key] ?? 0; into[key] = MAX_KEYS.has(key) ? Math.max(into[key] ?? 0, v) : (into[key] ?? 0) + v; }
+  return into;
+}
+/** 0..100 -> letter. F < 20, then twelve equal-ish steps from D- to A+. */
+const LETTERS = ['D-', 'D', 'D+', 'C-', 'C', 'C+', 'B-', 'B', 'B+', 'A-', 'A', 'A+'] as const;
+export const letter = (v: number): string => (v < 20 ? 'F' : LETTERS[Math.min(11, Math.floor((v - 20) / (80 / 12)))]!);
+export const prestigeStars = (p: number): number => clamp(Math.round(p / 10) / 2, 0.5, 5);
+export function miles(aLat: number, aLon: number, bLat: number, bLon: number): number {
+  const r = Math.PI / 180, dLat = (bLat - aLat) * r, dLon = (bLon - aLon) * r;
+  const h = Math.sin(dLat / 2) ** 2 + Math.cos(aLat * r) * Math.cos(bLat * r) * Math.sin(dLon / 2) ** 2;
+  return 7917.5 * Math.asin(Math.sqrt(h));
+}
+export const proximityGrade = (mi: number): number => clamp(100 - mi / 15, 5, 100);
+export const MOTIVATION_LABEL: Record<Motivation, string> = {
+  academicPrestige: 'Academic Prestige', campusLifestyle: 'Campus Lifestyle', stadiumAtmosphere: 'Stadium Atmosphere', coachStability: 'Coach Stability', playingStyle: 'Playing Style', proximityToHome: 'Proximity to Home', coachPrestige: 'Coach Prestige', conferencePrestige: 'Conference Prestige', playingTime: 'Playing Time', brandExposure: 'Brand Exposure', championshipContender: 'Championship Contender', programTradition: 'Program Tradition', athleticFacilities: 'Athletic Facilities', proPotential: 'Pro Potential',
+};
