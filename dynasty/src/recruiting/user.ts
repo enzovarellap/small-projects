@@ -3,7 +3,7 @@ import { DEV_NAMES } from '../core/types';
 import { clamp, money } from '../core/util';
 import { PITCHES } from '../players/pitches';
 import { deps } from './deps';
-import { ACTION_HOURS, BOARD_MAX, RECRUIT_CAP, SCHOLARSHIP_HOURS, SCOUT_HOURS, actionHours, dropPlan, emptyPlan, hoursLeft, isOpenSeason, isPreseason, nilExpectedFor, planOf, rosterRoom, state, visitHours, visitsAllowed } from './rules';
+import { ACTION_HOURS, BOARD_MAX, RECRUIT_CAP, SCHOLARSHIP_HOURS, SCOUT_HOURS, actionHours, dropPlan, emptyPlan, hoursLeft, isOpenSeason, isPreseason, nilExpectedFor, planOf, rosterRoom, state, takeBack, visitHours, visitsAllowed } from './rules';
 import { startingInfluence } from './interest';
 
 /** Every function here returns null when it worked, or the reason it was refused. */
@@ -47,7 +47,8 @@ export function addToBoard(w: World, t: number, id: number): Result {
   return null;
 }
 export function removeFromBoard(w: World, t: number, id: number): Result {
-  if (!planOf(w, t, id)) return 'He is not on your board.';
+  const plan = planOf(w, t, id), r = find(w, id); if (!plan) return 'He is not on your board.';
+  if (r && r.stage !== 'committed') takeBack(w, t, r, plan, 0);
   dropPlan(w, t, id); return null;
 }
 
@@ -89,7 +90,7 @@ export function canOffer(w: World, t: number, id: number): Result {
 }
 export function offerScholarship(w: World, t: number, id: number): Result {
   const e = canOffer(w, t, id); if (e) return e;
-  const plan = planOf(w, t, id)!; plan.scholarship = true; plan.fresh = true; pay(w, t, SCHOLARSHIP_HOURS); return null;
+  const plan = planOf(w, t, id)!; const r = find(w, id)!; plan.scholarship = true; plan.fresh = !r.asked?.includes(t); if (plan.fresh) (r.asked ??= []).push(t); pay(w, t, SCHOLARSHIP_HOURS); return null;
 }
 export function setNil(w: World, t: number, id: number, amount: number): Result {
   const e = contact(w, t, id); if (e) return e;
@@ -100,8 +101,7 @@ export function setNil(w: World, t: number, id: number, amount: number): Result 
   const diff = v - plan.nil;
   if (diff > 0 && s.dp <= 0) return 'You have no money left.';
   if (diff > s.dp) return `Not enough money: needs ${money(diff)}, you have ${money(s.dp)}.`;
-  if (diff < 0 && plan.nil > 0 && v < Math.max(expected, plan.nil)) // taking money back hurts
-    r.influence[t] = clamp((r.influence[t] ?? 0) - clamp((-diff / Math.max(10, expected)) * 10, 1, 12), 0, 100);
+  if (diff < 0) takeBack(w, t, r, plan, v);
   s.dp -= diff; s.dpSpent.recruitNil = Math.max(0, s.dpSpent.recruitNil + diff); plan.nil = v; return null;
 }
 /** Upcoming home weeks where a visit still fits. */

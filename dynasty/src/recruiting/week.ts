@@ -1,9 +1,9 @@
-import type { Game, Recruit, RecruitStage, Trail, World } from '../core/types';
+import type { Game, Motivation, Recruit, RecruitStage, Trail, World } from '../core/types';
 import type { Rng } from '../core/rng';
 import { clamp, MOTIVATION_LABEL } from '../core/util';
 import { team as seed } from '../data/teams';
 import { deps } from './deps';
-import { averageGrade, pipelineLevel, prestigeFit } from './interest';
+import { pipelineLevel, prestigeFit } from './interest';
 import { DEALBREAKER_CAP, ROSTER_MAX, actionHours, dealbreakerOk, dropPlan, nilExpectedFor, pitchMotivations, planOf, projectedRosters, state, talentStars, weeklyHours, type Plan, type RosterCount } from './rules';
 
 export const STAGE_LABEL: Record<RecruitStage, string> = { open: 'Open', top5: 'Top 5', top3: 'Top 3', verbal: 'Verbal Commit', committed: 'Hard Commit' };
@@ -19,7 +19,7 @@ const MATCH = [0.05, 0.2, 0.5, 1];
 const EASE = [0, 1.6, 1.4, 1.1, 0.84, 0.7];
 const PIPE_BONUS = [0, 0.02, 0.05, 0.08, 0.14, 0.2];
 const INSTANT = [0, 0.1, 0.08, 0.06, 0.04, 0.02];
-const overlap = (r: Recruit, pitch: string) => pitchMotivations(pitch).filter((m) => r.player.motivations.includes(m)).length;
+const overlap = (r: Recruit, pitch: string, wants: readonly Motivation[] = r.player.motivations) => pitchMotivations(pitch).filter((m) => wants.includes(m)).length;
 
 /** NIL effect a week: +11 at twice the expected amount, about +1 at ten percent over, a penalty when short. */
 export function nilInfluence(offer: number, expected: number): number {
@@ -28,16 +28,18 @@ export function nilInfluence(offer: number, expected: number): number {
   return ratio >= 1 ? Math.min(ratio - 1, 1) * (expected <= 10 ? 4.2 : 11) : -4 * (1 - ratio);
 }
 
-/** Expected influence one plan adds this week, before luck. Used by the week itself and by the UI preview. */
-export function weeklyGain(w: World, t: number, r: Recruit, plan: Plan): number {
-  const d = deps(), s = state(w, t), mods = d.modsFor(w, t), avg = averageGrade(w, t, r.player);
+/** What the coach may be told: counts only the wishes he has uncovered, so numbers on screen never give the others away. */
+export const previewGain = (w: World, t: number, r: Recruit, plan: Plan): number => weeklyGain(w, t, r, plan, r.player.motivations.slice(0, r.knownMotivations));
+/** Expected influence one plan adds this week, before luck. */
+export function weeklyGain(w: World, t: number, r: Recruit, plan: Plan, wants: readonly Motivation[] = r.player.motivations): number {
+  const d = deps(), s = state(w, t), mods = d.modsFor(w, t), avg = wants.length ? wants.reduce((x, m) => x + d.gradeFor(w, t, r.player, m), 0) / wants.length : 50;
   let g = 0;
   for (const a of plan.actions) {
     if (a === 'social') g += 1; else if (a === 'dm') g += 2; else if (a === 'friends') g += 5; else if (a === 'house') g += 9 + 3 * clamp((avg - 40) / 50, 0, 1);
     else if (a === 'sway') g += 1;
     else if (plan.pitch) {
       const sold = pitchMotivations(plan.pitch); let sum = 0; for (const m of sold) sum += d.gradeFor(w, t, r.player, m);
-      const match = r.swayed[t] === plan.pitch ? 1 : MATCH[overlap(r, plan.pitch)]!;
+      const match = r.swayed[t] === plan.pitch ? 1 : MATCH[overlap(r, plan.pitch, wants)]!;
       g += sellPower(sum / Math.max(1, sold.length)) * match * (a === 'soft' ? 0.5 : 1);
     }
   }
@@ -133,6 +135,7 @@ export function recruitingWeek(w: World, rng: Rng): void {
       const cost = actionHours(plan);
       const live = cost <= hours ? plan : { ...plan, actions: [] }; if (live === plan) hours -= cost;
       let gain = weeklyGain(w, s.id, r, live) * rng.range(0.9, 1.1);
+      plan.counted = plan.nil;
       if (plan.visitWeek !== null && plan.visitWeek <= w.week) {
         const g = games.get(s.id);
         if (g && plan.visitWeek === w.week) {

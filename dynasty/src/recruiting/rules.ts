@@ -18,7 +18,7 @@ export const TARGET_DEPTH: Record<Pos, number> = { QB: 4, HB: 5, FB: 1, WR: 11, 
 export const SIBLING: Partial<Record<Pos, Pos>> = { LT: 'RT', RT: 'LT', LG: 'RG', RG: 'LG', LE: 'RE', RE: 'LE', LOLB: 'ROLB', ROLB: 'LOLB', FS: 'SS', SS: 'FS' };
 
 /** The plan as stored, with two bookkeeping fields of this node. */
-export interface Plan extends RecruitPlan { /** offered this week: the instant commit roll is still due */ fresh?: boolean }
+export interface Plan extends RecruitPlan { /** offered this week: the instant commit roll is still due */ fresh?: boolean; /** money he has already counted on for a week */ counted?: number }
 export const emptyPlan = (): Plan => ({ actions: [], pitch: null, swayTo: null, scholarship: false, nil: 0, visitWeek: null });
 
 const PITCH_MAP = new Map(PITCHES.map((p) => [p.key, p]));
@@ -81,6 +81,14 @@ export const rosterRoom = (w: World, t: number, counts = projectedRosters(w)) =>
 export function refund(w: World, t: number, plan: RecruitPlan): void {
   if (!plan.nil) return;
   const s = state(w, t); s.dp += plan.nil; s.dpSpent.recruitNil = Math.max(0, s.dpSpent.recruitNil - plan.nil); plan.nil = 0;
+}
+/** Money he already counted on and you pull back costs you with him: as much as it bought, up to 60. Changing your mind within the week is free. */
+export function takeBack(w: World, t: number, r: Recruit, plan: Plan, left: number): void {
+  const cost = takeBackCost(w, t, r, plan, left); if (!cost) return;
+  r.influence[t] = clamp((r.influence[t] ?? 0) - cost, 0, 100); plan.counted = left;
+}
+export function takeBackCost(w: World, t: number, r: Recruit, plan: Plan, left: number): number {
+  const cut = (plan.counted ?? 0) - left; return cut <= 0 ? 0 : clamp((cut / Math.max(10, nilExpectedFor(w, t, r))) * 30, 3, 60);
 }
 export function dropPlan(w: World, t: number, r: number): void {
   const p = planOf(w, t, r); if (!p) return;

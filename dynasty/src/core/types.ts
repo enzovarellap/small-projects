@@ -159,6 +159,7 @@ export interface Recruit {
   /** extra pitch learned through sway, per team */ swayed: Record<number, string>;
   /** user scouting: 0..1 */ scouted: number;
   knownMotivations: number; // how many of 3 the user has uncovered
+  /** schools that already had their one shot at an instant yes */ asked?: number[];
   signed: boolean; visits: { teamId: number; week: number; done: boolean; delta: number }[];
   news: string[];
   /** influence before the last week, for prospects on the user's board */ prev?: Record<number, number>;

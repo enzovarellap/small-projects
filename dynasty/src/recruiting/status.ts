@@ -3,10 +3,10 @@ import { letter, MOTIVATION_LABEL } from '../core/util';
 import { team as seed } from '../data/teams';
 import { PITCHES } from '../players/pitches';
 import { deps } from './deps';
-import { ACTION_HOURS, ACTION_LABEL, actionHours, DEALBREAKER_CAP, hoursLeft, RECRUIT_CAP, SCHOLARSHIP_HOURS, dealbreakerOk, isOpenSeason, planOf } from './rules';
+import { ACTION_HOURS, ACTION_LABEL, actionHours, DEALBREAKER_CAP, emptyPlan, nilExpectedFor, state, takeBackCost, hoursLeft, RECRUIT_CAP, SCHOLARSHIP_HOURS, dealbreakerOk, isOpenSeason, planOf } from './rules';
 import { classRankings, signeeValue, type ClassRank } from './class';
-import { canOffer, offerScholarship } from './user';
-import { weeklyGain } from './week';
+import { canOffer, offerScholarship, setNil } from './user';
+import { previewGain } from './week';
 
 /** One prospect in plain words: a tag to filter by, where the race is, and what moves it. */
 export const TAGS = ['Signed up', 'Gave his word', 'Leading', 'Close', 'Behind', 'Needs an offer', 'Dealbreaker', 'Leaning away', 'Out'] as const;
@@ -39,15 +39,29 @@ const MIXES = Array.from({ length: 64 }, (_, n) => WORK.filter((_, i) => n & (1 
 export function bestMove(w: World, t: number, r: Recruit): Move | null {
   const plan = planOf(w, t, r.id); if (!plan || r.stage === 'committed' || !isOpenSeason(w)) return null;
   if (!plan.scholarship && !canOffer(w, t, r.id)) return { label: 'Offer a scholarship', hours: SCHOLARSHIP_HOURS, gain: 2, action: 'offer', actions: plan.actions, swap: false };
-  const now = weeklyGain(w, t, r, plan), used = actionHours(plan), have = hoursLeft(w, t) + used, known = r.player.motivations.slice(0, r.knownMotivations), sells = r.stage !== 'open' && known.length >= 2;
+  const now = previewGain(w, t, r, plan), used = actionHours(plan), have = hoursLeft(w, t) + used, known = r.player.motivations.slice(0, r.knownMotivations), sells = r.stage !== 'open' && known.length >= 2;
   const pitch = plan.pitch ?? PITCHES.map((p) => ({ k: p.key, n: p.motivations.filter((m) => known.includes(m)).length, g: p.motivations.reduce((s, m) => s + deps().gradeFor(w, t, r.player, m), 0) })).sort((a, b) => b.n - a.n || b.g - a.g)[0]!.k; let best: Move | null = null;
   for (const m of MIXES) {
     const sell = m.includes('hard') || m.includes('soft'), hours = m.reduce((s, a) => s + ACTION_HOURS[a], 0); if (hours > have || (sell && !sells)) continue;
-    const swap = plan.actions.some((a) => !(m as readonly RecruitAction[]).includes(a)), gain = weeklyGain(w, t, r, { ...plan, actions: [...m], ...(sell ? { pitch } : {}) }) - now;
+    const swap = plan.actions.some((a) => !(m as readonly RecruitAction[]).includes(a)), gain = previewGain(w, t, r, { ...plan, actions: [...m], ...(sell ? { pitch } : {}) }) - now;
     if (gain <= (swap ? 1 : 0.3) || (best && gain <= best.gain + 1e-9)) continue; const fresh = m.filter((a) => !plan.actions.includes(a)), list = fresh.length ? fresh : m;
     best = { label: list.map((a) => ACTION_LABEL[a]).join(', '), hours: hours - used, gain, action: list[0]!, actions: [...m], swap, ...(sell ? { pitch } : {}) };
   }
   return best;
+}
+/** One block of the money menu, from the least influence to the most. */
+export interface MoneyTier { label: string; n: number; /** influence the money alone adds or costs each week */ gain: number; expected: boolean; /** influence lost right now for taking back what he counted on */ cost: number; /** why it cannot be picked */ no: string | null }
+export function moneyTiers(w: World, t: number, r: Recruit): MoneyTier[] {
+  const e = nilExpectedFor(w, t, r), plan = planOf(w, t, r.id) ?? emptyPlan(), at = (n: number) => previewGain(w, t, r, { ...plan, scholarship: true, nil: n }), zero = at(e), seen = new Set<number>();
+  const list: [string, number][] = e ? [['No money', 0], ['Half', e / 2], ['What he expects', e], ['A bit more', e * 1.25], ['A lot more', e * 1.5], ['The most', Math.max(10, e * 2)]] : [['No money', 0], ['A little', 3], ['More', 6], ['The most', 10]];
+  // what he expects comes first so that rounding never hides it
+  return list.map(([label, x]) => ({ label, n: Math.round(x), expected: Math.round(x) === e })).sort((a, b) => Number(b.expected) - Number(a.expected)).filter((x) => !seen.has(x.n) && seen.add(x.n)).sort((a, b) => a.n - b.n)
+    .map((x) => ({ ...x, gain: at(x.n) - zero, cost: takeBackCost(w, t, r, plan, x.n), no: x.n - plan.nil > Math.max(0, state(w, t).dp) ? 'Not enough money' : null }));
+}
+/** The scholarship and its money in one go. Nothing happens unless both can. */
+export function offerWith(w: World, t: number, id: number, n: number): string | null {
+  const plan = planOf(w, t, id); if (!plan?.scholarship) { const e = canOffer(w, t, id); if (e) return e; }
+  const e = plan!.nil === n ? null : setNil(w, t, id, n); if (e) return e; return plan!.scholarship ? null : offerScholarship(w, t, id);
 }
 /** Does what bestMove says. */
 export function makeMove(w: World, t: number, id: number): string | null {

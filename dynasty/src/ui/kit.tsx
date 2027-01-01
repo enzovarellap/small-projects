@@ -39,7 +39,7 @@ export function Logo({ id, size = 28 }: { id: number; size?: number }) {
 export function TeamName({ w, id, rank = true, abbr = false, logo = 22, link = true }: { w: World; id: number; rank?: boolean; abbr?: boolean; logo?: number; link?: boolean }) {
   const r = w.teams[id]?.rank; const t = team(id);
   const body = <><Logo id={id} size={logo} />{rank && r ? <span className="num text-xs text-dim">{r}</span> : null}<span className="truncate font-medium">{abbr ? t.abbr : t.name}</span></>;
-  return link ? <button onClick={() => openSheet('team', id)} className="inline-flex min-w-0 max-w-full items-center gap-1.5 text-left hover:underline">{body}</button> : <span className="inline-flex min-w-0 max-w-full items-center gap-1.5">{body}</span>;
+  return link ? <button onClick={() => openSheet('team', id)} className="inline-flex min-h-6 min-w-0 max-w-full items-center gap-1.5 text-left hover:underline">{body}</button> : <span className="inline-flex min-w-0 max-w-full items-center gap-1.5">{body}</span>;
 }
 export const fullName = (p: Player) => `${p.first} ${p.last}`;
 export const shortName = (p: Player) => `${p.first[0]}. ${p.last}`;
@@ -62,6 +62,11 @@ type Btn = { children: ReactNode; onClick?: () => void; kind?: 'main' | 'plain' 
 export function Button({ children, onClick, kind = 'plain', disabled, small, title, pressed, label }: Btn) {
   const k = { main: 'bg-[var(--team)] text-[var(--team-ink)] font-semibold', plain: 'bg-raised border border-line', ghost: 'text-dim hover:text-ink', bad: 'border border-bad/50 text-bad' }[kind];
   return <button type="button" title={title} aria-label={label} aria-pressed={pressed} disabled={disabled} onClick={onClick} className={`inline-flex items-center justify-center gap-1.5 rounded-md transition active:scale-[.98] disabled:opacity-40 ${small ? 'min-h-9 px-2.5 text-sm' : 'min-h-11 px-4'} ${k} ${pressed ? '!border-[var(--team)] !bg-[color-mix(in_srgb,var(--team)_22%,var(--color-raised))]' : ''}`}>{children}</button>;
+}
+/** Asks once more when `need` is true. The question goes away by itself. */
+export function Sure({ need = true, sure, onYes, button, children }: { need?: boolean; sure: string; onYes: () => void; button?: Omit<Btn, 'children' | 'onClick'>; children: ReactNode }) {
+  const [ask, setAsk] = useState(false); useEffect(() => { if (!ask) return; const t = setTimeout(() => setAsk(false), 4000); return () => clearTimeout(t); }, [ask]);
+  return ask && need ? <Button {...button} kind="bad" pressed={undefined} label={button?.label ? `${button.label}: ${sure}` : undefined} onClick={() => { setAsk(false); onYes(); }}>{sure}</Button> : <Button {...button} onClick={() => (need ? setAsk(true) : onYes())}>{children}</Button>;
 }
 export function Tabs<T extends string>({ tabs, value, onChange }: { tabs: readonly (readonly [T, string])[]; value: T; onChange: (t: T) => void }) {
   return <div role="tablist" className="scroll-x -mx-3 mb-3 flex gap-1 px-3 [scrollbar-width:none]">{tabs.map(([k, l]) => <button key={k} role="tab" aria-selected={k === value} onClick={() => onChange(k)} className={`min-h-10 shrink-0 border-b-4 px-2.5 ${k === value ? 'border-[var(--team)] font-semibold text-ink' : 'border-transparent text-dim hover:text-ink'}`}>{l}</button>)}</div>;
