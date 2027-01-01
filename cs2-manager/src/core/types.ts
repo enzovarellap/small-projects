@@ -91,6 +91,9 @@ export interface GameEvent {
   series: Series[]; /** preenchido ao fim: colocação → ids */ placing: { place: string; teams: number[]; prize: number }[]; champion?: number; mvp?: number; /** estado interno do formato, JSON puro */ st: Record<string, unknown>;
 }
 
+/** teams segue a ordem [a, b] da série; user = índice do usuário. state some entre um mapa e outro. */
+export interface LiveSeries { eventId: string; seriesId: number; user: 0 | 1; veto: VetoStep[]; maps: { map: MapId; pick: 0 | 1 | null }[]; results: MapResult[]; state?: MapState; fast: number }
+
 // ---------- mundo ----------
 export interface News { day: number; text: string; kind: 'match' | 'event' | 'transfer' | 'map' | 'club' | 'player'; team?: number }
 export interface Choice { id: string; label: string; detail: string; /** texto curto do efeito, ex. "+4 no A" */ effect: string }
@@ -99,5 +102,6 @@ export interface World {
   v: 1; seed: number; rng: number[]; day: number; year: number; nextId: number; manager: string; userTeam: number;
   teams: Record<number, Team>; players: Record<number, Player>; events: GameEvent[]; /** mapas ativos e fora */ pool: { active: MapId[]; reserve: MapId[]; nextChange: number; log: { day: number; out: MapId; in: MapId }[] };
   decisions: Decision[]; news: News[]; /** caixa do usuário */ ledger: { day: number; what: string; amount: number }[];
+  /** série do usuário em andamento */ live?: LiveSeries;
   /** chaves livres de um nó só, ex. flags.trainedOn */ flags: Record<string, number | string>; fired: boolean;
 }

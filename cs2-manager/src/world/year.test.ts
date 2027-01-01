@@ -1,0 +1,12 @@
+import { expect, it, describe } from 'vitest';
+import { auto } from './auto';
+import { newWorld } from './index';
+describe('mundo', () => {
+  it('um ano inteiro com a FURIA', () => {
+    const w = newWorld({ seed: 11, manager: 'x', team: 'FURIA' }); auto(w, (x) => x.year === 2028);
+    expect(w.year).toBe(2028); const ev = w.events.filter((e) => e.year === 2027); expect(ev.every((e) => e.status === 'done' && e.champion)).toBe(true); expect(w.pool.log).toHaveLength(1);
+    const P = Object.values(w.players); for (const p of P) { expect(p.ovr).toBeGreaterThan(20); expect(p.ovr).toBeLessThanOrEqual(99); } const kb = JSON.stringify(w).length / 1024; expect(kb).toBeLessThan(6000);
+    const top = P.filter((p) => (p.history.at(-1)?.maps ?? 0) >= 15).sort((a, b) => b.history.at(-1)!.rating - a.history.at(-1)!.rating).slice(0, 8).map((p) => `${p.nick} ${p.history.at(-1)!.rating.toFixed(2)}`);
+    console.log('save KB', kb | 0, 'top', top, 'rank', Object.values(w.teams).sort((a, b) => a.rank - b.rank).slice(0, 10).map((t) => t.name), 'campeões', ev.map((e) => w.teams[e.champion!]!.tag).join(' '), 'caixa', w.teams[w.userTeam]!.money | 0);
+  }, 240_000);
+});

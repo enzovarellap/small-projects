@@ -54,6 +54,12 @@ jobs:
           npm ci
           npm audit --omit=dev
           npm run build
+      - name: Build do cs2-manager
+        working-directory: cs2-manager
+        run: |
+          npm ci
+          npm audit --omit=dev
+          npm run build
       - name: Monta o site inteiro
         working-directory: .
         run: |
@@ -61,6 +67,7 @@ jobs:
           cp site/index.html _site/
           cp -R palavras-cruzadas/dist-site _site/palavras-cruzadas
           cp -R dynasty/dist _site/dynasty
+          cp -R cs2-manager/dist _site/cs2-manager
       # É este pacote, sem refazer nada, que os testes abrem e que o pages.yml publica.
       - uses: actions/upload-artifact@v4
         with:
@@ -122,6 +129,48 @@ jobs:
       - name: Joga um ano no pacote que vai ao ar
         if: matrix.parte == 'navegador'
         run: node e2e/run.mjs --dist=../_site/dynasty
+
+  cs2-manager:
+    name: CS2 Manager (${{ matrix.parte }})
+    needs: base
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        parte: [motor, regras, mundo, navegador]
+    defaults:
+      run:
+        working-directory: cs2-manager
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: cs2-manager/package-lock.json
+      - run: npm ci
+      - if: matrix.parte == 'motor'
+        run: npx vitest run src/engine
+      - if: matrix.parte == 'regras'
+        run: npx vitest run src/data src/players src/club src/season
+      - if: matrix.parte == 'mundo'
+        run: npx vitest run src/world
+      - if: matrix.parte == 'navegador'
+        working-directory: palavras-cruzadas
+        run: |
+          npm ci
+          npx playwright install --with-deps --only-shell chromium
+      - if: matrix.parte == 'navegador'
+        uses: actions/download-artifact@v4
+        with:
+          name: site
+          path: _site
+      - name: Joga no pacote que vai ao ar
+        if: matrix.parte == 'navegador'
+        run: node e2e/run.mjs --dist=../_site/cs2-manager
 
   navegador:
     name: Navegador (${{ matrix.parte }})
@@ -207,12 +256,12 @@ jobs:
     # Nome fixo para exigir na proteção da main: job pulado conta como aprovado, este nunca é pulado.
     name: Portão
     if: always()
-    needs: [base, dynasty, navegador, cobertura]
+    needs: [base, dynasty, cs2-manager, navegador, cobertura]
     runs-on: ubuntu-24.04
     timeout-minutes: 2
     permissions: {}
     steps:
       - working-directory: .
-        run: test "$RESULTADOS" = "success success success success"
+        run: test "$RESULTADOS" = "success success success success success"
         env:
           RESULTADOS: ${{ join(needs.*.result, ' ') }}
