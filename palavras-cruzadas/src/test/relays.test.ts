@@ -4,7 +4,7 @@ import { sha256 } from '@noble/hashes/sha2';
 import { bytesToHex, utf8ToBytes } from '@noble/hashes/utils';
 import type { AddressInfo } from 'node:net';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { WebSocketServer, type WebSocket as Ligacao } from 'ws';
+import { WebSocket as Ligacao, WebSocketServer } from 'ws';
 import { Armazenamento } from '../lib/armazenamento';
 import { juntarRival, novoDuelo, type Jogador } from '../lib/duelo';
 import { rivalDe, type NoMural } from '../lib/mural';
@@ -12,6 +12,17 @@ import { rivalDe, type NoMural } from '../lib/mural';
 type Evento = { id: string; pubkey: string; created_at: number; kind: number; tags: string[][]; content: string; sig: string };
 const CODIGO = 'm201gabc';
 const TAG = `entrelinhas-${CODIGO}`;
+
+/**
+ * O do navegador avisa quando a conexão é recusada; o do Node 22.23.5 (undici 6.29.1) não manda o `close`. Este
+ * segue o navegador em qualquer versão do Node.
+ */
+class ComoNoNavegador extends Ligacao {
+  constructor(url: string) {
+    super(url);
+    this.on('error', () => {}); // no navegador, erro sem ouvinte não derruba a página
+  }
+}
 
 /** Relay de NIP-01: confere id e assinatura, guarda o mais novo de cada autor (NIP-33) e repassa a quem pediu a etiqueta. */
 class Relay {
@@ -132,6 +143,7 @@ beforeEach(async () => {
   vi.stubGlobal('removeEventListener', janela.removeEventListener.bind(janela));
   vi.stubGlobal('localStorage', { getItem: (k: string) => disco.get(k) ?? null, setItem: (k: string, v: string) => void disco.set(k, v) });
   comRelays(2);
+  vi.stubGlobal('WebSocket', ComoNoNavegador);
   vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout', 'setInterval', 'clearInterval', 'Date'], now: 1_800_000_000_000 });
 });
 afterEach(async () => {
