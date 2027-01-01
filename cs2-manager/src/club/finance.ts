@@ -1,7 +1,7 @@
 import type { Rng } from '../core/rng';
 import { MAP_IDS, type MapId, type Player, type Team, type World } from '../core/types';
 import { TEAMS } from '../data';
-import { fillRoles, makeFreeAgent, makeProspect, playerFor, wageOf } from '../players';
+import { ageOn, fillRoles, makeFreeAgent, makeProspect, playerFor, wageOf } from '../players';
 import { academyOf, addNews, clamp, curve, enlist, fillCpu, isLocked, lineup, pay, place, rosterOf, strength } from './base';
 
 const CASH = [[1, 2.4e6], [10, 1.5e6], [20, 850e3], [30, 550e3], [50, 250e3], [100, 60e3]] as const;
@@ -63,9 +63,11 @@ export function monthly(w: World, rng: Rng): void {
     for (const m of MAP_IDS) t.maps[m] = +(t.maps[m] + (level - t.maps[m]) * 0.06).toFixed(2);
   }
   contracts(w, rng);
+  const cash = w.teams[w.userTeam]?.money ?? 0;
   const red = (w.teams[w.userTeam]?.money ?? 0) < -250e3 ? Number(w.flags.redMonths ?? 0) + 1 : 0;
   w.flags.redMonths = red;
-  if (red === 1) addNews(w, 'club', 'Caixa no vermelho. Mais um mês assim e você perde o cargo.', w.userTeam);
+  if (red === 1) addNews(w, 'club', 'A dívida passou de $250 mil. Mais um mês assim e você perde o cargo.', w.userTeam);
+  else if (!red && cash < 0) addNews(w, 'club', 'Caixa negativo. Com mais de $250 mil de dívida por dois meses, você perde o cargo.', w.userTeam);
   if (red >= 2) w.fired = true;
 }
 
@@ -76,7 +78,12 @@ function contracts(w: World, rng: Rng): void {
     if (t.id === w.userTeam) {
       // Em evento, o contrato espera o próximo dia 1º.
       if (left <= 0 && !locked) { place(w, p, null, 'free'); addNews(w, 'transfer', `Acabou o contrato de ${p.nick}, que sai livre.`, t.id); }
-      else if (left > 0 && left <= 62) addNews(w, 'club', `O contrato de ${p.nick} acaba em ${left} ${left === 1 ? 'dia' : 'dias'}.`, t.id);
+      if (p.squad === 'academy' && ageOn(p, w.day) > 20 && p.teamId !== null) {
+        // passou da idade: recebe como profissional até subir ou sair
+        const full = wageOf({ ...p, squad: 'main' });
+        if (p.salary < full) { p.salary = full; addNews(w, 'club', `${p.nick} passou dos 20 anos e agora recebe salário de profissional. Suba ou venda.`, t.id); }
+      }
+      if (left > 0 && left <= 62) addNews(w, 'club', `O contrato de ${p.nick} acaba em ${left} ${left === 1 ? 'dia' : 'dias'}.`, t.id);
     } else if (left <= 0) {
       if (locked || rng.chance(0.9)) { p.salary = wageOf(p); p.contractEnd = w.day + rng.int(1, 3) * 365; }
       else { place(w, p, null, 'free'); if (t.rank <= 30) addNews(w, 'transfer', `${p.nick} não renova com ${t.name} e fica livre.`, t.id); }

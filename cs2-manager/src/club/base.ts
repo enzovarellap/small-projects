@@ -40,7 +40,7 @@ export const prize = (w: World, teamId: number, amount: number, what: string): v
 
 /** Põe o jogador em outro time (ou livre) e acerta salário e contrato. */
 export function place(w: World, p: Player, teamId: number | null, to: Player['squad'], days = 0, salary?: number): void {
-  p.teamId = teamId; p.squad = to; delete p.focus;
+  p.teamId = teamId; p.squad = to; delete p.focus; delete p.bench;
   p.salary = teamId === null ? 0 : (salary ?? wageOf(p)); p.contractEnd = teamId === null ? w.day : w.day + days;
 }
 /** Garante nick único no mundo para jogador inventado. */
@@ -77,9 +77,9 @@ export function fillCpu(w: World, t: Team, rng: Rng): void {
     if (t.rank <= 30) addNews(w, 'transfer', `${p.nick} fecha com ${t.name}.`, t.id);
   }
 }
-/** Sempre cinco: os melhores do principal, depois a academy, depois um livre. */
+/** Sempre cinco: os melhores do principal, depois a academy, o banco e, por fim, um livre. */
 export function lineup(w: World, teamId: number): Player[] {
-  const five = (): Player[] => [...rosterOf(w, teamId), ...academyOf(w, teamId)].slice(0, 5);
+  const five = (): Player[] => { const m = rosterOf(w, teamId); return [...m.filter((p) => !p.bench), ...academyOf(w, teamId), ...m.filter((p) => p.bench)].slice(0, 5); };
   const now = five(); if (now.length === 5) return now;
   ensureFive(w, teamId, new Rng(w.rng)); return five();
 }

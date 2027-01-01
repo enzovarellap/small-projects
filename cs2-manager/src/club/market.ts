@@ -46,7 +46,7 @@ export function buyPlayer(w: World, playerId: number, years: 1 | 2 | 3): Res {
   if (!price && me.money < wage) return no('Falta caixa para o primeiro salário');
   pay(w, me.id, -price, `Compra: ${p.nick}`);
   if (from) pay(w, from.id, price, `Venda: ${p.nick}`);
-  place(w, p, me.id, 'main', years * 365, wage); p.morale = Math.max(p.morale, 70); w.flags[`in${p.id}`] = w.day;
+  place(w, p, me.id, 'main', years * 365, wage); p.morale = Math.max(p.morale, 70); w.flags[`in${p.id}`] = w.day + (from ? 0 : 305); // quem chega de graça só pode ser vendido depois de um ano
   addNews(w, 'transfer', from ? `${me.name} compra ${p.nick} de ${from.name} por ${usd(price)}.` : `${me.name} fecha com ${p.nick}, que estava livre.`, me.id);
   if (from) fillCpu(w, from, new Rng(w.rng));
   return OK;
@@ -101,7 +101,11 @@ export function releasePlayer(w: World, playerId: number): Res {
   return OK;
 }
 /** Contrato curto pede um pouco mais por mês. */
-export const renewWage = (_w: World, p: Player, years: number): number => round2(wageOf(p) * (p.squad === 'academy' ? 1 : years === 1 ? 1.08 : years === 2 ? 1 : 0.95));
+export const renewWage = (w: World, p: Player, years: number): number => {
+  const kid = p.squad === 'academy' && p.ovr < 70, ask = round2(kid ? wageOf(p) : mainWage(p) * (years === 1 ? 1.08 : years === 2 ? 1 : 0.95));
+  // com contrato longe do fim ninguém aceita baixar o salário
+  return p.contractEnd - w.day > 120 ? Math.max(p.salary, ask) : ask;
+};
 export function canRenew(w: World, p: Player): Res {
   if (p.teamId !== w.userTeam) return no(NOT_MINE);
   if (p.contractEnd - w.day > 730) return no('Ainda tem mais de dois anos de contrato');
@@ -129,8 +133,19 @@ export function demote(w: World, playerId: number): Res {
   if (p.squad !== 'main') return no('Já está na academy');
   if (isLocked(w, w.userTeam)) return no(LOCKED);
   if (ageOn(p, w.day) > 20) return no('A academy só aceita até 20 anos');
+  if (p.ovr >= 75) return no('Já é jogador de time principal: use o banco');
   if (academyOf(w, w.userTeam).length >= MAX_ACADEMY) return no(`Academy cheia: o máximo é ${MAX_ACADEMY}`);
-  p.squad = 'academy'; p.morale = clamp(p.morale - 12, 0, 100);
+  p.squad = 'academy'; delete p.bench; p.morale = clamp(p.morale - 12, 0, 100);
+  return OK;
+}
+/** Banco: fora dos cinco titulares. Só com reserva para entrar no lugar. */
+export function setBench(w: World, playerId: number, on: boolean): Res {
+  const p = mine(w, playerId); if (!p) return no(NOT_MINE);
+  if (w.live) return no('Espere a partida acabar');
+  if (p.squad !== 'main') return no('Só vale para o time principal');
+  if (!on) { delete p.bench; return OK; }
+  if (rosterOf(w, w.userTeam).filter((x) => !x.bench && x.id !== p.id).length + academyOf(w, w.userTeam).length < 5) return no('Falta reserva para entrar no lugar');
+  p.bench = true; p.morale = clamp(p.morale - 3, 0, 100);
   return OK;
 }
 export function setFocus(w: World, playerId: number, attr: Attr | null): Res {

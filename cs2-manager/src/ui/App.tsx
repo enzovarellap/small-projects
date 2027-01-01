@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { World } from '../core/types';
 import { decide, newWorld, step, type NewGame } from '../world';
-import { load, save } from '../world/save';
+import { OtherTab, load, save } from '../world/save';
 import { Club, type ClubTab } from './Club';
 import { Maps } from './Maps';
 import { Match } from './Match';
@@ -13,17 +13,17 @@ type Tab = 'hoje' | 'clube' | 'mapas' | 'mundo';
 const NAV: [Tab, string][] = [['hoje', 'Hoje'], ['clube', 'Clube'], ['mapas', 'Mapas'], ['mundo', 'Mundo']];
 export function App() {
   const world = useRef<World | null>(null), [, bump] = useState(0), [ready, setReady] = useState(false), [tab, setTab] = useState<Tab>('hoje'), [club, setClub] = useState<ClubTab>('elenco');
-  const [playing, setPlaying] = useState(false), [player, setPlayer] = useState<number | null>(null), [fresh, setFresh] = useState(false), [toast, setToast] = useState(''), [run, setRun] = useState(false), stop = useRef(false);
+  const [playing, setPlaying] = useState(false), [player, setPlayer] = useState<number | null>(null), [fresh, setFresh] = useState(false), [toast, setToast] = useState(''), [run, setRun] = useState(false), [lost, setLost] = useState(''), [bad, setBad] = useState(false), stop = useRef(false);
   const say = useCallback((t: string) => setToast(t), []);
   useEffect(() => { if (!toast) return; const t = setTimeout(() => setToast(''), 3000); return () => clearTimeout(t); }, [toast]);
-  const commit = useCallback(() => { bump((x) => x + 1); if (world.current) save(world.current).catch(() => say('Não deu para salvar neste navegador. Deixe a aba aberta.')); }, [say]);
-  useEffect(() => { load().then((w) => { world.current = w; setReady(true); }, () => { setReady(true); say('Este navegador não deixa salvar. O jogo some ao fechar a aba.'); }); }, [say]);
+  const commit = useCallback(() => { bump((x) => x + 1); if (world.current) save(world.current).then(() => setLost(''), (e) => setLost(e instanceof OtherTab ? 'O jogo avançou em outra aba. Recarregue para continuar de lá.' : 'O jogo não está sendo salvo neste navegador. Deixe a aba aberta.')); }, []);
+  useEffect(() => { load().then(({ w, bad: b }) => { world.current = w; setBad(b); setReady(true); }, () => { setReady(true); setLost('Este navegador não deixa salvar. O jogo some ao fechar a aba.'); }); }, []);
   useEffect(() => { scrollTo(0, 0); }, [tab, playing, player, fresh]);
   if (!ready) return <main className="pad"><p>Abrindo o jogo…</p></main>;
-  const start = (o: NewGame) => { world.current = newWorld(o); setFresh(false); setTab('hoje'); setPlaying(false); setPlayer(null); commit(); };
+  const start = (o: NewGame) => { setBad(false); world.current = newWorld(o); setFresh(false); setTab('hoje'); setPlaying(false); setPlayer(null); commit(); };
   const w = world.current;
-  const msg = toast && <div className="toast" role="status">{toast}</div>;
-  if (!w || fresh) return <><Start onStart={start} back={w ? () => setFresh(false) : undefined} />{msg}</>;
+  const msg = <>{toast && <div className="toast" role="status">{toast}</div>}{lost && <div className="lost" role="alert"><span className="grow">{lost}</span><button onClick={() => location.reload()}>Recarregar</button></div>}</>;
+  if (!w || fresh) return <><Start onStart={start} bad={bad && !w} back={w ? () => setFresh(false) : undefined} />{msg}</>;
   if (playing) return <main><Match w={w} commit={commit} exit={() => { setPlaying(false); setTab('hoje'); bump((x) => x + 1); }} />{msg}</main>;
   /** roda até algo precisar de você */
   const advance = async (oneDay: boolean) => {
@@ -32,7 +32,10 @@ export function App() {
       const s = step(w); if (s.kind === 'match') break; if (s.kind === 'decision' || s.kind === 'fired') break;
       if (s.kind === 'day' && (oneDay || stop.current)) break;
       if (performance.now() - t > 40) { bump((x) => x + 1); await new Promise((r) => setTimeout(r)); t = performance.now(); }
-    } } finally { setRun(false); commit(); }
+    } commit(); } catch (e) {
+      // o mundo pode ter parado no meio de um dia: volta ao último ponto gravado em vez de salvar isso
+      console.error(e); const last = await load().catch(() => null); if (last?.w) world.current = last.w; say('Algo deu errado ao avançar. Voltamos ao último ponto salvo.');
+    } finally { setRun(false); bump((x) => x + 1); }
   };
   const openClub = (c: ClubTab) => { setClub(c); setTab('clube'); setPlayer(null); };
   return <div className="app"><main className={tab === 'hoje' && player === null ? 'wide' : ''}>

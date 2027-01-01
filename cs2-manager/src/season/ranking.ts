@@ -25,11 +25,17 @@ export function awardPoints(ev: GameEvent, w: World, day: number): void {
   }
 }
 
+/** Um pouco de peso para a força do elenco: separa quem não pontuou no ano. */
+function squadPts(w: World): Record<number, number> {
+  const by: Record<number, number[]> = {};
+  for (const p of Object.values(w.players)) if (p.teamId !== null && p.squad === 'main') (by[p.teamId] ??= []).push(p.ovr);
+  return Object.fromEntries(Object.entries(by).map(([id, v]) => { const five = v.sort((a, b) => b - a).slice(0, 5); return [id, Math.max(0, five.reduce((a, b) => a + b, 0) / five.length - 50) * 0.5]; }));
+}
 export function updateRanking(w: World): void {
-  ensureBase(w);
+  ensureBase(w); const squad = squadPts(w);
   const rows = Object.values(w.teams).map((t) => {
     t.results = t.results.filter((r) => w.day - r.day < LIFE);
-    return { t, raw: t.results.reduce((sum, r) => sum + r.pts * Math.min(1, 1 - (w.day - r.day) / LIFE), 0) };
+    return { t, raw: (squad[t.id] ?? 0) + t.results.reduce((sum, r) => sum + r.pts * Math.min(1, 1 - (w.day - r.day) / LIFE), 0) };
   });
   rows.sort((a, b) => b.raw - a.raw || (a.t.rank || 1e9) - (b.t.rank || 1e9) || a.t.id - b.t.id);
   const top = rows[0]?.raw || 1;

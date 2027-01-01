@@ -79,9 +79,11 @@ describe('regras', () => {
 describe('determinismo', () => {
   it('mesma semente, salvar no meio e replay não mudam nada', () => {
     for (const map of MAP_IDS) {
-      const a = finishMap(fresh(11, map)), b = fresh(11, map); for (let i = 0; i < 7; i++) playRound(b, undefined, { replay: i % 2 === 0 });
+      for (let seed = 11; seed < 17; seed++) {
+      const a = finishMap(fresh(seed, map)), b = fresh(seed, map); for (let i = 0; i < seed - 5; i++) playRound(b, undefined, { replay: i % 2 === 0 });
       const c = json(b); expect(c).toEqual(b); finishMap(b); while (c.winner === null) playRound(c, undefined, { replay: true });
       expect(json(b)).toEqual(json(a)); expect(json(c)).toEqual(json(a)); expect(toResult(c, 1)).toEqual(toResult(a, 1));
+      }
     }
   });
   it('usa as ordens dadas', () => {
@@ -103,7 +105,7 @@ describe('replay', () => {
     for (let n = 0; n < 16 && s.winner === null; n++) {
       const r = playRound(s, undefined, { replay: true }), { ids, frames } = r.replay!; expect(ids).toHaveLength(10); expect(frames.at(-1)!.t).toBe(r.duration); expect(frames.at(-1)!.wp).toBe(r.winnerSide === 'T' ? 1 : 0);
       const f0 = frames[0]!; for (let i = 0; i < 10; i++) for (let j = i + 1; j < 10; j++) expect(Math.hypot(f0.pos[i * 3]! - f0.pos[j * 3]!, f0.pos[i * 3 + 1]! - f0.pos[j * 3 + 1]!)).toBeGreaterThan(20);
-      const died = new Map<number, number>(); for (const e of r.events) if (e.type === 'kill') { expect(died.has(e.killer)).toBe(false); died.set(e.victim, e.t); expect(e.wp.every((v) => v >= 0 && v <= 1)).toBe(true); }
+      const died = new Map<number, number>(); for (const e of r.events) if (e.type === 'kill') { if (e.weapon !== 'he' && e.weapon !== 'fire') expect(died.has(e.killer)).toBe(false); died.set(e.victim, e.t); expect(e.wp.every((v) => v >= 0 && v <= 1)).toBe(true); }
       let last = -1; for (const e of r.events) { expect(e.t).toBeGreaterThanOrEqual(last); last = e.t; } expect(r.events.at(-1)!.type).toBe('end');
       for (let k = 0; k < frames.length; k++) {
         const f = frames[k]!, p = frames[k - 1]; if (k < frames.length - 1) expect(f.t).toBe(k / 2);

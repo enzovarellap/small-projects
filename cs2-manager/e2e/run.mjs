@@ -38,5 +38,19 @@ async function play(name, viewport, create) {
   await nav('Mundo'); await p.locator('button.opt').filter({ hasText: /Agora|Campeão/ }).first().click(); await shot('evento');
   check(!/undefined|NaN|\bnull\b/.test(await p.locator('main').innerText()), `${name}: sem texto quebrado`); check(!errors.length, `${name}: sem erro no console ${errors.slice(0, 3).join(' | ')}`); await ctx.close();
 }
-const r = await Promise.allSettled([play('celular', { width: 390, height: 844 }, false), play('desktop', { width: 1280, height: 860 }, true)]); for (const x of r) if (x.status === 'rejected') check(false, String(x.reason).slice(0, 700));
+/** save: aba velha não apaga a nova, save de outra versão avisa, erro ao avançar volta ao último ponto */
+async function saves() {
+  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } }), a = await ctx.newPage(), b = await ctx.newPage(); for (const p of [a, b]) p.setDefaultTimeout(20000);
+  const btn = (p, n) => p.getByRole('button', { name: n }).filter({ visible: true }).first();
+  await a.goto(url); await btn(a, /FURIA/).click(); await btn(a, 'Assumir FURIA').click(); await a.locator('section[aria-labelledby=dec], button:text-is("Avançar")').first().waitFor(); await a.waitForTimeout(400);
+  await b.goto(url); await b.getByText('FURIA').first().waitFor();
+  const act = async (p) => { const d = p.locator('section[aria-labelledby=dec] button.opt'); if (await d.count()) await d.first().click(); else await btn(p, 'Só um dia').click(); await p.waitForTimeout(250); };
+  for (let i = 0; i < 5; i++) await act(a); const day = await a.locator('header .r .sub').innerText(); await act(b); await b.getByRole('alert').getByText(/outra aba/).waitFor(); for (let i = 0; i < 3; i++) await act(b);
+  await a.reload(); await a.getByText('FURIA').first().waitFor(); check(await a.locator('header .r .sub').innerText() === day, `save: aba velha não apaga a nova (${day})`);
+  await b.close();
+  const edit = (code) => a.evaluate((c) => new Promise((ok) => { const r = indexedDB.open('cs2-manager'); r.onsuccess = () => { const db = r.result, t = db.transaction('save', 'readwrite'), s = t.objectStore('save'); for (const k of ['a', 'b']) { const g = s.get(k); g.onsuccess = () => { if (!g.result) return; const w = JSON.parse(g.result.json); new Function('w', c)(w); s.put({ n: g.result.n, json: JSON.stringify(w) }, k); }; } t.oncomplete = () => { db.close(); ok(); }; }; }), code);
+  await edit('w.decisions = []; for (const t of Object.values(w.teams)) delete t.facilities;'); await a.reload(); await btn(a, /^Avançar$/).click(); await a.getByText('Algo deu errado ao avançar').waitFor(); check(true, 'save: erro ao avançar avisa e volta');
+  await edit('w.v = 99'); await a.reload(); await a.getByText('O jogo salvo é de outra versão').waitFor(); await btn(a, /FURIA/).click(); await btn(a, 'Assumir FURIA').click(); await btn(a, 'Apagar o jogo atual e assumir').click(); await a.getByText('1º do mundo').first().waitFor(); check(true, 'save: versão antiga avisa e pede confirmação'); await ctx.close();
+}
+const r = await Promise.allSettled([saves(), play('celular', { width: 390, height: 844 }, false), play('desktop', { width: 1280, height: 860 }, true)]); for (const x of r) if (x.status === 'rejected') check(false, String(x.reason).slice(0, 700));
 await browser.close(); server.close(); console.log(bad.length ? `\n${bad.length} falha(s)` : '\ntudo certo'); process.exit(bad.length ? 1 : 0);

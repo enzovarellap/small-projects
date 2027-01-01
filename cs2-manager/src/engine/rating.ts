@@ -4,7 +4,7 @@ export function addLine(into: StatLine, from: StatLine): void { for (const k of 
 export function rating(l: StatLine): number { return l.rounds > 0 ? l.rsum / l.rounds : 0; }
 
 /** Fórmula nossa: a HLTV não publica a do Rating 3.0. Mesmos componentes, pesos ajustados para a média do cenário dar 1,00. */
-export const RATE = { base: -0.13, kill: 0.78, dmg: 0.004, live: 0.31, kast: 0.25, multi: 0.16, swing: 1.45 };
+export const RATE = { base: -0.168, kill: 0.8, dmg: 0.0041, live: 0.32, kast: 0.255, multi: 0.16, swing: 1.5 };
 export function roundRating(ecoK: number, ecoDmg: number, lived: boolean, kast: boolean, kills: number, swing: number): number {
   return RATE.base + RATE.kill * ecoK + RATE.dmg * ecoDmg + (lived ? RATE.live : 0) + (kast ? RATE.kast : 0) + RATE.multi * Math.max(0, kills - 1) + RATE.swing * swing;
 }

@@ -9,10 +9,10 @@ import { winProb } from './winprob';
 export const K = {
   /** quanto cada ponto de habilidade muda a precisão e a reação (s) */ skill: 0.0095, react: 0.001,
   /** vantagem de quem espera parado e custo de quem chega andando (s) */ hold: 0.1, move: 0.09, cover: 0.8,
-  head: 0.185, acc: 1, awp: 1.45, smoke: 150,
+  head: 0.185, acc: 1, awp: 1.18, smoke: 150,
 };
 /** A malha não mostra caixas e cantos: quanto a posição de defesa protege em cada mapa (menor = mais coberta). */
-export const GRIP: Record<MapId, number> = { de_mirage: 1.05, de_inferno: 0.8, de_nuke: 0.95, de_dust2: 0.9, de_ancient: 0.82, de_anubis: 1.05, de_cache: 0.84, de_overpass: 0.94 };
+export const GRIP: Record<MapId, number> = { de_mirage: 1.12, de_inferno: 0.77, de_nuke: 1.02, de_dust2: 0.9, de_ancient: 0.82, de_anubis: 1.05, de_cache: 0.84, de_overpass: 0.94 };
 let grip = 1;
 const DT = 0.25, ROUND = 115, FUSE = 40, PLANT = 3.2;
 export interface Fighter { p: MatchPlayer; g: PlayerRound; /** soma à habilidade: mapa, pausa */ edge: number }
@@ -113,10 +113,10 @@ function smoked(i: number, j: number): boolean {
 /** Habilidade neste duelo: pontaria ou sniper, puxada pelo que a situação pede. */
 function skillNow(i: number): number {
   const snip = G(i).cat === 'sniper', base = snip ? sAwp[i]! * 0.8 + sFire[i]! * 0.2 : sFire[i]!; let s = base, t = isT(i), mine = t ? nT : nCT, his = t ? nCT : nT;
-  if (openK < 0) s += (sOpen[i]! - base) * 0.45;
-  if (mine === 1 && his >= 1) s += (sClutch[i]! - base) * 0.55;
-  else if (T - lastAllyDeath[sd[i]!]! < 4) s += (sTrade[i]! - base) * 0.4;
-  if (t && committed && planted < 0 && moving[i]) s += (sEntry[i]! - base) * 0.35;
+  if (openK < 0) s += (sOpen[i]! - base) * 0.9;
+  if (mine === 1 && his >= 1) s += (sClutch[i]! - base) * 0.9;
+  else if (T - lastAllyDeath[sd[i]!]! < 4) s += (sTrade[i]! - base) * 0.75;
+  if (t && committed && planted < 0 && moving[i]) s += (sEntry[i]! - base) * 0.7;
   if (hp[i]! < 40) s -= 2;
   return s * 0.5 + F[i]!.p.ovr * F[i]!.p.cond * 0.5 + F[i]!.edge;
 }
@@ -137,7 +137,6 @@ function sightOne(i: number, j: number, vis: boolean, jit: number): void {
   const k = i * 10 + j;
   if (!vis || blind[i]! > T + DT) { if (ready[k]! > 0) { ready[k] = 0; lost[k] = T; if (target[i] === j) target[i] = -1; } return; }
   if (ready[k] === 0) spotted(i, j, k, jit); else { seenT[j] = T; seenN[j] = node[j]!; }
-  if (target[i]! < 0) aim(i, T);
 }
 /** Mira em quem vai estar pronto para acertar primeiro. */
 function aim(i: number, t: number): void {
@@ -154,6 +153,8 @@ function sight(): void {
       const jit = ready[a] === 0 || ready[b] === 0 ? rng.next() * DT : 0;
       sightOne(i, j, vis, jit); sightOne(j, i, vis, jit);
     } }
+  // só escolhe o alvo depois de ver todos: a ordem da lista não pode favorecer ninguém
+  for (let i = 0; i < 10; i++) if (live(i) && target[i]! < 0) aim(i, T);
 }
 
 // ---------- tiro ----------
@@ -199,7 +200,7 @@ function die(i: number, j: number, w: string, hs: boolean, t: number, before: nu
   swing[i]! += dW * mine; swing[j]! -= dW; kills[i]!++; ecoK[i]! += ew; kast[i] = 1; award[i]! += WEAPONS[w]!.award;
   if (openK < 0) { openK = i; openD = j; }
   killAt[i] = t; killedBy[i] = j; killedBy[j] = -1; victimOf[j] = i; diedAt[j] = t; lastAllyDeath[sd[j]!] = t;
-  ev.push({ t: r2(t), type: 'kill', killer: F[i]!.p.id, victim: F[j]!.p.id, ...(as >= 0 ? { assist: F[as]!.p.id } : {}), weapon: w, hs, pos: [Math.round(px[j]!), Math.round(py[j]!), Math.round(pz[j]!)], wp: [r3(before), r3(after)], trade: tr });
+  ev.push({ t: r2(t), type: 'kill', killer: F[i]!.p.id, victim: F[j]!.p.id, ...(as >= 0 ? { assist: F[as]!.p.id } : {}), weapon: w, hs, pos: [r0(px[j]!), r0(py[j]!), r0(pz[j]!)], wp: [r3(before), r3(after)], trade: tr });
   if (GUN_LIST[gun[j]!]!.tier >= 2 && drC < 32) { drN[drC] = node[j]!; drG[drC++] = gun[j]!; }
   target[j] = -1; for (let a = 0; a < 10; a++) { ready[a * 10 + j] = 0; ready[j * 10 + a] = 0; if (target[a] === j) { target[a] = -1; nextShot[a] = Math.max(nextShot[a]!, t + 0.16 + rng.next() * 0.2); aim(a, t); } }
   if (bomb === j) { bomb = -1; bombN = node[j]!; bombX = px[j]!; bombY = py[j]!; bombZ = pz[j]!; }
@@ -207,6 +208,8 @@ function die(i: number, j: number, w: string, hs: boolean, t: number, before: nu
   if (nT === 1 && clutchT < 0 && nCT >= 1) clutchT = last(0); if (nCT === 1 && clutchC < 0 && nT >= 1) clutchC = last(1);
 }
 const victimOf = i32();
+/** arredonda sem deixar -0, que o JSON não guarda */
+const r0 = (v: number): number => Math.round(v) + 0;
 const last = (s: number): number => { for (let i = 0; i < 10; i++) if (live(i) && sd[i] === s) return i; return -1; };
 const r2 = (v: number): number => Math.round(v * 100) / 100, r3 = (v: number): number => Math.round(v * 1000) / 1000;
 /** Tiros do tick em ordem de tempo: quem fica pronto antes atira antes. */
@@ -285,9 +288,10 @@ function planT(list: number[]): void {
     if (byId < 0 && rng.chance(0.35)) { const k = list.find((i) => F[i]!.p.role === 'Lurk'); if (k !== undefined && k !== bomb) toStage(k, pickRoute((r) => r.site !== site)); }
     commitAt = rng.range(20, 46);
   } else {
-    // espalha: dupla na rota principal, os outros em rotas diferentes
-    const rs = rng.shuffle(V.routes.map((_, k) => k).filter((k) => k !== mainR)), slots = [mainR, rs[0]!, mainR, rs[1] ?? mainR, rs[2] ?? rs[0]!];
-    for (const i of list) { startAt[i] = order[i]! * 0.3; toStage(i, slots[order[i]!]!); }
+    // espalha: duas duplas em rotas diferentes e um sozinho, de preferência o lurker
+    const rs = rng.shuffle(V.routes.map((_, k) => k).filter((k) => k !== mainR)), alone = (i: number): number => { const r = F[i]!.p.role; return i === bomb ? -1 : r === 'Lurk' ? 3 : r === 'AWP' || r === 'Rifle' ? 1 + rng.next() : rng.next(); };
+    let solo = list[0]!, top = -2; for (const i of list) { const v = alone(i); if (v > top) { top = v; solo = i; } }
+    let k = bomb === solo ? 0 : 1; for (const i of list) { startAt[i] = order[i]! * 0.3; toStage(i, i === solo ? (rs[1] ?? rs[0]!) : i === bomb ? mainR : k++ % 3 === 1 ? mainR : rs[0]!); }
     commitAt = rng.range(38, 66); if (byId >= 0) fixedSite = true;
   }
 }
@@ -460,7 +464,7 @@ function bombTick(): EndHow | null {
       if (target[planter]! >= 0 && actEnd - T > 0.8) planter = -1;
       else if (T >= actEnd) {
         planted = plantN; plantedAt = T; plantSite = site; bombX = px[planter]!; bombY = py[planter]!; bombZ = pz[planter]!; bombN = plantN; award[planter]! += 300; bomb = -1;
-        ev.push({ t: r2(T), type: 'plant', by: F[planter]!.p.id, site, pos: [Math.round(bombX), Math.round(bombY), Math.round(bombZ)] }); planter = -1; postT(); return null;
+        ev.push({ t: r2(T), type: 'plant', by: F[planter]!.p.id, site, pos: [r0(bombX), r0(bombY), r0(bombZ)] }); planter = -1; postT(); return null;
       }
     } else if (bomb >= 0 && phase[bomb] === 3 && node[bomb] === plantN && U[bomb] === W[bomb] && target[bomb]! < 0 && (T - contact[bomb]! > 0.7 || T > 104)) { planter = bomb; actEnd = T + PLANT; }
     return T >= ROUND ? 'time' : null;
@@ -492,10 +496,10 @@ function setGun(i: number, g: number): void { const a = WEAPONS[GUN_LIST[gun[i]!
 
 function frame(out: Frame[]): void {
   const pos: number[] = [], h: number[] = [];
-  for (let i = 0; i < 10; i++) { pos.push(Math.round(px[i]!), Math.round(py[i]!), Math.round(pz[i]!)); h.push(Math.round(hp[i]!)); }
+  for (let i = 0; i < 10; i++) { pos.push(r0(px[i]!), r0(py[i]!), r0(pz[i]!)); h.push(Math.round(hp[i]!)); }
   out.push({ t: r2(T), pos, hp: h, wp: r3(wpNow()), bomb: bomb >= 0 ? F[bomb]!.p.id : 0 });
 }
-/** Amostras (tempo, estado) para ajustar a tabela de chance; só o teste de calibração liga. */
+/** Amostras do estado para conferir a tabela de chance; só o teste de calibração liga. */
 export const probe: { on: ((a: number[]) => void) | null } = { on: null };
 
 export function simRound(map: MapId, fs: Fighter[], sideOf0: Side, tT: Tactic, tCT: Tactic, r: Rng, replay: boolean): RoundOut {

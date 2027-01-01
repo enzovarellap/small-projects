@@ -22,7 +22,7 @@ export function Match({ w, commit, exit }: Ctx) {
     return <div className="match" style={{ maxWidth: 620 }}><div className="row sp"><button className="sub" style={{ minHeight: 44, fontWeight: 600 }} onClick={exit}>← Voltar</button><span className="sub">{ev.cal.name}</span></div>
       <h1>{w.teams[me]!.name} x {w.teams[op]!.name}</h1><p className="sub">{s.stage}, {fmtDay(s.day)}. {s.bo === 1 ? 'Mapa único' : `Melhor de ${s.bo}`}. Chance por mapa: {pct(o)}</p>
       <div className="grid2">{[me, op].map((t) => <div className="card col" key={t} style={{ gap: 6 }}><b className="cut">{w.teams[t]!.name}</b><span className="sub sm">{w.teams[t]!.rank}º do mundo</span>{lineup(w, t).map((p) => <span key={p.id} className="row" style={{ gap: 8 }}><Ovr v={p.ovr} s={28} /><span className="cut">{p.nick}</span></span>)}</div>)}</div>
-      {rosterOf(w, me).length > 5 && <p className="sub sm">Jogam os cinco de maior OVR do elenco principal. Para mudar, mova alguém para a academy.</p>}
+      {rosterOf(w, me).length > 5 && <p className="sub sm">Jogam os cinco de maior OVR do elenco principal. Para mudar, ponha alguém no banco pela ficha do jogador.</p>}
       <div className="card"><h2>Seus mapas</h2>{w.pool.active.map((m) => <div key={m} className="row" style={{ marginTop: 8 }}><span style={{ width: 74 }}>{MAP_NAME[m]}</span><span className="grow"><Bar v={w.teams[me]!.maps[m]} /></span><span className="num" style={{ fontSize: 20, width: 26 }}>{Math.round(w.teams[me]!.maps[m])}</span><span className="sub sm" style={{ width: 56, textAlign: 'right' }}>eles {Math.round(w.teams[op]!.maps[m])}</span></div>)}</div>
       <button className="btn hot big wide" onClick={() => { beginSeries(w, ev, s); commit(); }}>Fazer o veto</button></div>;
   }

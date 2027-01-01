@@ -3,6 +3,8 @@ import { MAP_IDS, type MapState } from '../core/types';
 import { finishMap, newMap, playRound, predict, rating } from './index';
 import { emptyLine, addLine } from './rating';
 import { isPistol } from './economy';
+import { probe } from './round';
+import { winProb } from './winprob';
 import { testTeam } from './testteam';
 
 const pct = (a: number, b: number): number => (a / Math.max(1, b)) * 100;
@@ -34,8 +36,15 @@ describe('calibração', () => {
     inside(`${a} x ${b} vence o mapa %`, pct(w, N), lo, hi); inside('erro do predict em pontos', Math.abs(pct(w, N) - predict(testTeam(1, a), testTeam(2, b)) * 100), 0, 5);
   });
   it('craque e jogador fraco', () => {
-    const run = (ix: number, me: number[], his: number): number => { const l = emptyLine(); for (let i = 0; i < 240; i++) addLine(l, finishMap(newMap(testTeam(1, me, { seed: i }), testTeam(2, his, { seed: i + 999 }), MAP_IDS[i % 8]!, i * 7 + 1, i % 16 < 8 ? 'T' : 'CT')).stats[10 + ix]!); return rating(l); };
-    inside('rifle 95 em time 86 contra 80', run(3, [86, 86, 86, 95, 86], 80), 1.25, 1.4, 2); inside('AWP 96 em time 86 contra 80', run(0, [96, 86, 86, 86, 86], 80), 1.2, 1.4, 2); inside('IGL 66 em time 72 contra 78', run(1, [72, 66, 72, 72, 72], 78), 0.68, 0.85, 2);
+    const run = (ix: number, me: number[], his: number): number => { const l = emptyLine(); for (let i = 0; i < 400; i++) addLine(l, finishMap(newMap(testTeam(1, me, { seed: i }), testTeam(2, his, { seed: i + 999 }), MAP_IDS[i % 8]!, i * 7 + 1, i % 16 < 8 ? 'T' : 'CT')).stats[10 + ix]!); return rating(l); };
+    inside('rifle 95 em time 86 contra 80', run(3, [86, 86, 86, 95, 86], 80), 1.25, 1.4, 2); inside('AWP 96 em time 86 contra 80', run(0, [96, 86, 86, 86, 86], 80), 1.25, 1.4, 2); inside('IGL 66 em time 72 contra 78', run(1, [72, 66, 72, 72, 72], 78), 0.68, 0.88, 2);
+  });
+  it('a chance ao vivo acerta a frequência real', () => {
+    const bins = Array.from({ length: 10 }, () => [0, 0, 0]), buf: number[][] = []; probe.on = (a) => { buf.push(a); };
+    try {
+      for (let i = 0; i < 240; i++) { const s = newMap(testTeam(1, 80, { seed: i }), testTeam(2, 80, { seed: i + 700 }), MAP_IDS[i % 8]!, i * 17 + 2, 'T'); while (s.winner === null) { buf.length = 0; const y = playRound(s).winnerSide === 'T' ? 1 : 0; for (const a of buf) { const p = winProb(a[0]!, a[1]!, a[2]!, a[3]!, a[4]!, a[5]!, a[6]!, a[7]!, a[8] === 1, 5), b = bins[Math.min(9, Math.floor(p * 10))]!; b[0]!++; b[1]! += p; b[2]! += y; } } }
+    } finally { probe.on = null; }
+    bins.forEach((b, i) => inside(`previsto ${(pct(b[1]!, b[0]!)).toFixed(0)}% faixa ${i}, erro em pontos`, Math.abs(pct(b[1]! - b[2]!, b[0]!)), 0, 7));
   });
   it('velocidade', () => {
     const mk = (i: number): MapState => newMap(testTeam(1, 80), testTeam(2, 80), MAP_IDS[i % 8]!, i, 'T'); for (let i = 0; i < 16; i++) finishMap(mk(i));

@@ -33,7 +33,7 @@ export interface Player {
   country: string; born: number; role: Role; attrs: Attrs; /** 0 a 99, sempre = computeOvr(role, attrs) */ ovr: number; /** teto */ pot: number;
   /** -5 a 5, desempenho recente */ form: number; /** 0 a 100 */ morale: number; energy: number;
   teamId: number | null; squad: 'main' | 'academy' | 'free'; /** dólares por mês */ salary: number; /** dia do fim do contrato */ contractEnd: number;
-  season: StatLine; /** pontos parciais de evolução por atributo */ xp: Partial<Attrs>; /** do usuário */ focus?: Attr;
+  season: StatLine; /** pontos parciais de evolução por atributo */ xp: Partial<Attrs>; /** do usuário */ focus?: Attr; /** do usuário: fica no banco mesmo com OVR maior */ bench?: boolean;
   history: { year: number; half: 1 | 2; ovr: number; rating: number; maps: number; team: string }[];
 }
 
