@@ -21,7 +21,7 @@ export function useAjusteDasCasas(grade: RefObject<HTMLElement | null>, tam: num
 
   useLayoutEffect(() => {
     if (!ligado) return;
-    for (const casa of grade.current?.querySelectorAll<HTMLElement>('.casa') ?? []) {
+    for (const casa of grade.current!.querySelectorAll<HTMLElement>('.casa')) {
       const pistas = [...casa.children] as HTMLElement[];
       const cabe = () =>
         casa.scrollHeight <= casa.clientHeight && pistas.every((p) => p.scrollWidth <= p.clientWidth);

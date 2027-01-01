@@ -15,12 +15,22 @@ Por `http` na rede local o jogo funciona inteiro, mas o navegador só permite in
 
 ## Publicar
 
-O build é estático e fica em `dist/`. As rotas usam `#`, então não há redirecionamento a configurar.
+Em outro serviço: o build é estático e fica em `dist/`. As rotas usam `#`, então não há redirecionamento a configurar.
 
 - **Vercel:** `npx vercel --prod` nesta pasta (Vite é detectado sozinho).
 - **Netlify:** `npm run build` e depois `npx netlify deploy --prod --dir dist`.
 
 No Android, abra o endereço no Chrome e toque em "Instalar o app" na lista de quadros, ou em "Adicionar à tela inicial" no menu do navegador.
+
+## Testes e publicação
+
+`docs/testes.md` diz qual teste prova cada funcionalidade e cada conexão externa.
+
+O site vai ao ar sozinho a cada push na `main` (`.github/workflows/`):
+
+1. `portao.yml` roda em todo push e pull request: tipos, unidade, dados, builds, navegador em paralelo e cobertura de 100%.
+2. `pages.yml` publica o mesmo pacote que o portão testou e testa o site no ar. Passou: a versão é guardada na release `site-no-ar`. Falhou: volta sozinho para a última guardada, e o workflow termina vermelho.
+3. `diario.yml` confere, uma vez por dia, o site com os relays de verdade. Falha ali avisa e não segura publicação.
 
 ## Scripts
 
@@ -33,6 +43,7 @@ No Android, abra o endereço no Chrome e toque em "Instalar o app" na lista de q
 | `npm test` | testes unitários (Vitest) e do validador |
 | `npm run validate` | valida todos os quadros |
 | `npm run test:e2e` | testes no navegador |
+| `npm run portao` | tudo que o CI exige, com a cobertura junta de 100% |
 | `npm run icons` | recria os ícones em `public/icons` (precisa do Playwright) |
 
 ## Formato dos quadros
@@ -94,7 +105,21 @@ Se várias pessoas pedem ao mesmo tempo, todas param no mesmo duelo: vale um que
 
 **Placar geral** (`src/lib/placarGeral.ts`). A lista guarda só 40 duelos, então o resultado de cada um terminado por todos fica à parte, um registro por código que não muda mais. A soma por rival junta pelo apelido e pelo id. Em grupo, o campeão vence cada um dos outros, e entre os outros nada conta; empate em grupo também não conta.
 
-A ordem do arquivo faz parte do link: diretas novas entram no fim, e as atuais não mudam de lugar.
+### Em dupla
+
+Duas pessoas preenchem a mesma direta ao mesmo tempo, cada uma no seu celular, em `#dupla`. Usa as mesmas diretas do duelo e só existe na versão site, que tem relays; nas outras o botão some e o link avisa. O link é `#dupla-NN-<segredo>`: a direta e 128 bits sorteados no aparelho de quem cria. Ele dá a vaga a quem entrar primeiro, então vale mandá-lo a uma pessoa só.
+
+- **O que se sabe de fora.** Letras, apelidos, cursor e tempos vão cifrados (AES-256-GCM, com chave tirada do segredo do link) e assinados. Os relays ainda veem o IP de cada um, os horários, o tamanho aproximado das mensagens e uma chave pública que muda a cada sala. Os dois aparelhos nunca se ligam direto, para um não ver o IP do outro. O segredo fica no endereço e no armazenamento do aparelho; o texto de "Compartilhar" no fim não o leva.
+- **Como as telas concordam** (`src/lib/dupla.ts`). Cada casa guarda letra, relógio lógico e autor; juntar dá o mesmo resultado em qualquer ordem. A letra vai em até 250 ms num recado que o relay só repassa, repetido por 3 s, e a grade inteira segue num retrato que o relay guarda por 7 dias. Por isso dá para jogar fora do ar e se acertar na volta. Enquanto se digita uma palavra, a letra que o outro põe à frente não faz o cursor pular.
+- **Quem está na sala** (`src/lib/salaDupla.ts`). Cada lado prende a chave do primeiro par válido e ignora as outras. Se duas pessoas entram juntas, vale a que quem criou prendeu; a outra vê que a dupla está completa. Quem chega pergunta se o outro está, e a tela diz "Procurando" por até 15 s antes de dizer que saiu. A identidade é do navegador: quem abre o link em outro aparelho é outra pessoa.
+- **Tempo.** Corre sem pausa desde o menor início. Quem começou é o dono do relógio: manda nos recados há quanto tempo joga, e o outro aparelho acerta o seu por esse valor quando a diferença chega a 2 s. Assim, um celular com a hora errada não estraga o tempo. Até o primeiro recado do dono, vale a conta pela hora do próprio aparelho, e quem fecha a grade nessa situação não impõe o seu tempo ao outro. No fim vale a menor duração.
+- **O que fica guardado.** As 10 duplas mais recentes, em `duplas`. Nada entra em recordes, sequência ou no progresso da mesma direta num duelo.
+
+```bash
+npm run build:site && node e2e/dupla.mjs --fotos=pasta   # dois aparelhos, relays simulados; --real usa os de verdade
+```
+
+A ordem do arquivo de diretas faz parte do link, no duelo e em dupla: diretas novas entram no fim, e as atuais não mudam de lugar.
 
 ### Direta do dia
 

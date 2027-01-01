@@ -17,6 +17,8 @@ export interface Rota {
   duelo: string | null;
   /** Direta do dia. */
   diaria?: boolean;
+  /** Direta em dupla: texto do convite, com o segredo da sala; '' é a tela de criar. Ausente fora dela. */
+  dupla?: string;
   modal: Modal | null;
 }
 
@@ -25,6 +27,8 @@ const hist = () => (history.state ?? {}) as EstadoHistorico;
 function calcular(): Rota {
   const d = /^#\/?duelo(?:[-/](.*))?$/.exec(location.hash);
   const duelo = d ? (d[1] ?? '') : null;
+  const j = /^#\/?dupla(?:[-/](.*))?$/.exec(location.hash);
+  if (j) return { quadro: null, duelo, dupla: j[1] ?? '', modal: ARTEFATO ? null : (hist().modal ?? null) };
   if (/^#\/?diaria$/.test(location.hash)) return { quadro: null, duelo, diaria: true, modal: ARTEFATO ? null : (hist().modal ?? null) };
   if (ARTEFATO) return { quadro: Number(/^#quadro-(\d+)$/.exec(location.hash)?.[1]) || null, duelo, modal: null };
   const m = /^#\/quadro\/(\d+)$/.exec(location.hash);
@@ -52,14 +56,15 @@ function voltar() {
 }
 
 const hashDuelo = (convite: string) => `#duelo${convite && `-${convite}`}`;
+const hashDupla = (convite: string) => `#dupla${convite && `-${convite}`}`;
 
 /** No artifact o histórico é da página do Claude, não nossa: a rota vive na memória. */
 function irNaMemoria(nova: Rota) {
-  const mudou = nova.quadro !== rota.quadro || nova.duelo !== rota.duelo || !nova.diaria !== !rota.diaria;
+  const mudou = nova.quadro !== rota.quadro || nova.duelo !== rota.duelo || nova.dupla !== rota.dupla || !nova.diaria !== !rota.diaria;
   rota = nova;
   if (mudou)
     try {
-      history.replaceState(null, '', nova.diaria ? '#diaria' : nova.duelo !== null ? hashDuelo(nova.duelo) : nova.quadro ? `#quadro-${nova.quadro}` : '#lista');
+      history.replaceState(null, '', nova.diaria ? '#diaria' : nova.dupla !== undefined ? hashDupla(nova.dupla) : nova.duelo !== null ? hashDuelo(nova.duelo) : nova.quadro ? `#quadro-${nova.quadro}` : '#lista');
     } catch {
       /* só um conforto para recarregar no mesmo quadro */
     }
@@ -74,7 +79,7 @@ function atualizar() {
     history.replaceState(hist(), '', destino);
   }
   const nova = calcular();
-  if (nova.quadro === rota.quadro && nova.duelo === rota.duelo && !nova.diaria === !rota.diaria && nova.modal === rota.modal) return;
+  if (nova.quadro === rota.quadro && nova.duelo === rota.duelo && nova.dupla === rota.dupla && !nova.diaria === !rota.diaria && nova.modal === rota.modal) return;
   rota = nova;
   ouvintes.forEach((f) => f());
 }
@@ -87,10 +92,10 @@ addEventListener('hashchange', () => {
   if (!ARTEFATO) return atualizar();
   // Link aberto com o jogo já na tela.
   const nova = calcular();
-  if ((nova.diaria && !rota.diaria) || (nova.duelo !== null && nova.duelo !== rota.duelo)) irNaMemoria(nova);
+  if ((nova.diaria && !rota.diaria) || (nova.duelo !== null && nova.duelo !== rota.duelo) || (nova.dupla !== undefined && nova.dupla !== rota.dupla)) irNaMemoria(nova);
 });
 
-const naLista = () => rota.quadro === null && rota.duelo === null && !rota.diaria;
+const naLista = () => rota.quadro === null && rota.duelo === null && rota.dupla === undefined && !rota.diaria;
 const urlQuadro = (id: number) => `#/quadro/${id}`;
 
 export function abrirQuadro(id: number) {
@@ -104,6 +109,18 @@ export function abrirDuelo(convite: string) {
   if (ARTEFATO) return irNaMemoria({ quadro: null, duelo: convite, modal: null });
   if (naLista()) history.pushState({ veioDaLista: true } satisfies EstadoHistorico, '', hashDuelo(convite));
   else history.replaceState(hist(), '', hashDuelo(convite));
+  atualizar();
+}
+
+/** '' abre a tela de criar dupla. De dentro da dupla, troca sem empilhar histórico. */
+export function abrirDupla(convite: string) {
+  if (ARTEFATO) return irNaMemoria({ quadro: null, duelo: null, dupla: convite, modal: null });
+  if (rota.modal) {
+    pendente = hashDupla(convite);
+    return voltar();
+  }
+  if (naLista()) history.pushState({ veioDaLista: true } satisfies EstadoHistorico, '', hashDupla(convite));
+  else history.replaceState(hist(), '', hashDupla(convite));
   atualizar();
 }
 
@@ -122,13 +139,9 @@ export function guardarDia(dia: string) {
 /** Troca o quadro atual por outro: voltar continua levando à lista. */
 export function trocarQuadro(id: number) {
   if (ARTEFATO) return irNaMemoria({ quadro: id, duelo: null, modal: null });
-  if (rota.modal) {
-    pendente = urlQuadro(id);
-    voltar();
-  } else {
-    history.replaceState(hist(), '', urlQuadro(id));
-    atualizar();
-  }
+  // Só se troca pela janela de vitória, que ocupa uma entrada do histórico.
+  pendente = urlQuadro(id);
+  voltar();
 }
 
 export function irParaLista() {

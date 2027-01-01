@@ -52,8 +52,7 @@ export function useEntradaNativa(campo: RefObject<HTMLInputElement | null>, part
   );
 
   useEffect(() => {
-    const el = campo.current;
-    if (!el) return;
+    const el = campo.current!;
     const { jogar } = partida;
     leitor.current = new LeitorDeEntrada({
       digitar: (texto) => jogar({ tipo: 'digitar', texto }),

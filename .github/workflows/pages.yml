@@ -3,39 +3,158 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      ensaiar_volta:
+        description: Ensaiar a volta. Publica a versão testada, finge que falhou no ar e volta à última boa. Termina vermelho.
+        type: boolean
+        default: false
 permissions:
   contents: read
-  pages: write
-  id-token: write
+# Uma rodada inteira por vez, na ordem dos pushes: assim uma não publica no meio do teste ou da volta da outra.
+# Com uma na fila, push novo toma o lugar dela e leva as duas mudanças.
 concurrency:
-  group: pages
-  cancel-in-progress: true
+  group: pages-${{ github.ref }}
+  cancel-in-progress: false
+env:
+  SITE: https://enzovarellap.github.io/small-projects/
 jobs:
+  portao:
+    name: Portão
+    if: github.ref == 'refs/heads/main'
+    uses: ./.github/workflows/portao.yml
+    permissions:
+      contents: read
+
   publicar:
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
+    name: Publicar
+    needs: portao
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15 # o deploy-pages sozinho espera até 10
+    permissions:
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.pages.outputs.page_url }}
     steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: site
+          path: _site
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: pages
+        uses: actions/deploy-pages@v4
+
+  conferir:
+    name: Testar no ar
+    needs: publicar
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
           cache-dependency-path: palavras-cruzadas/package-lock.json
-      - name: Palavras cruzadas
+      - run: npm ci
+        working-directory: palavras-cruzadas
+      - run: npx playwright install --with-deps --only-shell chromium
+        working-directory: palavras-cruzadas
+      - uses: actions/download-artifact@v4
+        with:
+          name: site
+          path: _site
+      - name: Espera o pacote testado chegar ao ar
+        run: node palavras-cruzadas/scripts/no-ar.mjs --url="$SITE" --pasta=_site --espera=300
+      # Relays simulados: servidor de terceiro fora do ar não pode desfazer uma versão boa. Os reais são do diario.yml.
+      # Uma segunda chance, porque aqui a rede entra na conta.
+      - name: Testa o site no ar
         working-directory: palavras-cruzadas
         run: |
-          npm ci
-          npm test
-          npm run build:site
-      - name: Junta os projetos
+          testar() { node "e2e/$1.mjs" --url="${SITE}palavras-cruzadas/" --falhas="e2e/falhas/no-ar-$1"; }
+          testar site || testar site
+          testar dupla || testar dupla
+      - if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: falhas-no-ar
+          path: palavras-cruzadas/e2e/falhas
+          if-no-files-found: ignore
+          retention-days: 7
+      # Depois de tudo passar: no ensaio, o que fica no ar enquanto a volta não chega também é uma versão boa.
+      - name: Ensaio da volta, falha de propósito
+        env:
+          ENSAIO: ${{ inputs.ensaiar_volta }}
         run: |
-          mkdir _site
-          cp site/index.html _site/
-          cp -r palavras-cruzadas/dist-site _site/palavras-cruzadas
-      - uses: actions/configure-pages@v5
+          if [ "$ENSAIO" = true ]; then
+            echo "::error::Ensaio: a versão passou em tudo, e este passo falha para o job de volta rodar."
+            exit 1
+          fi
+
+  guardar:
+    # Artifact tem prazo; anexo de release, não. Só chega aqui o que passou no ar.
+    name: Guardar como última versão boa
+    needs: conferir
+    if: ${{ !inputs.ensaiar_volta }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: site
+          path: _site
+      - name: Anexa a nova e só depois apaga as antigas
+        run: palavras-cruzadas/scripts/guardadas.sh guardar _site
+
+  voltar:
+    name: Voltar à última versão boa
+    needs: [publicar, conferir]
+    # Também quando alguém cancela no meio ou o prazo estoura: a publicação pode ter chegado ao ar mesmo assim.
+    if: always() && needs.publicar.result != 'skipped' && needs.conferir.result != 'success'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Baixa a última versão boa
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          palavras-cruzadas/scripts/guardadas.sh baixar _site || {
+            echo "::error::O site ficou com a versão que falhou: rode este job de novo ou reverta o commit."
+            exit 1
+          }
+          echo "::warning::O teste no ar falhou. Voltando para a última versão boa."
       - uses: actions/upload-pages-artifact@v3
+        with:
+          name: github-pages-volta
+          path: _site
       - id: pages
         uses: actions/deploy-pages@v4
+        with:
+          artifact_name: github-pages-volta
+      - name: Confere que voltou
+        run: node palavras-cruzadas/scripts/no-ar.mjs --url="$SITE" --pasta=_site --espera=300

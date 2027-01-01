@@ -11,7 +11,8 @@ const ALCANCES: { alcance: Alcance; nome: string; id: string }[] = [
 interface Props {
   onFechar: () => void;
   onAcao: (a: Acao) => void;
-  onLimparGrade: () => void;
+  /** Sem ele (em dupla) não dá para limpar a grade toda. */
+  onLimparGrade?: () => void;
 }
 
 export function MenuAjuda({ onFechar, onAcao, onLimparGrade }: Props) {
@@ -37,9 +38,9 @@ export function MenuAjuda({ onFechar, onAcao, onLimparGrade }: Props) {
         ALCANCES.map(({ alcance, nome, id }) => ({ nome, id, agir: () => onAcao({ tipo: 'verificar', alcance }) })))}
       {grupo('Revelar', 'Mostra a resposta e marca a célula.', 'reveal',
         ALCANCES.map(({ alcance, nome, id }) => ({ nome, id, agir: () => onAcao({ tipo: 'revelar', alcance }) })))}
-      {grupo('Limpar', 'Apaga o que você escreveu; as reveladas ficam.', 'clear', [
+      {grupo('Limpar', onLimparGrade ? 'Apaga o que você escreveu; as reveladas ficam.' : 'Apaga a palavra para os dois; as reveladas ficam.', 'clear', [
         { nome: 'Palavra', id: 'word', agir: () => onAcao({ tipo: 'limpar', alcance: 'palavra' }) },
-        { nome: 'Grade', id: 'grid', agir: onLimparGrade },
+        ...(onLimparGrade ? [{ nome: 'Grade', id: 'grid', agir: onLimparGrade }] : []),
       ])}
     </Modal>
   );

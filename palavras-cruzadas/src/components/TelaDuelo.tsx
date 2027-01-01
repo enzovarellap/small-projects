@@ -10,7 +10,7 @@ import {
   type Convite, type Duelo, type Jogador, type Marca, type Nivel, type Regras,
 } from '../lib/duelo';
 import { estadoComIniciais, estadoInicial } from '../lib/jogo';
-import { abrirMural, type NoMural } from '../lib/mural';
+import { abrirMural, rivalDe, type NoMural } from '../lib/mural';
 import { TEM_RECADOS } from '../lib/recados';
 import { meuIdCom, trocado } from '../lib/revanche';
 import { abrirDuelo, irParaLista, type Modal } from '../lib/rota';
@@ -20,10 +20,11 @@ import { IcCerto, IcVoltar } from './Icones';
 import { Jogo } from './Jogo';
 import { AvisoDaOrigem, BotaoRevanche, meuRecado, PlacarContra, PlacarGeral, useOrigem } from './Revanche';
 
-function Pagina({ titulo, onVoltar, children }: { titulo: string; onVoltar: () => void; children: ReactNode }) {
+/** `tituloMuda`: guarda lugar para duas linhas, para os botões não andarem quando o título troca. */
+export function Pagina({ titulo, onVoltar, children, tituloMuda = false }: { titulo: string; onVoltar: () => void; children: ReactNode; tituloMuda?: boolean }) {
   return (
     <div data-testid="duel-screen" className="mx-auto max-w-lg px-4 pt-[env(safe-area-inset-top)] pb-[calc(2.5rem+env(safe-area-inset-bottom))]">
-      <header className="flex items-center gap-1 pt-3">
+      <header className={`flex items-center gap-1 pt-3 ${tituloMuda ? 'min-h-17' : ''}`}>
         <button type="button" aria-label="Voltar" data-testid="duel-back" onClick={onVoltar} className="-ml-3 grid size-11 place-items-center rounded-full hover:bg-superficie"><IcVoltar /></button>
         <h1 className="font-titulo text-[28px] leading-none">{titulo}</h1>
       </header>
@@ -32,13 +33,13 @@ function Pagina({ titulo, onVoltar, children }: { titulo: string; onVoltar: () =
   );
 }
 
-const PRINCIPAL = 'h-12 w-full rounded-full bg-verde px-4 font-semibold text-no-verde disabled:opacity-60';
-const SECUNDARIO = 'h-12 w-full rounded-full border border-linha px-4 font-semibold hover:border-suave';
+export const PRINCIPAL = 'h-12 w-full rounded-full bg-verde px-4 font-semibold text-no-verde disabled:opacity-60';
+export const SECUNDARIO = 'h-12 w-full rounded-full border border-linha px-4 font-semibold hover:border-suave';
 
-function CampoNome({ nome, onNome }: { nome: string; onNome: (n: string) => void }) {
+export function CampoNome({ nome, onNome, rotulo = 'Seu nome no placar' }: { nome: string; onNome: (n: string) => void; rotulo?: string }) {
   return (
     <label className="mt-5 block">
-      <span className="text-sm font-semibold">Seu nome no placar</span>
+      <span className="text-sm font-semibold">{rotulo}</span>
       <input
         data-testid="duel-name" value={nome && mostrarNome(nome)} maxLength={12} autoComplete="off" autoCapitalize="words" spellCheck={false}
         placeholder="Apelido curto, sem espaço" onChange={(e) => onNome(limparNome(e.target.value))}
@@ -69,7 +70,7 @@ function ColarLink({ rotulo }: { rotulo: string }) {
   );
 }
 
-function Escolha<T extends string | number>({ titulo, id, opcoes, valor, onEscolher, nota }: {
+export function Escolha<T extends string | number>({ titulo, id, opcoes, valor, onEscolher, nota }: {
   titulo: string; id: string; opcoes: [T, string][]; valor: T; onEscolher: (v: T) => void; nota?: string;
 }) {
   return (
@@ -90,7 +91,7 @@ function Escolha<T extends string | number>({ titulo, id, opcoes, valor, onEscol
   );
 }
 const numeros = (de: number, ate: number) => Array.from({ length: ate - de + 1 }, (_, i): [number, string] => [de + i, String(de + i)]);
-const NOTAS: Record<Nivel, string> = {
+export const NOTAS: Record<Nivel, string> = {
   f: 'A primeira letra de cada palavra já vem escrita.',
   m: 'Diretas curtas, sem nenhuma letra.',
   d: 'Diretas maiores, com pistas mais duras.',
@@ -202,14 +203,13 @@ function Tabela({ jogadores, pessoas }: { jogadores: Jogador[]; pessoas: number 
           );
         })}
       </tbody>
-      {jogadores.length > 1 && (
-        <tfoot>
-          <tr>
-            <th scope="row" className="py-3 text-left text-sm font-normal text-suave">Vitórias</th>
-            {pontos.map((p, i) => <td key={i} data-testid={`duel-points-${i}`} className="py-3 font-titulo text-2xl">{p}</td>)}
-          </tr>
-        </tfoot>
-      )}
+      {/* Sozinho não há vitórias, mas a linha já ocupa o lugar dela. */}
+      <tfoot className={jogadores.length > 1 ? '' : 'invisible'}>
+        <tr>
+          <th scope="row" className="py-3 text-left text-sm font-normal text-suave">Vitórias</th>
+          {pontos.map((p, i) => <td key={i} data-testid={`duel-points-${i}`} className="py-3 font-titulo text-2xl">{p}</td>)}
+        </tr>
+      </tfoot>
     </table>
   );
 }
@@ -279,6 +279,7 @@ function Disputa({ convite, modal }: { convite: Convite; modal: Modal | null }) 
   useEffect(() => {
     // O mesmo duelo em outra aba: esta acompanha, senão contaria aos outros um estado velho.
     const acompanhar = (e: Event) => {
+      if (e instanceof StorageEvent && e.key?.endsWith(':duelos')) deposito.devolverDuelos(e.newValue);
       if (!(e instanceof StorageEvent) || e.key?.endsWith(':duelos')) setDuelo((d) => deposito.comGuardado(codigo, d));
     };
     addEventListener('storage', acompanhar);
@@ -298,8 +299,8 @@ function Disputa({ convite, modal }: { convite: Convite; modal: Modal | null }) 
   useEffect(() => {
     quadroAvisos.current = abrirMural(codigo, rodadas, (gente) => {
       setMural(gente);
-      setDuelo((d) => gente.reduce((x, { id, nome, marcas }) => juntarRival(x, { id, nome, marcas }, pessoas), d));
-    }, setGuardado);
+      setDuelo((d) => gente.reduce((x, g) => juntarRival(x, rivalDe(g), pessoas), d));
+    }, setGuardado, () => deposito.lerDonos(codigo));
     return () => quadroAvisos.current?.sair();
   }, [codigo, rodadas, pessoas]);
   useEffect(() => {
@@ -410,7 +411,7 @@ function Disputa({ convite, modal }: { convite: Convite; modal: Modal | null }) 
       setDuelo((d) => ({ ...d, aceito: true, quando: Date.now() }));
     };
     return (
-      <Pagina titulo={quem ? `${mostrarNome(quem)} te chamou` : 'Te chamaram pra um duelo'} onVoltar={voltar}>
+      <Pagina titulo={quem ? `${mostrarNome(quem)} te chamou` : 'Te chamaram pra um duelo'} onVoltar={voltar} tituloMuda>
         <p data-testid="duel-status" className="mt-3 text-[15px] leading-relaxed text-suave">
           {descrever(regras)}. Quem terminar cada direta mais rápido leva. Não tem pausa. {ajudas(regras)}
         </p>
@@ -429,7 +430,7 @@ function Disputa({ convite, modal }: { convite: Convite; modal: Modal | null }) 
   }
 
   const parcial = campeao === null && faltaGente && jogadores.length > 1 ? placar(jogadores).campeao : null;
-  const nomeDe = (i: number) => (i ? mostrarNome(jogadores[i]!.nome) : 'Você');
+  const nomeDe = (i: number) => mostrarNome(jogadores[i]!.nome);
   const titulo = campeao === null ? 'Duelo' : campeao === 'empate' ? 'Empate!' : campeao === 0 ? 'Você venceu!' : `${nomeDe(campeao)} venceu`;
   const dono = duelo.rivais[0]?.nome ? mostrarNome(duelo.rivais[0].nome) : 'quem te chamou';
   // Link da primeira versão (só números) não leva quem ainda não jogou.
@@ -451,11 +452,40 @@ function Disputa({ convite, modal }: { convite: Convite; modal: Modal | null }) 
     );
   const paraRevanche = { codigo, duelo, setDuelo, nome, gente: mural, mural: quadroAvisos };
   const curiosos = presentes.gente.filter((v) => !v.aceito);
+  // Ficam antes do que muda quando o rival dá notícia: placar que chega não tira o botão de baixo do dedo.
+  const acoes = (
+    <>
+      {pedirNome && !jaJogou && campoNome}
+      {!guarda && (
+        <p className="mt-4 rounded-lg bg-superficie p-3 text-sm">Este navegador não está guardando nada: não feche a página até mandar seus tempos.</p>
+      )}
+      <div className="mt-5 flex flex-col gap-3">
+        {rodada < 0 && (
+          // O lugar da revanche e do aviso já fica guardado, mesmo sem rival.
+          <div className="flex min-h-20 flex-col justify-end">
+            <BotaoRevanche topo {...paraRevanche} className={PRINCIPAL} />
+            <BotaoRevanche {...paraRevanche} className={campeao !== null ? PRINCIPAL : SECUNDARIO} />
+          </div>
+        )}
+        {rodada >= 0 && (
+          <button type="button" data-testid="duel-play" onClick={comecar} className={duelo.criador && !duelo.rivais.length && !jaJogou && !duelo.inicio ? SECUNDARIO : PRINCIPAL}>
+            {duelo.inicio ? 'Voltar para a' : 'Começar a'} direta {rodada + 1}
+          </button>
+        )}
+        <button type="button" data-testid="duel-share" onClick={() => void enviar()} className={(rodada < 0 && campeao === null) || (duelo.criador && !duelo.rivais.length && !jaJogou && !duelo.inicio) ? PRINCIPAL : SECUNDARIO}>
+          {jaJogou ? 'Mandar meus tempos' : duelo.criador ? 'Mandar o convite' : 'Avisar que entrei'}
+        </button>
+        <a href={whats} target="_blank" rel="noopener" data-testid="duel-whats" onClick={abriuWhats} className={`grid place-items-center ${SECUNDARIO}`}>Mandar pelo WhatsApp</a>
+        {rodada < 0 && <button type="button" data-testid="duel-new" onClick={() => abrirDuelo('')} className={SECUNDARIO}>Novo duelo</button>}
+        <p role="status" data-testid="duel-notice" className="text-center text-sm break-all text-suave select-text">{aviso}</p>
+      </div>
+    </>
+  );
 
   return (
-    <Pagina titulo={titulo} onVoltar={voltar}>
+    <Pagina titulo={titulo} onVoltar={voltar} tituloMuda>
       <p className="mt-2 text-[13px] text-suave">{descrever(regras)}. {ajudas(regras)}</p>
-      <p data-testid="duel-status" className="mt-2 text-[15px] leading-relaxed text-suave">
+      <p data-testid="duel-status" className={`mt-2 text-[15px] leading-relaxed text-suave ${rodada < 0 ? 'min-h-[3.25em]' : ''}`}>
         {campeao !== null
           ? noTempo ? 'Vitórias iguais: decidiu a soma dos tempos.' : 'Placar final.'
           : rodada >= 0
@@ -464,8 +494,10 @@ function Disputa({ convite, modal }: { convite: Convite; modal: Modal | null }) 
               ? `Falta gente entrar. Por enquanto, ${parcial ? `${nomeDe(parcial)} está` : 'você está'} na frente.`
               : 'Você terminou. Mande seus tempos e peça os dos outros.'}
       </p>
+      {rodada < 0 && <Tabela jogadores={jogadores} pessoas={pessoas} />}
+      {acoes}
       {campeao !== null && pessoas === 2 && <PlacarContra codigo={codigo} duelo={duelo} />}
-      <BotaoRevanche topo {...paraRevanche} className={PRINCIPAL} />
+      {rodada >= 0 && <BotaoRevanche topo {...paraRevanche} className={PRINCIPAL} />}
       <Gente nome={nome} duelo={duelo} pessoas={pessoas} presentes={presentes} mural={mural} />
       <AvisoDaOrigem duelo={duelo} origem={origem} falta={faltaGente} />
       {curiosos.length > 0 && faltaGente && (
@@ -482,25 +514,7 @@ function Disputa({ convite, modal }: { convite: Convite; modal: Modal | null }) 
           {presentes.outraAba && ' Sua conta também está aberta em outro lugar, e ela não conta como rival.'}
         </p>
       )}
-      {(jaJogou || duelo.rivais.some((r) => r.marcas.some((m) => m !== null))) && <Tabela jogadores={jogadores} pessoas={pessoas} />}
-      {pedirNome && !jaJogou && campoNome}
-      {!guarda && (
-        <p className="mt-4 rounded-lg bg-superficie p-3 text-sm">Este navegador não está guardando nada: não feche a página até mandar seus tempos.</p>
-      )}
-      <div className="mt-5 flex flex-col gap-3">
-        <BotaoRevanche {...paraRevanche} className={campeao !== null ? PRINCIPAL : SECUNDARIO} />
-        {rodada >= 0 && (
-          <button type="button" data-testid="duel-play" onClick={comecar} className={duelo.criador && !duelo.rivais.length && !jaJogou && !duelo.inicio ? SECUNDARIO : PRINCIPAL}>
-            {duelo.inicio ? 'Voltar para a' : 'Começar a'} direta {rodada + 1}
-          </button>
-        )}
-        <button type="button" data-testid="duel-share" onClick={() => void enviar()} className={(rodada < 0 && campeao === null) || (duelo.criador && !duelo.rivais.length && !jaJogou && !duelo.inicio) ? PRINCIPAL : SECUNDARIO}>
-          {jaJogou ? 'Mandar meus tempos' : duelo.criador ? 'Mandar o convite' : 'Avisar que entrei'}
-        </button>
-        <a href={whats} target="_blank" rel="noopener" data-testid="duel-whats" onClick={abriuWhats} className={`grid place-items-center ${SECUNDARIO}`}>Mandar pelo WhatsApp</a>
-        {rodada < 0 && <button type="button" data-testid="duel-new" onClick={() => abrirDuelo('')} className={SECUNDARIO}>Novo duelo</button>}
-        <p role="status" data-testid="duel-notice" className="text-center text-sm break-all text-suave select-text">{aviso}</p>
-      </div>
+      {rodada >= 0 && (jaJogou || duelo.rivais.some((r) => r.marcas.some((m) => m !== null))) && <Tabela jogadores={jogadores} pessoas={pessoas} />}
       {campeao === null && <ColarLink rotulo="Recebeu uma resposta?" />}
     </Pagina>
   );

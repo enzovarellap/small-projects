@@ -13,7 +13,7 @@ export class Partida {
   readonly cronometro: Cronometro;
   private readonly solo: boolean;
   private readonly dep: Armazenamento;
-  private readonly ouvintes = new Set<() => void>();
+  protected readonly ouvintes = new Set<() => void>();
 
   /** No duelo o cronômetro vem de fora e a conclusão não conta como recorde. */
   constructor(quadro: Quadro, dep: Armazenamento, duelo?: Cronometro) {

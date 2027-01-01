@@ -5,3 +5,7 @@ dist-site
 *.log
 .DS_Store
 *.tsbuildinfo
+dist-cobertura
+cobertura/dados
+cobertura/relatorio
+e2e/falhas

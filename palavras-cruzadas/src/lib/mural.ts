@@ -1,7 +1,7 @@
 import { lerId, lerMarcas, limparNome, type Jogador } from './duelo';
 import { TOTAL_DIRETAS } from './diretasDuelo';
 import { lerPedido } from './revanche';
-import { abrirRecados, TEM_RECADOS } from './recados';
+import { abrirRecados, TEM_RECADOS, type Recado } from './recados';
 
 /**
  * Quem entrou no duelo. Na versão site, fica nos recados (ver recados.ts). No artifact, no banco dele: vale mesmo com as duas pessoas nunca online juntas.
@@ -43,9 +43,30 @@ function lerPessoa(codigo: string, id: string, x: Record<string, unknown>, rodad
   }] : [];
 }
 
-export function abrirMural(codigo: string, rodadas: number, aoLer: (gente: NoMural[]) => void, aoGravar: (deu: boolean) => void) {
+/** O que entra no placar. A chave só vale neste duelo: cada um tem a sua. */
+export const rivalDe = ({ id, nome, marcas, chave }: NoMural): Jogador => ({ id, nome, marcas, ...(chave && { chave }) });
+
+/**
+ * O id é público, e quem souber o código do duelo pode escrever um recado com ele. Por isso o id fica com a primeira
+ * chave vista, guardada com o duelo (`donos`), e recado de outra chave com esse id é ignorado.
+ * Não protege o primeiro contato: se o falso chegar antes do verdadeiro, é o verdadeiro que fica de fora, e os tempos
+ * dele só entram pelo link da mensagem.
+ */
+function semImpostor(gente: (NoMural & { chave: string })[], donos: Map<string, string>): NoMural[] {
+  const dono = new Map(donos);
+  return gente.filter(({ id, chave }) => {
+    if (!dono.has(id)) dono.set(id, chave);
+    return dono.get(id) === chave;
+  });
+}
+
+/** `donos`: a chave já conhecida de cada id deste duelo. No artifact quem confere é o banco. */
+export function abrirMural(
+  codigo: string, rodadas: number, aoLer: (gente: NoMural[]) => void, aoGravar: (deu: boolean) => void, donos: () => Map<string, string>,
+) {
   if (TEM_RECADOS) {
-    const r = abrirRecados(codigo, (todos) => aoLer(todos.flatMap((x) => lerPessoa(codigo, lerId(x.id), x, rodadas))), () => aoGravar(true));
+    const ler = (todos: Recado[]) => todos.flatMap(({ chave, dados }) => lerPessoa(codigo, lerId(dados.id), dados, rodadas).map((p) => ({ ...p, chave })));
+    const r = abrirRecados(codigo, (todos) => aoLer(semImpostor(ler(todos), donos())), () => aoGravar(true));
     return { contar: (eu: NoMural) => r.contar({ ...eu }), sair: r.sair };
   }
   let col: Colecao | null = null;

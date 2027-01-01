@@ -9,8 +9,12 @@
     "build:artefato": "tsc -b && vite build --mode artefato",
     "build:site": "tsc -b && vite build --mode site",
     "preview": "vite preview",
-    "test": "vitest run && node --test scripts/validate-puzzles.test.mjs",
+    "test": "vitest run && node --test scripts/*.test.mjs",
     "test:e2e": "node e2e/run.mjs",
+    "test:tudo": "node e2e/apoio/partes.mjs --tudo",
+    "build:cobertura": "node cobertura/construir.mjs",
+    "cobertura": "node cobertura/juntar.mjs --limite=100",
+    "portao": "rm -rf cobertura/dados && npm run validate && COBERTURA=1 npm test && npm run build && npm run build:artefato && npm run build:site && npm run build:cobertura && npm run test:tudo && npm run cobertura && npm audit --omit=dev",
     "validate": "node scripts/validate-puzzles.mjs",
     "icons": "node pwa/gerar-icones.mjs"
   },
@@ -24,13 +28,21 @@
   },
   "devDependencies": {
     "@tailwindcss/vite": "^4.3.5",
+    "@types/istanbul-lib-instrument": "^1.7.8",
     "@types/node": "^26.6.12",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
+    "@types/ws": "^8.18.2",
     "@vitejs/plugin-react": "^6.4.0",
+    "istanbul-lib-coverage": "^3.2.2",
+    "istanbul-lib-instrument": "^6.0.3",
+    "istanbul-lib-report": "^3.0.1",
+    "istanbul-reports": "^3.2.0",
+    "playwright": "1.63.0",
     "tailwindcss": "^4.3.5",
     "typescript": "^7.1.2",
     "vite": "^8.4.6",
-    "vitest": "^5.1.2"
+    "vitest": "^5.1.2",
+    "ws": "^8.23.4"
   }
 }

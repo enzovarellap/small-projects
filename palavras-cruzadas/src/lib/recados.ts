@@ -26,7 +26,7 @@ interface Evento {
   sig: string;
 }
 
-const RELAYS = String(import.meta.env.VITE_RELAYS ?? '').split(',').filter(Boolean);
+export const RELAYS = String(import.meta.env.VITE_RELAYS ?? '').split(',').filter(Boolean);
 export const TEM_RECADOS = RELAYS.length > 0;
 
 /** Horário do último recado de cada duelo: quem reabre logo em seguida não pode empatar com o próprio recado. */
@@ -35,8 +35,8 @@ const ultimos = new Map<string, number>();
 let naMemoria = '';
 function segredo(): string {
   try {
-    const s = localStorage.getItem(SEGREDO);
-    if (s) return s;
+    // Com a página aberta vale a semente já usada: se limparem os dados, ou outra aba sortear outra, o rival ainda me reconhece.
+    naMemoria ||= localStorage.getItem(SEGREDO) ?? '';
   } catch {
     /* bloqueado */
   }
@@ -58,7 +58,27 @@ export function assinar(codigo: string, content: string, created_at: number, sem
   return { id: bytesToHex(id), pubkey, created_at, kind: TIPO, tags, content, sig: bytesToHex(schnorr.sign(id, chave)) };
 }
 
-export function abrirRecados(codigo: string, aoLer: (recados: Record<string, unknown>[]) => void, aoGravar: () => void) {
+/**
+ * O relay é de terceiros e pode trocar o conteúdo de um recado: só passa o que o dono da chave assinou.
+ * Isso não diz quem é a pessoa: qualquer um assina com uma chave sua e escreve o id de outro. Quem prende o id à
+ * chave é mural.ts.
+ */
+function autentico(e: Evento): boolean {
+  try {
+    const id = bytesToHex(sha256(utf8ToBytes(JSON.stringify([0, e.pubkey, e.created_at, e.kind, e.tags, e.content]))));
+    return id === e.id && schnorr.verify(e.sig, id, e.pubkey);
+  } catch {
+    return false; // chave ou assinatura que nem têm o formato certo
+  }
+}
+
+/** `chave`: quem assinou. `dados` é o que essa pessoa escreveu, sem conferir. */
+export interface Recado {
+  chave: string;
+  dados: Record<string, unknown>;
+}
+
+export function abrirRecados(codigo: string, aoLer: (recados: Recado[]) => void, aoGravar: () => void) {
   const recebidos = new Map<string, { quando: number; dados: Record<string, unknown> }>();
   const ligados = new Map<string, WebSocket>();
   const esperas = new Map<string, number>();
@@ -76,12 +96,17 @@ export function abrirRecados(codigo: string, aoLer: (recados: Record<string, unk
   const receber = (e: Partial<Evento> | undefined) => {
     if (!e || e.kind !== TIPO || typeof e.pubkey !== 'string' || typeof e.created_at !== 'number' || typeof e.content !== 'string') return;
     if (!e.tags?.some((t) => t[0] === 't' && t[1] === `entrelinhas-${codigo}`)) return;
+    const novo = (recebidos.get(e.pubkey)?.quando ?? -1) < e.created_at && recebidos.size <= 50;
     // O relógio do aparelho voltou no tempo: um recado antigo meu ganharia do novo.
-    if (meu && insistiu < RELAYS.length && e.pubkey === meu.pubkey && e.id !== meu.id && e.created_at >= meu.created_at && e.content !== meu.content) {
+    const eco = meu;
+    const atrasado = eco && insistiu < RELAYS.length && e.pubkey === eco.pubkey && e.id !== eco.id && e.created_at >= eco.created_at && e.content !== eco.content;
+    // Conferir a assinatura pesa no celular: o que os relays só repetem sai antes.
+    if (!(novo || atrasado) || !autentico(e as Evento)) return;
+    if (atrasado) {
       insistiu++;
-      mandar(meu.content, e.created_at + 1);
+      mandar(eco.content, e.created_at + 1);
     }
-    if ((recebidos.get(e.pubkey)?.quando ?? -1) >= e.created_at || recebidos.size > 50) return;
+    if (!novo) return;
     try {
       const dados: unknown = JSON.parse(e.content);
       if (!dados || typeof dados !== 'object') return;
@@ -89,7 +114,7 @@ export function abrirRecados(codigo: string, aoLer: (recados: Record<string, unk
     } catch {
       return;
     }
-    aoLer([...recebidos.values()].map((r) => r.dados));
+    aoLer([...recebidos].map(([chave, { dados }]) => ({ chave, dados })));
   };
 
   const mandar = (content: string, quando: number) => {
@@ -110,8 +135,8 @@ export function abrirRecados(codigo: string, aoLer: (recados: Record<string, unk
       pedir(ws);
       if (meu) ws.send(JSON.stringify(['EVENT', meu]));
     };
+    // Depois de close() o WebSocket não entrega mais nada.
     ws.onmessage = (m) => {
-      if (fechado) return;
       ouvidos.set(url, Date.now());
       try {
         const [tipo, a, b] = JSON.parse(String(m.data)) as [string, unknown, unknown];

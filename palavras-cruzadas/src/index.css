@@ -23,6 +23,8 @@
   --palavra: #c9e8da;
   --suspeita: #ffcfc8;
   --lapis: #565b55;
+  --par: #6a35c9;
+  --palavra-par: #e9e0fa;
   --veu: rgb(15 18 14 / 0.45);
   color-scheme: light;
 }
@@ -47,6 +49,8 @@
   --palavra: #1f5a47;
   --suspeita: #7d2c25;
   --lapis: #b4b9b1;
+  --par: #c8a8ff;
+  --palavra-par: #4b3f66;
   --veu: rgb(0 0 0 / 0.6);
   color-scheme: dark;
 }
@@ -63,6 +67,7 @@
   --color-erro: var(--erro);
   --color-ativa: var(--ativa);
   --color-na-ativa: var(--na-ativa);
+  --color-par: var(--par);
   --color-veu: var(--veu);
   --font-titulo: 'Young Serif', Georgia, 'Noto Serif', serif;
   --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
@@ -159,12 +164,22 @@
 .celula.na-palavra {
   background: var(--palavra);
 }
+.celula.na-palavra-par {
+  background: var(--palavra-par);
+}
 .celula.suspeita {
   background: var(--suspeita);
 }
 .celula.ativa {
   background: var(--ativa);
   color: var(--na-ativa);
+}
+/* Anel por dentro: aparece por cima de qualquer fundo, também o da minha célula ativa. */
+.celula.par {
+  box-shadow: inset 0 0 0 max(2px, calc(var(--tam) * 0.09)) var(--par);
+}
+.celula.ativa.par {
+  --par: #6a35c9;
 }
 .celula .num {
   position: absolute;

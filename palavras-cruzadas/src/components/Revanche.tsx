@@ -3,7 +3,7 @@ import { flushSync } from 'react-dom';
 import { deposito } from '../lib/deposito';
 import { TEMAS_DAS_DIRETAS, TOTAL_DIRETAS } from '../lib/diretasDuelo';
 import { juntarRival, lerCodigo, mostrarNome, novoDuelo, semMarcas, terminou, type Duelo, type Regras } from '../lib/duelo';
-import { abrirMural, type NoMural } from '../lib/mural';
+import { abrirMural, rivalDe, type NoMural } from '../lib/mural';
 import { registroDe, somar, type Contra } from '../lib/placarGeral';
 import { TEM_RECADOS } from '../lib/recados';
 import { comecou, criarRevanche, escolher, origemDe, outroVale, pedidosDe, trocado, type Pedido } from '../lib/revanche';
@@ -71,14 +71,14 @@ export function useOrigem({ codigo, regras, duelo, setDuelo, nome, mural }: {
   }, [de, mural, setDuelo]);
   useEffect(() => {
     if (!de || !ligada) return;
-    const m = (ligacao.current = abrirMural(de, rodadas, setGente, setEntregue));
+    const m = (ligacao.current = abrirMural(de, rodadas, setGente, setEntregue, () => deposito.lerDonos(de)));
     return () => m.sair();
   }, [de, ligada, rodadas]);
   useEffect(() => {
     const guardado = de && ligada ? deposito.lerDuelo(de) : null;
     if (!guardado || !de) return;
     const joguei = jogueiAqui || jaJogo(codigo); // talvez em outra aba
-    let o = gente.reduce((x, { id, nome: n, marcas }) => juntarRival(x, { id, nome: n, marcas }, regras.pessoas), guardado);
+    let o = gente.reduce((x, g) => juntarRival(x, rivalDe(g), regras.pessoas), guardado);
     const meu = o.revanche === codigo ? null : meuPedido(o);
     const aqui = aceito && (joguei || !revanche) ? { comecou: joguei } : null;
     const vale = outroVale(codigo, aqui, meu, pedidosDe(o, gente));
@@ -105,12 +105,13 @@ export function useOrigem({ codigo, regras, duelo, setDuelo, nome, mural }: {
     gente,
     outra,
     irParaOutra() {
-      const o = de && deposito.lerDuelo(de);
-      if (!o || !outra) return;
-      const novo = { ...o, revanche: outra };
-      deposito.gravarDuelo(de, novo);
-      ligacao.current?.contar(meuRecado(de, novo, nome));
-      entrar(de, novo, outra, gente);
+      // `outra` só existe depois de ler o anterior, mas outra aba pode tê-lo apagado desde então.
+      const o = deposito.lerDuelo(de!);
+      if (!o) return;
+      const novo = { ...o, revanche: outra! };
+      deposito.gravarDuelo(de!, novo);
+      ligacao.current!.contar(meuRecado(de!, novo, nome));
+      entrar(de!, novo, outra!, gente);
     },
   };
 }
@@ -136,7 +137,7 @@ export function AvisoDaOrigem({ duelo, origem, falta }: { duelo: Duelo; origem: 
   );
 }
 
-/** Na tela do duelo que acabou: pede revanche ou entra na que já pediram. O pedido de outra pessoa vai para o alto, à vista sem rolar. */
+/** Na tela do duelo que acabou: pede revanche ou entra na que já pediram. `topo`: só o pedido de outra pessoa, com o aviso. */
 export function BotaoRevanche({ codigo, duelo, setDuelo, nome, gente, mural, topo = false, className }: {
   codigo: string; duelo: Duelo; setDuelo: Dispatch<SetStateAction<Duelo>>; nome: string; gente: NoMural[]; mural: RefObject<Mural | null>; topo?: boolean; className: string;
 }) {
@@ -167,7 +168,7 @@ export function BotaoRevanche({ codigo, duelo, setDuelo, nome, gente, mural, top
   );
   if (!topo) return botao;
   return (
-    <div className="mt-4 flex flex-col gap-2">
+    <div className={`flex flex-col gap-2 ${acabei ? '' : 'mt-4'}`}>
       <p aria-live="polite" data-testid="rematch-ask" className="text-center font-semibold text-verde">
         {juntarNomes(quem)} {quem.length > 1 ? 'querem' : 'quer'} revanche{!acabei && '. Termine este duelo para entrar'}
       </p>
@@ -180,8 +181,7 @@ const contagem = ({ v, d, e }: Contra) => `${v} x ${d}${e ? ` (${e} ${e === 1 ? 
 
 /** No fim de um duelo de duas pessoas. */
 export function PlacarContra({ codigo, duelo }: { codigo: string; duelo: Duelo }) {
-  const registro = registroDe(duelo, 2);
-  if (!registro) return null;
+  const registro = registroDe(duelo, 2)!; // só aparece com o campeão decidido
   const todos = { [codigo]: registro, ...deposito.lerPlacar() };
   // O registro deste rival por último, para ser o primeiro da lista.
   const { v, d, e } = somar({ ...todos, [codigo]: { ...todos[codigo]!, quando: Infinity } })[0]!;

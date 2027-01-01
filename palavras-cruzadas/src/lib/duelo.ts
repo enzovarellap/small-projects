@@ -26,6 +26,8 @@ export interface Jogador {
   id?: string;
   nome: string;
   marcas: Marca[];
+  /** Com que chave assina os recados deste duelo: ver mural.ts. */
+  chave?: string;
 }
 
 /** O que este aparelho sabe de um duelo. */
@@ -185,9 +187,10 @@ export function lerDuelo(x: unknown): Duelo | null {
     quando: typeof d.quando === 'number' ? d.quando : 0,
     marcas: lerMarcas(d.marcas, n),
     inicio: typeof d.inicio === 'number' ? d.inicio : null,
-    rivais: (Array.isArray(d.rivais) ? d.rivais : []).slice(0, MAX_PESSOAS - 1).map((r: { id?: unknown; nome?: unknown; marcas?: unknown } | null) => {
+    rivais: (Array.isArray(d.rivais) ? d.rivais : []).slice(0, MAX_PESSOAS - 1).map((r: { id?: unknown; nome?: unknown; marcas?: unknown; chave?: unknown } | null) => {
       const id = lerId(r?.id);
-      return { ...(id && { id }), nome: limparNome(String(r?.nome ?? '')), marcas: lerMarcas(r?.marcas, n) };
+      const chave = id && typeof r?.chave === 'string' && /^[0-9a-f]{64}$/.test(r.chave) ? r.chave : '';
+      return { ...(id && { id }), nome: limparNome(String(r?.nome ?? '')), marcas: lerMarcas(r?.marcas, n), ...(chave && { chave }) };
     }),
     id: lerId(d.id) || letras(4),
     // Duelo da primeira versão não tinha aceite: quem o guardou estava nele.
@@ -208,7 +211,7 @@ export function juntarRival(d: Duelo, r: Jogador, pessoas = 2): Duelo {
   const antes = d.rivais[i]!;
   const marcas = antes.marcas.map((m, k) => m ?? r.marcas[k] ?? null);
   const nome = r.nome || antes.nome;
-  if (nome === antes.nome && (antes.id || !r.id) && marcas.every((m, k) => m === antes.marcas[k])) return d;
+  if (nome === antes.nome && (antes.id || !r.id) && (antes.chave || !r.chave) && marcas.every((m, k) => m === antes.marcas[k])) return d;
   return { ...d, rivais: d.rivais.map((x, k) => (k === i ? { ...r, ...antes, nome, marcas } : x)) };
 }
 

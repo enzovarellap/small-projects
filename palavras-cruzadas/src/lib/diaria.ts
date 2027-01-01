@@ -6,7 +6,7 @@ import { dicasAbertas, type Estado } from './jogo';
 import { montarQuadro, type Quadro, type QuadroCru } from './quadro';
 
 const arquivo = import.meta.glob<Pick<QuadroCru, 'grade' | 'pistas'>[]>('../data/diarias.json', { eager: true, import: 'default' });
-const crus = Object.values(arquivo)[0] ?? [];
+const crus = Object.values(arquivo)[0]!;
 export const TOTAL_DIARIAS = crus.length;
 /** Dia da edição nº 1. */
 export const PRIMEIRO_DIA: Dia = '2027-01-01';

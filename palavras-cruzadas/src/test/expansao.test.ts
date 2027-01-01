@@ -74,6 +74,9 @@ describe('hifenizar', () => {
     expect(ver('instrumento brasileiro')).toBe('ins-tru-men-to bra-si-lei-ro');
     expect(ver('Previdência, carro, qualquer')).toBe('Pre-vi-dên-cia, carro, qual-quer');
   });
+  it('não deixa a primeira letra sozinha', () => {
+    expect(ver('abacaxi igreja alegria')).toBe('aba-ca-xi igre-ja ale-gria');
+  });
   it('só acrescenta hífen opcional', () => {
     const t = 'Aplicativo de mensagens "instantâneas" (2 palavras)?';
     expect(hifenizar(t).replaceAll('\u00ad', '')).toBe(t);

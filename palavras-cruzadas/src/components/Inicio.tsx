@@ -5,8 +5,9 @@ import { deposito } from '../lib/deposito';
 import { preenchimento } from '../lib/jogo';
 import { useInstalar } from '../lib/pwa';
 import type { Faixa, Quadro } from '../lib/quadro';
+import { TEM_RECADOS } from '../lib/recados';
 import { FAIXAS, ORDEM_FAIXAS, QUADROS } from '../lib/quadros';
-import { abrirDuelo, abrirQuadro } from '../lib/rota';
+import { abrirDuelo, abrirDupla, abrirQuadro } from '../lib/rota';
 import { BotaoTema } from './BotaoTema';
 import { CartaoDiaria } from './CartaoDiaria';
 import { IcCerto } from './Icones';
@@ -185,6 +186,18 @@ export function Inicio() {
         </span>
         <span className="shrink-0 text-[15px] font-semibold text-verde">Desafiar</span>
       </button>
+      {TEM_RECADOS && (
+        <button
+          type="button" data-testid="duo-btn" onClick={() => abrirDupla('')}
+          className="mt-3 flex w-full items-center justify-between gap-3 rounded-xl border border-linha px-4 py-3 text-left hover:border-suave"
+        >
+          <span className="min-w-0">
+            <span className="block font-titulo text-lg leading-tight">Em dupla</span>
+            <span className="block text-[13px] text-suave">A mesma direta, a quatro mãos, cada um no seu celular</span>
+          </span>
+          <span className="shrink-0 text-[15px] font-semibold text-verde">Convidar</span>
+        </button>
+      )}
 
       <div className="mt-5 flex flex-col gap-2">
         <div role="group" aria-label="Filtrar por dificuldade" className="rolagem-discreta -mx-4 flex gap-2 overflow-x-auto px-4 py-0.5 sm:mx-0 sm:px-0">

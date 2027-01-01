@@ -2,12 +2,14 @@
 // Toda expectativa de conteúdo vem dos JSON em src/data/puzzles, nunca de texto fixo.
 import assert from 'node:assert/strict';
 import { spawn, spawnSync } from 'node:child_process';
-import { cpSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { createServer } from 'node:net';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { acompanhar, gravarCobertura } from '../cobertura/navegador.mjs';
+import { fotografar } from './apoio/falhas.mjs';
 
 const RAIZ = join(dirname(fileURLToPath(import.meta.url)), '..');
 const VITE = join(RAIZ, 'node_modules/vite/bin/vite.js');
@@ -16,6 +18,8 @@ const filtro = args.find((a) => !a.startsWith('--'));
 /** --parte=1/3: roda só um terço dos testes. */
 const [parte, partes] = (args.find((a) => a.startsWith('--parte='))?.slice(8) ?? '1/1').split('/').map(Number);
 const fotos = args.find((a) => a.startsWith('--fotos='))?.slice(8);
+/** --pasta=dist-site: testa um build já pronto, sem gerar outro. */
+const pronta = args.find((a) => a.startsWith('--pasta='))?.slice(8);
 
 function carregarPlaywright() {
   const require = createRequire(import.meta.url);
@@ -47,6 +51,11 @@ const lerQuadros = () =>
 
 /** Uma cópia do dist, para um build concorrente não trocar os arquivos no meio dos testes. */
 function prepararBuild() {
+  if (pronta) {
+    const copia = mkdtempSync(join(tmpdir(), 'entrelinhas-e2e-'));
+    cpSync(join(RAIZ, pronta), copia, { recursive: true });
+    return { copia, lidos: lerQuadros() };
+  }
   const dist = join(RAIZ, 'dist');
   for (let i = 0; i < 4; i++) {
     const antes = maisNovo();
@@ -146,11 +155,17 @@ for (const s of ['SIGINT', 'SIGTERM']) process.on(s, () => process.exit(130));
 const navegador = await chromium.launch();
 
 // ---------- ferramentas ----------
-async function novaTela({ largura = 360, altura = 640, tema = 'light' } = {}) {
+/** A área de transferência é uma só para todos os testes em paralelo: um copia e lê por vez. */
+let vezDeCopiar = Promise.resolve();
+
+async function novaTela({ largura = 360, altura = 640, tema = 'light', toque = true } = {}) {
   const ctx = await navegador.newContext({
-    viewport: { width: largura, height: altura }, hasTouch: true, isMobile: true, deviceScaleFactor: 2,
+    viewport: { width: largura, height: altura }, hasTouch: toque, isMobile: toque, deviceScaleFactor: 2,
     colorScheme: tema, locale: 'pt-BR',
   });
+  await acompanhar(ctx);
+  // Na versão site os relays ficam fora do ar aqui: quem os testa é o site.mjs.
+  await ctx.routeWebSocket(/^wss:/, (ws) => ws.close());
   ctx.setDefaultTimeout(6000);
   const problemas = [];
   const p = await ctx.newPage();
@@ -174,6 +189,22 @@ async function novaTela({ largura = 360, altura = 640, tema = 'light' } = {}) {
       assert.deepEqual(visto, esperado, oque);
     },
     home: () => p.goto(URL_APP),
+    /** Toca no botão que copia, espera o aviso e devolve o que foi copiado. */
+    copiar(botao, aviso, onde = botao) {
+      const vez = vezDeCopiar.then(async () => {
+        await u.toque(botao);
+        await u.ate('copiou', () => T(onde).textContent(), aviso);
+        return p.evaluate(() => navigator.clipboard.readText());
+      });
+      vezDeCopiar = vez.catch(() => {}); // a falha é de quem copiou; a fila anda
+      return vez;
+    },
+    /** O "load" da página pode vir antes de o React montar a tela, e a tecla apertada nesse vão se perde. */
+    async recarregar() {
+      await p.reload();
+      await p.locator('#root > *').first().waitFor();
+      if (await T('native-input').count()) await u.ate('campo pronto', () => T('native-input').evaluate((e) => e.readOnly || e === document.activeElement), true);
+    },
     async abrir(id) {
       await p.goto(URL_APP);
       await T(`puzzle-card-${id}`).tap();
@@ -640,7 +671,7 @@ teste('persistência: letras, lápis, marcas, cursor, direção e tempo após re
   const antes = await foto();
   const s = await u.segundos();
   assert.ok(s >= 1);
-  await u.p.reload();
+  await u.recarregar();
   await u.T('grid').waitFor();
   assert.deepEqual(await foto(), antes);
   assert.ok((await u.segundos()) >= s);
@@ -733,8 +764,13 @@ for (const q of maiores)
     const brancas = q.palavras.flatMap((w) => w.cels);
     const canto = (l, c) => brancas.toSorted((a, b) => Math.hypot(a[0] - l, a[1] - c) - Math.hypot(b[0] - l, b[1] - c))[0];
     const conferir = async (onde) => {
-      await p.waitForTimeout(50);
-      const k = await u.caixas();
+      // Mede até a tela parar: em máquina lenta ela leva mais que uma espera fixa para se acomodar.
+      let k = null;
+      for (let antes, i = 0; i < 40 && (!k || JSON.stringify(k) !== antes); i++) {
+        antes = JSON.stringify(k);
+        await p.waitForTimeout(50);
+        k = await u.caixas();
+      }
       const m = `quadro ${q.id}, ${onde}: ${JSON.stringify(k)}`;
       assert.ok(k.barra.topo >= 0 && Math.round(k.barra.base) === k.alt, m);
       assert.ok(k.ativa.topo >= k.cabecalho.base - 1 && k.ativa.base <= k.barra.topo + 1, m);
@@ -812,6 +848,34 @@ teste('direta: casas certas, com o texto do arquivo inteiro e legível em 360 e 
       await conferirCasas(u, q);
     }
   }
+});
+
+teste('direta: palavra só quebra com hífen onde a letra ficaria pequena demais sem ele', async (u) => {
+  await u.p.setViewportSize({ width: 360, height: 740 });
+  const vistos = { none: 0, manual: 0 };
+  for (const q of diretas) {
+    await u.abrir(q.id);
+    await conferirCasas(u, q);
+    const casas = await u.p.locator('.casa').evaluateAll((x) => x.map((e) => {
+      const hifen = e.style.hyphens;
+      const corpo = e.style.getPropertyValue('--corpo');
+      const cabe = () => e.scrollHeight <= e.clientHeight && [...e.children].every((k) => k.scrollWidth <= k.clientWidth);
+      e.style.hyphens = 'none';
+      let inteira = false;
+      for (let c = 13; c >= 11 && !inteira; c -= 0.5) {
+        e.style.setProperty('--corpo', `${c}px`);
+        inteira = cabe();
+      }
+      e.style.hyphens = hifen;
+      e.style.setProperty('--corpo', corpo);
+      return { id: e.dataset.testid, hifen, certo: inteira ? 'none' : 'manual' };
+    }));
+    for (const { id, hifen, certo } of casas) {
+      assert.equal(hifen, certo, `quadro ${q.id}, ${id}`);
+      vistos[hifen]++;
+    }
+  }
+  assert.ok(vistos.none && vistos.manual, `os dois casos aparecem: ${JSON.stringify(vistos)}`);
 });
 
 teste('direta com teclado aberto: célula ativa e casa da pista à vista em todas as pistas', async (u) => {
@@ -912,9 +976,7 @@ teste('após a vitória: grade travada, compartilhar, recomeçar', async (u) => 
   await u.abrir(1);
   await u.resolver(q);
   await T('win-modal').waitFor();
-  await u.toque('win-share');
-  await u.ate('copiou', () => T('win-share').textContent(), 'Resultado copiado!');
-  const copiado = await p.evaluate(() => navigator.clipboard.readText());
+  const copiado = await u.copiar('win-share', 'Resultado copiado!');
   assert.ok(copiado.includes(q.titulo) && copiado.includes(URL_APP), copiado);
   await u.toque('modal-close');
   await T('win-modal').waitFor({ state: 'detached' });
@@ -936,16 +998,7 @@ teste('após a vitória: grade travada, compartilhar, recomeçar', async (u) => 
 // ---------- duelo ----------
 const diretasDuelo = JSON.parse(readFileSync(join(RAIZ, 'src/data/duelos.json'), 'utf8')).map((d, i) => montar({ ...d, id: 1001 + i, tipo: 'direta', faixa: 6 }));
 const soTexto = (u) => u.p.addInitScript(() => Object.defineProperty(navigator, 'share', { value: undefined }));
-const copiarLink = async (u) => {
-  const codigo = /duelo-[a-z0-9]+/.exec(u.p.url())[0];
-  // A área de transferência é uma só para os testes em paralelo: outro pode ter copiado no meio.
-  for (let vez = 0; ; vez++) {
-    await u.toque('duel-share');
-    await u.ate('avisou da cópia', () => u.T('duel-notice').textContent(), 'Link copiado. Cole na conversa.');
-    const link = /https?:\S+/.exec(await u.p.evaluate(() => navigator.clipboard.readText()))?.[0] ?? '';
-    if (link.includes(codigo) || vez === 5) return link;
-  }
-};
+const copiarLink = async (u) => /https?:\S+/.exec(await u.copiar('duel-share', 'Link copiado. Cole na conversa.', 'duel-notice'))[0];
 
 teste('duelo: cria, joga, manda o link, o rival responde e os dois veem o mesmo vencedor', async (a) => {
   const b = await novaTela({ largura: 412, altura: 915 });
@@ -983,9 +1036,7 @@ teste('duelo: cria, joga, manda o link, o rival responde e os dois veem o mesmo 
     assert.match(await b.T('duel-warn').textContent(), /Ana ainda não sabe/);
     assert.match(await b.T('duel-whats').getAttribute('href'), /^https:\/\/wa\.me\/\?text=Aceitei.*%23duelo-/);
     if (fotos) await b.p.screenshot({ path: join(fotos, 'duelo-falta.png') });
-    await b.toque('duel-reply');
-    await b.ate('avisou da cópia', () => b.T('duel-notice').textContent(), 'Link copiado. Cole na conversa.');
-    const resposta = await b.p.evaluate(() => navigator.clipboard.readText());
+    const resposta = await b.copiar('duel-reply', 'Link copiado. Cole na conversa.', 'duel-notice');
     assert.match(resposta, /^Aceitei o duelo/);
     await a.T('duel-paste').fill('oi');
     assert.match(await a.T('duel-screen').innerText(), /Não achei um link/);
@@ -1001,7 +1052,7 @@ teste('duelo: cria, joga, manda o link, o rival responde e os dois veem o mesmo 
     await a.toque('back-btn');
     await a.T('duel-play').waitFor();
     await a.p.waitForTimeout(1500);
-    await a.p.reload();
+    await a.recarregar();
     await a.toque('duel-play');
     await a.T('grid').waitFor();
     assert.equal(await a.p.locator('.letra').count(), 1, 'a letra digitada continua lá');
@@ -1054,7 +1105,7 @@ teste('duelo: cria, joga, manda o link, o rival responde e os dois veem o mesmo 
 });
 
 teste('duelo: sair ou recarregar logo depois da última letra não perde o resultado', async (u) => {
-  for (const [codigo, sair] of [['m201eabc', (x) => x.toque('back-btn')], ['m202eabd', (x) => x.p.reload()]]) {
+  for (const [codigo, sair] of [['m201eabc', (x) => x.toque('back-btn')], ['m202eabd', (x) => x.recarregar()]]) {
     const q = diretasDuelo[Number(codigo.slice(2, 4)) - 1];
     await u.p.goto('about:blank');
     await u.p.goto(`${URL_APP}#duelo-${codigo}`);
@@ -1275,7 +1326,7 @@ teste('dicas da palavra: até duas, ficam guardadas e contam como ajuda', async 
     assert.equal(await T('clue-hint-1').count(), 0, 'cada palavra tem as suas');
     await p.goBack();
     await T('clue-hint-menu').waitFor({ state: 'detached' });
-    await p.reload();
+    await u.recarregar();
     await u.irPara(w);
     await u.toque('clue-hint-btn');
     assert.equal(await T('clue-hint-1').innerText(), primeira);
@@ -1317,7 +1368,7 @@ teste('duelo: dicas da palavra custam meia letra e uma letra, só uma vez, e som
   await p.waitForTimeout(400);
   const s1 = await u.segundos();
   assert.ok(s1 >= 45 && s1 < 60, `${s1}s`);
-  await p.reload();
+  await u.recarregar();
   await u.toque('duel-play');
   await T('grid').waitFor();
   await u.toque('clue-hint-btn');
@@ -1358,7 +1409,7 @@ teste('duelo: dica de letra e de palavra somam no relógio, e o tempo fica depoi
   await u.toque('hint-word');
   await T('hint-menu').waitFor({ state: 'detached' });
   assert.equal(await u.letras(w.cels), w.r);
-  await p.reload();
+  await u.recarregar();
   await u.toque('duel-play');
   await T('grid').waitFor();
   const s2 = await u.segundos();
@@ -1442,7 +1493,7 @@ teste('duelo: revanche por link, com as mesmas regras, diretas novas e placar ge
     await desistir(a);
     await a.p.goto(await copiarLink(b));
     await a.ate('placar geral', () => a.T('duel-overall').textContent(), 'Placar geral: você 2 x 1 Beto');
-    await a.p.reload();
+    await a.recarregar();
     assert.equal(await a.T('duel-overall').textContent(), 'Placar geral: você 2 x 1 Beto', 'recarregar não soma de novo');
     await a.toque('duel-new');
     assert.match(await a.T('rival-0').innerText(), /Beto\s+2 x 1/);
@@ -1480,7 +1531,7 @@ teste('tema: alterna e persiste', async (u) => {
   assert.equal(await tema(), 'claro');
   await u.toque('theme-btn');
   assert.equal(await tema(), 'escuro');
-  await u.p.reload();
+  await u.recarregar();
   assert.equal(await tema(), 'escuro');
 });
 
@@ -1514,13 +1565,13 @@ teste('PWA: offline recarrega, abre quadro nunca visitado e salva', async (u) =>
   await p.evaluate(() => navigator.serviceWorker.ready);
   await u.ate('SW no controle', () => p.evaluate(() => navigator.serviceWorker.controller?.state), 'activated');
   await ctx.setOffline(true);
-  await p.reload();
+  await u.recarregar();
   assert.equal(await p.locator('[data-testid^=puzzle-card-]').count(), Q.length);
   const q = Q.at(-1);
   await u.toque(`puzzle-card-${q.id}`);
   await T('grid').waitFor();
   await p.keyboard.type(q.palavras[0].r);
-  await p.reload();
+  await u.recarregar();
   assert.equal(await u.letras(q.palavras[0].cels), q.palavras[0].r);
   assert.equal(await p.evaluate(async () => {
     await document.fonts.load('20px "Young Serif"');
@@ -1574,13 +1625,11 @@ teste('diária: vence, compartilha, recarrega, vira o dia, faz sequência, pula 
   assert.deepEqual(await sequencia(u), ['1', '1', '1']);
   assert.equal(await T('win-help').textContent(), 'Com ajuda (1 revelação)');
   const tempo = await T('win-time').textContent();
-  await u.toque('win-share');
-  await u.ate('copiou', () => T('win-share').textContent(), 'Resultado copiado!');
-  assert.equal(await p.evaluate(() => navigator.clipboard.readText()),
+  assert.equal(await u.copiar('win-share', 'Resultado copiado!'),
     `Entrelinhas: direta do dia, nº 5\n${tempo}, com ajuda (1 revelação)\n${'🟩'.repeat(9)}🟨\n${URL_APP}#/diaria`);
   if (fotos) await p.screenshot({ path: join(fotos, 'diaria-vitoria.png') });
 
-  await p.reload();
+  await u.recarregar();
   assert.match(await T('done-strip').innerText(), new RegExp(`Concluído em ${tempo}`));
   assert.equal(await T('restart-btn').count(), 0);
   await u.toque('back-btn');
@@ -1597,9 +1646,7 @@ teste('diária: vence, compartilha, recarrega, vira o dia, faz sequência, pula 
   await T('win-modal').waitFor();
   assert.deepEqual(await sequencia(u), ['2', '2', '2']);
   assert.equal(await T('win-help').textContent(), 'Sem ajuda');
-  await u.toque('win-share');
-  await u.ate('copiou', () => T('win-share').textContent(), 'Resultado copiado!');
-  assert.match(await p.evaluate(() => navigator.clipboard.readText()), /nº 6\n[\d:]+, sem ajuda\n🟩{10}\nSequência: 2 dias\n/u);
+  assert.match(await u.copiar('win-share', 'Resultado copiado!'), /nº 6\n[\d:]+, sem ajuda\n🟩{10}\nSequência: 2 dias\n/u);
   await u.toque('win-home');
 
   // Dia 7 inteiro sem jogar ainda segura a sequência; no 8 ela zera, e o recorde fica.
@@ -1630,7 +1677,7 @@ teste('diária: link abre direto na primeira visita, funciona offline e atravess
   await p.evaluate(() => navigator.serviceWorker.ready);
   await u.ate('SW no controle', () => p.evaluate(() => navigator.serviceWorker.controller?.state), 'activated');
   await ctx.setOffline(true);
-  await p.reload();
+  await u.recarregar();
   const [w] = diarias[0].palavras;
   await p.keyboard.type(w.r);
   assert.equal(await u.letras(w.cels), w.r);
@@ -1641,7 +1688,7 @@ teste('diária: link abre direto na primeira visita, funciona offline e atravess
   // Vira o dia com a página aberta, e o Android ainda a recarrega: continua a de ontem, e conta para ontem.
   await vaiPara(u, '2027-02-02T00:20:00-03:00');
   assert.equal(await u.letras(w.cels), w.r);
-  await p.reload();
+  await u.recarregar();
   assert.equal(await p.locator('h1').innerText(), 'Direta do dia, nº\u00a032');
   for (const x of diarias[0].palavras) {
     if ((await u.letras(x.cels)) === x.r) continue;
@@ -1689,11 +1736,615 @@ teste('diária: pistas inteiras e legíveis em 360px, em todas as edições', as
   }
 });
 
+// ---------- teclado físico, foco e computador ----------
+teste('modal pelo teclado: Tab dá a volta, Esc fecha, e tocar no véu também fecha', async (u) => {
+  const { p, T } = u;
+  await u.abrir(1);
+  const focado = () => p.evaluate(() => document.activeElement.getAttribute('aria-label') ?? document.activeElement.textContent);
+  await u.toque('help-btn');
+  await T('help-menu').waitFor();
+  assert.equal(await u.foco(), 'help-menu', 'a janela recebe o foco ao abrir');
+  await p.keyboard.press('Shift+Tab');
+  assert.equal(await focado(), 'Limpar grade', 'da janela, Shift+Tab vai ao último botão');
+  await p.keyboard.press('Tab');
+  assert.equal(await focado(), 'Fechar', 'do último volta ao primeiro');
+  await p.keyboard.press('Tab');
+  assert.equal(await focado(), 'Verificar letra', 'no meio, segue a ordem do navegador');
+  await p.keyboard.press('Shift+Tab');
+  await p.keyboard.press('Shift+Tab');
+  assert.equal(await focado(), 'Limpar grade', 'do primeiro volta ao último');
+  await p.keyboard.press('a'); // letra solta não fecha nem escreve na grade
+  assert.equal(await p.locator('.letra').count(), 0);
+  await p.keyboard.press('Escape');
+  await T('help-menu').waitFor({ state: 'detached' });
+  await u.ate('foco volta ao campo', u.foco, 'native-input');
+  await u.toque('help-btn');
+  const caixa = await T('help-menu').boundingBox();
+  await T('help-menu').locator('h2').tap();
+  assert.equal(await T('help-menu').count(), 1, 'tocar dentro não fecha');
+  await p.touchscreen.tap(caixa.x + 20, caixa.y / 2);
+  await T('help-menu').waitFor({ state: 'detached' });
+});
+
+teste('teclado físico com o foco solto: letra, Backspace e setas voltam ao campo; atalhos e botões ficam em paz', async (u) => {
+  const { q, p: w } = palavraLonga(6);
+  const { p, T } = u;
+  await u.abrir(q.id);
+  await u.irPara(w);
+  await p.keyboard.press('Escape');
+  assert.equal(await u.foco(), null, 'Esc solta o foco');
+  await p.keyboard.press('Shift'); // tecla sem letra não puxa o foco
+  assert.equal(await u.foco(), null);
+  await p.keyboard.press('q');
+  assert.deepEqual([await u.foco(), (await u.letras(w.cels)).slice(0, 2)], ['native-input', 'Q.']);
+  await p.keyboard.press('Escape');
+  await p.keyboard.press('Backspace');
+  assert.deepEqual([await u.foco(), (await u.letras(w.cels)).slice(0, 2)], ['native-input', '..']);
+  await p.keyboard.press('Escape');
+  await p.keyboard.press('ArrowRight');
+  assert.deepEqual([await u.foco(), await u.ativa()], ['native-input', w.cels[1]]);
+  // Atalho do navegador não vira jogada.
+  await p.keyboard.press('Control+ArrowRight');
+  await p.keyboard.press('Control+b');
+  assert.deepEqual([await u.ativa(), await p.locator('.letra').count()], [w.cels[1], 0]);
+  // Com um botão em foco, a tecla é do botão.
+  await T('pencil-btn').focus();
+  await p.keyboard.press('ArrowRight');
+  await p.keyboard.press('x');
+  assert.deepEqual([await u.foco(), await u.ativa(), await p.locator('.letra').count()], ['pencil-btn', w.cels[1], 0]);
+});
+
+teste('Delete limpa a célula sem andar; espaço gira, venha da tecla ou do teclado do aparelho', async (u) => {
+  const { p } = u;
+  const q = quadro(1);
+  await u.abrir(1);
+  const h = q.palavras.find((w) => w.dir === 'h');
+  const v = q.palavras.find((w) => w.dir === 'v' && `${w.cels[0]}` === `${h.cels[0]}`);
+  await u.irPara(h);
+  await p.keyboard.type('qwe');
+  await u.irPara(h, 1);
+  await p.keyboard.press('Delete');
+  assert.deepEqual([(await u.letras(h.cels)).slice(0, 3), await u.ativa()], ['Q.E', h.cels[1]]);
+  await u.irPara(h);
+  await p.keyboard.press(' ');
+  assert.equal(await u.rotulo(), `${v.n}V`);
+  await u.inserir(' ');
+  assert.equal(await u.rotulo(), `${h.n}H`);
+});
+
+teste('teclado do aparelho: Enter vai à próxima pista, e apagar funciona com o campo vazio ou o cursor no começo', async (u) => {
+  const { p, T } = u;
+  const { q, p: w } = palavraLonga(6);
+  await u.abrir(q.id);
+  await u.irPara(w);
+  // Alguns teclados do Android só mandam o beforeinput, sem tecla.
+  const antes = (inputType) => T('native-input').evaluate((e, t) => e.dispatchEvent(new InputEvent('beforeinput', { inputType: t, bubbles: true, cancelable: true })), inputType);
+  assert.equal(await antes('insertLineBreak'), false, 'o Enter não pode chegar ao campo');
+  const seguinte = q.palavras[q.palavras.indexOf(w) + 1];
+  assert.equal(await u.rotulo(), `${seguinte.n}${seguinte.dir.toUpperCase()}`);
+  await u.irPara(w);
+  await p.keyboard.type('qw');
+  await T('native-input').evaluate((e) => (e.value = ''));
+  await antes('deleteContentBackward');
+  assert.equal((await u.letras(w.cels)).slice(0, 3), 'Q..');
+  await u.irPara(w);
+  await T('native-input').evaluate((e) => e.setSelectionRange(0, 0));
+  await u.ate('cursor depois da sentinela', () => T('native-input').evaluate((e) => [e.selectionStart, e.selectionEnd]), [1, 1]);
+  await p.keyboard.press('Backspace');
+  assert.equal((await u.letras(w.cels)).slice(0, 3), '...');
+});
+
+teste('computador: pistas ao lado levam à palavra e a visão geral não tira o foco', async () => {
+  const u = await novaTela({ largura: 1280, altura: 620, toque: false });
+  try {
+    const { p, T } = u;
+    const q = maiores[0];
+    await p.goto(URL_APP);
+    await T(`puzzle-card-${q.id}`).click();
+    const w = q.palavras.filter((x) => x.dir === 'v').at(-1);
+    await T(`side-clue-v-${w.n}`).click();
+    assert.deepEqual([await u.rotulo(), await u.ativa(), await u.foco()], [`${w.n}V`, w.cels[0], 'native-input']);
+    const lado = () => p.locator('.ativa').evaluate((e) => e.offsetWidth);
+    const d = diretas.at(-1);
+    await T('back-btn').click();
+    await T(`puzzle-card-${d.id}`).click();
+    const antes = await lado();
+    await T('zoom-btn').click();
+    assert.notEqual(await lado(), antes);
+    assert.equal(await u.foco(), 'native-input', 'com mouse não há teclado a esconder');
+    await p.keyboard.press(d.palavras[0].r[0]);
+    assert.equal(await p.locator('.letra').count(), 1);
+    await T('zoom-btn').click();
+    assert.equal(await lado(), antes);
+    // Janela estreita com mouse: a visão geral encolhe a grade e o foco fica.
+    await p.setViewportSize({ width: 320, height: 620 });
+    await T('back-btn').click();
+    await T(`puzzle-card-${maiores.at(-1).id}`).click();
+    const cheio = await lado();
+    await T('zoom-btn').click();
+    assert.ok((await lado()) < cheio);
+    assert.equal(await u.foco(), 'native-input');
+    assert.deepEqual(u.problemas, []);
+  } finally {
+    await u.ctx.close();
+  }
+});
+
+teste('janela sem foco para o relógio, e ele retoma quando ela volta', async (u) => {
+  await u.abrir(1);
+  await u.ate('anda', async () => (await u.segundos()) >= 1, true);
+  await u.p.evaluate(() => dispatchEvent(new Event('blur')));
+  const parado = await u.segundos();
+  await u.p.waitForTimeout(1400);
+  assert.equal(await u.segundos(), parado);
+  await u.p.evaluate(() => dispatchEvent(new Event('focus')));
+  await u.ate('retoma', async () => (await u.segundos()) > parado, true);
+});
+
+teste('fechar a página salva o tempo até o último instante', async (u) => {
+  await u.abrir(1);
+  await u.ate('anda', async () => (await u.segundos()) >= 2, true);
+  const guardado = () => u.p.evaluate(() => JSON.parse(localStorage['entrelinhas:v1:quadro:1'] ?? '{"ms":0}').ms);
+  assert.ok((await guardado()) < 1500);
+  await u.p.evaluate(() => dispatchEvent(new PageTransitionEvent('pagehide')));
+  assert.ok((await guardado()) >= 1900);
+});
+
+// ---------- lista, estatísticas e compartilhar ----------
+teste('filtros que não deixam nada oferecem mostrar todos', async (u) => {
+  await u.home();
+  await u.toque('filter-status-done');
+  await u.p.getByRole('button', { name: 'Mostrar todos' }).tap();
+  assert.equal(await u.p.locator('[data-testid^=puzzle-card-]').count(), Q.length);
+  assert.equal(await u.T('filter-status-all').getAttribute('aria-pressed'), 'true');
+});
+
+/** O mesmo hash que o app guarda com o progresso, refeito aqui. */
+const hashDe = (q) => {
+  let h = 0x811c9dc5;
+  for (const c of q.grade.join('/')) h = Math.imul(h ^ c.charCodeAt(0), 0x01000193);
+  return (h >>> 0).toString(36);
+};
+const guardar = (p, chave, valor) => p.evaluate(([k, v]) => localStorage.setItem(`entrelinhas:v1:${k}`, JSON.stringify(v)), [chave, valor]);
+const resolvido = (q) => ({ hash: hashDe(q), letras: q.grade.join('').replaceAll('#', '.'), ms: 65_000, verificacoes: 1, revelacoes: 0 });
+
+teste('estatísticas: contam, tiram a média e, com tudo feito, "Próximo" segue a ordem da lista', async (u) => {
+  const { p, T } = u;
+  await u.home();
+  const [a, b] = Q;
+  await guardar(p, `quadro:${a.id}`, resolvido(a));
+  await u.recarregar();
+  await u.toque(`puzzle-card-${a.id}`);
+  const dados = () => T('win-modal').locator('dl').first().locator('dd').allTextContents();
+  await u.toque('result-btn');
+  assert.equal(await T('win-time').textContent(), '1:05');
+  assert.equal(await T('win-help').textContent(), '1 verificação e 0 revelações');
+  assert.deepEqual(await dados(), [`0/${Q.length}`, '-', '0'], 'progresso sem recorde não inventa média');
+  await guardar(p, 'recordes', Object.fromEntries(Q.map((q, i) => [q.id, { hash: hashDe(q), ms: i ? 60_000 : 60_000 + 10_000 * Q.length, melhor: 60_000, semAjuda: i < 3 }])));
+  await u.home();
+  await u.toque(`puzzle-card-${a.id}`);
+  await u.toque('result-btn');
+  assert.deepEqual(await dados(), [`${Q.length}/${Q.length}`, '1:10', '3']);
+  await u.toque('win-next');
+  await u.ate('rota', () => p.url().split('#')[1], `/quadro/${b.id}`);
+  await T('win-modal').waitFor({ state: 'detached' });
+  await u.toque('back-btn');
+  await T(`puzzle-card-${a.id}`).waitFor();
+});
+
+teste('compartilhar: painel do aparelho, desistência, painel com defeito, cópia recusada e nenhum jeito', async (u) => {
+  const { p, T } = u;
+  await p.addInitScript(() => {
+    Object.defineProperty(navigator, 'share', { value: async (d) => {
+      window.enviados = [...(window.enviados ?? []), d.text];
+      if (window.modo === 'desiste') throw new DOMException('', 'AbortError');
+      if (window.modo) throw new Error('painel quebrado');
+    } });
+    Object.defineProperty(navigator, 'clipboard', { value: { writeText: async (t) => {
+      if (window.modo !== 'quebrado') throw new DOMException('', 'NotAllowedError');
+      window.copiado = t;
+    } } });
+    document.execCommand = (c) => {
+      if (window.modo === 'nada') return false;
+      if (window.modo === 'estoura') throw new Error('sem execCommand');
+      window.antigo = [c, document.activeElement.value, !!document.activeElement.closest('[role=dialog]')];
+      return true;
+    };
+  });
+  await u.home();
+  const q = Q[0];
+  await guardar(p, `quadro:${q.id}`, resolvido(q));
+  await u.recarregar();
+  await u.toque(`puzzle-card-${q.id}`);
+  await u.toque('result-btn');
+  const tentar = async (modo, espera) => {
+    await p.evaluate((m) => (window.modo = m), modo);
+    await u.toque('win-share');
+    await u.ate(modo || 'painel', () => T('win-share').textContent(), espera);
+  };
+  await tentar('', 'Compartilhado!');
+  const texto = (await p.evaluate(() => window.enviados))[0];
+  assert.equal(texto, `Entrelinhas nº ${q.id}: ${q.titulo}\nFácil, ${q.larg}×${q.alt}, em 1:05\n1 verificação e 0 revelações\n${URL_APP}`);
+  await tentar('desiste', 'Compartilhar');
+  await tentar('quebrado', 'Resultado copiado!');
+  assert.equal(await p.evaluate(() => window.copiado), texto);
+  await tentar('desiste', 'Compartilhar');
+  await tentar('recusada', 'Resultado copiado!');
+  assert.deepEqual(await p.evaluate(() => window.antigo), ['copy', texto, true], 'cópia antiga, de dentro da janela');
+  assert.equal(await u.foco(), 'win-share', 'o foco volta ao botão');
+  await tentar('nada', 'Não deu para copiar');
+  await tentar('', 'Compartilhado!');
+  await tentar('estoura', 'Não deu para copiar');
+  assert.equal(await p.locator('textarea').count(), 0);
+});
+
+// ---------- tela e tema ----------
+teste('tema: escolher o mesmo do aparelho volta a acompanhá-lo', async (u) => {
+  const { p } = u;
+  await u.home();
+  const tema = () => p.evaluate(() => [document.documentElement.dataset.tema, JSON.parse(localStorage['entrelinhas:v1:tema'] ?? 'null'), document.querySelector('meta[name=theme-color]').content]);
+  await u.toque('theme-btn');
+  assert.deepEqual(await tema(), ['escuro', 'escuro', '#141513']);
+  await p.emulateMedia({ colorScheme: 'dark' });
+  await u.toque('theme-btn');
+  assert.deepEqual(await tema(), ['claro', 'claro', '#ffffff']);
+  await u.toque('theme-btn');
+  assert.deepEqual(await tema(), ['escuro', null, '#141513'], 'igual ao aparelho: não fica preso');
+  await p.emulateMedia({ colorScheme: 'light' });
+  await u.ate('acompanha', tema, ['claro', null, '#ffffff']);
+});
+
+teste('tela: zoom de pinça não encolhe o jogo, e sem visualViewport vale a altura da janela', async (u) => {
+  const { p, cdp } = u;
+  const medidas = () => p.evaluate(() => ['--tela-altura', '--tela-topo'].map((v) => parseFloat(document.documentElement.style.getPropertyValue(v))));
+  await u.abrir(1);
+  const [altura] = await medidas();
+  await cdp.send('Emulation.setPageScaleFactor', { pageScaleFactor: 2 });
+  await u.ate('ampliou', () => p.evaluate(() => visualViewport.scale), 2);
+  await p.waitForTimeout(100);
+  const [ampliada, topo] = await medidas();
+  assert.ok(Math.abs(ampliada - altura) <= 2, `${altura} virou ${ampliada}`);
+  assert.equal(topo, 0);
+  await cdp.send('Emulation.setPageScaleFactor', { pageScaleFactor: 1 });
+  await p.addInitScript(() => Object.defineProperty(window, 'visualViewport', { value: undefined }));
+  await u.recarregar();
+  await u.T('grid').waitFor();
+  assert.deepEqual(await medidas(), [640, 0]);
+  await p.setViewportSize({ width: 360, height: 400 });
+  await u.ate('teclado abriu', medidas, [400, 0]);
+  assert.equal(await p.evaluate(() => document.documentElement.classList.contains('teclado-aberto')), true);
+});
+
+teste('direta deitada com teclado: a célula ativa fica à vista mesmo sem caber a casa toda', async (u) => {
+  const { p } = u;
+  await p.setViewportSize({ width: 740, height: 360 });
+  const q = diretas[0];
+  await u.abrir(q.id);
+  await p.setViewportSize({ width: 740, height: 215 });
+  await p.waitForTimeout(100);
+  assert.deepEqual(await p.evaluate(PERCORRER, { n: q.palavras.length, casa: false }), []);
+});
+
+teste('pista muito comprida diminui a letra e segue legível até o fim', async (u) => {
+  const { p, T } = u;
+  const original = quadro(1).palavras[0].pista;
+  const longa = `${'Pista bem comprida para um dia de muita inspiração, '.repeat(2)}e fim`.slice(0, 120);
+  await p.route('**/assets/*.js', async (r) => {
+    const resposta = await r.fetch();
+    await r.fulfill({ response: resposta, body: (await resposta.text()).replaceAll(original, longa) });
+  });
+  await u.abrir(1);
+  const e = T('clue-text');
+  assert.match(await e.textContent(), new RegExp(`${longa}$`));
+  assert.deepEqual(await e.evaluate((x) => [getComputedStyle(x).fontSize, x.scrollHeight - x.clientHeight > 1]), ['13px', false]);
+});
+
+teste('direta: letra errada aparece riscada também na barra; tocar no vão da tira não anda', async (u) => {
+  const { p, T } = u;
+  const q = diretas[0];
+  await u.abrir(q.id);
+  const w = q.palavras[0];
+  await p.keyboard.press(outraLetra(w.r[0]));
+  await u.auxilio('check-word');
+  assert.deepEqual(await T('word-strip').locator('span').evaluateAll((s) => s.map((x) => x.classList.contains('text-erro'))), w.cels.map((_, i) => i === 0));
+  const antes = await u.ativa();
+  await T('word-strip').evaluate((e) => e.click());
+  assert.deepEqual(await u.ativa(), antes);
+});
+
+teste('voltar que o navegador ignora não deixa o botão morto', async (u) => {
+  const { p, T } = u;
+  await u.home();
+  await u.toque('puzzle-card-1');
+  await p.evaluate(() => (history.back = () => { delete history.back; }));
+  await u.toque('back-btn');
+  await p.waitForTimeout(600);
+  assert.equal(await T('grid').count(), 1);
+  await u.toque('back-btn');
+  await T('puzzle-card-1').waitFor();
+});
+
+// ---------- instalação e atualização ----------
+teste('PWA: o convite de instalar aparece só na nossa tela, uma vez, e some depois de instalado', async (u) => {
+  const { p } = u;
+  await u.home();
+  const convidar = () => p.evaluate(() => {
+    const e = new Event('beforeinstallprompt', { cancelable: true });
+    e.prompt = async () => (window.pedidos = (window.pedidos ?? 0) + 1);
+    dispatchEvent(e);
+    return e.defaultPrevented;
+  });
+  const botao = p.getByRole('button', { name: 'Instalar o app' });
+  assert.equal(await botao.count(), 0);
+  assert.equal(await convidar(), true, 'segura o aviso do navegador');
+  await botao.tap();
+  assert.equal(await p.evaluate(() => window.pedidos), 1);
+  assert.equal(await botao.count(), 0);
+  await convidar();
+  await botao.waitFor();
+  await p.evaluate(() => dispatchEvent(new Event('appinstalled')));
+  await botao.waitFor({ state: 'detached' });
+});
+
+teste('PWA: versão nova espera a partida acabar, entra na lista e limpa o cache velho', async (u) => {
+  const pasta = mkdtempSync(join(tmpdir(), 'entrelinhas-e2e-'));
+  cpSync(copia, pasta, { recursive: true });
+  const { proc: servidor, url } = await servir(pasta);
+  try {
+    const { p, T } = u;
+    const caches_ = () => p.evaluate(() => caches.keys());
+    const esconder = () => p.evaluate(() => document.dispatchEvent(new Event('visibilitychange')));
+    await p.goto(url);
+    await u.ate('SW no controle', () => p.evaluate(() => navigator.serviceWorker.controller?.state), 'activated');
+    const [velho] = await caches_();
+    await u.toque('puzzle-card-1');
+    await p.keyboard.press('q');
+    await p.evaluate(() => (window.mesmaPagina = true));
+    const sw = readFileSync(join(pasta, 'sw.js'), 'utf8');
+    const versao = velho.replace('entrelinhas-', '');
+    writeFileSync(join(pasta, 'sw.js'), sw.replace(versao, 'versaonova'));
+    writeFileSync(join(pasta, 'index.html'), readFileSync(join(pasta, 'index.html'), 'utf8').replace('<body>', '<body data-versao="nova">'));
+    await esconder();
+    await u.ate('baixou e espera', () => p.evaluate(async () => (await navigator.serviceWorker.getRegistration()).waiting?.state), 'installed', 8000);
+    await p.waitForTimeout(300);
+    assert.equal(await p.evaluate(() => window.mesmaPagina), true, 'não recarrega no meio da partida');
+    assert.equal(await p.locator('.letra').count(), 1);
+    await u.toque('back-btn');
+    await p.locator('body[data-versao=nova]').waitFor();
+    await T('puzzle-card-1').waitFor();
+    assert.equal(await T('puzzle-card-1').getAttribute('data-status'), 'andamento', 'o progresso atravessa a troca');
+    await u.ate('só o cache novo', caches_, ['entrelinhas-versaonova']);
+    // Servidor fora do ar: procurar versão nova falha calado, e o app segue abrindo.
+    servidor.kill();
+    await u.ate('servidor caiu', () => fetch(url).then(() => 'de pé', () => 'fora'), 'fora');
+    await esconder();
+    await p.waitForTimeout(300);
+    await u.recarregar();
+    await T('puzzle-card-1').waitFor();
+    for (const x of u.problemas.splice(0)) assert.match(x, /ERR_CONNECTION_REFUSED|sw\.js/);
+  } finally {
+    servidor.kill();
+    rmSync(pasta, { recursive: true, force: true });
+  }
+});
+
+for (const [nome, preparar, avisos] of [
+  ['não existe (http na rede local)', () => delete Navigator.prototype.serviceWorker, 0],
+  ['não devolve registro', () => (ServiceWorkerContainer.prototype.register = async () => undefined), 0],
+  ['é recusado', () => (ServiceWorkerContainer.prototype.register = async () => { throw new Error('recusado'); }), 1],
+])
+  teste(`PWA: joga normalmente quando o service worker ${nome}`, async (u) => {
+    await u.p.addInitScript(preparar);
+    await u.abrir(1);
+    await u.resolver(quadro(1));
+    await u.T('win-modal').waitFor();
+    assert.equal(u.problemas.length, avisos);
+    assert.ok(u.problemas.every((x) => /Service worker indisponível/.test(x)));
+    u.problemas.length = 0;
+  });
+
+// ---------- duelo: casos de borda ----------
+const jogador = (nome, marcas, id) => ({ nome, marcas, ...(id && { id }) });
+const guardado = (marcas, rivais, mais = {}) => ({ quando: 1, marcas, inicio: null, rivais, id: 'eueu', aceito: true, criador: true, ...mais });
+
+teste('duelo: a lista diz a situação de cada um, e o placar geral mostra cinco e depois todos', async (u) => {
+  const { p, T } = u;
+  await u.home();
+  const r = (nome, ...marcas) => jogador(nome, marcas);
+  const casos = {
+    m201gaaa: [guardado([null], [r('ana', null)], { aceito: false }), 'Convite por aceitar'],
+    m202gaaa: [guardado([null], []), 'Não começou'],
+    m20304gaaa: [guardado([100, null], []), 'Em andamento'],
+    m205gaaa: [guardado([null], [], { inicio: 1 }), 'Em andamento'],
+    m206gaaa: [guardado([100], []), 'Esperando gente'],
+    m207gaaa: [guardado([100], [r('bia', null)]), 'Rival ainda jogando'],
+    m208gaaa: [guardado([100], [r('caio', 100)], { quando: 8 }), 'Empate'],
+    m209gaaa: [guardado([100], [r('caio', 100)], { quando: 9 }), 'Empate'],
+    m210gaaa: [guardado([100], [r('dora', 100)], { quando: 7 }), 'Empate'],
+    m211gaaa: [guardado([100], [r('edu', 200)], { quando: 6 }), 'Você venceu'],
+    m212gaaa: [guardado([300], [r('fabi', 200)], { quando: 5 }), 'Fabi venceu'],
+    m213gaaa: [guardado([300], [r('gil', 200)], { quando: 4 }), 'Gil venceu'],
+    m214gaaa: [guardado([300], [r('hugo', 200)], { quando: 3 }), 'Hugo venceu'],
+    // Direta que esta versão não conhece: some da lista em vez de quebrar.
+    m299gaaa: [guardado([null], []), null],
+  };
+  await guardar(p, 'duelos', Object.fromEntries(Object.entries(casos).map(([c, [d]]) => [c, d])));
+  await u.toque('duel-btn');
+  for (const [codigo, [, situacao]] of Object.entries(casos)) {
+    if (situacao === null) assert.equal(await T(`duel-item-${codigo}`).count(), 0);
+    else assert.ok((await T(`duel-item-${codigo}`).textContent()).endsWith(situacao), `${codigo}: ${await T(`duel-item-${codigo}`).textContent()}`);
+  }
+  const rivais = () => T('rivals').locator('li').allInnerTexts().then((x) => x.map((t) => t.replace(/\s+/g, ' ')));
+  const cinco = ['Você contra Caio 0 x 0 (2 empates)', 'Você contra Dora 0 x 0 (1 empate)', 'Você contra Edu 1 x 0', 'Você contra Fabi 0 x 1', 'Você contra Gil 0 x 1'];
+  assert.deepEqual(await rivais(), cinco);
+  await u.toque('rivals-all');
+  assert.deepEqual(await rivais(), [...cinco, 'Você contra Hugo 0 x 1']);
+  assert.equal(await T('rivals-all').count(), 0);
+  await u.toque('duel-item-m208gaaa');
+  assert.equal(await T('duel-screen').locator('h1').textContent(), 'Empate!');
+  assert.equal(await T('duel-overall').textContent(), 'Placar geral: você 0 x 0 Caio, 2 empates');
+});
+
+teste('duelo: sem dica avisa ao criar; empate em vitórias se decide no tempo; em trio mostra a parcial', async (u) => {
+  const { p, T } = u;
+  await u.home();
+  await u.toque('duel-btn');
+  await u.toque('duel-hint-0');
+  await T('duel-screen').getByText('Ninguém pode pedir dica.').waitFor();
+  await guardar(p, 'duelos', {
+    m20102gaaa: guardado([1000, 5000], [jogador('ana', [2000, 1000], 'anaa')]),
+    m301gaaa: guardado([1000], [jogador('ana', [2000], 'anaa')]),
+    m302gaaa: guardado([3000], [jogador('ana', [2000], 'anaa')]),
+    m303gaaa: guardado([3000], [jogador('ana', [null], 'anaa')]),
+  });
+  const ver = async (codigo) => {
+    await p.goto('about:blank');
+    await p.goto(`${URL_APP}#duelo-${codigo}`);
+    return [await T('duel-screen').locator('h1').textContent(), await T('duel-status').textContent()];
+  };
+  assert.deepEqual(await ver('m20102gaaa'), ['Ana venceu', 'Vitórias iguais: decidiu a soma dos tempos.']);
+  assert.deepEqual(await ver('m301gaaa'), ['Duelo', 'Falta gente entrar. Por enquanto, você está na frente.']);
+  assert.deepEqual(await ver('m302gaaa'), ['Duelo', 'Falta gente entrar. Por enquanto, Ana está na frente.']);
+  assert.deepEqual(await ver('m303gaaa'), ['Duelo', 'Você terminou. Mande seus tempos e peça os dos outros.']);
+});
+
+teste('duelo: fechou depois da última letra da segunda direta, e só ela ganha o tempo', async (u) => {
+  const { p, T } = u;
+  await u.home();
+  const q = diretasDuelo[1];
+  await guardar(p, 'duelos', { m2010203gaaa: guardado([4000, null, null], [], { inicio: Date.now() - 90_000 }) });
+  await guardar(p, `quadro:${q.id}`, { ...resolvido(q), ms: 7000 });
+  await p.goto(`${URL_APP}#duelo-m2010203gaaa`);
+  assert.deepEqual(await T('duel-table').locator('tbody td').allInnerTexts(), ['0:04', '0:07', '-']);
+  await T('duel-play').getByText('Começar a direta 3').waitFor();
+});
+
+teste('duelo: link antigo com o meu próprio tempo não vira rival; com o tempo de outra pessoa, vira', async (u) => {
+  const { p, T } = u;
+  await u.home();
+  await guardar(p, 'nome', 'ana');
+  await guardar(p, 'duelos', { '010203': guardado([12_340, null, null], []) });
+  const conferir = (s) => [...s].reduce((h, c) => (h * 31 + c.charCodeAt(0)) % 1296, 7).toString(36).padStart(2, '0');
+  const link = (corpo) => `${URL_APP}#duelo-${corpo}-${conferir(corpo)}`;
+  await p.goto(link(`010203-ana-${(123).toString(36)}-0-0`));
+  await T('duel-table').waitFor();
+  assert.equal(await T('duel-person-0').count(), 0);
+  await p.goto(link(`010203-ana-${(99).toString(36)}-0-0`));
+  await T('duel-person-0').getByText('fez 1 de 3').waitFor();
+});
+
+teste('duelo: mandar o convite pelo painel, desistir dele e não ter como copiar', async (u) => {
+  const { p, T } = u;
+  await p.addInitScript(() => {
+    Object.defineProperty(navigator, 'share', { value: async () => { if (window.desiste) throw new DOMException('', 'AbortError'); } });
+  });
+  await p.goto(`${URL_APP}#duelo-m201gabc`);
+  await T('duel-name').fill('Ana');
+  await u.toque('duel-accept');
+  await p.evaluate(() => (window.desiste = true));
+  await u.toque('duel-reply');
+  await p.waitForTimeout(150);
+  assert.equal(await T('duel-warn').count(), 1, 'desistiu de mandar: o aviso continua');
+  assert.equal(await T('duel-notice').textContent(), '');
+  await p.evaluate(() => {
+    Object.defineProperty(navigator, 'clipboard', { value: undefined });
+    document.execCommand = () => false;
+    window.matchMedia = () => ({ matches: false });
+  });
+  await u.toque('duel-reply');
+  await T('duel-notice').getByText(/^Copie daqui: http.*#duelo-m201gabc-ana-/).waitFor();
+  assert.equal(await T('duel-warn').count(), 1);
+  // Abrir o WhatsApp vale como ter avisado.
+  await T('duel-whats').evaluate((a) => a.addEventListener('click', (e) => e.preventDefault()));
+  await u.toque('duel-whats');
+  await T('duel-play').waitFor();
+});
+
+teste('duelo: aviso da dica some em 2 s e toma o lugar do aviso de erro', async (u) => {
+  const { p, T } = u;
+  await p.goto(`${URL_APP}#duelo-m201gabc`);
+  await T('duel-name').fill('Ana');
+  await u.toque('duel-accept');
+  await u.toque('duel-later');
+  await u.toque('duel-play');
+  await T('grid').waitFor();
+  const q = diretasDuelo[0];
+  const cels = [...new Map(q.palavras.flatMap((x) => x.cels.map((c) => [`${c}`, c]))).values()];
+  const ruins = cels.slice(-2);
+  for (const c of cels) {
+    await T(`cell-${c[0]}-${c[1]}`).evaluate((e) => e.click());
+    await p.keyboard.press(ruins.includes(c) ? outraLetra(q.sol(...c)) : q.sol(...c));
+  }
+  await T('toast').getByText(/^2 letras erradas/).waitFor();
+  await T(`cell-${ruins[0][0]}-${ruins[0][1]}`).evaluate((e) => e.click());
+  await u.toque('hint-btn');
+  await u.toque('hint-cell');
+  await T('toast').getByText(/^1 letra errada/).waitFor();
+  await T(`cell-${cels[0][0]}-${cels[0][1]}`).evaluate((e) => e.click());
+  await u.toque('hint-btn');
+  await u.toque('hint-cell');
+  await T('toast').getByText('Dica: +0:20').waitFor();
+  await T('toast').waitFor({ state: 'detached', timeout: 2800 });
+});
+
+teste('duelo: a outra aba termina a direta no instante em que esta pede dica, e nada se perde', async (u) => {
+  const { p, T } = u;
+  await p.goto(`${URL_APP}#duelo-m201gabc`);
+  await T('duel-name').fill('Ana');
+  await u.toque('duel-accept');
+  await u.toque('duel-later');
+  await u.toque('duel-play');
+  await u.toque('hint-btn');
+  await T('hint-cell').evaluate((b) => {
+    const k = 'entrelinhas:v1:duelos';
+    const d = JSON.parse(localStorage[k]);
+    Object.assign(d.m201gabc, { marcas: [4200], inicio: null });
+    localStorage[k] = JSON.stringify(d);
+    dispatchEvent(new StorageEvent('storage', { key: k }));
+    b.click();
+  });
+  await T('duel-table').waitFor();
+  assert.deepEqual(await T('duel-table').locator('tbody td').allInnerTexts(), ['0:04']);
+});
+
+teste('duelo: tecla apertada no instante em que a direta fecha não quebra a tela', async (u) => {
+  const { p, T } = u;
+  await p.goto(`${URL_APP}#duelo-m201gabc`);
+  await T('duel-name').fill('Ana');
+  await u.toque('duel-accept');
+  await u.toque('duel-later');
+  await u.toque('duel-play');
+  await T('grid').waitFor();
+  await p.evaluate(() => new MutationObserver((_, o) => {
+    if (document.querySelector('.tela-jogo')) return;
+    o.disconnect();
+    for (const key of ['ArrowRight', 'a']) document.body.dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true, cancelable: true }));
+    window.apertou = true;
+  }).observe(document.getElementById('root'), { childList: true, subtree: true }));
+  await u.resolver(diretasDuelo[0]);
+  await T('duel-table').waitFor();
+  assert.equal(await p.evaluate(() => window.apertou), true);
+});
+
+teste('diária: resultado perdido, mas grade completa, ainda aparece como feita', async (u) => {
+  const { p, T } = u;
+  await p.clock.install({ time: new Date('2027-01-05T12:00:00-03:00') });
+  await u.home();
+  await u.toque('daily-btn');
+  await u.resolver(diarias[4]);
+  await T('win-modal').waitFor();
+  await p.evaluate(() => localStorage.removeItem('entrelinhas:v1:diarias'));
+  await u.home();
+  assert.deepEqual(await cartaoDia(u), ['2027-01-05', 'concluido']);
+  assert.match(await T('daily-done').textContent(), /^Feita em \d+:\d\d/);
+  assert.equal(await T('daily-streak').count(), 0);
+});
+
 // ---------- execução ----------
 const PARALELOS = 3;
 let falhas = 0;
 let rodados = 0;
-const fila = testes.filter(({ nome }, i) => i % partes === parte - 1 && (!filtro || nome.toLowerCase().includes(filtro.toLowerCase())))
+const fila = testes.filter(({ nome }, i) => i % partes === parte - 1 && (!filtro || new RegExp(filtro, 'i').test(nome)))
   // Os mais demorados primeiro, para os três terminarem juntos.
   .sort((a, b) => Number(/^(quadros|teclado)/.test(b.nome)) - Number(/^(quadros|teclado)/.test(a.nome)));
 
@@ -1708,6 +2359,7 @@ async function rodar({ nome, corpo }) {
     console.log(`ok     ${nome} (${((Date.now() - t0) / 1000).toFixed(1)}s)`);
   } catch (e) {
     falhas++;
+    if (u) await fotografar([u.ctx], nome);
     console.log(`FALHA  ${nome}\n       ${String(e.message).split('\n').slice(0, 14).join('\n       ')}`);
     if (u?.problemas.length) console.log(`       console: ${u.problemas.slice(0, 5).join(' | ')}`);
   } finally {
@@ -1742,5 +2394,6 @@ if (fotos) {
 
 await navegador.close();
 proc.kill();
+gravarCobertura('e2e');
 console.log(`\n${rodados - falhas} de ${rodados} testes passaram em ${((Date.now() - inicio) / 1000).toFixed(0)}s.`);
 process.exit(falhas || !rodados ? 1 : 0);

@@ -61,8 +61,8 @@ export function iniciarPwa() {
       console.warn('Service worker indisponível', erro);
     }
   };
-  if (document.readyState === 'complete') void registrar();
-  else addEventListener('load', () => void registrar());
+  // O módulo roda antes do "load" da página, que espera por ele.
+  addEventListener('load', () => void registrar());
 }
 
 export function useInstalar(): (() => void) | null {

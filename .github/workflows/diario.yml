@@ -1,0 +1,87 @@
+name: Checagem diária
+# Site no ar e relays de verdade. Não segura publicação: relay é de terceiro e cai.
+on:
+  schedule:
+    - cron: '23 9 * * *' # 6h23 em Brasília
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: diario
+  cancel-in-progress: true
+defaults:
+  run:
+    working-directory: palavras-cruzadas
+jobs:
+  relays:
+    name: Relays reais
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: palavras-cruzadas/package-lock.json
+      - run: npm ci
+      - name: Pelo menos dois guardam e devolvem
+        run: node scripts/relays.mjs || { sleep 60; node scripts/relays.mjs; }
+
+  pacote:
+    name: No ar está a última versão boa
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      # Se houver uma publicação no meio, a versão nova está no ar e ainda não foi guardada: espera e baixa de novo.
+      - name: Compara byte a byte
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          comparar() {
+            rm -rf _site
+            scripts/guardadas.sh baixar _site && node scripts/no-ar.mjs --url=https://enzovarellap.github.io/small-projects/ --pasta=_site --espera=60
+          }
+          comparar || { sleep 900; comparar; }
+
+  site:
+    name: Site no ar, com os relays reais (${{ matrix.script }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        script: [site, dupla]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: palavras-cruzadas/package-lock.json
+      - run: npm ci
+      - run: npx playwright install --with-deps --only-shell chromium
+      - name: Testa de ponta a ponta
+        run: |
+          testar() { node "e2e/$SCRIPT.mjs" --real --url=https://enzovarellap.github.io/small-projects/palavras-cruzadas/ --falhas=e2e/falhas/diario; }
+          testar || { sleep 60; testar; }
+        env:
+          SCRIPT: ${{ matrix.script }}
+      - if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: falhas-diario-${{ matrix.script }}
+          path: palavras-cruzadas/e2e/falhas
+          if-no-files-found: ignore
+          retention-days: 7

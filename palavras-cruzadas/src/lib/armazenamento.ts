@@ -45,6 +45,21 @@ const numero = (x: unknown) => (typeof x === 'number' && Number.isFinite(x) && x
 const objeto = (x: unknown): Record<string, unknown> | null =>
   x && typeof x === 'object' && !Array.isArray(x) ? (x as Record<string, unknown>) : null;
 
+const MAX_DUELOS = 40;
+const maisNovo = (a: [string, Duelo], b: [string, Duelo]) => b[1].quando - a[1].quando;
+const duelosDe = (x: unknown): [string, Duelo][] =>
+  Object.entries(objeto(x) ?? {}).flatMap(([c, y]): [string, Duelo][] => {
+    const d = lerDuelo(y);
+    return d ? [[c, d]] : [];
+  });
+function lerJson(texto: string | null | undefined): unknown {
+  try {
+    return JSON.parse(texto ?? 'null');
+  } catch {
+    return null;
+  }
+}
+
 /** Só a semana mais recente fica com as letras; o resultado de cada dia está em "diarias", que não se apaga. */
 const chaveDoQuadro = (q: Quadro) => (q.dia ? `diaria:${numeroDo(q.dia) % 7}` : `quadro:${q.id}`);
 
@@ -190,15 +205,10 @@ export class Armazenamento {
 
   /** Duelos por código, do mais recente para o mais antigo. */
   lerDuelos(): [string, Duelo][] {
-    return Object.entries(objeto(this.ler('duelos')) ?? {})
-      .flatMap(([c, x]): [string, Duelo][] => {
-        const d = lerDuelo(x);
-        return d ? [[c, d]] : [];
-      })
-      .sort((a, b) => b[1].quando - a[1].quando);
+    return duelosDe(this.ler('duelos')).sort(maisNovo);
   }
 
-  /** `d` com o que outra aba já guardou: sem isso, a aba parada apagaria tempos, relógio e revanche. O mesmo objeto se nada muda. */
+  /** `d` com o que outra aba já guardou: sem isso, a aba parada apagaria tempos, relógio, aviso e revanche. O mesmo objeto se nada muda. */
   comGuardado(codigo: string, d: Duelo): Duelo {
     const antes = this.lerDuelo(codigo);
     if (!antes || antes.id !== d.id || antes.marcas.length !== d.marcas.length) return d;
@@ -209,20 +219,41 @@ export class Armazenamento {
     const inicio = falta ? antes.inicio : sobra ? d.inicio : (d.inicio ?? antes.inicio);
     const revanche = (terminou(marcas) ? antes.revanche : undefined) ?? d.revanche;
     const aceito = d.aceito || antes.aceito;
-    const mudou = falta || inicio !== d.inicio || revanche !== d.revanche || aceito !== d.aceito;
+    const avisou = d.avisou || antes.avisou;
+    const de = d.de ?? antes.de;
+    const quando = Math.max(d.quando, antes.quando);
+    const mudou = falta || quando !== d.quando || inicio !== d.inicio || revanche !== d.revanche || aceito !== d.aceito || avisou !== d.avisou || de !== d.de;
     const pessoas = lerCodigo(codigo, 99)?.pessoas;
-    return antes.rivais.reduce((x, r) => juntarRival(x, r, pessoas), mudou ? { ...d, marcas, inicio, aceito, ...(revanche && { revanche }) } : d);
+    return antes.rivais.reduce((x, r) => juntarRival(x, r, pessoas), mudou ? { ...d, quando, marcas, inicio, aceito, ...(avisou && { avisou }), ...(revanche && { revanche }), ...(de && { de }) } : d);
   }
 
   gravarDuelo(codigo: string, novo: Duelo) {
     const d = { ...this.comGuardado(codigo, novo), ...(novo.revanche && { revanche: novo.revanche }) };
     const todos: [string, Duelo][] = [[codigo, d], ...this.lerDuelos().filter(([c]) => c !== codigo)];
     this.registrar(todos); // antes de os mais velhos saírem
-    this.gravar('duelos', Object.fromEntries(todos.slice(0, 40)));
+    // A aba que só soube de uma mudança feita em outra não grava de volta: por cima iria a lista dela, talvez já velha,
+    // e sumiria o duelo que a outra acabou de criar.
+    if (JSON.stringify(this.lerDuelo(codigo)) === JSON.stringify(lerDuelo(d))) return;
+    this.gravar('duelos', Object.fromEntries(todos.slice(0, MAX_DUELOS)));
   }
 
   lerDuelo(codigo: string): Duelo | null {
     return this.lerDuelos().find(([c]) => c === codigo)?.[1] ?? null;
+  }
+
+  /** A chave já presa a cada rival do duelo, por id. */
+  lerDonos(codigo: string): Map<string, string> {
+    return new Map(this.lerDuelo(codigo)?.rivais.flatMap(({ id, chave }): [string, string][] => (id && chave ? [[id, chave]] : [])));
+  }
+
+  /**
+   * `texto`: a lista que outra aba acabou de gravar. Se esta gravou no mesmo instante, com uma cópia de antes, o duelo
+   * novo da outra sumiu; quem ficou aberta o devolve.
+   */
+  devolverDuelos(texto: string | null) {
+    const aqui = this.lerDuelos();
+    const todos = [...aqui, ...duelosDe(lerJson(texto)).filter(([c]) => !aqui.some(([x]) => x === c))].sort(maisNovo).slice(0, MAX_DUELOS);
+    if (todos.some((d) => !aqui.includes(d))) this.gravar('duelos', Object.fromEntries(todos));
   }
 
   /** Um registro por código, que não muda mais: contar o mesmo duelo de novo não soma. */
@@ -246,6 +277,24 @@ export class Armazenamento {
   /** Resultado de todo duelo já terminado aqui, também dos que estavam guardados antes de existir placar. */
   lerPlacar(): Registros {
     return this.registrar(this.lerDuelos());
+  }
+
+  /** Duplas por convite, cruas: quem confere é salaDupla.ts. */
+  lerDuplas(): Record<string, unknown> {
+    return objeto(this.ler('duplas')) ?? {};
+  }
+
+  gravarDuplas(duplas: Record<string, unknown>) {
+    this.gravar('duplas', duplas);
+  }
+
+  /** Segredo deste aparelho, que dá a assinatura dele em cada dupla. Nunca sai daqui. */
+  lerSemente(): string {
+    const s = this.ler('semente');
+    if (typeof s === 'string' && /^[0-9a-f]{64}$/.test(s)) return s;
+    const nova = [...crypto.getRandomValues(new Uint8Array(32))].map((b) => b.toString(16).padStart(2, '0')).join('');
+    this.gravar('semente', nova);
+    return nova;
   }
 
   lerNome(): string {

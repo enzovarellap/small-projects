@@ -2,9 +2,10 @@ import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, use
 import { Cronometro, formatarTempo } from '../lib/cronometro';
 import { deposito } from '../lib/deposito';
 import { custoDaDica } from '../lib/dicas';
-import { custoPalavra, errosDaGrade, palavraAtiva, preenchimento, type Acao } from '../lib/jogo';
+import { custoPalavra, errosDaGrade, palavraAtiva, preenchimento, type Acao, type Posicao } from '../lib/jogo';
 import { Partida } from '../lib/loja';
-import type { Dir, Palavra, Quadro } from '../lib/quadro';
+import type { PartidaDupla } from '../lib/partidaDupla';
+import { palavraEm, type Dir, type Palavra, type Quadro } from '../lib/quadro';
 import { abrirModal, fecharModal, irParaLista, type Modal as NomeModal } from '../lib/rota';
 import { ladosDaCelula, rolagemPara } from '../lib/visao';
 import { Banco } from './Banco';
@@ -72,16 +73,28 @@ export interface JogoDuelo {
   onSair: () => void;
 }
 
-export function Jogo({ quadro, modal, duelo, onHoje }: {
-  quadro: Quadro; modal: NomeModal | null; duelo?: JogoDuelo;
+/** Direta em dupla: a partida é da sala, que também cuida do tempo e do que se guarda. */
+export interface JogoDupla {
+  partida: PartidaDupla;
+  /** Onde a outra pessoa está agora; null se não está. */
+  par: (Posicao & { nome: string }) | null;
+  /** Linha fina abaixo do título. */
+  barra: ReactNode;
+  vitoria: (onFechar: () => void) => ReactNode;
+  onSair: () => void;
+}
+
+export function Jogo({ quadro, modal, duelo, dupla, onHoje }: {
+  quadro: Quadro; modal: NomeModal | null; duelo?: JogoDuelo; dupla?: JogoDupla;
   /** Só na direta do dia, quando a aberta já não é a de hoje. */
   onHoje?: () => void;
 }) {
   const [partida] = useState(
-    () => new Partida(quadro, deposito, duelo && new Cronometro(Math.max(0, Date.now() - duelo.inicio), Date.now)),
+    () => dupla?.partida ?? new Partida(quadro, deposito, duelo && new Cronometro(Math.max(0, Date.now() - duelo.inicio), Date.now)),
   );
   const noDuelo = useRef(duelo);
   noDuelo.current = duelo;
+  const emDupla = !!dupla;
   const estado = useSyncExternalStore(partida.assinar, partida.ler);
   const palavra = palavraAtiva(quadro, estado);
   const { concluido, cursor } = estado;
@@ -119,8 +132,7 @@ export function Jogo({ quadro, modal, duelo, onHoje }: {
   const ultima = palavra.celulas.at(-1)!;
   useLayoutEffect(() => {
     const el = area.current!;
-    const grade = campo.current?.parentElement;
-    if (!grade) return;
+    const grade = campo.current!.parentElement!;
     const passo = tam + 1;
     const vista = el.getBoundingClientRect();
     const g = grade.getBoundingClientRect();
@@ -143,7 +155,7 @@ export function Jogo({ quadro, modal, duelo, onHoje }: {
 
   // De layout, para salvar o tempo antes de a lista (que monta no mesmo commit) ler os cartões.
   useLayoutEffect(() => {
-    if (!noDuelo.current && !quadro.dia) deposito.gravarUltimo(quadro.id);
+    if (!noDuelo.current && !emDupla && !quadro.dia) deposito.gravarUltimo(quadro.id);
     const aoEsconder = () => document.hidden && partida.salvar();
     window.addEventListener('pagehide', partida.salvar);
     document.addEventListener('visibilitychange', aoEsconder);
@@ -152,7 +164,7 @@ export function Jogo({ quadro, modal, duelo, onHoje }: {
       window.removeEventListener('pagehide', partida.salvar);
       document.removeEventListener('visibilitychange', aoEsconder);
     };
-  }, [partida, quadro]);
+  }, [partida, quadro, emDupla]);
 
   const concluidoAntes = useRef(concluido);
   useEffect(() => {
@@ -222,7 +234,7 @@ export function Jogo({ quadro, modal, duelo, onHoje }: {
     auxiliar({ tipo: 'revelar', alcance });
   };
   const temDica = !concluido && (!duelo || porLetra > 0);
-  const abertas = estado.dicas[quadro.palavras.indexOf(palavra)] ?? 0;
+  const abertas = estado.dicas[quadro.palavras.indexOf(palavra)]!;
   const custoDica = custoDaDica(abertas, porLetra);
   const abrirDica = () => {
     if (custoDica) {
@@ -232,10 +244,20 @@ export function Jogo({ quadro, modal, duelo, onHoje }: {
     partida.jogar({ tipo: 'dica' });
   };
   useEffect(() => {
-    if (!aviso.startsWith('Dica')) return;
+    if (!/^Dica|nesta palavra\.$/.test(aviso)) return;
     const t = setTimeout(() => setAviso(''), 2000);
     return () => clearTimeout(t);
   }, [aviso]);
+  const par = dupla?.par;
+  const juntos = par && !concluido && palavraEm(quadro, par.cursor, par.dir) === palavra ? quadro.palavras.indexOf(palavra) : -1;
+  const nomeDoPar = par?.nome;
+  /** Palavras em que já se avisou: uma vez basta. */
+  const avisadas = useRef(new Set<number>());
+  useEffect(() => {
+    if (juntos < 0 || avisadas.current.has(juntos)) return;
+    avisadas.current.add(juntos);
+    setAviso(`${nomeDoPar} também está nesta palavra.`);
+  }, [juntos, nomeDoPar]);
   const tocarNaPista = useCallback(
     (p: Palavra) => {
       focar();
@@ -260,14 +282,14 @@ export function Jogo({ quadro, modal, duelo, onHoje }: {
   };
 
   return (
-    <div className={`tela-jogo ${duelo ? 'em-duelo' : ''}`}>
+    <div className={`tela-jogo ${duelo || dupla ? 'em-duelo' : ''}`}>
         <header className="flex shrink-0 items-center border-b border-linha px-1 pt-[env(safe-area-inset-top)]">
-          <BotaoBarra rotulo={duelo ? 'Voltar ao placar' : 'Voltar para a lista'} testid="back-btn" onClick={duelo?.onSair ?? irParaLista}><IcVoltar /></BotaoBarra>
-          <h1 className="line-clamp-2 min-w-0 flex-1 font-titulo text-[15px] leading-tight sm:text-[17px]">{duelo?.titulo ?? quadro.titulo}</h1>
+          <BotaoBarra rotulo={duelo ? 'Voltar ao placar' : dupla ? 'Voltar para a sala' : 'Voltar para a lista'} testid="back-btn" onClick={duelo?.onSair ?? dupla?.onSair ?? irParaLista}><IcVoltar /></BotaoBarra>
+          <h1 className="line-clamp-2 min-w-0 flex-1 font-titulo text-[15px] leading-tight sm:text-[17px]">{duelo?.titulo ?? (dupla ? 'Em dupla' : quadro.titulo)}</h1>
           <Relogio
             partida={partida}
             parado={concluido || modal === 'pausa' || modal === 'vitoria'}
-            onPausar={duelo ? undefined : () => abrirModal('pausa')}
+            onPausar={duelo || dupla ? undefined : () => abrirModal('pausa')}
           />
           {temVisao && (
             <BotaoBarra
@@ -295,13 +317,14 @@ export function Jogo({ quadro, modal, duelo, onHoje }: {
         {duelo?.rivais && (
           <p data-testid="rival-bar" className="shrink-0 truncate border-b border-linha px-4 py-1 text-center text-[13px] text-suave tabular-nums">{duelo.rivais}</p>
         )}
+        {dupla?.barra}
 
         <main className="flex min-h-0 flex-1">
           <div className="flex min-w-0 flex-1 flex-col">
             <div className="relative flex min-h-0 flex-1 flex-col">
               <div ref={area} className="rolagem-discreta flex min-h-0 flex-1 overflow-auto overscroll-contain px-1 py-2">
                 <Grade
-                  quadro={quadro} estado={estado} tam={tam} festa={festa} campo={campo} suspeitas={erros?.palavras}
+                  quadro={quadro} estado={estado} tam={tam} festa={festa} campo={campo} suspeitas={erros?.palavras} par={par}
                   legivel={!quadro.direta || !visaoGeral} onPista={tocarNaPista}
                   onTocar={(cel) => {
                     focar();
@@ -321,7 +344,7 @@ export function Jogo({ quadro, modal, duelo, onHoje }: {
                 <span>Concluído em <b className="tabular-nums">{formatarTempo(partida.cronometro.ms)}</b></span>
                 <span className="flex">
                   <button type="button" data-testid="result-btn" onClick={() => abrirModal('vitoria')} className="h-11 px-3 font-semibold text-verde">Resultado</button>
-                  {!quadro.dia && <button type="button" data-testid="restart-btn" onClick={() => abrirModal('recomecar')} className="h-11 px-3 font-semibold text-verde">Recomeçar</button>}
+                  {!quadro.dia && !dupla && <button type="button" data-testid="restart-btn" onClick={() => abrirModal('recomecar')} className="h-11 px-3 font-semibold text-verde">Recomeçar</button>}
                   {onHoje && <button type="button" data-testid="today-btn" onClick={onHoje} className="h-11 px-3 font-semibold text-verde">A de hoje</button>}
                 </span>
               </div>
@@ -383,7 +406,7 @@ export function Jogo({ quadro, modal, duelo, onHoje }: {
         />
       )}
       {modal === 'ajuda' && !duelo && !concluido && (
-        <MenuAjuda onFechar={fechar} onAcao={auxiliar} onLimparGrade={() => abrirModal('limpar')} />
+        <MenuAjuda onFechar={fechar} onAcao={auxiliar} onLimparGrade={dupla ? undefined : () => abrirModal('limpar')} />
       )}
       {modal === 'desistir' && duelo && !concluido && (
         <Confirmar
@@ -395,19 +418,19 @@ export function Jogo({ quadro, modal, duelo, onHoje }: {
           texto="Você perde esta rodada e segue para a próxima."
         />
       )}
-      {modal === 'limpar' && (
+      {modal === 'limpar' && !dupla && (
         <Confirmar
           titulo="Limpar a grade?" acao="Limpar" onNao={fechar} onSim={() => auxiliar({ tipo: 'limpar', alcance: 'grade' })}
           texto="Tudo o que você escreveu será apagado. As letras reveladas e o tempo continuam."
         />
       )}
-      {modal === 'recomecar' && (
+      {modal === 'recomecar' && !dupla && (
         <Confirmar
           titulo="Recomeçar o quadro?" acao="Recomeçar" onNao={fechar} onSim={() => auxiliar({ tipo: 'recomecar' })}
           texto="A grade e o cronômetro voltam ao zero. Suas estatísticas ficam guardadas."
         />
       )}
-      {modal === 'pausa' && !concluido && (
+      {modal === 'pausa' && !dupla && !concluido && (
         <div className="surge absolute inset-0 z-20 bg-fundo" style={{ '--veu': 'transparent' } as CSSProperties}>
           <Modal titulo="Jogo pausado" onFechar={fechar} tipo="centro" testid="pause-modal">
             <p className="px-5 text-[15px] text-suave">
@@ -419,7 +442,7 @@ export function Jogo({ quadro, modal, duelo, onHoje }: {
           </Modal>
         </div>
       )}
-      {modal === 'vitoria' && concluido && (quadro.dia
+      {modal === 'vitoria' && concluido && (dupla ? dupla.vitoria(fechar) : quadro.dia
         ? <VitoriaDiaria quadro={quadro} estado={estado} ms={partida.cronometro.ms} onFechar={fechar} onHoje={onHoje} />
         : <Vitoria quadro={quadro} estado={estado} ms={partida.cronometro.ms} onFechar={fechar} />
       )}

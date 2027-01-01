@@ -11,7 +11,7 @@ const GRUPO = /^(?:[bcdfgptv][rl]|[lnc]h|[gq]u)$/;
 export function hifenizar(texto: string): string {
   return texto.replace(/\p{L}{6,}/gu, (palavra) => {
     const p = palavra.toLowerCase();
-    const vogal = (i: number) => VOGAL.includes(p[i] ?? '') && !(p[i] === 'u' && /[gq]/.test(p[i - 1] ?? '') && VOGAL.includes(p[i + 1] ?? '-'));
+    const vogal = (i: number) => VOGAL.includes(p[i]!) && !(p[i] === 'u' && /[gq]/.test(p[i - 1] ?? '') && VOGAL.includes(p[i + 1] ?? '-'));
     let saida = '';
     let inicio = 0;
     for (let i = 1; i < p.length; i++) {
@@ -21,7 +21,7 @@ export function hifenizar(texto: string): string {
       while (j < p.length && !vogal(j)) j++;
       if (j >= p.length) break;
       const corte = j - i >= 2 && GRUPO.test(p.slice(j - 2, j)) ? j - 2 : j - 1;
-      if (corte - inicio >= 2 && p.length - corte >= 2) {
+      if (corte - inicio >= 2) {
         saida += palavra.slice(inicio, corte) + HIFEN;
         inicio = corte;
       }

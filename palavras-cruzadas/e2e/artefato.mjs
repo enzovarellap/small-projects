@@ -5,6 +5,8 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { createServer } from 'node:http';
 import { dirname, join } from 'node:path';
+import { acompanhar, gravarCobertura } from '../cobertura/navegador.mjs';
+import { fotografar } from './apoio/falhas.mjs';
 
 const require = createRequire(import.meta.url);
 let pw;
@@ -13,9 +15,11 @@ try {
 } catch {
   pw = require(join(dirname(process.execPath), '../lib/node_modules/playwright'));
 }
-const fotos = process.argv[2];
+const args = process.argv.slice(2);
+const fotos = args.find((a) => !a.startsWith('--'));
+const pasta = args.find((a) => a.startsWith('--pasta='))?.slice(8) ?? 'dist-artefato';
 const raiz = new URL('..', import.meta.url);
-const app = readFileSync(new URL('dist-artefato/index.html', raiz), 'utf8');
+const app = readFileSync(new URL(`${pasta}/index.html`, raiz), 'utf8');
 const quadros = readdirSync(new URL('src/data/puzzles', raiz)).filter((f) => f.endsWith('.json'))
   .map((f) => JSON.parse(readFileSync(new URL(`src/data/puzzles/${f}`, raiz), 'utf8')))
   .sort((a, b) => a.faixa - b.faixa || a.id - b.id);
@@ -50,7 +54,7 @@ const falso = `<script>
   const sala = { join: async (nome) => {
     const url = '/sala/' + nome;
     let f = () => {};
-    const ler = async () => f({ peers: Object.entries(await (await fetch(url)).json()).map(([k, v]) => ({ peer: k, isMe: k === quem, sameTab: k === quem, kind: 'viewer', presence: v })) });
+    const ler = async () => f({ peers: Object.entries(await (await fetch(url)).json()).map(([k, v]) => ({ peer: k, isMe: k.split('~')[0] === quem, sameTab: k === quem, kind: 'viewer', presence: v })) });
     const t = setInterval(ler, 200);
     return {
       presence: (d) => fetch(url, { method: 'POST', body: JSON.stringify([quem, d]) }).then(() => {}),
@@ -95,6 +99,7 @@ const nav = await pw.chromium.launch();
 const erros = [];
 try {
   const ctx = await nav.newContext({ viewport: { width: 412, height: 780 }, hasTouch: true, isMobile: true });
+  await acompanhar(ctx);
   const pag = await ctx.newPage();
   pag.on('pageerror', (e) => erros.push(String(e)));
   pag.on('console', (m) => ['error', 'warning'].includes(m.type()) && erros.push(m.text()));
@@ -183,8 +188,9 @@ try {
   console.log('ok  vitória, próximo quadro e conclusão persistida');
 
   // Duelo: ao vivo entre convidados, e só pelo link para quem está de fora.
-  const novaPagina = async (quem, hash, espera = 'duel-people') => {
-    const c = await nav.newContext({ permissions: ['clipboard-read', 'clipboard-write'], viewport: { width: 412, height: 780 }, hasTouch: true, isMobile: true });
+  const novaPagina = async (quem, hash, espera = 'duel-people', tela = {}) => {
+    const c = await nav.newContext({ permissions: ['clipboard-read', 'clipboard-write'], viewport: { width: 412, height: 780 }, hasTouch: true, isMobile: true, ...tela });
+    await acompanhar(c);
     const p = await c.newPage();
     p.on('pageerror', (e) => erros.push(`${quem}: ${e}`));
     await p.goto(`http://127.0.0.1:${srv.address().port}/?${quem}#${hash}`);
@@ -326,9 +332,77 @@ try {
   assert.match(decodeURIComponent(await fora.g.getByTestId('duel-whats').getAttribute('href')), /text=Quero revanche[\s\S]*#duelo-m3\d{6}g/);
   console.log('ok  revanche: pela conta e só pelo link');
 
+  // Presença que não veio do app atual: sem id, curiosos e a própria conta em outro lugar.
+  const eva = await novaPagina('eva', 'duelo-m301ghhh');
+  await eva.g.getByTestId('duel-name').fill('Eva');
+  await eva.g.getByTestId('duel-accept').tap();
+  await eva.g.getByTestId('duel-later').tap();
+  const naSala = (quem, p) => fetch(`http://127.0.0.1:${srv.address().port}/sala/duelo-m301ghhh`, { method: 'POST', body: JSON.stringify([quem, { marcas: [null], rodada: -1, porcento: 0, aceito: false, ...p }]) });
+  await naSala('fabi', { nome: 'fabi' });
+  await eva.g.getByTestId('duel-live').getByText('Fabi abriu o convite e ainda não aceitou').waitFor();
+  await naSala('gil', {});
+  await naSala('eva~2', { nome: 'eva', aceito: true });
+  await eva.g.getByTestId('duel-live').getByText('2 pessoas abriram o convite e ainda não aceitaram').waitFor();
+  await naSala('fabi', { nome: 'fabi', aceito: true });
+  await eva.g.getByTestId('duel-person-0').getByText('entrou, aqui agora').waitFor();
+  assert.match(await eva.g.getByTestId('duel-person-0').innerText(), /^Fabi/);
+  await eva.g.getByTestId('duel-joined').getByText('Entraram 2 de 3').waitFor();
+  await eva.g.getByTestId('duel-play').tap();
+  await eva.g.getByTestId('rival-bar').getByText('Fabi ainda não começou esta').waitFor();
+  await naSala('fabi', { nome: 'fabi', aceito: true, rodada: 0, porcento: 40 });
+  await eva.g.getByTestId('rival-bar').getByText('Fabi: 40%').waitFor();
+  await eva.g.getByTestId('back-btn').tap();
+  await eva.g.getByTestId('duel-person-0').getByText('jogando a direta 1, 40%').waitFor();
+  await eva.g.getByTestId('duel-back').tap();
+  await eva.g.getByTestId('duel-create').waitFor();
+  console.log('ok  sala: curiosos, presença sem id e voltar');
+
+  // Quem criou, com a conta aberta em outro lugar.
+  await eva.g.getByTestId('duel-count-1').tap();
+  await eva.g.getByTestId('duel-create').tap();
+  const criado = /duelo-(m2\d\dg[a-z]{3})/.exec(await eva.p.frames()[1].evaluate(() => location.hash))[1];
+  await fetch(`http://127.0.0.1:${srv.address().port}/sala/duelo-${criado}`, { method: 'POST', body: JSON.stringify(['eva~2', { nome: 'eva', marcas: [null] }]) });
+  await eva.g.getByText('Sua conta também está aberta em outro lugar').waitFor();
+
+  // Link aberto com o jogo na tela: só muda o hash do iframe.
+  const dentro = eva.p.frames()[1];
+  const ir = (h) => dentro.evaluate((x) => void (location.hash = x), h);
+  await ir('#diaria');
+  await eva.g.getByTestId('grid').waitFor();
+  await ir('#duelo-m302ghhh');
+  await eva.g.getByTestId('duel-accept').waitFor();
+  await ir('#quadro-1'); // não é convite nem direta do dia: fica onde está
+  await eva.p.waitForTimeout(200);
+  assert.equal(await eva.g.getByTestId('duel-accept').count(), 1);
+  // O visualizador manda no tema.
+  const tema = () => dentro.evaluate(() => document.documentElement.dataset.tema);
+  for (const [theme, quer] of [['dark', 'escuro'], ['light', 'claro']]) {
+    await dentro.evaluate((t) => void (document.documentElement.dataset.theme = t), theme);
+    await eva.p.waitForTimeout(50);
+    assert.equal(await tema(), quer);
+  }
+  // Fora do site não há endereço do quadro para mandar: o texto sai sem link.
+  const feito = await novaPagina('eu', 'quadro-1', 'result-btn');
+  await feito.g.getByTestId('result-btn').tap();
+  await feito.g.getByTestId('win-share').tap();
+  await feito.g.getByTestId('win-share').getByText('Resultado copiado!').waitFor();
+  const texto = await feito.p.evaluate(() => navigator.clipboard.readText());
+  assert.ok(texto.startsWith('Entrelinhas nº 1: ') && !texto.includes('http'), texto);
+  // Com mouse não há teclado a presumir: a tela não encolhe.
+  const mesa = await novaPagina('hugo', 'quadro-20', 'grid', { viewport: { width: 1000, height: 780 }, hasTouch: false, isMobile: false });
+  await mesa.g.getByTestId('native-input').focus();
+  await mesa.p.waitForTimeout(800);
+  assert.equal(await mesa.p.frames()[1].evaluate(() => document.documentElement.style.getPropertyValue('--tela-altura')), '780px');
+  console.log('ok  link com o jogo aberto, tema do visualizador e computador');
+
   const ruins = erros.filter((e) => !/favicon/.test(e));
   assert.deepEqual(ruins, []);
   console.log('ok  sem erros no console');
+  for (const c of nav.contexts()) await c.close();
+  gravarCobertura('artefato');
+} catch (e) {
+  await fotografar(nav.contexts(), 'artefato');
+  throw e;
 } finally {
   await nav.close();
   srv.close();

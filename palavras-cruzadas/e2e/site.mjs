@@ -1,12 +1,17 @@
 // Testa a versão site (dist-site), servida numa subpasta como no GitHub Pages.
 // Uso: npm run build:site && node e2e/site.mjs [--real] [--url=https://...] [--fotos=pasta]
-// Sem --real, os relays são simulados. Com --url, testa o site publicado.
+// Sem --real, os relays são simulados, mesmo com --url, que testa o site publicado: relay caído não é defeito da versão.
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { createServer } from 'node:http';
 import { dirname, extname, join, normalize } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { schnorr } from '@noble/curves/secp256k1';
+import { sha256 } from '@noble/hashes/sha2';
+import { bytesToHex, utf8ToBytes } from '@noble/hashes/utils';
+import { acompanhar, gravarCobertura } from '../cobertura/navegador.mjs';
+import { fotografar } from './apoio/falhas.mjs';
 
 const require = createRequire(import.meta.url);
 let pw;
@@ -16,9 +21,9 @@ try {
   pw = require(join(dirname(process.execPath), '../lib/node_modules/playwright'));
 }
 const op = (n) => process.argv.find((a) => a.startsWith(`--${n}=`))?.slice(n.length + 3);
-const real = process.argv.includes('--real') || !!op('url');
+const real = process.argv.includes('--real');
 const fotos = op('fotos');
-const pasta = fileURLToPath(new URL('../dist-site', import.meta.url));
+const pasta = fileURLToPath(new URL(`../${op('pasta') ?? 'dist-site'}`, import.meta.url));
 const BASE = '/small-projects/palavras-cruzadas/';
 const TIPOS = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.woff2': 'font/woff2' };
 const srv = createServer((req, res) => {
@@ -73,11 +78,21 @@ const relay = (ws) => {
   ws.onClose(() => ouvindo.delete(eu));
 };
 
+/** Recado assinado de verdade por uma chave qualquer, como um estranho faria. */
+const recado = (codigo, dados) => {
+  const chave = schnorr.utils.randomPrivateKey();
+  const pubkey = bytesToHex(schnorr.getPublicKey(chave));
+  const e = { pubkey, created_at: Math.floor(Date.now() / 1000) + 60, kind: 30078, tags: [['d', `entrelinhas-${codigo}`], ['t', `entrelinhas-${codigo}`]], content: JSON.stringify(dados) };
+  const id = sha256(utf8ToBytes(JSON.stringify([0, e.pubkey, e.created_at, e.kind, e.tags, e.content])));
+  return { ...e, id: bytesToHex(id), sig: bytesToHex(schnorr.sign(id, chave)) };
+};
+
 const proxy = real && process.env.HTTPS_PROXY ? { server: process.env.HTTPS_PROXY, bypass: '127.0.0.1' } : undefined;
 const nav = await pw.chromium.launch({ proxy });
 const erros = [];
 const pessoa = async (quem) => {
   const ctx = await nav.newContext({ permissions: ['clipboard-read', 'clipboard-write'], viewport: { width: 390, height: 780 }, hasTouch: true, isMobile: true });
+  await acompanhar(ctx);
   if (!real) await ctx.routeWebSocket(/^wss:/, relay);
   const abrir = async (url) => {
     const p = await ctx.newPage();
@@ -199,6 +214,7 @@ try {
     await x.T('duel-play').tap();
     await resolver(x);
     assert.equal(await y.T('duel-rematch').count(), 0, 'sem revanche antes de terminar');
+    await y.T('duel-person-0').getByText('terminou').waitFor(prazo);
     await y.T('duel-play').tap();
     await desistir(y);
     await x.T('duel-overall').getByText('você 1 x 0 Beto').waitFor(prazo);
@@ -241,6 +257,7 @@ try {
     await x2.T('duel-joined').getByText('Todos entraram (2)').waitFor(prazo);
     await y2.T('duel-play').tap();
     await resolver(y2);
+    await x2.T('duel-person-0').getByText('terminou').waitFor(prazo);
     await x2.T('duel-play').tap();
     await desistir(x2);
     await x2.T('duel-overall').getByText('você 1 x 1 Beto').waitFor(prazo);
@@ -403,6 +420,186 @@ try {
     console.log('ok  revanche: funciona sem armazenamento');
   }
 
+  if (!real) {
+    // Estados raros montados no armazenamento: cada pessoa abre o app de verdade e publica o que tem.
+    const d = (marcas, rivais, mais = {}) => ({ quando: 1, marcas, inicio: null, rivais, aceito: true, criador: true, avisou: true, ...mais });
+    const r = (nome, marca, id) => ({ nome, marcas: [marca], ...(id && { id }) });
+    const LER = (c) => JSON.parse(localStorage.getItem('entrelinhas:v1:duelos'))[c];
+    const com = async (nome, duelos, codigo) => {
+      const g = await pessoa(nome);
+      const antes = await g.abrir(URL_SITE);
+      const meus = Object.fromEntries(Object.entries(duelos).map(([c, x]) => [c, { ...x, id: nome.padEnd(4, 'a') }]));
+      await antes.p.evaluate(([n, x]) => {
+        localStorage.setItem('entrelinhas:v1:nome', JSON.stringify(n));
+        localStorage.setItem('entrelinhas:v1:duelos', JSON.stringify(x));
+      }, [nome, meus]);
+      await antes.p.close();
+      return { ...(await g.abrir(`${URL_SITE}#duelo-${codigo}`)), ctx: g.ctx };
+    };
+    const jogando = { inicio: Date.now() };
+    {
+      // Os dois já jogam em revanches diferentes: ninguém é arrancado do jogo, e quem perde a vez escolhe ir.
+      const [de, fica, perde] = ['m201gdua', 'm202gdua', 'm203gdua'];
+      const x = await com('ana', { [de]: d([100], [r('beto', 200, 'beto')], { revanche: fica }), [fica]: d([null], [], { de, ...jogando }) }, fica);
+      const y = await com('beto', { [de]: d([200], [r('ana', 100, 'anaa')], { revanche: perde }), [perde]: d([null], [], { de, ...jogando }) }, perde);
+      await y.T('rematch-other').getByText('Ana já começou outra revanche.').waitFor();
+      assert.equal(await x.T('rematch-other').count(), 0);
+      const guardado = await y.p.evaluate(() => localStorage.getItem('entrelinhas:v1:duelos'));
+      await y.p.evaluate((c) => {
+        const k = 'entrelinhas:v1:duelos';
+        const { [c]: _, ...resto } = JSON.parse(localStorage.getItem(k));
+        localStorage.setItem(k, JSON.stringify(resto));
+      }, de);
+      await y.T('rematch-switch').tap();
+      assert.equal(codigoDe(y), perde, 'duelo anterior apagado em outra aba: fica onde está');
+      await y.p.evaluate((v) => localStorage.setItem('entrelinhas:v1:duelos', v), guardado);
+      await y.T('rematch-switch').tap();
+      for (const g of [x, y]) await g.T('duel-joined').getByText('Todos entraram (2)').waitFor(prazo);
+      assert.equal(codigoDe(y), fica);
+      assert.ok((await y.p.evaluate(LER, perde)).inicio, 'o que jogou continua guardado');
+
+      // Caio abriu o convite que perdeu a vez, sem aceitar: cai no que vale, ainda como convite.
+      const z = await com('beto', { [de]: d([200], [r('ana', 100, 'anaa')]), m204gdua: d([null], [], { de, aceito: false }) }, 'm204gdua');
+      await z.p.waitForFunction((c) => location.hash.includes(c), fica);
+      await z.T('duel-accept').waitFor();
+      for (const g of [x, y, z]) await g.ctx.close();
+    }
+    {
+      // Comecei outra em outra aba, e ela já tem a sua própria revanche, que não se perde na ida.
+      const [de, fica, aqui, neta] = ['m205gdua', 'm206gdua', 'm207gdua', 'm208gdua'];
+      const x = await com('ana', {
+        [de]: d([100], [r('beto', 200, 'beto')], { revanche: fica }), [fica]: d([300], [r('beto', 200, 'beto')], { de, revanche: neta }), [aqui]: d([null], [], { de, ...jogando }),
+      }, aqui);
+      await x.T('rematch-other').getByText('Seu rival já começou outra revanche.').waitFor();
+      await x.T('rematch-switch').tap();
+      await x.T('duel-rematch').getByText('Ir para a revanche').waitFor();
+      assert.deepEqual([codigoDe(x), (await x.p.evaluate(LER, fica)).revanche], [fica, neta]);
+      await x.ctx.close();
+      // O contrário: tinha ido para outra, mas todos voltaram para esta.
+      const y = await com('ana', { [de]: d([100], [r('beto', 200, 'beto')], { revanche: aqui }), [aqui]: d([null], [], { de, revanche: neta }) }, aqui);
+      await y.p.waitForFunction((c) => !JSON.parse(localStorage.getItem('entrelinhas:v1:duelos'))[c].revanche, aqui);
+      assert.equal(codigoDe(y), aqui);
+      await y.ctx.close();
+    }
+    {
+      // Trio: dois já querem revanche, e quem falta terminar fica sabendo.
+      const [de, nova] = ['m301gtri', 'm302gtri'];
+      const par = [];
+      for (const [eu, ela] of [['ana', 'beto'], ['beto', 'ana']])
+        par.push(await com(eu, { [de]: d([100], [r(ela, 100, ela.padEnd(4, 'a')), r('caio', null, 'caio')], { revanche: nova }), [nova]: d([null], [], { de }) }, nova));
+      for (const g of par) await g.T('duel-joined').getByText('Entraram 2 de 3').waitFor(prazo);
+      await par[0].T('rematch-sent').getByText(/^Pedido entregue\. Caio vai ver/).waitFor(prazo);
+      const c = await com('caio', { [de]: d([null], [r('ana', 100, 'anaa'), r('beto', 100, 'beto')]) }, de);
+      await c.T('rematch-ask').getByText(/^(Ana e Beto|Beto e Ana) querem revanche\. Termine este duelo para entrar$/).waitFor(prazo);
+      assert.equal(await c.T('duel-rematch').count(), 0);
+      for (const g of [...par, c]) await g.ctx.close();
+    }
+    {
+      // Duelos da primeira versão, em que ninguém tinha id: valem os nomes.
+      const [de, nova] = ['m303gtri', 'm304gtri'];
+      const x = await com('ana', { [de]: d([100], [r('gil', 200), r('hugo', 200)], { revanche: nova }), [nova]: d([null], [r('gil', null)], { de }), m209gdua: d([100], [r('gil', 200)]) }, nova);
+      await x.T('rematch-sent').getByText(/^Pedido entregue\. Hugo vai ver/).waitFor(prazo);
+      await x.p.goto('about:blank');
+      await x.p.goto(`${URL_SITE}#duelo-m209gdua`);
+      await x.T('duel-rematch').tap();
+      await x.T('rematch-sent').getByText(/Gil vai ver/).waitFor(prazo);
+      await x.ctx.close();
+    }
+    {
+      const x = await com('ana', { m210gdua: d([null], [r('beto', null, 'beto')]) }, 'm210gdua');
+      const y = await com('beto', { m210gdua: d([null], [r('ana', null, 'anaa')]) }, 'm210gdua');
+      await x.T('duel-play').tap();
+      await y.T('duel-person-0').getByText('jogando a direta 1').waitFor(prazo);
+      await y.T('duel-play').tap();
+      await y.T('rival-bar').getByText('Ana está nesta').waitFor();
+      for (const g of [x, y]) await g.ctx.close();
+    }
+    {
+      // Notícia do rival chega com o dedo a caminho do botão: nada pode sair do lugar. Cada passo muda uma parte da tela.
+      const codigo = 'm31112gdua';
+      const x = await com('ana', { [codigo]: d([null, null], [], { criador: false }) }, codigo);
+      await x.T('duel-play').waitFor();
+      const lugares = () => x.p.evaluate(() => Object.fromEntries(['duel-play', 'duel-share', 'duel-whats'].map((id) => [id, document.querySelector(`[data-testid=${id}]`).getBoundingClientRect().top + scrollY])));
+      const antes = await lugares();
+      const beto = { nome: 'beto', marcas: [null, null], id: 'beto' };
+      const y = await com('beto', { [codigo]: d([5000, 'x'], [{ nome: 'ana', marcas: [null, null], id: 'anaa' }], { revanche: 'm31314gdua' }) }, codigo);
+      await x.T('duel-seen').getByText('Beto já vê você').waitFor(prazo);
+      await x.T('duel-table').getByText('0:05').waitFor(prazo);
+      await x.T('rematch-ask').getByText('Beto quer revanche').waitFor(prazo);
+      assert.deepEqual(await lugares(), antes);
+
+      // Estranho assina com a chave dele um recado com o id de Beto, mais novo que o de Beto: a tela de Ana não muda.
+      const chave = (await x.p.evaluate(LER, codigo)).rivais.find((r) => r.id === beto.id).chave;
+      assert.match(chave, /^[0-9a-f]{64}$/);
+      const falso = recado(codigo, { ...beto, nome: 'falso', marcas: [100, 100], viu: [], rodada: -1 });
+      const quantos = guardados.size;
+      guardados.set(falso.pubkey, falso);
+      ouvindo.forEach((f) => f(falso));
+      assert.equal(guardados.size, quantos + 1);
+      const semFalso = async () => {
+        await x.p.waitForTimeout(500);
+        assert.doesNotMatch(await x.T('duel-screen').innerText(), /falso/i);
+      };
+      await semFalso();
+      await x.p.reload();
+      await x.T('duel-table').getByText('desistiu').waitFor(prazo);
+      await semFalso();
+      assert.deepEqual((await x.p.evaluate(LER, codigo)).rivais, [{ ...beto, marcas: [5000, 'x'], chave }]);
+      for (const g of [x, y]) await g.ctx.close();
+      guardados.delete(falso.pubkey);
+      console.log('ok  duelo: notícia do rival não move os botões, e recado com o id dele e outra chave não vale');
+    }
+    const lugarDe = (x, ...ids) => x.p.evaluate((ids) => ids.map((id) => document.querySelector(`[data-testid=${id}]`).getBoundingClientRect().top + scrollY), ids);
+    {
+      // Terminei e espero: rival que entra, acaba e pede revanche não move os botões, nem põe "Revanche" no lugar de outro.
+      const codigo = 'm215gdua';
+      const x = await com('ana', { [codigo]: d([100], []) }, codigo);
+      const fixos = ['duel-share', 'duel-whats', 'duel-new'];
+      await x.T('duel-new').waitFor();
+      const antes = await lugarDe(x, ...fixos);
+      const y = await com('beto', { [codigo]: d([null], [r('ana', 100, 'anaa')]) }, codigo);
+      await x.T('duel-person-0').getByText('entrou').waitFor(prazo);
+      const [revanche] = await lugarDe(x, 'duel-rematch');
+      assert.deepEqual(await lugarDe(x, ...fixos), antes, 'o rival entrou');
+      await y.T('duel-play').tap();
+      await desistir(y);
+      await x.T('duel-overall').waitFor(prazo);
+      assert.deepEqual(await lugarDe(x, 'duel-rematch', ...fixos), [revanche, ...antes], 'o rival acabou');
+      await y.T('duel-rematch').tap();
+      await x.T('rematch-ask').getByText('Beto quer revanche').waitFor(prazo);
+      assert.deepEqual(await lugarDe(x, 'duel-rematch', ...fixos), [revanche, ...antes], 'o rival pediu revanche');
+      assert.ok(antes.every((t) => Math.abs(t - revanche) >= 48), 'revanche tem lugar próprio');
+      for (const g of [x, y]) await g.ctx.close();
+    }
+    {
+      // No convite, o título cresce quando se descobre quem chamou.
+      const codigo = 'm216gdua';
+      const x = await com('ana', { [codigo]: d([null], [], { aceito: false, criador: false }) }, codigo);
+      await x.T('duel-accept').waitFor();
+      const antes = await lugarDe(x, 'duel-accept');
+      const y = await com('beto', { [codigo]: d([null], []) }, codigo);
+      await x.T('duel-screen').getByText('Beto te chamou').waitFor(prazo);
+      assert.deepEqual(await lugarDe(x, 'duel-accept'), antes);
+      for (const g of [x, y]) await g.ctx.close();
+      console.log('ok  duelo: quem espera o rival, ou lê o convite, não vê botão sair do lugar');
+    }
+    {
+      // No duelo de origem, um estranho com o id de Beto diz que já começou outra revanche: Ana não sai da dela.
+      const [de, aqui, isca] = ['m217gdua', 'm218gdua', 'm219gdua'];
+      const falso = recado(de, { id: 'beto', nome: 'falso', marcas: [200], viu: [], rodada: -1, revanche: isca, comecou: true });
+      guardados.set(falso.pubkey, falso);
+      const x = await com('ana', { [de]: d([100], [{ ...r('beto', 200, 'beto'), chave: 'ab'.repeat(32) }], { revanche: aqui }), [aqui]: d([null], [], { de }) }, aqui);
+      await x.T('rematch-sent').getByText(/^Pedido entregue/).waitFor(prazo);
+      await x.p.waitForTimeout(500);
+      assert.equal(codigoDe(x), aqui);
+      assert.equal(await x.T('rematch-other').count(), 0);
+      await x.ctx.close();
+      guardados.delete(falso.pubkey);
+      console.log('ok  revanche: pedido de estranho com o id do rival não leva ninguém');
+    }
+    console.log('ok  revanche: começadas em paralelo, trio, duelo sem id e volta atrás');
+  }
+
   // 4. Offline depois da primeira visita, na subpasta.
   await b.p.goto(URL_SITE);
   await b.p.evaluate(() => navigator.serviceWorker.ready);
@@ -413,6 +610,11 @@ try {
   assert.ok(real || conexoes > 0);
   assert.deepEqual(erros.filter((e) => !/ERR_INTERNET_DISCONNECTED/.test(e)), []);
   console.log('ok  sem erros no console');
+  for (const c of nav.contexts()) await c.close();
+  gravarCobertura('site');
+} catch (e) {
+  await fotografar(nav.contexts(), 'site');
+  throw e;
 } finally {
   await nav.close();
   srv.close();

@@ -1,7 +1,7 @@
 import { memo, useMemo, useRef, type CSSProperties, type RefObject } from 'react';
-import type { Estado } from '../lib/jogo';
+import type { Estado, Posicao } from '../lib/jogo';
 import { faltamNaPalavra, palavraAtiva } from '../lib/jogo';
-import type { Palavra, Quadro, Seta } from '../lib/quadro';
+import { palavraEm, type Palavra, type Quadro, type Seta } from '../lib/quadro';
 import { CasaPista } from './CasaPista';
 import { NOME_SETA, SetaPista } from './SetaPista';
 import { useAjusteDasCasas } from './useAjusteDasCasas';
@@ -62,12 +62,14 @@ interface Props {
   festa: boolean;
   /** Índices das palavras com erro, quando a grade encheu e falta pouco. */
   suspeitas?: number[];
+  /** Onde está a outra pessoa da dupla. */
+  par?: (Posicao & { nome: string }) | null;
   campo: RefObject<HTMLInputElement | null>;
   onTocar: (cel: number) => void;
   onPista: (p: Palavra) => void;
 }
 
-export function Grade({ quadro: q, estado: e, tam, legivel, festa, suspeitas, campo, onTocar, onPista }: Props) {
+export function Grade({ quadro: q, estado: e, tam, legivel, festa, suspeitas, par, campo, onTocar, onPista }: Props) {
   const raiz = useRef<HTMLDivElement>(null);
   useAjusteDasCasas(raiz, tam, q.direta && legivel);
   const casas = useMemo(
@@ -93,6 +95,7 @@ export function Grade({ quadro: q, estado: e, tam, legivel, festa, suspeitas, ca
   const palavra = palavraAtiva(q, e);
   const indiceAtivo = q.palavras.indexOf(palavra);
   const naPalavra = new Set(palavra.celulas);
+  const naPalavraDoPar = new Set(par && palavraEm(q, par.cursor, par.dir).celulas);
   const comErro = new Set(suspeitas?.flatMap((i) => q.palavras[i]!.celulas));
   const linhaAtiva = Math.floor(e.cursor / q.larg);
   const colunaAtiva = e.cursor % q.larg;
@@ -124,12 +127,14 @@ export function Grade({ quadro: q, estado: e, tam, legivel, festa, suspeitas, ca
           e.lapis[i] ? 'a lápis' : '',
           ...marcas,
           comErro.has(i) ? 'palavra com erro' : '',
+          par?.cursor === i ? `${par.nome} está aqui` : '',
         ]
           .filter(Boolean)
           .join(', ');
     const classe = [
       'celula',
-      preta ? 'preta' : i === e.cursor ? 'ativa' : naPalavra.has(i) ? 'na-palavra' : '',
+      preta ? 'preta' : i === e.cursor ? 'ativa' : naPalavra.has(i) ? 'na-palavra' : naPalavraDoPar.has(i) ? 'na-palavra-par' : '',
+      par?.cursor === i && 'par',
       comErro.has(i) && 'suspeita',
       ...marcas,
     ]

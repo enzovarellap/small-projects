@@ -5,6 +5,7 @@ import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
 import { defineConfig } from 'vitest/config';
 import type { Plugin } from 'vite';
+import { instrumentar } from './cobertura/instrumentar.ts';
 
 /**
  * Gera dist/sw.js a partir de pwa/sw.template.js, com a lista de TODOS os
@@ -81,10 +82,12 @@ function artefato(): Plugin {
   };
 }
 
+const COBERTURA = process.env.COBERTURA === '1';
+
 export default defineConfig(({ mode }) => ({
   base: './',
   publicDir: mode === 'artefato' ? false : 'public',
   build: mode === 'artefato' ? { outDir: 'dist-artefato', assetsInlineLimit: 1e6, modulePreload: { polyfill: false } } : mode === 'site' ? { outDir: 'dist-site' } : {},
-  plugins: [react(), tailwindcss(), mode === 'artefato' ? artefato() : serviceWorker()],
-  test: { include: ['src/**/*.test.ts'], environment: 'node' },
+  plugins: [...(COBERTURA ? [instrumentar()] : []), react(), tailwindcss(), mode === 'artefato' ? artefato() : serviceWorker()],
+  test: { include: ['src/**/*.test.ts'], environment: 'node', setupFiles: COBERTURA ? ['cobertura/gravar.ts'] : [] },
 }));

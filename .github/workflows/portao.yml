@@ -1,0 +1,171 @@
+name: Portão
+# Tudo que precisa passar antes de publicar. Na main quem chama é o pages.yml.
+on:
+  push:
+    branches-ignore: [main]
+  pull_request:
+  workflow_call:
+permissions:
+  contents: read
+concurrency:
+  # Na main cada rodada vai até o fim; nos outros branches só interessa a última.
+  group: portao-${{ github.event_name }}-${{ github.ref == 'refs/heads/main' && github.run_id || github.ref }}
+  cancel-in-progress: true
+defaults:
+  run:
+    working-directory: palavras-cruzadas
+jobs:
+  base:
+    name: Tipos, unidade, dados e builds
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    outputs:
+      partes: ${{ steps.partes.outputs.lista }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: palavras-cruzadas/package-lock.json
+      - run: npm ci
+      - name: Dependências de produção sem falha conhecida
+        run: npm audit --omit=dev
+      - name: Validador dos dados
+        run: npm run validate
+      - name: Unidade, com cobertura
+        run: npm test
+        env:
+          COBERTURA: 1
+      - name: Tipos e os três builds
+        run: |
+          npm run build
+          npm run build:artefato
+          npm run build:site
+      - name: Builds com contador
+        run: npm run build:cobertura
+      - id: partes
+        run: echo "lista=$(node e2e/apoio/partes.mjs --lista)" >> "$GITHUB_OUTPUT"
+      - name: Monta o site inteiro
+        working-directory: .
+        run: |
+          mkdir _site
+          cp site/index.html _site/
+          cp -R palavras-cruzadas/dist-site _site/palavras-cruzadas
+      # É este pacote, sem refazer nada, que os testes abrem e que o pages.yml publica.
+      - uses: actions/upload-artifact@v4
+        with:
+          name: site
+          path: _site
+          if-no-files-found: error
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        with:
+          name: builds-de-teste
+          path: |
+            palavras-cruzadas/dist-artefato
+            palavras-cruzadas/dist-cobertura
+          if-no-files-found: error
+          retention-days: 1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cobertura-unidade
+          path: palavras-cruzadas/cobertura/dados
+          if-no-files-found: error
+          retention-days: 1
+
+  navegador:
+    name: Navegador (${{ matrix.parte }})
+    needs: base
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        parte: ${{ fromJSON(needs.base.outputs.partes) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: palavras-cruzadas/package-lock.json
+      - run: npm ci
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ hashFiles('palavras-cruzadas/package-lock.json') }}
+      - run: npx playwright install --with-deps --only-shell chromium
+      - uses: actions/download-artifact@v4
+        with:
+          name: site
+          path: _site
+      - uses: actions/download-artifact@v4
+        with:
+          name: builds-de-teste
+          path: palavras-cruzadas
+      - run: cp -R ../_site/palavras-cruzadas dist-site
+      - name: Testa o pacote e mede a cobertura
+        run: node e2e/apoio/partes.mjs --roda="$PARTE"
+        env:
+          PARTE: ${{ matrix.parte }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cobertura-${{ matrix.parte }}
+          path: palavras-cruzadas/cobertura/dados
+          if-no-files-found: error
+          retention-days: 1
+      - if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: falhas-${{ matrix.parte }}
+          path: palavras-cruzadas/e2e/falhas
+          if-no-files-found: ignore
+          retention-days: 7
+
+  cobertura:
+    name: Cobertura junta de 100%
+    needs: [base, navegador]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: palavras-cruzadas/package-lock.json
+      - run: npm ci
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: cobertura-*
+          path: palavras-cruzadas/cobertura/dados
+          merge-multiple: true
+      - run: npm run cobertura
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: relatorio-de-cobertura
+          path: palavras-cruzadas/cobertura/relatorio
+          if-no-files-found: ignore
+          retention-days: 7
+
+  pronto:
+    # Nome fixo para exigir na proteção da main: job pulado conta como aprovado, este nunca é pulado.
+    name: Portão
+    if: always()
+    needs: [base, navegador, cobertura]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    permissions: {}
+    steps:
+      - working-directory: .
+        run: test "$RESULTADOS" = "success success success"
+        env:
+          RESULTADOS: ${{ join(needs.*.result, ' ') }}

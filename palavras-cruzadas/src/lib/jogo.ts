@@ -53,9 +53,10 @@ export function estadoComIniciais(q: Quadro): Estado {
   const e = estadoInicial(q);
   const dadas = new Set(q.palavras.map((p) => p.celulas[0]!));
   // Uma palavra curta pode já vir completa: começa na primeira que tem o que escrever.
-  const p = q.palavras.find((x) => x.celulas.some((c) => !dadas.has(c))) ?? q.palavras[0]!;
+  // Sempre há uma: a última célula da grade não abre palavra nenhuma.
+  const p = q.palavras.find((x) => x.celulas.some((c) => !dadas.has(c)))!;
   return {
-    ...e, dir: p.dir, cursor: p.celulas.find((c) => !dadas.has(c)) ?? e.cursor,
+    ...e, dir: p.dir, cursor: p.celulas.find((c) => !dadas.has(c))!,
     letras: e.letras.map((l, i) => (dadas.has(i) ? q.solucao[i]! : l)), reveladas: e.reveladas.map((r, i) => r || dadas.has(i)),
   };
 }
@@ -117,13 +118,20 @@ function entrarNaPalavra(q: Quadro, e: Estado, p: Palavra): Estado {
   return mover(q, e, p.celulas.find((c) => !e.letras[c]) ?? p.celulas[0]!, p.dir);
 }
 
+/**
+ * Casas que outra pessoa mudou enquanto quem digita não olhava. Quem digita ainda conta com
+ * elas vazias: se o cursor as pulasse, o resto da palavra sairia do lugar.
+ */
+export type Alheias = Pick<ReadonlySet<number>, 'has'>;
+const NENHUMA: Alheias = new Set();
+
 /** Para onde o cursor vai depois de escrever em `cel`. */
-function avancar(q: Quadro, e: Estado, cel: number, sobrescreveu: boolean): Estado {
+function avancar(q: Quadro, e: Estado, cel: number, sobrescreveu: boolean, alheias: Alheias): Estado {
   const p = palavraEm(q, cel, e.dir);
   const pos = p.celulas.indexOf(cel);
   const seguinte = p.celulas[pos + 1];
   const vazia =
-    p.celulas.find((c, i) => i > pos && !e.letras[c]) ?? p.celulas.find((c) => !e.letras[c]);
+    p.celulas.find((c, i) => i > pos && (!e.letras[c] || alheias.has(c))) ?? p.celulas.find((c) => !e.letras[c]);
 
   if (sobrescreveu && seguinte !== undefined) return { ...e, cursor: seguinte, volta: null };
   if (vazia !== undefined) return { ...e, cursor: vazia, volta: null };
@@ -156,7 +164,7 @@ function escrever(e: Estado, cel: number, letra: string): Estado {
 }
 
 /** Uma letra avança para a próxima vazia; várias (swipe, colagem) entram em células seguidas. */
-function digitar(q: Quadro, e: Estado, texto: string, seguidas = texto.length > 1): Estado {
+function digitar(q: Quadro, e: Estado, texto: string, alheias: Alheias, seguidas = texto.length > 1, intocaveis = NENHUMA): Estado {
   const p = palavraAtiva(q, e);
   const pos = p.celulas.indexOf(e.cursor);
   const letras = [...texto].slice(0, p.celulas.length - pos);
@@ -164,12 +172,12 @@ function digitar(q: Quadro, e: Estado, texto: string, seguidas = texto.length > 
   let ultima = e.cursor;
   letras.forEach((letra, k) => {
     const cel = p.celulas[pos + k]!;
-    sobrescreveu = e.letras[cel] !== '';
-    e = escrever(e, cel, letra);
+    sobrescreveu = e.letras[cel] !== '' && !alheias.has(cel);
+    if (!intocaveis.has(cel)) e = escrever(e, cel, letra);
     e = { ...e, rastro: [...e.rastro, { cursor: cel, dir: p.dir }] };
     ultima = cel;
   });
-  return letras.length ? avancar(q, e, ultima, sobrescreveu && !seguidas) : e;
+  return letras.length ? avancar(q, e, ultima, sobrescreveu && !seguidas, alheias) : e;
 }
 
 function apagar(q: Quadro, e: Estado): Estado {
@@ -236,11 +244,12 @@ function seta(q: Quadro, e: Estado, dl: number, dc: number): Estado {
   return e;
 }
 
-const NAVEGACAO = new Set<Acao['tipo']>([
+/** Não mexem em letra: as únicas que a grade fechada aceita. */
+export const NAVEGACAO: ReadonlySet<Acao['tipo']> = new Set<Acao['tipo']>([
   'tocar', 'irPara', 'irParaPalavra', 'pista', 'seta', 'borda', 'girar', 'esquecerRastro', 'recomecar',
 ]);
 
-function aplicar(q: Quadro, e: Estado, a: Acao): Estado {
+function aplicar(q: Quadro, e: Estado, a: Acao, alheias: Alheias): Estado {
   switch (a.tipo) {
     case 'tocar':
       if (!q.solucao[a.cel]) return e;
@@ -264,15 +273,17 @@ function aplicar(q: Quadro, e: Estado, a: Acao): Estado {
       return mover(q, e, e.cursor, outra(e.dir));
     case 'digitar': {
       const texto = normalizar(a.texto);
-      return texto ? digitar(q, e, texto) : e;
+      return texto ? digitar(q, e, texto, alheias) : e;
     }
     case 'retificar': {
       const inicio = e.rastro[a.manter];
       if (!inicio) return e;
+      // O outro trocou a letra que eu já tinha posto: a correção do teclado não a desfaz.
+      const intocaveis = new Set(e.rastro.map((p) => p.cursor).filter((c) => alheias.has(c)));
       let n = e;
-      for (const { cursor } of e.rastro.slice(a.manter)) n = escrever(n, cursor, '');
+      for (const { cursor } of e.rastro.slice(a.manter)) if (!intocaveis.has(cursor)) n = escrever(n, cursor, '');
       n = { ...n, ...inicio, rastro: e.rastro.slice(0, a.manter), volta: null };
-      return digitar(q, n, normalizar(a.texto), true);
+      return digitar(q, n, normalizar(a.texto), alheias, true, intocaveis);
     }
     case 'esquecerRastro':
       return e.rastro.length ? { ...e, rastro: [] } : e;
@@ -302,9 +313,9 @@ function aplicar(q: Quadro, e: Estado, a: Acao): Estado {
 }
 
 /** Reducer puro do jogo. Quadro concluído só aceita navegação e recomeço. */
-export function reduzir(q: Quadro, e: Estado, a: Acao): Estado {
+export function reduzir(q: Quadro, e: Estado, a: Acao, alheias = NENHUMA): Estado {
   if (e.concluido && !NAVEGACAO.has(a.tipo)) return e;
-  const n = aplicar(q, e, a);
+  const n = aplicar(q, e, a, alheias);
   if (n.letras === e.letras || !gradeCheia(q, n)) return n;
   if (n.letras.every((l, i) => l === q.solucao[i]))
     return { ...n, concluido: true, erradas: n.erradas.map(() => false), rastro: [], volta: null };

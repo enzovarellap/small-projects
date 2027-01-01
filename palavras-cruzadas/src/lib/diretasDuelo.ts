@@ -2,7 +2,7 @@ import { montarQuadro, type Quadro, type QuadroCru } from './quadro';
 
 /** Diretas curtas que só existem no duelo: ninguém chega já sabendo a resposta. */
 const arquivo = import.meta.glob<(Pick<QuadroCru, 'grade' | 'pistas'> & { tema?: string })[]>('../data/duelos.json', { eager: true, import: 'default' });
-const crus = Object.values(arquivo)[0] ?? [];
+const crus = Object.values(arquivo)[0]!;
 export const TOTAL_DIRETAS = crus.length;
 /** Tema de cada direta, na ordem do arquivo; null nas misturadas. */
 export const TEMAS_DAS_DIRETAS: readonly (string | null)[] = crus.map((c) => c.tema ?? null);

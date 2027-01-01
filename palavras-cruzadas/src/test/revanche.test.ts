@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { Armazenamento } from '../lib/armazenamento';
 import { TEMAS_DAS_DIRETAS, TOTAL_DIRETAS } from '../lib/diretasDuelo';
 import { juntarDuelo, lerCodigo, lerDuelo, novoDuelo, type Duelo, type Marca } from '../lib/duelo';
@@ -133,6 +133,21 @@ describe('revanche guardada', () => {
     a.gravarDuelo(Y, { ...duelo('euuu', [null]), revanche: X });
     a.gravarDuelo(Y, duelo('euuu', [null]));
     expect(a.lerDuelo(Y)!.revanche).toBeUndefined();
+  });
+  it('duas abas gravam ao mesmo tempo: o duelo que a minha apagou volta', () => {
+    const dep = deposito();
+    const a = new Armazenamento(dep);
+    a.gravarDuelo(O, { ...duelo('euuu', [100]), quando: 1 });
+    const daOutra = JSON.stringify({ [Y]: { ...duelo('euuu', [null]), quando: 9 }, [O]: duelo('euuu', [null]), [X]: 'lixo' });
+    a.devolverDuelos(daOutra);
+    expect(a.lerDuelos().map(([c, d]) => [c, d.marcas])).toEqual([[Y, [null]], [O, [100]]]);
+    // Nada falta: não grava, senão uma aba acordaria a outra sem fim.
+    const grava = vi.spyOn(dep, 'setItem');
+    for (const x of [daOutra, null, '{', '[]']) a.devolverDuelos(x);
+    for (let i = 0; i < 40; i++) a.gravarDuelo(`m2${String(i + 10)}aaaa`, { ...duelo('euuu', [null]), quando: 100 + i });
+    grava.mockClear();
+    a.devolverDuelos(daOutra);
+    expect(grava).not.toHaveBeenCalled();
   });
   it('aba parada não apaga o que outra jogou, e quem está à frente vale', () => {
     const a = new Armazenamento(deposito());
