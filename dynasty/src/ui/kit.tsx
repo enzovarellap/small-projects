@@ -1,7 +1,7 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import { TEAMS, logoUrl, team } from '../data/teams';
 import { letter } from '../core/util';
-import type { Player, World } from '../core/types';
+import { DEV_NAMES, type Dev, type Player, type World } from '../core/types';
 import { openSheet } from './nav';
 
 const lum = (hex: string) => { const f = (i: number) => { const c = parseInt(hex.slice(i, i + 2), 16) / 255; return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4; }; return 0.2126 * f(1) + 0.7152 * f(3) + 0.0722 * f(5); };
@@ -49,6 +49,11 @@ export const PlayerLink = ({ p, short }: { p: Player; short?: boolean }) => <but
 export const Stars = ({ n }: { n: number }) => <span className="whitespace-nowrap text-[.8em] tracking-tight text-warn" role="img" aria-label={`${n} stars`}>{'★'.repeat(Math.floor(n))}{n % 1 ? '½' : ''}<span className="text-line">{'★'.repeat(Math.max(0, 5 - Math.ceil(n)))}</span></span>;
 /** An overall is always a colored tile. A scouting range takes the color of its middle. */
 export const Ovr = ({ v, size = 'text-base' }: { v: number | string; size?: string }) => { const n = typeof v === 'number' ? Math.round(v) : v.split('-').reduce((a, x, _, l) => a + +x / l.length, 0); return <span className={`head num inline-block whitespace-nowrap rounded-[3px] px-[.3em] pb-[.1em] pt-[.16em] text-center ${size}`} style={{ background: tier(n)[1], color: '#101114', minWidth: '1.55em' }}>{typeof v === 'number' ? n : v}</span>; };
+const DEV_ICON = [<path key="0" d="M5 12h14" fill="none" stroke="currentColor" strokeWidth="4" strokeLinecap="round" />, <path key="1" d="M13 2 4 14h6l-1 8 10-13h-7z" />, <path key="2" d="m12 2 3 6.6 7 .8-5.2 4.8 1.4 7L12 17.7 5.8 21.2l1.4-7L2 9.4l7-.8z" />, <path key="3" d="M2 7l5 4 5-8 5 8 5-4-2 12H4zM4 20h16v2H4z" />];
+const DEV_BG = ['#8f95a3', '#7fb8ff', '#ffd446', '#c79bff'] as const;
+/** Development trait: dash, bolt, star, crown. The shape carries it, the color only helps. */
+export const DevMark = ({ d, short, size = 20 }: { d: Dev; short?: boolean; size?: number }) => <span className="inline-flex items-center gap-1.5 whitespace-nowrap" title={`${DEV_NAMES[d]} development`}><span role="img" aria-label={`${DEV_NAMES[d]} development`} className="grid shrink-0 place-items-center rounded-full text-[#101114]" style={{ width: size, height: size, background: DEV_BG[d] }}><svg aria-hidden viewBox="0 0 24 24" width={size * 0.66} height={size * 0.66} fill="currentColor">{DEV_ICON[d]}</svg></span>{short ? null : DEV_NAMES[d]}</span>;
+export const DevLegend = () => <ul aria-label="Development icons" className="flex flex-wrap gap-x-4 gap-y-1 text-sm text-dim">{([0, 1, 2, 3] as const).map((d) => <li key={d}><DevMark d={d} /></li>)}</ul>;
 export const Grade = ({ v }: { v: number }) => { const l = letter(v); return <span className={`num font-semibold ${l[0] === 'A' ? 'text-good' : l[0] === 'B' ? 'text-ink' : l[0] === 'C' ? 'text-warn' : 'text-bad'}`}>{l}</span>; };
 export function Panel({ title, right, children, flush }: { title?: ReactNode; right?: ReactNode; children: ReactNode; flush?: boolean }) {
   return <section className="min-w-0 overflow-hidden rounded-lg bg-panel [.fo_&]:border [.fo_&]:border-line">{title ? <header className="flex items-center justify-between gap-3 px-3 pb-2 pt-3"><h2 className="head text-2xl">{title}</h2>{right ? <div className="shrink-0 text-sm text-dim">{right}</div> : null}</header> : null}<div className={flush ? '' : 'px-3 pb-3 ' + (title ? '' : 'pt-3')}>{children}</div></section>;

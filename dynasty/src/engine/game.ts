@@ -1,6 +1,7 @@
 import type { GameInput, GameResult, PlayLog, Pos, ScoreEvent, TeamBox } from '../core/types';
 import type { Rng } from '../core/rng';
 import { clamp } from '../core/util';
+import { convertChance, Pause, type Ask, type Beat, type Calls } from './calls';
 import { at, best, bump, front, shortName as nm, Squad, type Body } from './lineup';
 import { GOAL_LINE, SCHEMES, type Pers } from './strategy';
 import { T } from './tune';
@@ -22,7 +23,11 @@ export class Sim {
   running = false; rz = false; flagRate: [number, number];
   scoring: ScoreEvent[] = []; log: PlayLog[] = []; injuries: GameResult['injuries'] = [];
   wet: number; wind: number; cold: number; over = false;
-  constructor(public g: GameInput, public r: Rng) {
+  /** scores and answered calls, in order */ beats: Beat[] = [];
+  asked = 0; early = [0, 0]; late = 0; stops = 0; owed = '';
+  constructor(public g: GameInput, public r: Rng, public calls?: Calls) {
+    // halftime and single-snap calls change the plan for this game only
+    if (calls) this.g = g = { ...g, home: { ...g.home, strategy: { ...g.home.strategy } }, away: { ...g.away, strategy: { ...g.away.strategy } } };
     const crowd = g.neutral ? 0 : g.homeEdge * T.crowd;
     this.sq = [new Squad(g.home, 0, crowd + r.normal(0, T.day)), new Squad(g.away, 1, r.normal(0, T.day))];
     const w = g.weather, dome = w.kind === 'dome';
@@ -53,13 +58,54 @@ export class Sim {
     this.n++;
   }
 
+  /* ---------- the coach's calls ---------- */
+  /** The answer, or null when nobody is asking and the staff decides. */
+  ask(a: Pick<Ask, 'kind' | 'title' | 'text' | 'options' | 'staff'>): number | null {
+    const c = this.calls; if (!c || this.asked >= 7) return null;
+    const over = c.answers.indexOf(-1); if (over >= 0 && over <= this.asked) return null;
+    const v = c.answers[this.asked];
+    if (v === undefined) { if (!c.live) return null; throw new Pause({ ...a, q: this.ot ? 4 + this.ot : this.q, clock: Math.max(0, Math.round(this.clock)), home: this.box[0].points, away: this.box[1].points, poss: this.poss, down: this.down, dist: this.dist, ytg: this.ytg }); }
+    this.asked++; return clamp(v, 0, a.options.length - 1);
+  }
+  beat(side: 0 | 1, text: string) { this.beats.push({ side, text, q: this.ot ? 4 + this.ot : this.q, clock: this.ot ? 0 : Math.max(0, Math.round(this.clock)), home: this.box[0].points, away: this.box[1].points, ...(this.owed ? { did: this.owed } : {}) }); this.owed = ''; }
+  /** Fourth downs worth your time: a real choice, or a close game late. */
+  fourthCall(staff: 'go' | 'punt' | 'fg', second: boolean): 'go' | 'punt' | 'fg' {
+    const d = this.dist, y = this.ytg, diff = this.diff, half = this.q < 3 ? 0 : 1, close = !!this.ot || (this.q === 4 && this.clock < 420 && Math.abs(diff) <= 8), fg = this.fgProb(this.kicker(), y + 17), go = convertChance(d);
+    if (this.calls?.side !== this.poss || (this.ot && (d > 4 || (second && diff < -3)))) return staff;
+    const need = y > 65 ? 0.95 : y > 50 ? 0.72 : y > 38 ? 0.5 : fg > 0.55 ? 0.58 : 0.42;
+    if (close ? this.late >= 3 || (d > 12 && diff >= 0) : this.early[half]! >= 1 || y > 60 || Math.abs(go - need) > 0.15) return staff;
+    const kinds: ('go' | 'punt' | 'fg')[] = ['go']; if (y <= 43 && fg > 0.08) kinds.push('fg'); if (y >= 34 && !this.ot) kinds.push('punt');
+    if (kinds.length < 2 || !kinds.includes(staff)) return staff;
+    const pct = (v: number) => `About ${Math.round(v * 20) * 5}%`;
+    const a = this.ask({ kind: 'fourth', title: `Fourth and ${y <= d ? 'goal' : d}`, text: diff === 0 ? 'The game is tied.' : `You ${diff > 0 ? 'lead' : 'trail'} by ${Math.abs(diff)}.`, staff: kinds.indexOf(staff),
+      options: kinds.map((k) => k === 'go' ? { label: 'Go for it', note: `${pct(go)} to convert`, did: 'You went for it' } : k === 'fg' ? { label: `Kick the ${Math.round(y + 17)} yarder`, note: `${pct(fg)} to make it`, did: 'You sent out the kicker' } : { label: 'Punt', note: y < 45 ? 'Pin them deep' : 'Play for field position', did: 'You punted' }) });
+    if (a === null) return staff; if (close) this.late++; else this.early[half]!++;
+    const k = kinds[a]!; this.owed = k === 'go' ? 'You went for it' : k === 'fg' ? 'You sent out the kicker' : 'You punted'; return k;
+  }
+  halftime() {
+    const c = this.calls; if (!c) return; const s = this.sq[c.side].t.strategy, me = this.box[c.side], it = this.box[c.side ? 0 : 1], per = (a: number, b: number) => (b ? (a / b).toFixed(1) : '0.0'), d = me.points - it.points;
+    const a = this.ask({ kind: 'half', title: 'Halftime', text: d === 0 ? `Tied at ${me.points}.` : `You ${d > 0 ? 'lead' : 'trail'} ${me.points}-${it.points}.`, staff: 0, options: [
+      { label: 'Stay with the plan', note: '', did: '' }, { label: 'Throw more', note: `You average ${per(me.passYds, me.passAtt)} a pass`, did: '' }, { label: 'Run more', note: `You average ${per(me.rushYds, me.rushAtt)} a carry`, did: '' },
+      { label: 'Stop the run', note: `They average ${per(it.rushYds, it.rushAtt)} a carry`, did: '' }, { label: 'Stop the pass', note: `They average ${per(it.passYds, it.passAtt)} a pass`, did: '' }] });
+    if (a === 1 || a === 2) s.passLean = clamp(s.passLean + (a === 1 ? 25 : -25), 0, 100); if (a === 3 || a === 4) s.boxFocus = clamp(s.boxFocus + (a === 3 ? 30 : -30), 0, 100);
+  }
+  /** One defensive call on a snap that can decide the game. Returns what puts the plan back. */
+  stopCall(): (() => void) | null {
+    const c = this.calls, d = this.diff; if (!c || c.side === this.poss || this.ot || this.q !== 4 || this.clock > 300 || this.down < 3 || this.dist < 2 || Math.abs(d) > 8 || this.stops >= 2) return null;
+    const a = this.ask({ kind: 'stop', title: 'Get a stop', text: `They need ${this.dist}. ${d === 0 ? 'The game is tied.' : `You ${d < 0 ? 'lead' : 'trail'} by ${Math.abs(d)}.`}`, staff: 3, options: [
+      { label: 'Bring the house', note: 'More sacks, more open grass', did: 'You blitzed' }, { label: 'Drop into coverage', note: 'Hard to throw on, softer up front', did: 'You dropped back' }, { label: 'Load the box', note: 'Stuffs the run, leaves corners alone', did: 'You loaded the box' }, { label: 'Play it straight', note: 'Your normal defense', did: 'You played it straight' }] });
+    if (a === null) return null; this.stops++; const s = this.sq[c.side].t.strategy, { blitz, boxFocus } = s;
+    if (a === 0) s.blitz = 200; if (a === 1) { s.blitz = 0; s.boxFocus = 10; } if (a === 2) s.boxFocus = 95; this.owed = ['You blitzed', 'You dropped back', 'You loaded the box', 'You played it straight'][a]!;
+    return () => { s.blitz = blitz; s.boxFocus = boxFocus; };
+  }
+
   /* ---------- clock and possession ---------- */
   tick(sec: number) { const t = Math.min(sec, Math.max(0, this.clock)); this.clock -= sec; this.box[this.poss].top += t; }
   step(firstReceiver: 0 | 1) {
     if (this.ot) return this.overtime();
     if (this.clock <= 0) {
       this.clock = 900; this.q++;
-      if (this.q === 3) { this.to = [3, 3]; this.kickoff(firstReceiver); return; }
+      if (this.q === 3) { this.to = [3, 3]; this.halftime(); this.kickoff(firstReceiver); return; }
       if (this.q === 5) { this.q = 4; this.clock = 0; if (this.box[0].points !== this.box[1].points) { this.over = true; return; } this.startOvertime(); return; }
     }
     const before = this.clock; this.snap();
@@ -88,8 +134,9 @@ export class Sim {
   }
   redzone() { if (!this.rz && this.ytg <= 20) { this.rz = true; this.box[this.poss].redzone[1]++; } }
   score(side: 0 | 1, pts: number) { const b = this.box[side]; b.points += pts; const i = this.ot ? 4 : this.q - 1; b.q[i] = (b.q[i] ?? 0) + pts; }
-  event(side: 0 | 1, kind: ScoreEvent['kind'], text: string) { this.scoring.push({ q: this.ot ? 4 + this.ot : this.q, clock: this.ot ? 0 : Math.max(0, Math.round(this.clock)), side, kind, text, home: this.box[0].points, away: this.box[1].points }); }
+  event(side: 0 | 1, kind: ScoreEvent['kind'], text: string) { this.scoring.push({ q: this.ot ? 4 + this.ot : this.q, clock: this.ot ? 0 : Math.max(0, Math.round(this.clock)), side, kind, text, home: this.box[0].points, away: this.box[1].points }); if (this.calls) this.beat(side, text); }
   say(kind: string, text: string, at0?: { down: number; dist: number; ytg: number; side: 0 | 1 }) {
+    if (this.owed) this.beat(at0?.side ?? this.poss, text);
     const s = at0 ?? { down: this.down, dist: this.dist, ytg: this.ytg, side: this.poss };
     this.log.push({ q: this.ot ? 4 + this.ot : this.q, clock: this.ot ? 0 : Math.max(0, Math.round(this.clock)), ...s, text, home: this.box[0].points, away: this.box[1].points, kind });
   }
@@ -101,7 +148,12 @@ export class Sim {
     const by = (to ? 0 : 1) as 0 | 1, r = this.r; this.n++;
     const k = this.sq[by].take(fromSafety ? 'P' : 'K', this.n, r);
     const d = this.box[by].points - this.box[to].points;
-    if (!fromSafety && this.q === 4 && d < 0 && d >= -16 && this.clock < 130 && this.clock > 0) { // onside
+    let onside = !fromSafety && this.q === 4 && d < 0 && d >= -16 && this.clock < 130 && this.clock > 0;
+    if (!fromSafety && !this.ot && this.calls?.side === by && this.q === 4 && d < 0 && d >= -16 && this.clock < 300 && this.clock > 0) {
+      const a = this.ask({ kind: 'onside', title: 'Onside kick?', text: `You trail by ${-d} with ${this.to[by]} timeouts left.`, staff: onside ? 1 : 0, options: [{ label: 'Kick it deep', note: 'Trust your defense', did: 'You kicked deep' }, { label: 'Onside kick', note: 'About 10% to get it back', did: 'You tried the onside kick' }] });
+      if (a !== null) { onside = a === 1; this.owed = a ? 'You tried the onside kick' : 'You kicked deep'; }
+    }
+    if (onside) {
       this.tick(4);
       const got = r.chance(0.1);
       if (this.g.log) this.say('kick', `${nm(k)} onside kick, recovered by ${this.sq[got ? by : to].t.abbr}`, { down: 0, dist: 0, ytg: 65, side: by });
@@ -172,10 +224,15 @@ export class Sim {
     this.score(side, 6);
     const lead = this.box[side].points - this.box[other].points;
     if (this.q === 4 && this.clock <= 0 && !this.ot && lead > 2) { this.event(side, 'TD', text); if (this.g.log) this.say(kind, `${text}, TOUCHDOWN`, s0); return; }
-    const late = this.q === 4 && !this.ot, two = this.ot >= 2 || (late && [-2, -5, -10, 1, 5].includes(lead) && (lead < 0 || this.clock < 420)) || (this.q >= 3 && !this.ot && [-2, -10, -16, -18].includes(lead));
+    let asked = false; const late = this.q === 4 && !this.ot; let two = this.ot >= 2 || (late && [-2, -5, -10, 1, 5].includes(lead) && (lead < 0 || this.clock < 420)) || (this.q >= 3 && !this.ot && [-2, -10, -16, -18].includes(lead));
+    if (this.calls?.side === side && late && this.clock < 600 && [-5, -2, -1, 1, 5].includes(lead) && !(this.clock <= 0 && lead > 0)) {
+      const a = this.ask({ kind: 'pat', title: 'Kick or go for two?', text: `${text}, touchdown. You ${lead > 0 ? 'lead' : 'trail'} by ${Math.abs(lead)}.`, staff: two ? 1 : 0, options: [{ label: 'Kick the extra point', note: 'About 95%', did: '' }, { label: 'Go for two', note: 'About 45%', did: 'You went for two' }] });
+      if (a !== null) { two = a === 1; asked = two; }
+    }
     if (two) {
       this.event(side, 'TD', text);
       if (this.g.log) this.say(kind, `${text}, TOUCHDOWN`, s0);
+      if (asked) this.owed = 'You went for two';
       this.twoPoint(side);
     } else {
       this.n++; const k = this.sq[side].take('K', this.n, r), good = r.chance(clamp(0.965 + (k.p.attrs.kac - 76) * 0.002 - this.wind * 0.01 - this.wet * 0.01, 0.6, 0.995));
@@ -264,12 +321,12 @@ export class Sim {
     }
     if (this.flag()) return;
     if (this.down === 4) {
-      const c = this.fourth(second);
+      const c = this.fourthCall(this.fourth(second), second);
       if (c === 'punt') return this.punt();
       if (c === 'fg') { if (!this.fieldGoal() && this.ot) this.dead = true; return; }
     }
     const s0 = { down: this.down, dist: this.dist, ytg: this.ytg, side: off };
-    const l = this.passLogit(), pass = r.chance(sig(l)), o = pass ? this.pass(sig(l)) : this.rush(sig(l));
+    const reset = this.stopCall(), l = this.passLogit(), pass = r.chance(sig(l)), o = pass ? this.pass(sig(l)) : this.rush(sig(l)); reset?.();
     box.plays++;
     this.tick(pass && o.stop ? r.int(4, 7) : r.int(5, 7)); this.running = !o.stop;
     const conv = o.scored === 'off' || (o.lost === undefined && o.scored !== 'def' && o.yards >= this.dist);

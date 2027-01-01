@@ -2,8 +2,11 @@ import { useEffect, useRef, useState, type ReactNode } from 'react';
 import type { Game as GameT, World } from '../core/types';
 import { CONFS, TEAMS, team } from '../data/teams';
 import { ARCHETYPES } from '../program';
-import { advance, nextLabel, newWorld } from '../world';
+import { advance, gameToCall, nextLabel, newWorld, openGame } from '../world';
+import { Ceremony, slides, type Slide } from './Ceremony';
 import { starters } from './field';
+import { DraftShow } from './Draft';
+import { GameDay } from './GameDay';
 import { absWeek, gamesOf, phaseName, won } from './fmt';
 import { Home } from './Home';
 import { accent, BigLogo, Button, duo, Logo, Ovr, paper, Select, Stars, tone } from './kit';
@@ -22,9 +25,9 @@ export function App() {
   return <>{w ? <Game /> : <Menu />}<div role="status" aria-live="polite" className="pointer-events-none fixed inset-x-0 top-16 z-50 grid justify-items-center px-4">{t ? <p popover="manual" ref={(e) => { try { e?.showPopover(); } catch { /* already open */ } }} key={t.id} className={`rise fixed inset-x-0 bottom-auto top-16 m-auto mt-0 w-fit max-w-[92vw] rounded-md border px-4 py-2.5 text-sm text-ink shadow-lg ${t.bad ? 'border-bad bg-[#3a1d1a]' : 'border-line bg-raised'}`}>{t.text}</p> : null}</div></>;
 }
 const paint = () => new Promise<void>((r) => requestAnimationFrame(() => setTimeout(r, 0)));
-type Stage = { kind: 'game'; g: GameT } | { kind: 'run'; rows: Row[]; busy: boolean; why: string };
+type Stage = { kind: 'live' } | { kind: 'show'; list: Slide[] } | { kind: 'draft'; year: number } | { kind: 'game'; g: GameT } | { kind: 'run'; rows: Row[]; busy: boolean; why: string };
 function Game() {
-  const w = useWorld(), nav = useNav(); const [busy, setBusy] = useState(false), [menu, setMenu] = useState(false), [far, setFar] = useState(false), [stage, setStage] = useState<Stage | null>(null); const halt = useRef(false);
+  const w = useWorld(), nav = useNav(); const [busy, setBusy] = useState(false), [menu, setMenu] = useState(false), [far, setFar] = useState(false), [stage, setStage] = useState<Stage | null>(() => (w.live ? { kind: 'live' } : null)); const halt = useRef(false);
   const a = accent(w.userTeam), p = paper(w.userTeam), t = w.teams[w.userTeam]!, done = w.phase === 'training' && w.year - w.startYear + 1 >= 30;
   useEffect(() => { const s = document.documentElement.style; s.setProperty('--team', a.color); s.setProperty('--team-ink', a.ink); s.setProperty('--team-fo', p); document.title = `${team(w.userTeam).name}, ${w.year}`; }, [a.color, a.ink, p, w.userTeam, w.year]);
   /** One step. Hands back what happened to my team, or null when the world refused to move. */
@@ -36,9 +39,14 @@ function Game() {
     const stop = r.loss && game && !won(game, w.userTeam) ? 'Stopped after a loss' : r.hurt && hurt.length ? `Stopped: ${hurt[0]!.last} is hurt` : r.recruit && !w.autoRecruit && deciding.length ? `Stopped: ${deciding[0]!.player.last} is close to deciding` : '';
     return { label, game, off, notes: [...new Set([...hurt.map((x) => `${x!.pos} ${x!.last} is out ${x!.injury!.weeks}w`), ...deciding.map((x) => `${x!.player.pos} ${x!.player.last} is close to deciding`), ...fresh.filter((n) => n.kind === 'recruit').map((n) => n.text)])], stop };
   };
-  const step = async () => {
-    if (busy) return; setMenu(false); setBusy(true);
-    try { const r = await tick(); if (r) { go('home'); if (r.game && !calm()) setStage({ kind: 'game', g: r.game }); } } catch (e) { console.error(e); say('Something broke while simulating. Reload to go back to your last save.', true); } finally { setBusy(false); }
+  /** The draft plays before the other ceremonies of its step. */
+  const show = (drafted = false) => { if (!drafted && w.phase === 'portal' && w.step === 0 && w.archive.at(-1)?.draft?.length) { setStage({ kind: 'draft', year: w.archive.at(-1)!.year }); return true; } const list = slides(w); if (list.length) setStage({ kind: 'show', list }); return list.length > 0; };
+  /** `called` means you just watched the game, so it is not told again. */
+  const step = async (called = false) => {
+    if (busy) return; setMenu(false);
+    if (!called && loadRules().calls && gameToCall(w)) { if (act(openGame)) setStage({ kind: 'live' }); return; }
+    setBusy(true);
+    try { const r = await tick(); if (called) setStage(null); if (r) { go('home'); if (r.game && !called && !calm()) setStage({ kind: 'game', g: r.game }); else if (r.off || w.phase === 'recap') show(); } } catch (e) { console.error(e); say('Something broke while simulating. Reload to go back to your last save.', true); } finally { setBusy(false); }
   };
   const run = async (until: (x: World) => boolean) => {
     if (busy) return; setMenu(false); setFar(false); setBusy(true); halt.current = false; const rows: Row[] = []; let why = ''; setStage({ kind: 'run', rows, busy: true, why });
@@ -49,11 +57,11 @@ function Game() {
   return <><div inert={!!stage} className="mx-auto min-h-dvh max-w-7xl pb-[calc(var(--bug)+1rem+env(safe-area-inset-bottom))] md:pb-24 md:pl-24">
     <header className="sticky top-0 z-20 bg-bg"><button onClick={() => setMenu(!menu)} aria-expanded={menu} aria-label="Dynasty menu" className="flex min-h-13 w-full items-center gap-2.5 px-3 text-left"><Logo id={w.userTeam} size={34} /><span className="head min-w-0 flex-1 truncate text-2xl">{t.rank ? <span className="text-dim">{t.rank} </span> : null}{team(w.userTeam).name} <span className="num text-dim">{t.w}-{t.l}</span></span><span className="num shrink-0 text-right text-sm leading-tight text-dim">{w.year}<span className="block max-w-36 truncate">{phaseName(w)}</span></span><svg aria-hidden viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M4 7h16M4 12h16M4 17h16" /></svg></button>
       {menu ? <div className="rise absolute inset-x-3 top-14 z-30 grid gap-2 rounded-lg border border-line bg-raised p-3 shadow-xl sm:left-auto sm:w-80"><Button onClick={() => { setMenu(false); setFar(true); }}>Sim options</Button><Button onClick={() => { exportFile(); setMenu(false); }}>Export save file</Button><Button onClick={() => { exit(); go('home'); }}>Save and quit</Button><p className="text-sm text-dim">{getSaving() === 'saving' ? 'Saving' : getSaving() === 'error' ? 'Not saved' : 'Saved in this browser'}</p></div> : null}</header>
-    <main key={nav.page} className="rise px-3 pt-4" onClick={() => menu && setMenu(false)}>{nav.page === 'home' ? <Home w={w} advance={() => void step()} far={() => setFar(true)} /> : nav.page === 'season' ? <Season w={w} tab={nav.tab} setTab={set} /> : nav.page === 'recruiting' ? <Recruiting w={w} tab={nav.tab} setTab={set} /> : nav.page === 'team' ? <Team w={w} tab={nav.tab} setTab={set} /> : <Program w={w} tab={nav.tab} setTab={set} />}</main>
+    <main key={nav.page} className="rise px-3 pt-4" onClick={() => menu && setMenu(false)}>{nav.page === 'home' ? <Home w={w} advance={() => void step()} far={() => setFar(true)} show={() => show()} /> : nav.page === 'season' ? <Season w={w} tab={nav.tab} setTab={set} draft={(y) => setStage({ kind: 'draft', year: y })} /> : nav.page === 'recruiting' ? <Recruiting w={w} tab={nav.tab} setTab={set} /> : nav.page === 'team' ? <Team w={w} tab={nav.tab} setTab={set} /> : <Program w={w} tab={nav.tab} setTab={set} />}</main>
     <Scorebug w={w} busy={busy} done={done} step={() => void step()} far={() => setFar(true)} />
     <nav aria-label="Main" className="fixed inset-x-0 bottom-0 z-20 grid grid-cols-5 bg-panel pb-[env(safe-area-inset-bottom)] md:inset-y-0 md:right-auto md:w-20 md:grid-cols-1 md:content-start md:gap-2 md:pt-4">{PAGES.map(([k, l, icon]) => <button key={k} aria-current={nav.page === k ? 'page' : undefined} onClick={() => go(k)} className={`grid h-14 place-items-center content-center gap-0.5 text-xs md:h-16 ${nav.page === k ? 'font-semibold text-[var(--team)]' : 'text-dim hover:text-ink'}`}><svg aria-hidden viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" strokeLinecap="round">{icon}</svg>{l}</button>)}</nav>
     <Sheets w={w} />{far ? <SimSheet w={w} go={(u) => void run(u)} close={() => setFar(false)} /> : null}</div>
-    {stage?.kind === 'game' ? <Reveal g={stage.g} done={() => setStage(null)} /> : stage ? <Ticker w={w} rows={stage.rows} busy={stage.busy} why={stage.why} stop={() => { halt.current = true; }} close={() => setStage(null)} /> : null}</>;
+    {stage?.kind === 'draft' ? <DraftShow w={w} year={stage.year} done={() => { if (!(stage.year === w.year && show(true))) setStage(null); }} /> : stage?.kind === 'live' ? <GameDay w={w} finish={() => void step(true)} /> : stage?.kind === 'show' ? <Ceremony list={stage.list} close={() => setStage(null)} /> : stage?.kind === 'game' ? <Reveal g={stage.g} done={() => setStage(null)} /> : stage ? <Ticker w={w} rows={stage.rows} busy={stage.busy} why={stage.why} stop={() => { halt.current = true; }} close={() => setStage(null)} /> : null}</>;
 }
 /** The TV bar that never leaves: my team, this week's opponent, and the one button that moves time. */
 function Scorebug({ w, busy, done, step, far }: { w: World; busy: boolean; done: boolean; step: () => void; far: () => void }) {

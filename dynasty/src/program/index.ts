@@ -8,4 +8,5 @@ export * from './goals';
 export * from './carousel';
 export * from './leavers';
 export * from './year';
+export * from './overview';
 export { STATES } from './states';

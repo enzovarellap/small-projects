@@ -110,9 +110,11 @@ export function generateRecruitClass(rng: Rng, nextId: () => number, _year: numb
   const out: (Recruit & { shown: number })[] = []; let oi = 0;
   for (const stars of [5, 4, 3, 2, 1] as Stars[]) {
     const n = STAR_COUNT[stars], [blo, bhi, glo, ghi] = GEMS[stars], busts = rng.int(blo, bhi), gems = rng.int(glo, ghi), [m, sd, lo, hi] = OVR[stars];
+    // shuffled, or the order they are created in gives the verdict away: every list breaks ties by it
+    const verdict = rng.shuffle(Array.from({ length: n }, (_, i): -1 | 0 | 1 => (i < busts ? -1 : i < busts + gems ? 1 : 0)));
     for (let i = 0; i < n; i++) {
       const pos = stars === 5 ? five[i]! : stars === 4 ? four[i]! : others[oi++]!;
-      const gem = i < busts ? -1 : i < busts + gems ? 1 : 0;
+      const gem = verdict[i]!;
       const shown = clamp(rng.normal(m, sd), lo, hi), ovr = clamp(Math.round(shown + gem * (stars === 5 ? rng.range(1, 3) : rng.range(3, 7))), lo, hi);
       const u = rng.next(), kind: Recruit['kind'] = stars <= 3 && u < (371 / 3770) ? 'juco' : 'hs', year: Year = kind === 'hs' ? 0 : u < 229 / 3770 ? 1 : 2;
       const p = makePlayer(rng, nextId(), pos, ovr, stars, rollDev(rng, stars, gem), year, rng.weighted(TOWNS, (t) => t.w));

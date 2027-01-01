@@ -66,7 +66,7 @@ export function projectedRosters(w: World): RosterCount {
   const after = w.phase === 'portal' || w.phase === 'signing' || w.phase === 'training';
   const c: RosterCount = { total: w.teams.map(() => 0), pos: w.teams.map(() => Object.fromEntries(POSITIONS.map((p) => [p, 0])) as Record<Pos, number>) };
   const add = (t: number, p: Pos) => { c.total[t]!++; c.pos[t]![p]++; };
-  for (const id in w.players) { const p = w.players[id]!; if (p.teamId >= 0 && (after || p.year < 3)) add(p.teamId, p.pos); }
+  for (const id in w.players) { const p = w.players[id]!; if (p.teamId >= 0 && (after || p.year < 3 || (!!p.wantsRedshirt && !p.redshirt && (p.stats.gp ?? 0) <= 4))) add(p.teamId, p.pos); }
   for (const id in w.recruiting.recruits) { const r = w.recruiting.recruits[id]!; if (r.committedTo !== null && !r.signed) add(r.committedTo, r.player.pos); }
   return c;
 }

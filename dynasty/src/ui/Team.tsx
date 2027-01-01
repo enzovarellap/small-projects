@@ -2,12 +2,14 @@ import { useState } from 'react';
 import { POSITIONS, type DefScheme, type OffScheme, type Player, type Pos, type PracticePlan, type Strategy, type World } from '../core/types';
 import { gamesOf, kindName, weekName, won } from './fmt';
 import { Lineup } from './Lineup';
-import { Button, cls, Empty, Legend, Logo, Meter, Ovr, Panel, Paper, PlayerLink, Select, Tabs, TeamName } from './kit';
+import { Button, cls, DevLegend, DevMark, Empty, Legend, Logo, Meter, Ovr, Panel, Paper, PlayerLink, Select, Tabs, TeamName } from './kit';
 import { openSheet } from './nav';
+import { DepthChart } from './Depth';
+import { Redshirts } from './Redshirts';
 import { StatTable } from './Season';
 import { CATS } from './statcols';
 import { act } from './store';
-const TABS = [['lineup', 'Lineup'], ['roster', 'Roster'], ['schedule', 'Schedule'], ['strategy', 'Strategy'], ['practice', 'Practice'], ['stats', 'Stats']] as const;
+const TABS = [['lineup', 'Lineup'], ['depth', 'Depth chart'], ['roster', 'Roster'], ['redshirt', 'Redshirts'], ['schedule', 'Schedule'], ['strategy', 'Strategy'], ['practice', 'Practice'], ['stats', 'Stats']] as const;
 type T = (typeof TABS)[number][0];
 export const roster = (w: World, t: number) => Object.values(w.players).filter((p) => p.teamId === t);
 export const OFF: Record<OffScheme, string> = { spread: 'Spread', airraid: 'Air Raid', pro: 'Pro Style', power: 'Power Run', rpo: 'Spread RPO', option: 'Spread Option', flexbone: 'Flexbone Option', veer: 'Veer and Shoot', runshoot: 'Run and Shoot', pistol: 'Pistol' };
@@ -15,7 +17,7 @@ export const DEF: Record<DefScheme, string> = { '4-3': '4-3', '3-4': '3-4', '4-2
 export function Team({ w, tab, setTab }: { w: World; tab: string; setTab: (t: T) => void }) {
   const t = (TABS.some(([k]) => k === tab) ? tab : 'lineup') as T;
   if (t === 'stats') return <Paper><Tabs tabs={TABS} value={t} onChange={setTab} /><TeamStats w={w} id={w.userTeam} /></Paper>;
-  return <><Tabs tabs={TABS} value={t} onChange={setTab} />{t === 'roster' ? <Roster w={w} id={w.userTeam} /> : t === 'schedule' ? <Schedule w={w} id={w.userTeam} /> : t === 'lineup' ? <Lineup w={w} id={w.userTeam} /> : t === 'strategy' ? <Tactics w={w} /> : t === 'practice' ? <Practice w={w} /> : null}</>;
+  return <><Tabs tabs={TABS} value={t} onChange={setTab} />{t === 'depth' ? <DepthChart w={w} id={w.userTeam} /> : t === 'roster' ? <Roster w={w} id={w.userTeam} /> : t === 'schedule' ? <Schedule w={w} id={w.userTeam} /> : t === 'lineup' ? <Lineup w={w} id={w.userTeam} /> : t === 'strategy' ? <Tactics w={w} /> : t === 'redshirt' ? <Redshirts w={w} /> : t === 'practice' ? <Practice w={w} /> : null}</>;
 }
 const SIDES: Record<string, readonly Pos[]> = { all: POSITIONS, off: ['QB', 'HB', 'FB', 'WR', 'TE', 'LT', 'LG', 'C', 'RG', 'RT'], def: ['LE', 'RE', 'DT', 'LOLB', 'MLB', 'ROLB', 'CB', 'FS', 'SS'], st: ['K', 'P'] };
 export const Dot = ({ p }: { p: Player }) => p.injury ? <span className="text-bad" title={`${p.injury.name}, ${p.injury.weeks} weeks`}>out {p.injury.weeks}w</span> : p.form ? <span className={p.form > 0 ? 'text-good' : 'text-info'}>{p.form > 0 ? 'hot' : 'cold'}</span> : null;
@@ -23,7 +25,7 @@ export function Roster({ w, id }: { w: World; id: number }) {
   const [s, setS] = useState('all'); const [sort, setSort] = useState<'ovr' | 'pos' | 'year' | 'dev'>('ovr'); const mine = id === w.userTeam;
   const list = roster(w, id).filter((p) => SIDES[s]!.includes(p.pos)).sort((a, b) => sort === 'pos' ? POSITIONS.indexOf(a.pos) - POSITIONS.indexOf(b.pos) || b.ovr - a.ovr : sort === 'year' ? b.year - a.year || b.ovr - a.ovr : sort === 'dev' ? b.dev - a.dev || b.ovr - a.ovr : b.ovr - a.ovr);
   return <><div className="mb-3 flex gap-2"><Select label="Unit" value={s} onChange={setS}><option value="all">Everyone</option><option value="off">Offense</option><option value="def">Defense</option><option value="st">Specialists</option></Select><Select label="Sort" value={sort} onChange={(v) => setSort(v as 'ovr')}><option value="ovr">By overall</option><option value="pos">By position</option><option value="year">By class</option>{mine ? <option value="dev">By development</option> : null}</Select></div>
-    <div className="mb-3"><Legend /></div><Panel flush title={`${list.length} players`}><ul>{list.map((p) => <li key={p.id} className="flex items-center gap-3 border-t border-line px-3 py-2"><Ovr v={p.ovr} size="text-2xl" /><span className="w-11 text-sm text-dim">{p.pos}</span><span className="min-w-0 flex-1"><PlayerLink p={p} /><span className="num block text-xs text-faint">#{p.num}, {cls(p)}{mine ? `, ${['Normal', 'Impact', 'Star', 'Elite'][p.dev]}` : ''}</span></span><span className="text-sm"><Dot p={p} /></span></li>)}</ul></Panel></>;
+    <div className="mb-3 grid gap-2"><Legend />{mine ? <DevLegend /> : null}</div><Panel flush title={`${list.length} players`}><ul>{list.map((p) => <li key={p.id} className="flex items-center gap-3 border-t border-line px-3 py-2"><Ovr v={p.ovr} size="text-2xl" /><span className="w-11 text-sm text-dim">{p.pos}</span><span className="min-w-0 flex-1"><PlayerLink p={p} /><span className="num block text-xs text-faint">#{p.num}, {cls(p)}{mine && p.wantsRedshirt ? ', redshirting' : ''}</span></span>{mine ? <DevMark d={p.dev} short size={24} /> : null}<span className="text-sm"><Dot p={p} /></span></li>)}</ul></Panel></>;
 }
 export function Schedule({ w, id }: { w: World; id: number }) {
   const gs = gamesOf(w, id); const weeks = Array.from({ length: 14 }, (_, i) => i); const rows = [...weeks.map((k) => ({ k, g: gs.find((g) => g.week === k) })), ...gs.filter((g) => g.week > 13).map((g) => ({ k: g.week, g }))];

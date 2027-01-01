@@ -117,6 +117,10 @@ export function offseasonTraining(p: Player, rng: Rng, mods: TrainMods): Trainin
 
 /** A freshman who played four games or fewer, or anyone who asked to sit, keeps the year. One redshirt per career. */
 export const willRedshirt = (p: Player): boolean => !p.redshirt && (p.stats.gp ?? 0) <= 4 && (p.year === 0 || !!p.wantsRedshirt);
+/** Where a player stands: 'used' had his, 'burned' played too much, 'plan' you hold him to four games, 'auto' a freshman on pace to keep the year, 'open' still possible. */
+export type Redshirt = 'used' | 'burned' | 'plan' | 'auto' | 'open';
+export const REDSHIRT_GAMES = 4;
+export const redshirtOf = (p: Player): Redshirt => p.redshirt ? 'used' : (p.stats.gp ?? 0) > REDSHIRT_GAMES ? 'burned' : p.wantsRedshirt ? 'plan' : p.year === 0 ? 'auto' : 'open';
 /** Files the season in the career log, resets weekly state and moves the class up. 'graduates' means eligibility is over. */
 export function advanceYear(p: Player, year: number): 'returns' | 'redshirts' | 'graduates' {
   p.career.push({ year, teamId: p.teamId, ovr: p.ovr, cls: (p.redshirt ? 'RS ' : '') + YEAR_NAMES[p.year], stats: p.stats });

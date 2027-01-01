@@ -1,6 +1,6 @@
-import type { Game, Recruit, RecruitStage, World } from '../core/types';
+import type { Game, Recruit, RecruitStage, Trail, World } from '../core/types';
 import type { Rng } from '../core/rng';
-import { clamp } from '../core/util';
+import { clamp, MOTIVATION_LABEL } from '../core/util';
 import { team as seed } from '../data/teams';
 import { deps } from './deps';
 import { averageGrade, pipelineLevel, prestigeFit } from './interest';
@@ -85,6 +85,30 @@ function cut(w: World, r: Recruit, size: number): void {
 }
 const order = (r: Recruit) => { r.top = Object.keys(r.influence).map(Number).sort((a, b) => r.influence[b]! - r.influence[a]! || a - b); };
 
+type Before = Map<number, { stage: RecruitStage; to: number | null; offered: boolean; fit: boolean }>;
+/** Notes the user's board before the week, because lost prospects drop off it. */
+function watch(w: World): Before {
+  const m: Before = new Map(), t = w.userTeam, b = w.recruiting.boards[t] ?? {};
+  for (const k in w.recruiting.recruits) { const r = w.recruiting.recruits[k]!; delete r.prev; if (!b[r.id]) continue; r.prev = { ...r.influence }; m.set(r.id, { stage: r.stage, to: r.committedTo, offered: b[r.id]!.scholarship, fit: dealbreakerOk(w, t, r) }); }
+  return m;
+}
+/** What the week did to the user's board, good news first, each with its reason. */
+function report(w: World, before: Before): Trail[] {
+  const t = w.userTeam, out: Trail[] = [], rank = { won: 0, verbal: 1, flip: 2, step: 3, lost: 4 };
+  for (const [id, b] of before) {
+    const r = w.recruiting.recruits[id]!, who = title(r), mine = Math.round(r.prev?.[t] ?? 0), add = (kind: Trail['kind'], text: string) => out.push({ id, kind, text });
+    const why = (to: number) => !b.offered ? 'You had no offer out.' : !b.fit ? `You miss his dealbreaker, ${MOTIVATION_LABEL[r.player.dealbreaker!.key].toLowerCase()}.` : `They had ${Math.round(r.prev?.[to] ?? 0)} going into the week, you had ${mine}.`;
+    if (r.stage === 'committed' && b.stage !== 'committed') { if (r.committedTo === t) add('won', `${who} is locked in.`); else add('lost', `${who} picked ${seed(r.committedTo!).name}. ${b.to === r.committedTo ? 'He had already given his word.' : why(r.committedTo!)}`); }
+    else if (r.committedTo !== b.to) {
+      if (r.committedTo === t) add('verbal', `${who} gave you his word. Keep working until he reaches 100.`);
+      else if (b.to === t) add('lost', `${who} backed out of his commitment to you.`);
+      else if (r.committedTo === null) add('flip', `${who} backed out of ${seed(b.to!).name}. He is open again.`);
+      else add('lost', `${who} gave his word to ${seed(r.committedTo).name}. ${why(r.committedTo)}${r.top.includes(t) ? ' You can still flip him.' : ''}`);
+    } else if (r.stage !== b.stage) { if (r.top.includes(t)) add('step', `${who} has you in his ${STAGE_LABEL[r.stage]}.`); else add('lost', `${who} cut you from his ${STAGE_LABEL[r.stage]}. ${b.offered ? `You were at ${mine}.` : 'You had no offer out.'}`); }
+  }
+  return out.sort((a, b) => rank[a.kind] - rank[b.kind]);
+}
+
 /**
  * One week of recruiting. Call after this week's games are final and before world.week moves on,
  * so visits see their result. CPU boards should already be set (cpuBoards).
@@ -96,6 +120,8 @@ export function recruitingWeek(w: World, rng: Rng): void {
   const take = (r: Recruit, t: number, n: 1 | -1) => { counts.total[t]! += n; counts.pos[t]![r.player.pos] += n; };
   const games = new Map<number, Game>();
   for (const g of w.schedule) if (g.year === w.year && g.week === w.week && g.played && !g.neutral) games.set(g.home, g);
+
+  const watched = watch(w);
 
   // 1. influence
   for (const s of w.teams) {
@@ -174,5 +200,5 @@ export function recruitingWeek(w: World, rng: Rng): void {
       if (talentStars(r) >= 4 || win === w.userTeam || planOf(w, w.userTeam, r.id)) say(w, r, `${title(r)} verbally committed to ${seed(win).name}.`, win, talentStars(r) === 5 || win === w.userTeam);
     }
   }
-  rec.hoursUsed = {};
+  rec.hoursUsed = {}; rec.trail = report(w, watched);
 }

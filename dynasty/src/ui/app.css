@@ -36,6 +36,7 @@ table.t tr.on td { background: color-mix(in srgb, var(--team) 10%, transparent);
 .link.lit { stroke: var(--team); stroke-width: 5; }
 @media (prefers-reduced-motion: no-preference) {
   .deal { animation: deal .28s cubic-bezier(.2, .8, .3, 1); } @keyframes deal { from { transform: translateX(28px); opacity: 0 } }
+  .turn { animation: turn .5s cubic-bezier(.2, .8, .3, 1); } @keyframes turn { from { transform: perspective(900px) rotateY(88deg) scale(.94); opacity: .2 } }
   .pop { animation: pop .34s cubic-bezier(.2, 1.5, .4, 1); } @keyframes pop { from { transform: scale(.72) } }
   .grow-x { animation: growx .55s cubic-bezier(.2, .8, .3, 1); } @keyframes growx { from { transform: scaleX(0) } }
   .lit.fresh { stroke-dasharray: 200; animation: draw .6s ease-out; } @keyframes draw { from { stroke-dashoffset: 200 } to { stroke-dashoffset: 0 } }

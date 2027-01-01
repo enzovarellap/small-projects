@@ -161,12 +161,16 @@ export interface Recruit {
   knownMotivations: number; // how many of 3 the user has uncovered
   signed: boolean; visits: { teamId: number; week: number; done: boolean; delta: number }[];
   news: string[];
+  /** influence before the last week, for prospects on the user's board */ prev?: Record<number, number>;
 }
+/** What changed on the user's board last week. */
+export interface Trail { id: number; kind: 'won' | 'verbal' | 'step' | 'lost' | 'flip'; text: string }
 export interface RecruitingState {
   year: number; recruits: Record<number, Recruit>;
   /** per team board: recruit id -> plan. Max BOARD_MAX entries */ boards: Record<number, Record<number, RecruitPlan>>;
   /** per team, hours left this week after the plans and scouting are paid */ hoursUsed: Record<number, number>;
   portalOpen: boolean;
+  /** last week's report */ trail?: Trail[];
 }
 
 /* ---------- Program ---------- */
@@ -240,6 +244,9 @@ export interface Leaver { playerId: number; teamId: number; reason: 'Graduated' 
 export interface TrainingResult { playerId: number; before: number; after: number; xp: number; devBefore: Dev; devAfter: Dev }
 export interface NewsItem { year: number; week: number; kind: 'game' | 'recruit' | 'award' | 'coach' | 'injury' | 'program' | 'poll'; text: string; teamId?: number; big?: boolean }
 
+/** Trophies the season archive does not carry. */
+export interface Trophy { year: number; teamId: number; kind: 'natty' | 'conf' | 'cfp' | 'bowl' | 'rivalry'; name: string; line: string }
+export interface HallEntry { playerId: number; name: string; pos: Pos; num: number; teamId: number; year: number; from: number; stars: number; ovr: number; points: number; honors: string[]; stats: StatLine; draft: { round: number; pick: number } | null }
 export interface World {
   version: 1; seed: number; rng: number[]; year: number; startYear: number; phase: Phase; week: number; step: number;
   userTeam: number; userCoach: number; nextId: number;
@@ -251,6 +258,8 @@ export interface World {
   archive: SeasonArchive[]; recordBook: RecordEntry[]; news: NewsItem[];
   lastClass: { teamId: number; rank: number; points: number; signees: number[]; commits: number; nil: number; stars: number[] }[];
   fired?: boolean;
+  trophies?: Trophy[]; hall?: HallEntry[];
+  /** this week's game while the user is calling it: its own dice and his answers, so it can always be replayed */ live?: { game: number; rng: number[]; answers: number[] };
   /** staff runs the user's board / practice */ autoRecruit?: boolean; autoPractice?: boolean;
 }
 

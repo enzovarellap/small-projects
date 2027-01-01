@@ -6,6 +6,7 @@ import { coachXp } from './coaches';
 import { gradeFor, STARTERS } from './grades';
 import { modsFor } from './mods';
 import { rosterIndex, spend } from './team';
+import { willRedshirt } from '../players/progress';
 
 export const PORTAL_TARGET = 2000;
 const ROSTER_FLOOR = 46;
@@ -44,7 +45,7 @@ export function computeLeavers(world: World, rng: Rng): Leaver[] {
     const draftStay = modsFor(world, t.id).draftStay;
     for (const id of roster[t.id]!) {
       const p = world.players[id]!;
-      if (p.year === 3) { out.push({ playerId: id, teamId: t.id, reason: (proj.get(id) ?? 9) <= 7 ? 'NFL Draft' : 'Graduated', persuadable: false }); continue; }
+      if (p.year === 3 && !willRedshirt(p)) { out.push({ playerId: id, teamId: t.id, reason: (proj.get(id) ?? 9) <= 7 ? 'NFL Draft' : 'Graduated', persuadable: false }); continue; }
       const round = canGoPro(p) ? proj.get(id) : undefined;
       if (round) {
         let c = [0, 0.85, 0.55, 0.32, 0.18, 0.1, 0.05, 0.03][round]! * (1 - draftStay / 100);

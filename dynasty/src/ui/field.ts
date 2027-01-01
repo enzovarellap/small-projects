@@ -1,7 +1,7 @@
 import type { DefScheme, OffScheme, Player, Pos, World } from '../core/types';
 import { front } from '../engine/lineup';
 import { GOAL_LINE, SCHEMES, type Pers } from '../engine/strategy';
-import { ovrAt } from '../players';
+import { ovrAt, teamRatings } from '../players';
 /** Who the engine would send out, placed on the field. x and y are percentages of the field box. */
 export type Unit = 'off' | 'def' | 'st';
 export interface Spot { pos: Pos; n: number; x: number; y: number; p: Player | null; v: number }
@@ -59,6 +59,8 @@ export function phases(w: World, t: number) {
   const g = groups(w, t);
   return { pass: 0.4 * g.QB + 0.35 * g.Receivers + 0.25 * g.Blocking, run: 0.4 * g.Backs + 0.6 * g.Blocking, passD: 0.65 * g.Secondary + 0.35 * g.Rush, runD: 0.55 * g.Rush + 0.45 * g.Linebackers };
 }
+/** Team ratings again after a lineup change. */
+export function rateTeam(w: World): void { const x = w.teams[w.userTeam]!; Object.assign(x, teamRatings(Object.values(w.players).filter((p) => p.teamId === x.id), x.depth)); }
 /** Puts `cand` in the spot `cur` holds. If he starts somewhere else, the two trade places. */
 export function swapSpot(w: World, t: number, pos: Pos, cur: number, cand: number, from?: Pos): void {
   const d = w.teams[t]!.depth, a = d[pos].slice(); if (!a.includes(cand)) a.push(cand);

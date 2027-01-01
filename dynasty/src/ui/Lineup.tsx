@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import type { Pos, World } from '../core/types';
-import { autoDepth, ovrAt, teamRatings } from '../players';
-import { Button, cls, Legend, Ovr, Panel, PlayerLink, Select, tier } from './kit';
-import { canPlay, groups, packs, POS_NAME, spots, swapSpot, type Spot, type Unit } from './field';
+import { autoDepth, ovrAt } from '../players';
+import { Button, cls, DevMark, Legend, Ovr, Panel, PlayerLink, Select, tier } from './kit';
+import { canPlay, groups, packs, POS_NAME, rateTeam, spots, swapSpot, type Spot, type Unit } from './field';
 import { openSheet } from './nav';
 import { act } from './store';
 import { Dot, roster } from './Team';
@@ -31,11 +31,10 @@ export function Lineup({ w, id }: { w: World; id: number }) {
 function Spotlight({ w, spot, low, goLow }: { w: World; spot: Spot; low: Spot | null; goLow: () => void }) {
   const t = w.teams[w.userTeam]!, pos: Pos = spot.pos, ids = t.depth[pos].filter((i) => w.players[i]?.teamId === t.id), rest = roster(w, t.id).filter((p) => !ids.includes(p.id)).sort((a, b) => ovrAt(b, pos) - ovrAt(a, pos)); const [all, setAll] = useState(false);
   const where = new Map([...packs(w, t.id, 'off')[0]!.places.length ? [...spots(w, t.id, packs(w, t.id, 'off')[0]!.places), ...spots(w, t.id, packs(w, t.id, 'def')[0]!.places)] : []].filter((s) => s.p).map((s) => [s.p!.id, s.pos] as const));
-  const rate = (W: World) => { const x = W.teams[W.userTeam]!; Object.assign(x, teamRatings(roster(W, x.id), x.depth)); };
-  const start = (id: number) => act((W) => { swapSpot(W, W.userTeam, pos, spot.p?.id ?? 0, id, where.get(id)); W.teams[W.userTeam]!.autoDepth = false; rate(W); }, `${w.players[id]!.last} starts at ${pos}`);
+  const start = (id: number) => act((W) => { swapSpot(W, W.userTeam, pos, spot.p?.id ?? 0, id, where.get(id)); W.teams[W.userTeam]!.autoDepth = false; rateTeam(W); }, `${w.players[id]!.last} starts at ${pos}`);
   const order = [...ids].sort((a, b) => Number(b === spot.p?.id) - Number(a === spot.p?.id)), show = all ? order : order.slice(0, 7);
-  return <Panel title={POS_NAME[pos]} right={<Button small pressed={t.autoDepth} onClick={() => act((W) => { const x = W.teams[W.userTeam]!; x.autoDepth = !x.autoDepth; if (x.autoDepth) { x.depth = autoDepth(roster(W, x.id).filter((p) => !p.injury)); rate(W); } }, t.autoDepth ? 'You set the lineup now' : 'Best lineup set')}>Auto lineup</Button>} flush>
+  return <Panel title={POS_NAME[pos]} right={<Button small pressed={t.autoDepth} onClick={() => act((W) => { const x = W.teams[W.userTeam]!; x.autoDepth = !x.autoDepth; if (x.autoDepth) { x.depth = autoDepth(roster(W, x.id).filter((p) => !p.injury)); rateTeam(W); } }, t.autoDepth ? 'You set the lineup now' : 'Best lineup set')}>Auto lineup</Button>} flush>
     {low ? <button onClick={goLow} className="flex w-full items-center gap-2 border-t border-line px-3 py-2 text-left text-sm text-dim hover:text-ink">Weakest spot: {low.pos} <Ovr v={low.v} /> {low.p!.last}</button> : null}
-    <ol>{show.map((id) => { const p = w.players[id]!, on = id === spot.p?.id, at = where.get(id); return <li key={id} className={`flex items-center gap-2.5 border-t border-line px-3 py-2 ${on ? 'bg-raised' : ''}`}><Ovr v={ovrAt(p, pos)} size="text-2xl" /><span className="min-w-0 flex-1"><PlayerLink p={p} /><span className="num block text-xs text-faint">{p.pos}, {cls(p)}{at && !on ? `, starts at ${at}` : ''}{p.health < 60 ? `, ${Math.round(p.health)}% health` : ''} <Dot p={p} /></span></span>{on ? <span className="text-sm font-semibold">Starter</span> : <Button small disabled={!canPlay(p)} label={`Start ${p.first} ${p.last} at ${pos}`} onClick={() => start(id)}>Start</Button>}</li>; })}</ol>
+    <ol>{show.map((id) => { const p = w.players[id]!, on = id === spot.p?.id, at = where.get(id); return <li key={id} className={`flex items-center gap-2.5 border-t border-line px-3 py-2 ${on ? 'bg-raised' : ''}`}><Ovr v={ovrAt(p, pos)} size="text-2xl" /><span className="min-w-0 flex-1"><PlayerLink p={p} /><span className="num block text-xs text-faint">{p.pos}, {cls(p)}{at && !on ? `, starts at ${at}` : ''}{p.health < 60 ? `, ${Math.round(p.health)}% health` : ''} <Dot p={p} /></span></span><DevMark d={p.dev} short />{on ? <span className="text-sm font-semibold">Starter</span> : <Button small disabled={!canPlay(p)} label={`Start ${p.first} ${p.last} at ${pos}`} onClick={() => start(id)}>Start</Button>}</li>; })}</ol>
     <div className="grid gap-2 border-t border-line p-3">{order.length > 7 ? <Button small kind="ghost" onClick={() => setAll(!all)}>{all ? 'Show fewer' : `Show all ${order.length}`}</Button> : null}<Select label="Start someone from another position" value="" onChange={(v) => start(+v)}><option value="">Start someone from another position</option>{rest.filter(canPlay).slice(0, 40).map((p) => <option key={p.id} value={p.id}>{Math.round(ovrAt(p, pos))} here: {p.pos} {p.first} {p.last}</option>)}</Select></div></Panel>;
 }

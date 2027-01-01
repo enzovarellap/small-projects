@@ -58,6 +58,12 @@ describe('recruit class', () => {
     const prox = c.filter((r) => r.player.dealbreaker?.key === 'proximityToHome').length / c.length; expect(prox).toBeGreaterThan(0.14); expect(prox).toBeLessThan(0.36);
     expect(TOWNS.length).toBeGreaterThan(100); for (const pos of POSITIONS) expect(GROUPS[pos].length).toBe(6);
   });
+  it('gems and busts come mixed, in every order a list can have', () => {
+    for (const seed of [1, 2, 3]) for (const key of ['id', 'natRank'] as const) for (const stars of [4, 3]) {
+      const v = generateRecruitClass(Rng.fromSeed(seed), ids(), 2027).filter((r) => r.player.stars === stars && r.gem).sort((x, y) => x[key] - y[key]).map((r) => r.gem); let run = 1, longest = 1;
+      for (let i = 1; i < v.length; i++) { run = v[i] === v[i - 1] ? run + 1 : 1; longest = Math.max(longest, run); } expect(longest).toBeLessThan(stars === 4 ? 14 : 18);
+    }
+  });
   it('same seed, same class', () => expect(JSON.stringify(generateRecruitClass(Rng.fromSeed(11), ids(), 2027))).toBe(JSON.stringify(c)));
 });
 
