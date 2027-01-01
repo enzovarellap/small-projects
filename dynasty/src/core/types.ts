@@ -120,6 +120,7 @@ export interface Game {
   conf: boolean; rivalry?: string; name?: string; venue?: string;
   /** bracket slot for playoff games */ slot?: number;
   played: boolean; hs: number; as: number; ot: number;
+  /** rank of home and away at kickoff */ ranks?: [number | null, number | null]; /** playoff seeds of home and away */ seeds?: [number, number];
   box?: [TeamBox, TeamBox]; scoring?: ScoreEvent[]; players?: Record<number, StatLine>; log?: PlayLog[];
 }
 export interface PollEntry { teamId: number; rank: number; pts: number; prev: number | null }
@@ -249,6 +250,7 @@ export interface World {
   archive: SeasonArchive[]; recordBook: RecordEntry[]; news: NewsItem[];
   lastClass: { teamId: number; rank: number; points: number; signees: number[] }[];
   fired?: boolean;
+  /** staff runs the user's board / practice */ autoRecruit?: boolean; autoPractice?: boolean;
 }
 
 export interface TeamSeed {

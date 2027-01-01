@@ -1,0 +1,7 @@
+import type { Motivation } from '../core/types';
+export interface Pitch { key: string; name: string; motivations: [Motivation, Motivation, Motivation] }
+const S: Record<string, Motivation> = { AP: 'academicPrestige', CL: 'campusLifestyle', SA: 'stadiumAtmosphere', CS: 'coachStability', PS: 'playingStyle', PH: 'proximityToHome', CP: 'coachPrestige', CF: 'conferencePrestige', PT: 'playingTime', BE: 'brandExposure', CC: 'championshipContender', TR: 'programTradition', AF: 'athleticFacilities', PP: 'proPotential' };
+export const PITCHES: Pitch[] = `College Experience:AP CL SA|Team Player:CS PS PH|Campus Personality:CL PS PT|Gamer:CF PS PP|Standard Bearer:CP CF PS|Student of the Game:AP CP PH|Hometown Hero:CC TR PH|Status Seeker:BE CP CF|The Clutch:CS PS PT|Primetime Player:BE CC PT|Coach Connection:AF CP PH|Aspirational Goals:CC CP CF|House Call:BE CC CP|Football Influencer:BE PT PP|Clocked In:PS PT PP|Star Search:BE PT PH|Grassroots Traditionalist:TR PH SA|Conference Legend:CC CF PH|Sunday Player:CC CF PP|Gym Rat:AF BE PP`
+  .split('|').map((l) => { const [name, m] = l.split(':') as [string, string]; return { key: name.replace(/ /g, ''), name, motivations: m.split(' ').map((k) => S[k]!) as Pitch['motivations'] }; });
+/** How often each motivation is a dealbreaker. The other six never are. */
+export const DEALBREAKER_WEIGHT: Partial<Record<Motivation, number>> = { proximityToHome: 20, playingStyle: 17, playingTime: 15, coachPrestige: 13, championshipContender: 11, conferencePrestige: 9, proPotential: 8, brandExposure: 6 };

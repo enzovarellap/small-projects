@@ -1,0 +1,12 @@
+{
+  "nodes": {
+    "data":       { "needs": [],                                   "validator": "src/data" },
+    "players":    { "needs": ["data"],                             "validator": "src/players" },
+    "engine":     { "needs": ["players"],                          "validator": "src/engine" },
+    "season":     { "needs": ["data"],                             "validator": "src/season" },
+    "recruiting": { "needs": ["players"],                          "validator": "src/recruiting" },
+    "program":    { "needs": ["players"],                          "validator": "src/program" },
+    "world":      { "needs": ["engine", "season", "recruiting", "program"], "validator": "src/world" },
+    "ui":         { "needs": ["world"],                            "validator": "e2e" }
+  }
+}
