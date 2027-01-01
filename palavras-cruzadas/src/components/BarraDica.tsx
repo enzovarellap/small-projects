@@ -30,7 +30,7 @@ function Botao({ rotulo, testid, onClick, children }: { rotulo: string; testid: 
 
 export function BarraDica({ palavra, estado, onPasso, onGirar, onLista, onBanco, onCelula, onDica }: Props) {
   const n = palavra.pista.length;
-  const corpo = n > 105 ? 'text-[13px] leading-[1.22] sm:text-[16px]' : n > 70 ? 'text-[14px] leading-[1.25] sm:text-[16px]' : 'text-[16px] leading-[1.25]';
+  const corpo = n > 105 ? 'text-[13px] leading-[1.22] sm:text-[16px]' : n > 60 ? 'text-[14px] leading-[1.25] sm:text-[16px]' : 'text-[16px] leading-[1.25]';
   return (
     // Altura fixa: se ela mudasse a cada pista, a grade ficaria pulando.
     // O preventDefault no mousedown mantém o foco no campo, e o teclado aberto.
