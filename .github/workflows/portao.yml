@@ -48,12 +48,19 @@ jobs:
         run: npm run build:cobertura
       - id: partes
         run: echo "lista=$(node e2e/apoio/partes.mjs --lista)" >> "$GITHUB_OUTPUT"
+      - name: Build do dynasty
+        working-directory: dynasty
+        run: |
+          npm ci
+          npm audit --omit=dev
+          npm run build
       - name: Monta o site inteiro
         working-directory: .
         run: |
           mkdir _site
           cp site/index.html _site/
           cp -R palavras-cruzadas/dist-site _site/palavras-cruzadas
+          cp -R dynasty/dist _site/dynasty
       # É este pacote, sem refazer nada, que os testes abrem e que o pages.yml publica.
       - uses: actions/upload-artifact@v4
         with:
@@ -75,6 +82,46 @@ jobs:
           path: palavras-cruzadas/cobertura/dados
           if-no-files-found: error
           retention-days: 1
+
+  dynasty:
+    name: Dynasty (${{ matrix.parte }})
+    needs: base
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        parte: [regras, mundo, navegador]
+    defaults:
+      run:
+        working-directory: dynasty
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: dynasty/package-lock.json
+      - run: npm ci
+      - if: matrix.parte == 'regras'
+        run: npx vitest run --exclude 'src/world/**'
+      - if: matrix.parte == 'mundo'
+        run: npx vitest run src/world
+      - if: matrix.parte == 'navegador'
+        working-directory: palavras-cruzadas
+        run: |
+          npm ci
+          npx playwright install --with-deps --only-shell chromium
+      - if: matrix.parte == 'navegador'
+        uses: actions/download-artifact@v4
+        with:
+          name: site
+          path: _site
+      - name: Joga um ano no pacote que vai ao ar
+        if: matrix.parte == 'navegador'
+        run: node e2e/run.mjs --dist=../_site/dynasty
 
   navegador:
     name: Navegador (${{ matrix.parte }})
@@ -160,12 +207,12 @@ jobs:
     # Nome fixo para exigir na proteção da main: job pulado conta como aprovado, este nunca é pulado.
     name: Portão
     if: always()
-    needs: [base, navegador, cobertura]
+    needs: [base, dynasty, navegador, cobertura]
     runs-on: ubuntu-24.04
     timeout-minutes: 2
     permissions: {}
     steps:
       - working-directory: .
-        run: test "$RESULTADOS" = "success success success"
+        run: test "$RESULTADOS" = "success success success success"
         env:
           RESULTADOS: ${{ join(needs.*.result, ' ') }}

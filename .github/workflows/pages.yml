@@ -80,6 +80,10 @@ jobs:
           testar() { node "e2e/$1.mjs" --url="${SITE}palavras-cruzadas/" --falhas="e2e/falhas/no-ar-$1"; }
           testar site || testar site
           testar dupla || testar dupla
+      - name: Testa o dynasty no ar
+        run: |
+          testar() { node dynasty/e2e/run.mjs --url="${SITE}dynasty/"; }
+          testar || testar
       - if: failure()
         uses: actions/upload-artifact@v4
         with:

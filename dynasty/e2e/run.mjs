@@ -1,11 +1,14 @@
 // Plays the built app in a real browser, on a phone and on a desktop. Fails on any console error, page overflow or dead end.
+// --dist=<folder> tests a build that already exists; --url=<address> tests a published site. With neither, it builds first.
 import { createRequire } from 'node:module';
 import { mkdirSync } from 'node:fs';
-import { preview, build } from 'vite';
+import { join, resolve } from 'node:path';
+const opt = (n) => process.argv.find((a) => a.startsWith(`--${n}=`))?.slice(n.length + 3); const live = opt('url'), dist = opt('dist');
 const load = createRequire(import.meta.url);
-let pw; try { pw = load('playwright'); } catch { pw = load(load.resolve('playwright', { paths: (process.env.NODE_PATH ?? '').split(':').concat('/opt/node22/lib/node_modules') })); }
+let pw; try { pw = load('playwright'); } catch { pw = load(load.resolve('playwright', { paths: (process.env.NODE_PATH ?? '').split(':').concat(join(import.meta.dirname, '../../palavras-cruzadas/node_modules'), '/opt/node22/lib/node_modules').filter(Boolean) })); }
 const SHOTS = process.env.SHOTS; if (SHOTS) mkdirSync(SHOTS, { recursive: true });
-await build({ logLevel: 'error' }); const server = await preview({ preview: { port: 4317, strictPort: true }, logLevel: 'error' });
+let server = null;
+if (!live) { const { preview, build } = await import('vite'); if (!dist) await build({ logLevel: 'error' }); server = await preview({ preview: { port: 4317, strictPort: true }, ...(dist ? { build: { outDir: resolve(dist) } } : {}), logLevel: 'error' }); }
 const browser = await pw.chromium.launch(); const bad = []; const check = (ok, what) => { console.log(`${ok ? 'ok  ' : 'FAIL'} ${what}`); if (!ok) bad.push(what); };
 const logs = {};
 async function play(name, viewport, mobile) {
@@ -15,7 +18,7 @@ async function play(name, viewport, mobile) {
   const fits = async (s) => { const over = await p.evaluate(() => document.documentElement.scrollWidth - innerWidth); check(over <= 0, `${name}: ${s} fits the width${over > 0 ? ` (${over}px over)` : ''}`); await shot(s); };
   const btn = (n) => p.getByRole('button', { name: n, exact: true }); const nav = (n) => p.getByRole('navigation', { name: 'Main' }).getByRole('button', { name: n }).click(); const adv = async (n) => { await btn(n).click(); await p.getByText(/^Simulating/).first().waitFor({ state: 'detached', timeout: 120000 }); };
   const jump = async (n) => { await btn('Dynasty menu').click(); await adv(n); };
-  await p.goto('http://localhost:4317'); await p.getByText('Empty slot 1').waitFor(); await fits('menu');
+  await p.goto(live ?? 'http://localhost:4317'); await p.getByText('Empty slot 1').waitFor(); await fits('menu');
   await btn('New dynasty').first().click(); await p.getByPlaceholder('Search schools').fill('Boise'); await p.getByRole('button', { name: /Boise State/ }).click(); await p.getByPlaceholder('First name').fill('Jo'); await p.getByPlaceholder('Last name').fill('Rivers'); await fits('create');
   await btn('Start dynasty').click(); await p.getByText('Your program', { exact: true }).waitFor({ timeout: 60000 }); await fits('home-preseason');
   await nav('Recruit'); await p.getByRole('tab', { name: 'Find recruits' }).click(); await fits('find'); for (let i = 0; i < 3; i++) await p.getByRole('button', { name: /^Add .* to board$/ }).first().click();
@@ -37,4 +40,4 @@ async function play(name, viewport, mobile) {
   check(errors.length === 0, `${name}: no console errors${errors.length ? `: ${errors.slice(0, 3).join(' | ')}` : ''}`); await ctx.close();
 }
 const r = await Promise.allSettled([play('phone', { width: 375, height: 760 }, true), play('desktop', { width: 1280, height: 860 }, false)]); r.forEach((x) => { if (x.status === 'rejected') check(false, String(x.reason).slice(0, 900)); }); for (const k in logs) if (logs[k].length) console.log(k, logs[k].slice(0, 3).join('\n'));
-await browser.close(); await server.close(); console.log(bad.length ? `\n${bad.length} failed` : '\nall good'); process.exit(bad.length ? 1 : 0);
+await browser.close(); await server?.close(); console.log(bad.length ? `\n${bad.length} failed` : '\nall good'); process.exit(bad.length ? 1 : 0);
