@@ -1,12 +1,23 @@
 import { beforeAll, describe, expect, it } from 'vitest';
 import { POSITIONS, type Phase, type StatLine, type World } from '../core/types';
+import { ovrAfterMove } from '../players';
 import { TEAMS } from '../data/teams';
 import { fireStaff, hireStaff, releasePlayer, resetRosterNil, setRosterNil, takeJob } from '../program';
 import { classRankings, hoursLeft, scout } from '../recruiting';
-import { advance, newWorld, overLimit, rngOf, staffCuts } from './index';
+import { advance, canMove, moveTo, newWorld, overLimit, rngOf, staffCuts } from './index';
 const mean = (a: number[]) => a.reduce((x, y) => x + y, 0) / a.length;
 const fresh = (seed: number, teamId = 2) => { const w = newWorld({ seed, teamId, first: 'Ann', last: 'Bell', archetype: 'Recruiter' }); w.autoRecruit = true; w.autoPractice = true; return w; };
 const until = (w: World, f: (w: World) => boolean) => { for (let i = 0; i < 80 && !f(w); i++) { const e = advance(w); if (e) throw Error(`${w.year} ${w.phase}: ${e}`); } if (!f(w)) throw Error('never got there'); };
+describe('position changes', () => {
+  it('keeps his ratings, rebuilds his role and works once a year, offseason only', () => {
+    const w = fresh(77), t = w.teams[w.userTeam]!, p = Object.values(w.players).filter((x) => x.teamId === t.id && x.pos === 'SS').sort((a, b) => b.ovr - a.ovr)[0]!; const before = { ...p.attrs }, was = p.ovr;
+    expect(moveTo(w, p.id, 'FS')).toBeNull(); expect(p.pos).toBe('FS'); expect(p.attrs).toEqual(before); expect(Math.abs(p.ovr - was)).toBeLessThan(6);
+    expect(p.levels.length).toBe(6); p.levels.forEach((l, i) => expect(l).toBeLessThanOrEqual(p.caps[i]!)); expect(t.depth.FS).toContain(p.id); expect(t.depth.SS[0]).not.toBe(p.id);
+    expect(moveTo(w, p.id, 'SS')).toMatch(/already changed/); const q = Object.values(w.players).find((x) => x.teamId === t.id && x.pos === 'DT')!; expect(ovrAfterMove(q, 'CB')).toBeLessThan(q.ovr - 20);
+    advance(w); expect(canMove(w, q.id)).toMatch(/after the season/); expect(canMove(w, Object.values(w.players).find((x) => x.teamId === 5)!.id)).toMatch(/not on your roster/);
+    until(w, (x) => x.phase === 'preseason'); expect(JSON.parse(JSON.stringify(w)).year).toBe(w.year);
+  }, 120000);
+});
 /** Everything that must hold at any point of any season. */
 function sound(w: World) {
   const size = TEAMS.map(() => 0);

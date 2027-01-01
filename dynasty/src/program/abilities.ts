@@ -1,23 +1,23 @@
 import type { Coach, Mods } from '../core/types';
 
 export type CoachEvent = 'win' | 'loss' | 'recruitSigned' | 'levelUp' | 'maxGroup' | 'visitWin' | 'drafted' | 'gradeUp' | 'cfpWin' | 'award';
-export interface Archetype { key: string; group: 'Base' | 'Hybrid' | 'Leadership' | 'Elite' | 'Special'; perk: string; event: CoachEvent; xp: number; level: number; cost: number; need?: { text: string; ok: (c: Coach) => boolean } }
+export interface Archetype { key: string; group: 'Base' | 'Hybrid' | 'Leadership' | 'Elite' | 'Special'; perk: string; event: CoachEvent; xp: number; level: number; cost: number; /** the archetype this one branches from */ from?: string; need?: { text: string; ok: (c: Coach) => boolean } }
 
 /** Perks of the first eight come from the game. The last five are not published, so those perks are ours. */
 export const ARCHETYPES: Archetype[] = [
   { key: 'Recruiter', group: 'Base', perk: 'Firm Handshakes: +100 XP per recruit signed', event: 'recruitSigned', xp: 100, level: 1, cost: 10 },
   { key: 'Motivator', group: 'Base', perk: 'Grow Together: +7 XP per player level-up', event: 'levelUp', xp: 7, level: 1, cost: 10 },
   { key: 'Tactician', group: 'Base', perk: 'Winner: +450 XP per win', event: 'win', xp: 450, level: 1, cost: 10 },
-  { key: 'Architect', group: 'Hybrid', perk: 'Max Gains: +400 XP when a player maxes a skill group', event: 'maxGroup', xp: 400, level: 10, cost: 20 },
-  { key: 'Strategist', group: 'Hybrid', perk: "Show Don't Tell: +1,500 XP per prospect visiting for a win", event: 'visitWin', xp: 1500, level: 10, cost: 20 },
-  { key: 'Talent Developer', group: 'Hybrid', perk: 'Draft Dividends: +3,000 XP per player drafted', event: 'drafted', xp: 3000, level: 10, cost: 20 },
-  { key: 'Program Builder', group: 'Leadership', perk: 'Winning Together: +75 XP per school grade increase', event: 'gradeUp', xp: 75, level: 20, cost: 30, need: { text: '30 career wins', ok: (c) => c.w >= 30 } },
-  { key: 'CEO', group: 'Leadership', perk: 'Big Game Bonus: +12,500 XP per Playoff win', event: 'cfpWin', xp: 12500, level: 20, cost: 30, need: { text: 'a conference title', ok: (c) => c.confTitles > 0 || c.titles > 0 } },
-  { key: 'Elite Recruiter', group: 'Elite', perk: 'Closer: +300 XP per recruit signed', event: 'recruitSigned', xp: 300, level: 30, cost: 40, need: { text: 'three maxed Recruiter abilities', ok: (c) => maxed(c, 'Recruiter') >= 3 } },
-  { key: 'Master Motivator', group: 'Elite', perk: 'Everybody Grows: +20 XP per player level-up', event: 'levelUp', xp: 20, level: 30, cost: 40, need: { text: 'three maxed Motivator abilities', ok: (c) => maxed(c, 'Motivator') >= 3 } },
-  { key: 'Scheme Guru', group: 'Elite', perk: 'System Win: +1,200 XP per win', event: 'win', xp: 1200, level: 30, cost: 40, need: { text: 'three maxed Tactician abilities', ok: (c) => maxed(c, 'Tactician') >= 3 } },
-  { key: 'Rainmaker', group: 'Special', perk: 'Big Donors: +150 XP per recruit signed', event: 'recruitSigned', xp: 150, level: 15, cost: 20, need: { text: 'a program prestige of 50 or 25 wins', ok: (c) => c.prestige >= 50 || c.w >= 25 } },
-  { key: 'Visionary', group: 'Special', perk: 'Next Level: +1,500 XP per player drafted', event: 'drafted', xp: 1500, level: 15, cost: 20, need: { text: '25 career wins', ok: (c) => c.w >= 25 } },
+  { key: 'Architect', from: 'Motivator', group: 'Hybrid', perk: 'Max Gains: +400 XP when a player maxes a skill group', event: 'maxGroup', xp: 400, level: 10, cost: 20 },
+  { key: 'Strategist', from: 'Tactician', group: 'Hybrid', perk: "Show Don't Tell: +1,500 XP per prospect visiting for a win", event: 'visitWin', xp: 1500, level: 10, cost: 20 },
+  { key: 'Talent Developer', from: 'Motivator', group: 'Hybrid', perk: 'Draft Dividends: +3,000 XP per player drafted', event: 'drafted', xp: 3000, level: 10, cost: 20 },
+  { key: 'Program Builder', from: 'Architect', group: 'Leadership', perk: 'Winning Together: +75 XP per school grade increase', event: 'gradeUp', xp: 75, level: 20, cost: 30, need: { text: '30 career wins', ok: (c) => c.w >= 30 } },
+  { key: 'CEO', from: 'Strategist', group: 'Leadership', perk: 'Big Game Bonus: +12,500 XP per Playoff win', event: 'cfpWin', xp: 12500, level: 20, cost: 30, need: { text: 'a conference title', ok: (c) => c.confTitles > 0 || c.titles > 0 } },
+  { key: 'Elite Recruiter', from: 'Recruiter', group: 'Elite', perk: 'Closer: +300 XP per recruit signed', event: 'recruitSigned', xp: 300, level: 30, cost: 40, need: { text: 'three maxed Recruiter abilities', ok: (c) => maxed(c, 'Recruiter') >= 3 } },
+  { key: 'Master Motivator', from: 'Motivator', group: 'Elite', perk: 'Everybody Grows: +20 XP per player level-up', event: 'levelUp', xp: 20, level: 30, cost: 40, need: { text: 'three maxed Motivator abilities', ok: (c) => maxed(c, 'Motivator') >= 3 } },
+  { key: 'Scheme Guru', from: 'Tactician', group: 'Elite', perk: 'System Win: +1,200 XP per win', event: 'win', xp: 1200, level: 30, cost: 40, need: { text: 'three maxed Tactician abilities', ok: (c) => maxed(c, 'Tactician') >= 3 } },
+  { key: 'Rainmaker', from: 'Recruiter', group: 'Special', perk: 'Big Donors: +150 XP per recruit signed', event: 'recruitSigned', xp: 150, level: 15, cost: 20, need: { text: 'a program prestige of 50 or 25 wins', ok: (c) => c.prestige >= 50 || c.w >= 25 } },
+  { key: 'Visionary', from: 'Talent Developer', group: 'Special', perk: 'Next Level: +1,500 XP per player drafted', event: 'drafted', xp: 1500, level: 15, cost: 20, need: { text: '25 career wins', ok: (c) => c.w >= 25 } },
 ];
 export const ARCHETYPE_BY_KEY = new Map(ARCHETYPES.map((a) => [a.key, a]));
 
@@ -73,4 +73,12 @@ export const ABILITIES: Ability[] = [
 ];
 export const ABILITY_BY_KEY = new Map(ABILITIES.map((x) => [x.key, x]));
 const maxed = (c: Coach, arch: string) => ABILITIES.filter((x) => x.archetype === arch && c.abilities[x.key] === 4).length;
+/** Inside an archetype the abilities form a small tree: one trunk, two branches, then the crown that either branch opens. */
+export function abilityNeed(c: Coach, key: string): string | null {
+  const me = ABILITY_BY_KEY.get(key); if (!me || (c.abilities[key] ?? 0) > 0) return null; // tiers already bought stay open
+  const line = ABILITIES.filter((x) => x.archetype === me.archetype), i = line.indexOf(me), has = (n: number, t: number) => (c.abilities[line[n]!.key] ?? 0) >= t;
+  if (i === 0) return null;
+  if (i < 3) return has(0, 1) ? null : `Needs ${line[0]!.name} first`;
+  return has(1, 2) || has(2, 2) ? null : `Needs tier 2 of ${line[1]!.name} or ${line[2]!.name}`;
+}
 export const isUnlocked = (c: Coach, arch: string) => c.archetype === arch || c.abilities['@' + arch] === 1;

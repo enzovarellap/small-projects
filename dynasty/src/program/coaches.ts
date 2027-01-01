@@ -2,7 +2,7 @@ import { clamp } from '../core/util';
 import { TEAMS } from '../data/teams';
 import type { Coach, DefScheme, OffScheme, Role, World } from '../core/types';
 import type { Rng } from '../core/rng';
-import { ABILITIES, ABILITY_BY_KEY, ARCHETYPE_BY_KEY, isUnlocked, type CoachEvent } from './abilities';
+import { abilityNeed, ABILITIES, ABILITY_BY_KEY, ARCHETYPE_BY_KEY, isUnlocked, type CoachEvent } from './abilities';
 import { modsFor } from './mods';
 import { COACH_FIRST, COACH_LAST } from './names';
 import { STATES } from './states';
@@ -40,6 +40,7 @@ export function abilityCost(c: Coach, key: string): number | null { const a = AB
 function buy(c: Coach, key: string): string | null {
   const a = ABILITY_BY_KEY.get(key); if (!a) return 'Unknown ability';
   if (!isUnlocked(c, a.archetype)) return `Unlock the ${a.archetype} archetype first`;
+  const need = abilityNeed(c, key); if (need) return need;
   const cost = abilityCost(c, key); if (cost === null) return 'Already at the highest tier';
   if (c.points < cost) return `Not enough Coach Points: needs ${cost}, has ${c.points}`;
   c.points -= cost; c.abilities[key] = (c.abilities[key] ?? 0) + 1; return null;
@@ -56,6 +57,7 @@ function unlock(c: Coach, key: string): string | null {
   if (!isUnlocked(c, key)) {
     if (c.level < a.level) return `Requires coach level ${a.level}`;
     if (a.need && !a.need.ok(c)) return `Requires ${a.need.text}`;
+    if (a.from && !isUnlocked(c, a.from)) return `Requires the ${a.from} archetype`;
     if (c.points < a.cost) return `Not enough Coach Points: needs ${a.cost}, has ${c.points}`;
     c.points -= a.cost; c.abilities['@' + key] = 1;
   }
@@ -64,10 +66,10 @@ function unlock(c: Coach, key: string): string | null {
 /** CPU coaches invest what they have. */
 export function spendPoints(c: Coach, rng: Rng): void {
   for (let guard = 0; guard < 60; guard++) {
-    const open = ABILITIES.filter((a) => isUnlocked(c, a.archetype) && (abilityCost(c, a.key) ?? 1e9) <= c.points);
+    const open = ABILITIES.filter((a) => isUnlocked(c, a.archetype) && !abilityNeed(c, a.key) && (abilityCost(c, a.key) ?? 1e9) <= c.points);
     if (open.length) { buy(c, rng.pick(open).key); continue; }
     if (ABILITIES.some((a) => isUnlocked(c, a.archetype) && abilityCost(c, a.key) !== null)) return; // saving up
-    const next = [...ARCHETYPE_BY_KEY.values()].filter((a) => !isUnlocked(c, a.key) && c.level >= a.level && (!a.need || a.need.ok(c)) && a.cost <= c.points);
+    const next = [...ARCHETYPE_BY_KEY.values()].filter((a) => !isUnlocked(c, a.key) && c.level >= a.level && (!a.from || isUnlocked(c, a.from)) && (!a.need || a.need.ok(c)) && a.cost <= c.points);
     if (!next.length || unlock(c, rng.pick(next).key)) return;
   }
 }

@@ -68,6 +68,7 @@ export interface Player {
   /** user asked this player to sit to keep the redshirt */
   wantsRedshirt?: boolean;
   draft?: { year: number; round: number; pick: number } | null;
+  /** year of his last permanent position change, one a year */ moved?: number;
 }
 
 /** Depth chart: player ids per position, best first. */

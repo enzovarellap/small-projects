@@ -1,0 +1,93 @@
+import { useState, type ReactNode } from 'react';
+import type { Recruit, RecruitAction, World } from '../core/types';
+import { team } from '../data/teams';
+import * as R from '../recruiting';
+import { statLineText } from '../season';
+import { nextLabel, overLimit, staffCuts } from '../world';
+import { canPlay, groups, phases, starters } from './field';
+import { absWeek, clock, gamesOf, kindName, weekName, won } from './fmt';
+import { BigLogo, duo, fullName, Ovr, Stars, tone, type Tone } from './kit';
+import { go, openSheet } from './nav';
+import { ovrRange } from './Recruiting';
+import { act } from './store';
+/** The week as a short run of full-screen decisions. Steps are fixed when the week opens, so answering one never shuffles the rest. */
+interface Choice { label: string; note?: string; run: () => boolean | void }
+interface Card { t: Tone; kicker: ReactNode; title: ReactNode; body?: ReactNode; art?: ReactNode; backdrop?: ReactNode; choices: Choice[]; link?: [string, () => void] }
+const DARK: Tone = { bg: '#23262d', ink: '#f6f7f9' };
+/** Logos give way first on short screens, so the choices stay in view. */
+const art = () => (innerHeight < 820 ? 96 : 160);
+let run = { key: '', i: 0, steps: [] as string[] };
+const nextGame = (w: World) => gamesOf(w, w.userTeam).find((g) => !g.played);
+const myBoard = (w: World) => Object.keys(w.recruiting.boards[w.userTeam] ?? {}).map((i) => w.recruiting.recruits[+i]).filter((r): r is Recruit => !!r);
+const contact = (w: World) => !w.autoRecruit && R.isOpenSeason(w);
+/** What the matchup asks for: lean where the edge is bigger. Null when the plan already does. */
+function advice(w: World): { off: -1 | 0 | 1; def: -1 | 0 | 1; text: string } | null {
+  const g = nextGame(w); if (!g) return null; const opp = g.home === w.userTeam ? g.away : g.home, me = phases(w, w.userTeam), it = phases(w, opp), s = w.teams[w.userTeam]!.strategy, f = Math.round;
+  const o = me.pass - it.passD - (me.run - it.runD), d = it.pass - me.passD - (it.run - me.runD);
+  const off = Math.abs(o) < 2.5 ? 0 : o > 0 ? 1 : -1, def = Math.abs(d) < 2.5 ? 0 : d > 0 ? -1 : 1; // box focus: high stops the run
+  const needO = off && Math.sign(s.passLean - 50) !== off, needD = def && Math.sign(s.boxFocus - 50) !== def; if (!needO && !needD) return null;
+  return { off: needO ? off : 0, def: needD ? def : 0, text: [needO ? (off > 0 ? `Your passing game rates ${f(me.pass)} against their ${f(it.passD)} pass defense. That is your best edge.` : `Your run game rates ${f(me.run)} against their ${f(it.runD)} run defense. That is your best edge.`) : '', needD ? (def < 0 ? `They are more dangerous throwing: ${f(it.pass)} against your ${f(me.passD)} coverage.` : `They are more dangerous running: ${f(it.run)} against your ${f(me.runD)} front.`) : ''].filter(Boolean).join(' ') };
+}
+function plan(w: World): string[] {
+  const s: string[] = [], wk = absWeek(w), gs = gamesOf(w, w.userTeam), last = gs.filter((g) => g.played).at(-1), next = nextGame(w), t = w.teams[w.userTeam]!, c = w.coaches[w.userCoach]!;
+  if (last && last.week === wk - 1) s.push('result');
+  if (w.phase === 'preseason') { s.push('welcome'); if (overLimit(w)) s.push('cuts'); if (!t.staff.length) s.push('staff'); }
+  if (c.points >= 15) s.push('points');
+  if (next) s.push('game'); else if (w.phase !== 'preseason') s.push('over');
+  if (w.phase !== 'preseason' && next?.week === wk) { if (advice(w)) s.push('plan'); if (!w.autoPractice) { if (starters(w).some((p) => p.health < 55 && (p.practice === 'full' || p.practice === 'limited'))) s.push('rest'); if (starters(w).some((p) => p.health > 85 && p.practice === 'none')) s.push('fresh'); } }
+  if (!w.autoRecruit && !myBoard(w).length) s.push('board');
+  if (contact(w)) for (const r of targets(w)) s.push(`r${r.id}`);
+  s.push('go'); return s;
+}
+const LATE = { open: 0, top5: 1, top3: 2, verbal: 3, committed: 9 };
+/** Up to three prospects where this week's effort matters most. */
+const targets = (w: World) => myBoard(w).filter((r) => { const p = R.planOf(w, w.userTeam, r.id)!; return r.stage !== 'committed' && (r.stage === 'open' || r.top.includes(w.userTeam)) && (!p.scholarship || R.actionHours(p) < 40); }).sort((a, b) => LATE[b.stage] - LATE[a.stage] || Number(R.actionHours(R.planOf(w, w.userTeam, a.id)!) > 0) - Number(R.actionHours(R.planOf(w, w.userTeam, b.id)!) > 0) || a.natRank - b.natRank).slice(0, 3);
+const Duel = ({ l, a, b, t }: { l: string; a: number; b: number; t: [Tone, Tone] }) => { const k = Math.max(4, a - 50), m = Math.max(4, b - 50); return <div className="grid grid-cols-[2.2rem_1fr_2.2rem] items-center gap-2"><Ovr v={a} size="text-xl" /><div><p className="text-center text-sm">{l}</p><div className="mt-1 flex h-2 gap-0.5 overflow-hidden rounded-sm"><i className="grow-x origin-left" style={{ flex: k, background: t[0].bg, boxShadow: 'inset 0 0 0 1px #ffffff55' }} /><i className="grow-x origin-right" style={{ flex: m, background: t[1].bg, boxShadow: 'inset 0 0 0 1px #ffffff55' }} /></div></div><Ovr v={b} size="text-xl" /></div>; };
+
+function card(w: World, k: string, advance: () => void, far: () => void): Card {
+  const u = w.userTeam, t = w.teams[u]!, mine = tone(u), next = nextGame(w), wk = absWeek(w);
+  if (k === 'result') {
+    const g = gamesOf(w, u).filter((x) => x.played).at(-1)!, win = won(g, u), home = g.home === u, opp = home ? g.away : g.home, me = home ? g.hs : g.as, it = home ? g.as : g.hs;
+    let key = ''; for (const s of g.scoring ?? []) if ((s.home > s.away) === (g.hs > g.as) && s.home !== s.away) { key ||= `${s.text} (${s.q > 4 ? 'overtime' : `Q${s.q} ${clock(s.clock)}`})`; } else key = '';
+    const top = Object.entries(g.players ?? {}).map(([i, s]) => ({ p: w.players[+i], v: (s.passYds ?? 0) * 0.5 + (s.rushYds ?? 0) + (s.recYds ?? 0) + 25 * ((s.passTD ?? 0) + (s.rushTD ?? 0) + (s.recTD ?? 0)) + 30 * (s.sacks ?? 0) + 40 * (s.int ?? 0) + 5 * (s.tkl ?? 0), s })).filter((x) => x.p?.teamId === u).sort((a, b) => b.v - a.v).slice(0, 2);
+    return { t: win ? mine : DARK, kicker: `Final, ${kindName(g) || weekName(g.week).toLowerCase()}${g.ot ? ', overtime' : ''}`, title: <><span className="num block text-[min(13rem,46vw,19dvh)] leading-[.8]">{me}</span><span className="mt-3 block text-[.7em]">to {it}. {win ? 'You beat' : 'You lost to'} {team(opp).name}</span></>, backdrop: <BigLogo id={opp} size={art()} on={win ? mine.bg : undefined} />,
+      body: <>{key ? <p>{win ? 'You went' : `${team(opp).name} went`} ahead for good: {key}</p> : null}<ul className="mt-3 grid gap-1.5">{top.map(({ p, s }) => <li key={p!.id} className="flex items-start gap-2"><Ovr v={p!.ovr} /><span><b className="font-semibold">{p!.last}</b> {statLineText(p!.pos, s)}</span></li>)}</ul></>, choices: [{ label: 'Next', run: () => {} }], link: ['Box score and plays', () => openSheet('game', g.id)] };
+  }
+  if (k === 'welcome') return { t: mine, kicker: `${w.year} preseason`, title: w.year === w.startYear ? `${team(u).name} is yours` : `Year ${w.year - w.startYear + 1} at ${team(u).name}`, art: <BigLogo id={u} size={art()} />, body: <><div className="flex flex-wrap gap-x-4 gap-y-2">{([['Overall', t.ovr], ['Offense', t.off], ['Defense', t.def]] as const).map(([l, v]) => <span key={l} className="flex items-center gap-2"><Ovr v={v} size="text-2xl" />{l}</span>)}</div>{t.ad.goals[0] ? <p className="mt-4">Your athletic director expects: {t.ad.goals.find((g) => g.firm)?.text ?? t.ad.goals[0].text}.</p> : null}</>, choices: [{ label: 'Get to work', run: () => {} }], link: ['See my lineup', () => go('team', 'lineup')] };
+  if (k === 'cuts') return { t: DARK, kicker: 'Roster limit', title: `Cut ${overLimit(w)} players`, body: 'You can carry 85. Staff cuts let the lowest-rated depth go.', choices: [{ label: 'Let my staff cut', run: () => act((W) => staffCuts(W), 'Roster is at 85') }, { label: 'I will choose', run: () => go('team', 'roster') }] };
+  if (k === 'staff') return { t: mine, kicker: 'Hiring closes when the season starts', title: 'You have no support staff', body: `${t.dp.toLocaleString('en-US')} Dynasty Points are available for staff, facilities and NIL.`, choices: [{ label: 'Hire staff', run: () => go('program', 'staff') }] };
+  if (k === 'points') return { t: mine, kicker: 'Your coach', title: <><span className="num">{w.coaches[w.userCoach]!.points}</span> Coach Points to spend</>, body: 'Grow a branch of your skill tree.', choices: [{ label: 'Open the skill tree', run: () => go('program', 'coach') }] };
+  if (k === 'board') return { t: mine, kicker: 'Recruiting', title: 'Your board is empty', body: 'Start with players near home at the positions you lose this year.', choices: [{ label: 'Find recruits', run: () => go('recruiting', 'find') }, { label: 'Let my staff recruit', run: () => act((W) => { W.autoRecruit = true; }, 'Your staff runs the board') }] };
+  if (k === 'over') return { t: DARK, kicker: weekName(wk), title: `You finished ${t.w}-${t.l}`, body: 'The rest of the country is still playing, and recruits are still deciding.', choices: [{ label: 'Work on recruiting', run: () => go('recruiting', 'board') }] };
+  if (k === 'game' && next) {
+    const home = next.home === u, opp = home ? next.away : next.home, o = w.teams[opp]!, d = duo(u, opp), bye = next.week !== wk, rk = o.rank ? `No. ${o.rank} ` : '', gm = groups(w, u), go2 = groups(w, opp);
+    return { t: d[1], kicker: bye ? (w.phase === 'preseason' ? 'Your opener' : 'No game this week. Up next') : [weekName(next.week), kindName(next)].filter(Boolean).join(', '), title: next.neutral ? `${rk}${team(opp).name} on a neutral field` : home ? `${rk}${team(opp).name} ${bye ? 'visits' : 'is here'}` : `At ${rk}${team(opp).name}`, art: <BigLogo id={opp} size={art()} on={d[1].bg} />,
+      body: <div className="grid gap-2.5 rounded-md bg-[#101114] p-3 text-[#f6f7f9]"><p className="num flex justify-between text-sm font-semibold"><span>You, {t.w}-{t.l}</span><span>{team(opp).abbr}, {o.w}-{o.l}</span></p><Duel l="Offense" a={t.off} b={o.off} t={d} /><Duel l="Defense" a={t.def} b={o.def} t={d} /><Duel l="Quarterback" a={Math.round(gm.QB)} b={Math.round(go2.QB)} t={d} /></div>, choices: [{ label: bye ? 'Next' : 'Get ready', run: () => {} }], link: ['Scout their lineup', () => openSheet('team', opp)] };
+  }
+  if (k === 'plan') { const a = advice(w); if (a) { const title = a.off ? (a.off > 0 ? 'Throw on them' : 'Run at them') : a.def < 0 ? 'Take away the pass' : 'Load the box'; return { t: mine, kicker: 'Game plan', title, body: `${a.text} It stays in your plan until you change it.`, choices: [{ label: [a.off ? (a.off > 0 ? 'Pass more' : 'Run more') : '', a.def ? (a.def < 0 ? 'defend the pass' : 'stop the run') : ''].filter(Boolean).join(', ').replace(/^./, (x) => x.toUpperCase()), run: () => act((W) => { const s = W.teams[W.userTeam]!.strategy; if (a.off) s.passLean = a.off > 0 ? 65 : 35; if (a.def) s.boxFocus = a.def > 0 ? 65 : 35; }, 'Game plan set') }, { label: 'Keep my plan', run: () => {} }], link: ['All strategy settings', () => go('team', 'strategy')] }; } }
+  if (k === 'rest' || k === 'fresh') {
+    const tired = k === 'rest', ps = starters(w).filter((p) => (tired ? p.health < 55 && (p.practice === 'full' || p.practice === 'limited') : p.health > 85 && p.practice === 'none')).sort((a, b) => a.health - b.health);
+    if (ps.length) return { t: tired ? { bg: '#8f2418', ink: '#ffffff' } : mine, kicker: 'Practice', title: tired ? (ps.length === 1 ? `${ps[0]!.last} is worn down` : `${ps.length} starters are worn down`) : `${ps.length === 1 ? ps[0]!.last : `${ps.length} starters`} ${ps.length === 1 ? 'is' : 'are'} fresh again`, body: <><ul className="grid gap-1.5">{ps.slice(0, 5).map((p) => <li key={p.id} className="flex items-center gap-2"><Ovr v={p.ovr} /><span className="min-w-0 flex-1 truncate">{p.pos} {p.last}</span><span className="num">{Math.round(p.health)}% health</span></li>)}</ul><p className="mt-3">{tired ? 'Skipping practice heals them faster, but they can start the game cold.' : 'Full practice brings back their XP.'}</p></>, choices: [{ label: tired ? 'Rest them' : 'Back to full practice', run: () => act((W) => { for (const p of ps) W.players[p.id]!.practice = tired ? 'none' : 'full'; }, tired ? 'They sit out practice' : 'Back to full practice') }, { label: 'Leave it', run: () => {} }], link: ['Practice plan', () => go('team', 'practice')] };
+  }
+  if (/^r\d/.test(k)) { const r = w.recruiting.recruits[+k.slice(1)], p0 = r && R.planOf(w, u, r.id); if (r && p0 && r.stage !== 'committed') {
+    const p = r.player, me = Math.round(r.influence[u] ?? 0), rival = r.top.filter((x) => x !== u).sort((a, b) => (r.influence[b] ?? 0) - (r.influence[a] ?? 0))[0], it = rival == null ? 0 : Math.round(r.influence[rival] ?? 0), d = rival == null ? null : duo(u, rival);
+    const opts: (Choice & { g: number })[] = []; const now = R.weeklyGain(w, u, r, p0);
+    if (!p0.scholarship && !R.canOffer(w, u, r.id)) opts.push({ label: 'Offer a scholarship', note: `${R.SCHOLARSHIP_HOURS}h`, g: 99, run: () => act((W) => R.offerScholarship(W, W.userTeam, r.id), 'Scholarship offered') });
+    for (const a of ['house', 'friends', 'dm', 'social'] as RecruitAction[]) if (!p0.actions.includes(a) && !R.canToggle(w, u, r.id, a)) { const g = R.weeklyGain(w, u, r, { ...p0, actions: [...p0.actions, a] }) - now; opts.push({ label: R.ACTION_LABEL[a], note: `${R.ACTION_HOURS[a]}h, +${g.toFixed(1)} a week`, g, run: () => act((W) => R.toggleAction(W, W.userTeam, r.id, a), `${R.ACTION_LABEL[a]}: ${p.last}`) }); }
+    opts.sort((a, b) => b.g - a.g);
+    return { t: mine, kicker: <span className="flex flex-wrap items-center gap-2"><Ovr v={R.scoutView(r).ovr ?? ovrRange(r)} size="text-lg" />{p.pos}, {p.city}, {p.state} <Stars n={p.stars} /></span>, title: r.stage === 'verbal' ? `${fullName(p)} is ${r.committedTo === u ? 'yours for now' : 'leaning away'}` : r.stage === 'open' ? `Go after ${fullName(p)}` : `${fullName(p)} is down to ${r.stage === 'top3' ? 3 : 5}`,
+      body: <>{d ? <div className="flex h-14 overflow-hidden rounded-md text-2xl ring-2 ring-white/40" role="img" aria-label={`You ${me} percent, ${team(rival!).name} ${it} percent`}><span className="head grow-x flex origin-left items-center px-3" style={{ flex: Math.max(25, me), background: '#fff', color: '#101114' }}>You {me}</span><span className="head grow-x flex origin-right items-center justify-end px-3" style={{ flex: Math.max(25, it), background: '#101114', color: '#fff' }}>{team(rival!).abbr} {it}</span></div> : null}<p className="num mt-3">{Math.max(0, R.hoursLeft(w, u))} recruiting hours left this week.</p></>,
+      choices: opts.length ? opts.slice(0, 3) : [{ label: 'Nothing more to do now', run: () => {} }], link: ['Full scouting report', () => openSheet('recruit', r.id, myBoard(w).map((x) => x.id))] }; } }
+  if (k === 'go') { const out = starters(w).length, hurt = Object.values(w.players).filter((p) => p.teamId === u && !canPlay(p)).length, h = R.isOpenSeason(w) || w.phase === 'preseason' ? Math.max(0, R.hoursLeft(w, u)) : 0;
+    return { t: mine, kicker: weekName(wk), title: w.phase === 'preseason' ? 'Kick off the season' : next?.week === wk ? 'Ready to play' : 'On to next week', art: <BigLogo id={u} size={art()} />, body: <ul className="num grid gap-1">{out < 22 ? <li>{22 - out} empty spots in your lineup.</li> : null}{hurt ? <li>{hurt} {hurt === 1 ? 'player' : 'players'} out.</li> : null}<li>{w.autoRecruit ? 'Your staff is running recruiting.' : `${h} recruiting hours not used.`}</li></ul>, choices: [{ label: nextLabel(w), run: () => { advance(); return false; } }, { label: 'Sim further', run: () => { far(); return false; } }], ...(h >= 50 && !w.autoRecruit ? { link: ['Spend the hours', () => go('recruiting', 'board')] as [string, () => void] } : {}) }; }
+  return { t: mine, kicker: 'Done', title: 'All set here', choices: [{ label: 'Next', run: () => {} }] };
+}
+export function Deck({ w, advance, far }: { w: World; advance: () => void; far: () => void }) {
+  const [, tick] = useState(0); const key = `${w.seed}-${w.userTeam}-${w.year}-${w.phase}-${w.week}-${w.step}`; if (run.key !== key) run = { key, i: 0, steps: plan(w) };
+  const at = Math.min(run.i, run.steps.length - 1), k = run.steps[at]!, c = card(w, k, advance, far); const to = (i: number) => { run.i = Math.max(0, Math.min(run.steps.length - 1, i)); tick((n) => n + 1); window.scrollTo(0, 0); };
+  return <section aria-label="This week" className="relative -mx-3 -mt-4 flex min-h-[calc(100dvh-10.4rem)] flex-col overflow-clip transition-colors duration-300 md:mx-0 md:mt-0 md:min-h-[40rem] md:rounded-lg" style={{ background: c.t.bg, color: c.t.ink }}>
+    <ol className="flex gap-1.5 px-4 md:px-6">{run.steps.map((s, i) => <li key={s} className="flex-1"><button aria-label={`Step ${i + 1} of ${run.steps.length}`} aria-current={i === at ? 'step' : undefined} onClick={() => to(i)} className="flex h-9 w-full items-center"><i className="h-1.5 w-full rounded-full transition-opacity duration-300" style={{ background: 'currentColor', opacity: i <= at ? 1 : 0.3 }} /></button></li>)}</ol>
+    <div key={key + k} className="deal flex flex-1 flex-col px-4 pb-4 md:px-6 md:pb-6">{c.backdrop ? <div aria-hidden className="absolute right-3 top-12">{c.backdrop}</div> : null}<div className="relative font-medium">{c.kicker}</div>{c.art ? <div className="mt-4">{c.art}</div> : null}<h1 className="big relative mt-4 max-w-[9em] max-md:[@media(max-height:820px)]:!text-[3.3rem]">{c.title}</h1>{c.body ? <div className="relative mt-4 max-w-lg text-[1.05rem]">{c.body}</div> : null}
+      <div className="sticky bottom-[calc(var(--bug)+env(safe-area-inset-bottom))] mt-auto grid max-w-xl gap-2 pt-4 md:static" style={{ background: c.t.bg }}>{c.choices.map((x, i) => <button key={x.label} onClick={() => { if (x.run() !== false) to(run.i + 1); }} className={`flex items-center justify-between gap-3 rounded-lg text-left font-semibold transition active:scale-[.98] ${i ? 'min-h-12 px-4' : 'min-h-16 px-5 text-lg'}`} style={i ? { background: 'color-mix(in srgb, currentColor 14%, transparent)' } : { background: c.t.ink, color: c.t.ink === '#ffffff' || c.t.ink === '#f6f7f9' ? '#101114' : '#ffffff' }}><span>{x.label}</span>{x.note ? <span className="num shrink-0 text-sm font-medium">{x.note}</span> : null}</button>)}
+        <div className="flex min-h-11 items-center justify-between gap-3 text-[.95rem]">{c.link ? <button onClick={c.link[1]} className="min-h-11 underline underline-offset-4">{c.link[0]}</button> : <span />}{k !== 'go' && c.choices[0]!.label !== 'Next' ? <button onClick={() => to(run.i + 1)} className="min-h-11 underline underline-offset-4">Skip</button> : null}</div></div></div></section>;
+}

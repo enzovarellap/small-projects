@@ -2,18 +2,18 @@ import { useState } from 'react';
 import type { Game, TeamBox, World } from '../core/types';
 import { team } from '../data/teams';
 import { clock, kindName, weekName } from './fmt';
-import { accent, Empty, Logo, Panel, PlayerLink, Tabs } from './kit';
+import { BigLogo, duo, Empty, Logo, Ovr, Panel, PlayerLink, Tabs, type Tone } from './kit';
 import { openSheet } from './nav';
 import { CATS } from './statcols';
-const Bar = ({ l, a, h, av, hv, g }: { l: string; a: string | number; h: string | number; av: number; hv: number; g: Game }) => { const s = av + hv || 1; return <div><div className="num flex justify-between text-sm"><span className="font-medium">{a}</span><span className="text-dim">{l}</span><span className="font-medium">{h}</span></div><div className="mt-1 flex h-1 gap-0.5"><i style={{ width: `${(Math.max(0, av) / s) * 100}%`, background: accent(g.away).color }} /><i className="flex-1" style={{ background: accent(g.home).color }} /></div></div>; };
+const Bar = ({ l, a, h, av, hv, g }: { l: string; a: string | number; h: string | number; av: number; hv: number; g: Game }) => { const s = av + hv || 1; return <div><div className="num flex justify-between text-sm"><span className="font-medium">{a}</span><span className="text-dim">{l}</span><span className="font-medium">{h}</span></div><div className="mt-1 flex h-2 gap-0.5 overflow-hidden rounded-sm"><i style={{ width: `${(Math.max(0, av) / s) * 100}%`, background: duo(g.away, g.home)[0].bg, boxShadow: 'inset 0 0 0 1px #00000026' }} /><i className="flex-1" style={{ background: duo(g.away, g.home)[1].bg, boxShadow: 'inset 0 0 0 1px #00000026' }} /></div></div>; };
 export function GameSheet({ w, id }: { w: World; id: number }) {
   const g = w.schedule.find((x) => x.id === id); const [tab, setTab] = useState<'sum' | 'box' | 'plays'>('sum'); const [side, setSide] = useState<0 | 1>(1); const [dr, setDr] = useState(false);
   if (!g) return <Empty>This game is from a past season. Only results are kept.</Empty>;
-  const side2 = (t: number, pts: number) => <button onClick={() => openSheet('team', t)} className="grid justify-items-center gap-1"><Logo id={t} size={60} /><span className="text-center text-sm font-medium">{w.teams[t]!.rank ? <span className="num text-dim">{w.teams[t]!.rank} </span> : null}{team(t).name}</span><span className="num text-xs text-dim">{w.teams[t]!.w}-{w.teams[t]!.l}</span>{g.played ? <span className="head num text-5xl">{pts}</span> : null}</button>;
+  const d = duo(g.away, g.home); const side2 = (t: number, pts: number, c: Tone) => <button onClick={() => openSheet('team', t)} className="grid content-start justify-items-center gap-1 px-2 pb-4 pt-5" style={{ background: c.bg, color: c.ink }}><BigLogo id={t} size={76} on={c.bg} /><span className="text-center font-semibold">{w.teams[t]!.rank ? <span className="num">{w.teams[t]!.rank} </span> : null}{team(t).name}</span><span className="num text-sm">{w.teams[t]!.w}-{w.teams[t]!.l}</span>{g.played ? <span className="pop head num text-8xl">{pts}</span> : <span className="mt-1"><Ovr v={w.teams[t]!.ovr} size="text-4xl" /></span>}</button>;
   const box = g.box; const q = (b: TeamBox) => b.q;
   return <div className="grid gap-3">
     <p className="text-center text-sm text-dim">{[kindName(g), weekName(g.week), g.neutral ? g.venue ?? 'Neutral site' : team(g.home).stadium].filter(Boolean).join(', ')}</p>
-    <div className="grid grid-cols-2 items-start gap-4">{side2(g.away, g.as)}{side2(g.home, g.hs)}</div>
+    <div className="-mx-3 grid grid-cols-2">{side2(g.away, g.as, d[0])}{side2(g.home, g.hs, d[1])}</div>
     {!g.played ? <Preview w={w} g={g} /> : !box ? <Empty>No box score kept for this game.</Empty> : <>
       <div className="scroll-x rounded-lg border border-line bg-panel"><table className="t num"><thead><tr><th>Final{g.ot ? ' (OT)' : ''}</th>{[1, 2, 3, 4].map((i) => <th key={i} className="r">{i}</th>)}{g.ot ? <th className="r">OT</th> : null}<th className="r">T</th></tr></thead><tbody>{([[g.away, 1], [g.home, 0]] as const).map(([t, i]) => <tr key={t}><td>{team(t).abbr}</td>{q(box[i]).slice(0, g.ot ? 5 : 4).map((x, k) => <td key={k} className="r">{x}</td>)}<td className="r font-semibold">{box[i].points}</td></tr>)}</tbody></table></div>
       <Tabs tabs={[['sum', 'Summary'], ['box', 'Box score'], ...(g.log?.length ? [['plays', 'Play by play'] as const] : [])]} value={tab} onChange={setTab} />

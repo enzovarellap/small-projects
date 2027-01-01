@@ -3,7 +3,7 @@ import { clamp } from '../core/util';
 import type { Game, Player, Pos, TeamSide, TeamState, TrainingResult, Weather, World } from '../core/types';
 import { CONFS, TEAMS } from '../data/teams';
 import { defaultStrategy, simGame } from '../engine';
-import { advanceYear, autoDepth, CAMP_MIN, computeOvr, gameXp, generateRecruitClass, generateRoster, giveXp, offseasonTraining, teamRatings, walkOn, weeklyPractice } from '../players';
+import { advanceYear, autoDepth, CAMP_MIN, computeOvr, gameXp, generateRecruitClass, generateRoster, giveXp, movePlayer, offseasonTraining, teamRatings, walkOn, weeklyPractice } from '../players';
 import { advancePostseason, applyResult, archiveSeason, buildSchedule, finalAwards, heismanWatch, initRecords, makeConfChampionships, makePostseason, updatePoll, updateRecords } from '../season';
 import { cpuBoards, openPortal, recruitingWeek, setRecruitingDeps, signClass, startClass } from '../recruiting';
 import { assign, carousel, coachXp, computeLeavers, cutDown, endOfYearProgram, evaluateGoals, generateCoach, gradeFor, initTeam, modsFor, refreshBudgets, refreshGrades, removeLeavers, runDraft, staffTeams, startSeasonProgram, tickEquipment, updateGoals } from '../program';
@@ -113,6 +113,13 @@ export function nextLabel(w: World): string {
   }
 }
 
+/** Permanent position changes are an offseason job. */
+export const canMove = (w: World, id: number): string | null => { const p = w.players[id]; return !p || p.teamId !== w.userTeam ? 'He is not on your roster.' : !['portal', 'signing', 'training', 'preseason'].includes(w.phase) ? 'Position changes open after the season, from the portal until preseason ends.' : p.moved === w.year ? 'He already changed position this year.' : null; };
+export function moveTo(w: World, id: number, pos: Pos): string | null {
+  const e = canMove(w, id); if (e) return e; const p = w.players[id]!; if (p.pos === pos) return 'He already plays there.';
+  const d = w.teams[p.teamId]!.depth; for (const k in d) d[k as Pos] = d[k as Pos].filter((i) => i !== id);
+  movePlayer(p, pos); p.moved = w.year; rate(w, true); return null;
+}
 export const overLimit = (w: World) => Math.max(0, Object.values(w.players).filter((p) => p.teamId === w.userTeam).length - 85);
 /** Lets the staff cut the lowest-rated depth down to 85. */
 export function staffCuts(w: World): void { cache.clear(); cutDown(w, w.userTeam); rate(w, true); }

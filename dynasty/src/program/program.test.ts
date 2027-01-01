@@ -98,11 +98,13 @@ describe('money', () => {
 describe('coaches', () => {
   it('abilities feed the mods', () => {
     const c = w.coaches[w.userCoach]!, t = w.teams[w.userTeam]!; c.points = 500; c.archetype = 'Recruiter'; c.abilities = {}; const key = 'Recruiter/Long Weeks', before = P.modsFor(w, t.id).recruitHours;
-    for (let i = 0; i < 4; i++) expect(P.buyAbility(w, c.id, key)).toBeNull();
+    expect(P.buyAbility(w, c.id, key)).toMatch(/Persuasive Personality/); expect(P.buyAbility(w, c.id, 'Recruiter/Persuasive Personality')).toBeNull(); c.points = 500;
+    expect(P.buyAbility(w, c.id, 'Recruiter/Family Table')).toMatch(/tier 2/); for (let i = 0; i < 4; i++) expect(P.buyAbility(w, c.id, key)).toBeNull(); expect(P.abilityNeed(c, 'Recruiter/Family Table')).toBeNull();
     expect(P.modsFor(w, t.id).recruitHours - before).toBe(60); expect(c.points).toBe(430); expect(P.buyAbility(w, c.id, key)).toMatch(/highest/);
-    expect(P.buyAbility(w, c.id, 'CEO/Gainz Getter')).toMatch(/Unlock/); expect(P.unlockArchetype(w, c.id, 'CEO')).toMatch(/level 20/); c.level = 20; expect(P.unlockArchetype(w, c.id, 'CEO')).toMatch(/conference title/); c.confTitles = 1; expect(P.unlockArchetype(w, c.id, 'CEO')).toBeNull(); expect(c.archetype).toBe('CEO'); expect(P.buyAbility(w, c.id, 'Recruiter/Advanced Look')).toBeNull();
-    c.points = 0; expect(P.buyAbility(w, c.id, 'CEO/Gainz Getter')).toMatch(/Coach Points/);
+    expect(P.buyAbility(w, c.id, 'CEO/Gainz Getter')).toMatch(/Unlock/); expect(P.unlockArchetype(w, c.id, 'CEO')).toMatch(/level 20/); c.level = 20; expect(P.unlockArchetype(w, c.id, 'CEO')).toMatch(/conference title/); c.confTitles = 1; expect(P.unlockArchetype(w, c.id, 'CEO')).toMatch(/Strategist/); for (const k of ['Strategist']) expect(P.unlockArchetype(w, c.id, k)).toMatch(/Tactician/); for (const k of ['Tactician', 'Strategist', 'CEO']) expect(P.unlockArchetype(w, c.id, k)).toBeNull(); expect(c.archetype).toBe('CEO'); expect(P.buyAbility(w, c.id, 'Recruiter/Advanced Look')).toBeNull();
+    c.points = 0; c.abilities['CEO/More The Merrier'] = 1; expect(P.buyAbility(w, c.id, 'CEO/Gainz Getter')).toMatch(/Coach Points/);
   });
+  it('every archetype grows from one that opens earlier, down to a base trunk', () => { for (const a of P.ARCHETYPES) { let x = a, n = 0; while (x.from) { const up = P.ARCHETYPE_BY_KEY.get(x.from)!; expect(up.level).toBeLessThan(x.level); x = up; expect(++n).toBeLessThan(5); } expect(x.group).toBe('Base'); } });
   it('13 archetypes, each with abilities', () => { expect(P.ARCHETYPES.length).toBe(13); for (const a of P.ARCHETYPES) expect(P.ABILITIES.filter((x) => x.archetype === a.key).length).toBeGreaterThanOrEqual(3); expect(new Set(P.ABILITIES.map((a) => a.key)).size).toBe(P.ABILITIES.length); });
   it('signature perk pays more XP', () => { const a = { ...w.coaches[w.userCoach]!, archetype: 'Tactician', xp: 0, abilities: {} }, b = { ...a, archetype: 'Motivator' }; P.coachXp(w, a, 'win'); P.coachXp(w, b, 'win'); expect(a.xp).toBeGreaterThan(b.xp); });
   it('mods are fast', () => { const t0 = performance.now(); for (let i = 0; i < 20000; i++) P.modsFor(w, i % 138); const ms = performance.now() - t0; console.log('20k modsFor', Math.round(ms), 'ms'); expect(ms).toBeLessThan(1000); });

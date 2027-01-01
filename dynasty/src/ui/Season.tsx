@@ -4,14 +4,15 @@ import { CONFS, TEAMS, team } from '../data/teams';
 import { standings } from '../season';
 import { absWeek, weekName } from './fmt';
 import { GameCard } from './GameCard';
-import { Button, Empty, Logo, Panel, PlayerLink, Select, Tabs, TeamName } from './kit';
+import { Button, Empty, Logo, Panel, Paper, PlayerLink, Select, Tabs, TeamName } from './kit';
 import { openSheet } from './nav';
 import { CATS } from './statcols';
 const TABS = [['scores', 'Scores'], ['standings', 'Standings'], ['polls', 'Top 25'], ['cfp', 'Playoff'], ['stats', 'Stats'], ['awards', 'Awards'], ['history', 'History'], ['records', 'Records']] as const;
 type T = (typeof TABS)[number][0];
 export function Season({ w, tab, setTab }: { w: World; tab: string; setTab: (t: T) => void }) {
   const t = (TABS.some(([k]) => k === tab) ? tab : 'scores') as T;
-  return <><Tabs tabs={TABS} value={t} onChange={setTab} />{t === 'scores' ? <Scores w={w} /> : t === 'standings' ? <Standings w={w} /> : t === 'polls' ? <Polls w={w} /> : t === 'cfp' ? <Bracket w={w} /> : t === 'stats' ? <Stats w={w} /> : t === 'awards' ? <Awards w={w} /> : t === 'history' ? <History w={w} /> : <Records w={w} />}</>;
+  if (t === 'stats') return <Paper><Tabs tabs={TABS} value={t} onChange={setTab} /><Stats w={w} /></Paper>;
+  return <><Tabs tabs={TABS} value={t} onChange={setTab} />{t === 'scores' ? <Scores w={w} /> : t === 'standings' ? <Standings w={w} /> : t === 'polls' ? <Polls w={w} /> : t === 'cfp' ? <Bracket w={w} /> : t === 'awards' ? <Awards w={w} /> : t === 'history' ? <History w={w} /> : <Records w={w} />}</>;
 }
 function Scores({ w }: { w: World }) {
   const [week, setWeek] = useState(() => { const a = absWeek(w); return w.schedule.some((g) => g.week === a) ? a : 0; }); const [f, setF] = useState('mine');
@@ -35,17 +36,17 @@ function Bracket({ w }: { w: World }) {
   const bowls = w.schedule.filter((g) => g.kind === 'bowl');
   return <div className="grid gap-4"><div className="grid gap-4 lg:grid-cols-4">{rounds.map(([k, l]) => <section key={k}><h2 className="head mb-2 text-lg">{l}</h2><div className="grid gap-2">{r(k).map((g) => <GameCard key={g.id} w={w} g={g} />)}{r(k).length ? null : <Empty>Waiting for winners.</Empty>}</div></section>)}</div>{bowls.length ? <section><h2 className="head mb-2 text-lg">Bowl games</h2><div className="grid gap-2 sm:grid-cols-2 xl:grid-cols-3">{bowls.map((g) => <GameCard key={g.id} w={w} g={g} />)}</div></section> : null}</div>;
 }
-export function StatTable({ w, rows, cat, team: showTeam, limit = 50 }: { w: World; rows: World['players'][number][]; cat: string; team?: boolean; limit?: number }) {
+export function StatTable({ w, rows, cat, team: showTeam, limit = 50, find = '' }: { w: World; rows: World['players'][number][]; cat: string; team?: boolean; limit?: number; find?: string }) {
   const c = CATS[cat]!; const [sort, setSort] = useState(0); const col = c.cols[Math.min(sort, c.cols.length - 1)]!;
   const min = (s: (typeof rows)[0]['stats']) => !/Pct|Avg|Y\/A|Rtg|%/.test(col[0]) || (s.passAtt ?? 0) >= 50 || (s.rushAtt ?? 0) >= 40 || (s.rec ?? 0) >= 15 || (s.fga ?? 0) >= 5 || (s.punts ?? 0) >= 10 || (s.rbSnaps ?? 0) >= 100;
-  const list = rows.filter((p) => c.has(p.stats) && min(p.stats)).sort((a, b) => col[2](b.stats) - col[2](a.stats)).slice(0, limit);
-  if (!list.length) return <Empty>No stats yet.</Empty>;
-  return <div className="scroll-x"><table className="t num"><thead><tr><th>#</th><th>Player</th>{c.cols.map(([l], i) => <th key={l} className="r"><button aria-pressed={i === sort} onClick={() => setSort(i)}>{l}{i === sort ? ' ▾' : ''}</button></th>)}</tr></thead><tbody>{list.map((p, i) => <tr key={p.id} className={showTeam && p.teamId === w.userTeam ? 'me' : ''}><td className="text-faint">{i + 1}</td><td><span className="flex items-center gap-1.5">{showTeam && p.teamId >= 0 ? <button aria-label={team(p.teamId).name} onClick={() => openSheet('team', p.teamId)}><Logo id={p.teamId} size={20} /></button> : null}<PlayerLink p={p} short /><span className="text-xs text-faint">{p.pos}</span></span></td>{c.cols.map(([l, f]) => <td key={l} className="r">{f(p.stats)}</td>)}</tr>)}</tbody></table></div>;
+  const list = rows.filter((p) => c.has(p.stats) && min(p.stats)).sort((a, b) => col[2](b.stats) - col[2](a.stats)).map((p, i, l) => ({ p, i, k: 1 - i / l.length })).filter(({ p }) => !find || `${p.first} ${p.last}`.toLowerCase().includes(find.toLowerCase())).slice(0, limit);
+  if (!list.length) return <Empty>{find ? 'No player by that name has stats here.' : 'No stats yet.'}</Empty>;
+  return <div className="scroll-x"><table className="t num"><thead><tr><th>#</th><th>Player</th>{c.cols.map(([l], i) => <th key={l} className="r"><button aria-pressed={i === sort} onClick={() => setSort(i)}>{l}{i === sort ? ' ▾' : ''}</button></th>)}</tr></thead><tbody>{list.map(({ p, i, k }) => <tr key={p.id} className={showTeam && p.teamId === w.userTeam ? 'me' : ''}><td className="text-faint">{i + 1}</td><td><span className="flex items-center gap-1.5">{showTeam && p.teamId >= 0 ? <button aria-label={team(p.teamId).name} onClick={() => openSheet('team', p.teamId)}><Logo id={p.teamId} size={20} /></button> : null}<PlayerLink p={p} short /><span className="text-xs text-faint">{p.pos}</span></span></td>{c.cols.map(([l, f], x) => <td key={l} className={`r ${x === sort ? 'font-semibold' : ''}`} style={x === sort ? { background: `color-mix(in srgb, #2fa866 ${Math.round(k * k * 46)}%, transparent)` } : undefined}>{f(p.stats)}</td>)}</tr>)}</tbody></table></div>;
 }
 function Stats({ w }: { w: World }) {
-  const [cat, setCat] = useState('passing'); const [f, setF] = useState('all'); const [pos, setPos] = useState('all');
+  const [cat, setCat] = useState('passing'); const [f, setF] = useState('all'); const [pos, setPos] = useState('all'), [q, setQ] = useState('');
   const rows = useMemo(() => Object.values(w.players).filter((p) => p.teamId >= 0 && (f === 'all' || (f === 'me' ? p.teamId === w.userTeam : team(p.teamId).conf === f)) && (pos === 'all' || p.pos === pos)), [w, w.week, w.phase, w.step, w.year, f, pos]);
-  return <><div className="mb-3 flex flex-wrap gap-2"><Select label="Category" value={cat} onChange={setCat}>{Object.entries(CATS).map(([k, c]) => <option key={k} value={k}>{c.label}</option>)}</Select><Select label="Teams" value={f} onChange={setF}><option value="all">All FBS</option><option value="me">My team</option>{Object.entries(CONFS).map(([k, c]) => <option key={k} value={k}>{c.short}</option>)}</Select><Select label="Position" value={pos} onChange={setPos}><option value="all">All positions</option>{POSITIONS.map((p) => <option key={p}>{p}</option>)}</Select></div><Panel flush><StatTable key={cat} w={w} rows={rows} cat={cat} team /></Panel></>;
+  return <><div className="mb-3 flex flex-wrap gap-2"><input aria-label="Search players" placeholder="Search players" value={q} onChange={(e) => setQ(e.target.value)} className="min-h-10 w-full rounded-md border border-line bg-panel px-3 text-sm sm:w-52" /><Select label="Category" value={cat} onChange={setCat}>{Object.entries(CATS).map(([k, c]) => <option key={k} value={k}>{c.label}</option>)}</Select><Select label="Teams" value={f} onChange={setF}><option value="all">All FBS</option><option value="me">My team</option>{Object.entries(CONFS).map(([k, c]) => <option key={k} value={k}>{c.short}</option>)}</Select><Select label="Position" value={pos} onChange={setPos}><option value="all">All positions</option>{POSITIONS.map((p) => <option key={p}>{p}</option>)}</Select></div><Panel flush><StatTable key={cat} w={w} rows={rows} cat={cat} team find={q} /></Panel></>;
 }
 function Awards({ w }: { w: World }) {
   const [y, setY] = useState(() => w.archive.at(-1)?.year ?? 0); const a = w.archive.find((x) => x.year === y); const [conf, setConf] = useState('US');

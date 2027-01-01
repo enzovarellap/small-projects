@@ -5,8 +5,9 @@ import { team } from '../data/teams';
 import * as P from '../program';
 import { rngOf } from '../world';
 import { money } from './fmt';
-import { Button, Empty, Fact, Grade, Meter, Panel, Select, Stars, Tabs, TeamName } from './kit';
+import { Button, Empty, Fact, Grade, Meter, Panel, Stars, Tabs, TeamName } from './kit';
 import { act } from './store';
+import { SkillTree } from './Tree';
 import { DEF, OFF } from './Team';
 const TABS = [['blueprint', 'Blueprint'], ['facilities', 'Facilities'], ['staff', 'Staff'], ['coach', 'My coach'], ['school', 'My school'], ['jobs', 'Jobs']] as const;
 type T = (typeof TABS)[number][0];
@@ -35,11 +36,9 @@ function Staff({ w }: { w: World }) {
     <Panel title="Support staff" right={`${t.staff.length} of ${slots} slots`} flush>{pre ? null : <p className="px-3 pb-3 text-sm text-dim">Hiring and firing happen in the preseason only.</p>}<ul>{P.STAFF.map((d) => { const on = t.staff.find((s) => s.type === d.type); return <li key={d.type} className="border-t border-line px-3 py-2.5"><div className="flex items-center gap-3"><span className="min-w-0 flex-1"><span className="font-medium">{d.name}</span><span className="block text-sm text-dim">{d.desc}</span></span>{on ? <span className="text-right text-sm"><span className="text-good">{P.STAFF_TIER[on.tier]}</span>{pre ? <button className="block text-faint underline" onClick={() => act((W) => P.fireStaff(W, W.userTeam, d.type), 'Let go')}>Let go</button> : null}</span> : null}</div>{pre && !on && t.staff.length < slots ? <div className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-4">{([1, 2, 3, 4] as StaffTier[]).map((n) => { const cost = P.staffCost(w, t.id, n); return <Button key={n} small disabled={t.dp < cost} onClick={() => act((W) => P.hireStaff(W, W.userTeam, d.type, n), `${P.STAFF_TIER[n]} ${d.name.toLowerCase()} hired`)}>{P.STAFF_TIER[n]} <span className="num text-dim">{cost}</span></Button>; })}</div> : null}</li>; })}</ul></Panel></div>;
 }
 function Coach({ w }: { w: World }) {
-  const c = w.coaches[w.userCoach]!; const [arch, setArch] = useState(c.archetype); const A = P.ARCHETYPE_BY_KEY.get(arch)!, open = P.isUnlocked(c, arch);
+  const c = w.coaches[w.userCoach]!;
   return <div className="grid gap-3"><Panel title={`${c.first} ${c.last}`} right={`Age ${c.age}`}><dl className="grid grid-cols-3 gap-3 text-sm sm:grid-cols-6"><Fact k="Level">{c.level}</Fact><Fact k="Coach Points"><span className="text-[var(--team)]">{c.points}</span></Fact><Fact k="Prestige"><Grade v={c.prestige} /></Fact><Fact k="Career">{c.w}-{c.l}</Fact><Fact k="Titles">{c.titles}</Fact><Fact k="Contract">{c.contract} yr</Fact></dl><div className="mt-3"><Meter v={c.xp} max={P.xpForLevel(c.level)} label="Coach XP" /><p className="num mt-1 text-xs text-faint">{Math.round(c.xp).toLocaleString('en-US')} of {P.xpForLevel(c.level).toLocaleString('en-US')} XP to level {c.level + 1}. Each level pays {P.POINTS_PER_LEVEL} Coach Points.</p></div><p className="mt-2 text-sm text-dim">Active archetype: {c.archetype}. {P.ARCHETYPE_BY_KEY.get(c.archetype)?.perk}</p></Panel>
-    <Panel title="Skill tree" right={<Select label="Archetype" value={arch} onChange={setArch}>{P.ARCHETYPES.map((a) => <option key={a.key} value={a.key}>{a.key}{P.isUnlocked(c, a.key) ? '' : ' (locked)'}</option>)}</Select>}>
-      {c.archetype !== arch ? <div className="mb-3 rounded-md bg-raised p-3 text-sm"><p>{A.perk}</p>{open ? null : <p className="mt-1 text-dim">Needs level {A.level}{A.need ? ` and ${A.need.text}` : ''}. Costs {A.cost} Coach Points.</p>}<div className="mt-2"><Button small kind="main" onClick={() => act((W) => P.unlockArchetype(W, W.userCoach, arch), `${arch} is active`)}>{open ? 'Make active' : 'Unlock'}</Button></div></div> : null}
-      <ul className="divide-y divide-line">{P.ABILITIES.filter((a) => a.archetype === arch).map((a) => { const n = c.abilities[a.key] ?? 0, cost = P.abilityCost(c, a.key); return <li key={a.key} className="flex items-center gap-3 py-2.5"><span className="min-w-0 flex-1"><span className="font-medium">{a.name}</span><span className="block text-sm text-dim">{a.desc}</span><span className="mt-1 flex gap-1" role="img" aria-label={`Tier ${n} of 4`}>{[1, 2, 3, 4].map((i) => <i key={i} className="h-1.5 w-6 rounded-full" style={{ background: i <= n ? 'var(--team)' : 'var(--color-line)' }} />)}</span></span>{cost == null ? <span className="text-sm text-good">Maxed</span> : <Button small disabled={!open || c.points < cost} onClick={() => act((W) => P.buyAbility(W, W.userCoach, a.key), `${a.name} upgraded`)}>{cost} CP</Button>}</li>; })}</ul></Panel>
+    <SkillTree w={w} />
     {c.history.length ? <Panel title="Coaching history" flush><table className="t num"><tbody>{[...c.history].reverse().map((h, i) => <tr key={i}><td>{h.year}</td><td><TeamName w={w} id={h.teamId} rank={false} /></td><td className="r">{h.w}-{h.l}</td></tr>)}</tbody></table></Panel> : null}</div>;
 }
 function School({ w }: { w: World }) {
