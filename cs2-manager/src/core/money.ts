@@ -1,0 +1,1 @@
+export const usd = (v: number): string => { const a = Math.abs(v), s = v < 0 ? '-' : ''; return a >= 1e6 ? `${s}$${(a / 1e6).toFixed(1).replace('.', ',')} mi` : a >= 1e4 ? `${s}$${Math.round(a / 1e3)} mil` : `${s}$${Math.round(a).toLocaleString('pt-BR')}`; };
