@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type ReactNode } from 'react';
 import type { GameEvent, Player, World } from '../core/types';
 import { usd } from '../core/money';
 import { ageOn, roleLabel } from '../players';
-import { potView } from '../scout';
+import { byPublic, potView } from '../scout';
 import { span } from './Club';
 import { Confetti, PlayerCard, Rise } from './fx';
 import { Face, Logo, dec, inkOn } from './bits';
@@ -15,7 +15,7 @@ const teamOf = (w: World, name: string) => Object.values(w.teams).find((t) => t.
 
 function champion(w: World, ev: GameEvent): Slide[] {
   const c = w.teams[ev.champion!]!, mine = c.id === w.userTeam, mvp = ev.mvp ? w.players[ev.mvp] : undefined, prize = ev.placing[0]?.prize ?? 0, major = ev.cal.tier === 'Major', fin = ev.series.find((s) => s.stage === 'Final') ?? ev.series.at(-1), run = fin && (fin.a === c.id ? fin.b : fin.a), sc = fin ? [fin.maps.filter((m) => m.winner === (fin.a === c.id ? 0 : 1)).length, fin.maps.filter((m) => m.winner !== (fin.a === c.id ? 0 : 1)).length] : [0, 0];
-  const five = Object.values(w.players).filter((p) => p.teamId === c.id && p.squad === 'main').sort((a, b) => b.ovr - a.ovr).slice(0, 5), out: Slide[] = [];
+  const five = Object.values(w.players).filter((p) => p.teamId === c.id && p.squad === 'main').sort((a, b) => b.ovr - a.ovr).slice(0, 5).sort(byPublic(w)), out: Slide[] = [];
   out.push({ bg: mine ? GOLD : c.color, kicker: ev.cal.name, party: mine || major ? [c.color, GOLD, '#ffffff', '#6db8ff'] : undefined, title: mine ? 'O título é nosso' : `${c.name} é campeão`, next: mvp ? 'Quem foi o MVP?' : undefined,
     art: <div className="row" style={{ gap: 20 }}><Cup c={inkOn(mine ? GOLD : c.color)} /><Logo t={c} s={104} /></div>,
     body: <>{run && w.teams[run] && <p style={{ fontSize: 20 }}>{sc[0]} a {sc[1]} na final contra {w.teams[run]!.name}.{prize ? ` Prêmio de ${usd(prize)}.` : ''}</p>}{(major || mine) && <div className="row wrap" style={{ gap: 14 }}>{five.map((p) => <span key={p.id} style={{ textAlign: 'center' }}><Face w={w} p={p} s={54} /><b className="sm">{p.nick}</b></span>)}</div>}</> });
@@ -46,6 +46,7 @@ export function pending(w: World): { key: string; list: Slide[] } | null {
 }
 export function Ceremony({ list, close }: { list: Slide[]; close: () => void }) {
   const [i, setI] = useState(0), s = list[i]!, last = i === list.length - 1, go = () => (last ? close() : setI(i + 1)), ink = inkOn(s.bg), btn = useRef<HTMLButtonElement>(null);
+  useEffect(() => { const was = document.activeElement as HTMLElement | null; return () => { if (was?.isConnected && was !== document.body) was.focus({ preventScroll: true }); }; }, []);
   useEffect(() => { btn.current?.focus({ preventScroll: true }); }, [i]);
   useEffect(() => { const k = (e: KeyboardEvent) => { if (e.key === 'Escape') close(); }; addEventListener('keydown', k); return () => removeEventListener('keydown', k); });
   return <div className="cer" role="dialog" aria-modal="true" aria-label={s.kicker} style={{ background: s.bg, color: ink }}><div className="steps" aria-hidden="true">{list.map((_, k) => <i key={k} className={k <= i ? 'on' : ''} />)}</div>{s.party && <Confetti key={i} colors={s.party} />}

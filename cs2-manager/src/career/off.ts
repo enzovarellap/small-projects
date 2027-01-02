@@ -65,7 +65,11 @@ function goodbye(w: World, o: OffState, rng: Rng): void {
     const p = w.players[l.id]; if (!p || p.teamId !== me.id || l.stays) continue;
     const ending = l.why.startsWith('Contrato'), renewed = ending && p.contractEnd - w.day > SOON;
     l.stays = renewed || !rng.chance(l.risk) || (ending && out >= 2);
-    if (l.stays) continue;
+    if (l.stays) {
+      // Ficar com contrato no fim quer dizer renovar: sem isto ele sairia livre no dia 1º.
+      if (ending && !renewed) { p.salary = renewWage(w, p, 1); p.contractEnd = Math.max(w.day, p.contractEnd) + 365; addNews(w, 'club', `${p.nick} fica e renova por um ano, com salário de ${usd(p.salary)} por mês.`, me.id); }
+      continue;
+    }
     if (!ending) { p.morale = Math.min(p.morale, 32); addNews(w, 'transfer', `${p.nick} pede para ser vendido.`, me.id); continue; }
     out++; delete w.flags[`in${p.id}`];
     // Fecha com outro time quando há interesse, para não voltar de graça no dia seguinte.

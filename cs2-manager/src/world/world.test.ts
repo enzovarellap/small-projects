@@ -33,6 +33,7 @@ describe('mundo', () => {
   it('save da v1 abre na v2 com o novo zerado', () => {
     const w = newWorld({ seed: 4, manager: 'x', team: 'FURIA' }), old = clone(w) as unknown as Record<string, unknown>; old.v = 1; for (const k of ['scout', 'coach', 'goals', 'offers', 'books']) delete old[k]; old.live = { eventId: 'x', results: [] };
     const n = upgrade(old); expect(n.v).toBe(2); expect(n.live).toBeUndefined(); expect(n.coach.points + n.coach.nodes.length).toBe(w.coach.points + w.coach.nodes.length); expect(n.goals.length).toBeGreaterThan(0); expect(n.players).toEqual(w.players); auto(n, (x) => x.day >= w.day + 10); expect(upgrade(n)).toBe(n);
+    const sacked = clone(w) as unknown as Record<string, unknown>; sacked.v = 1; sacked.fired = true; for (const k of ['scout', 'coach', 'goals', 'offers', 'books']) delete sacked[k]; expect(upgrade(sacked).offers.length).toBeGreaterThan(0);
   });
   it('veto por turnos e paradas só nos momentos', () => {
     const w = newWorld({ seed: 8, manager: 'x', team: 'MOUZ' }); let s = step(w); for (let i = 0; i < 5000 && s.kind !== 'match'; i++) { if (s.kind === 'decision') decide(w, s.d.id, s.d.choices[0]!.id); s = step(w); } if (s.kind !== 'match') throw Error('sem jogo');

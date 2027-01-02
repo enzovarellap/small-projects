@@ -13,8 +13,8 @@ export const fanIncome = (t: Team): number => Math.round(t.fans * t.fans * 4);
 const salaries = (w: World, id: number): number => [...rosterOf(w, id), ...academyOf(w, id)].reduce((s, p) => s + p.salary, 0);
 /** Conta do mês, sem prêmios. Serve para a tela do clube. */
 export const monthlyBudget = (w: World, teamId: number): { sponsor: number; fans: number; salaries: number; facilities: number; net: number } => {
-  const t = w.teams[teamId]!, s = salaries(w, teamId), f = facilityCost(t), fans = fanIncome(t);
-  return { sponsor: t.sponsor, fans, salaries: s, facilities: f, net: t.sponsor + fans - s - f };
+  const t = w.teams[teamId]!, s = salaries(w, teamId), f = facilityCost(t), fans = fanIncome(t), sponsor = t.sponsor * (1 + (t.id === w.userTeam ? w.coach?.mods?.sponsor ?? 0 : 0) / 100);
+  return { sponsor, fans, salaries: s, facilities: f, net: sponsor + fans - s - f };
 };
 
 const hex = (h: number, s: number, l: number): string => { const a = s * Math.min(l, 1 - l), f = (n: number): string => { const k = (n + h / 30) % 12; return Math.round(255 * (l - a * Math.max(-1, Math.min(k - 3, 9 - k, 1)))).toString(16).padStart(2, '0'); }; return `#${f(0)}${f(8)}${f(4)}`; };
@@ -54,7 +54,7 @@ export function monthly(w: World, rng: Rng): void {
   for (const t of Object.values(w.teams)) {
     const b = monthlyBudget(w, t.id), user = t.id === w.userTeam;
     const mods = user ? w.coach?.mods : undefined;
-    pay(w, t.id, b.sponsor * (1 + (mods?.sponsor ?? 0) / 100), 'Patrocínio'); pay(w, t.id, b.fans, 'Torcida'); pay(w, t.id, -b.salaries, 'Salários'); pay(w, t.id, -b.facilities, 'Estrutura');
+    pay(w, t.id, b.sponsor, 'Patrocínio'); pay(w, t.id, b.fans, 'Torcida'); pay(w, t.id, -b.salaries, 'Salários'); pay(w, t.id, -b.facilities, 'Estrutura');
     // O investidor cobre o rombo dos outros times; o do usuário não tem rede.
     if (!user) t.money = Math.max(t.money, 30e3);
     const goal = curve(SPONSOR, t.rank);

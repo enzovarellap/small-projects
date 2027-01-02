@@ -74,5 +74,7 @@ export function publicView(w: World, p: Player): Player {
   const k = fame(w, p), ovr = mid(ovrAt(w, p, k));
   return { ...p, ovr, pot: Math.max(ovr, mid(potAt(w, p, k, 0))) };
 }
+/** Ordem de força sem entregar o OVR de quem só aparece em faixa. */
+export const byPublic = (w: World) => (a: Player, b: Player): number => mid(ovrView(w, b)) - mid(ovrView(w, a)) || a.id - b.id;
 /** Desconhecido: nem o OVR é público. */
 export const isUnknown = (w: World, p: Player): boolean => { const r = ovrAt(w, p, fame(w, p)); return r.lo !== r.hi; };

@@ -1,7 +1,7 @@
 /** Carreira do técnico: árvore, metas, emprego e fim de temporada. Tudo puro sobre o World. */
 import { addNews } from '../club/base';
 import type { EventTier, GameEvent, Rng, Series, World } from '../core/types';
-import { newHalf, settleGoals, trackGoals } from './goals';
+import { newHalf, settleGoals, trackGoals, trackKids } from './goals';
 import { offersFired, offersUp } from './jobs';
 import { keepTop, seedTop } from './top';
 import { addXp, emptyCoach, sumMods } from './tree';
@@ -47,7 +47,7 @@ export const firedWhy = (w: World): 'divida' | 'metas' => (w.flags['ca:why'] ===
 export function careerDay(w: World, rng: Rng): void {
   keepTop(w);
   const c = w.coach, level = c.level, key = String(w.flags['ca:half'] ?? ''), me = w.teams[w.userTeam]!;
-  trackGoals(w);
+  trackKids(w); trackGoals(w);
   if (key && w.flags['ca:set'] !== key && halfOver(w, key)) {
     const d = settleGoals(w), r = me.rank, r0 = +(w.flags['ca:rank0'] ?? r);
     if (c.trust < FIRE && !w.flags['ca:warn']) c.trust = FIRE + 3; // ninguém cai sem aviso

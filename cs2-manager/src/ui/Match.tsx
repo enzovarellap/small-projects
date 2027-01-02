@@ -6,6 +6,8 @@ import * as eng from '../engine';
 import { lineup, rosterOf } from '../club';
 import { nextSeriesOf } from '../season';
 import { beginMap, beginSeries, closeMap, closeUserSeries, liveOf, odds, playUserRound, runToMoment, seriesOver, simRestOfMap, vetoAuto, vetoNow, vetoUser, winsOf } from '../world';
+import { byPublic, ovrView } from '../scout';
+import { span } from './Club';
 import { Confetti, Count, Worm, useOnce } from './fx';
 import { LiveMap } from './LiveMap';
 import { Bar, Face, Logo, MapPic, Ovr, dec, pct } from './bits';
@@ -13,6 +15,9 @@ import { Bar, Face, Logo, MapPic, Ovr, dec, pct } from './bits';
 interface Ctx { w: World; commit: () => void; exit: () => void }
 const HOW = { elim: 'Time eliminado', bomb: 'Bomba explodiu', defuse: 'Bomba desarmada', time: 'Tempo esgotado' } as const;
 const wname = (id: string) => eng.WEAPONS[id]?.name ?? id;
+
+/** OVR que você conhece: número para os famosos, faixa para o resto */
+const Seen = ({ r }: { r: { lo: number; hi: number } }) => (r.lo === r.hi ? <Ovr v={r.lo} s={26} /> : <span className="num nowrap" style={{ fontSize: 17 }}>{span(r)}</span>);
 
 export function Match({ w, commit, exit }: Ctx) {
   const L = liveOf(w), l0 = w.live, up = L ? null : nextSeriesOf(w, w.userTeam);
@@ -23,7 +28,7 @@ export function Match({ w, commit, exit }: Ctx) {
     const { ev, s } = up, me = s.a === w.userTeam ? s.a : s.b, op = s.a === me ? s.b : s.a, o = odds(w, me, op);
     return <div className="match" style={{ maxWidth: 620 }}><div className="row sp"><button className="sub" style={{ minHeight: 44, fontWeight: 600 }} onClick={exit}>← Voltar</button><span className="sub">{ev.cal.name}</span></div>
       <div className="vs"><span><Logo t={w.teams[me]!} s={72} /></span><b className="num" style={{ fontSize: 34 }}>x</b><span><Logo t={w.teams[op]!} s={72} /></span></div><h1>{w.teams[me]!.name} x {w.teams[op]!.name}</h1><p className="sub">{s.stage}, {fmtDay(s.day)}. {s.bo === 1 ? 'Mapa único' : `Melhor de ${s.bo}`}. Chance por mapa: {pct(o)}</p>
-      <div className="grid2">{[me, op].map((t) => <div className="card col" key={t} style={{ gap: 6 }}><b className="cut">{w.teams[t]!.name}</b><span className="sub sm">{w.teams[t]!.rank}º do mundo</span>{lineup(w, t).map((p) => <span key={p.id} className="row" style={{ gap: 8 }}><Face w={w} p={p} s={30} /><Ovr v={p.ovr} s={26} /><span className="cut">{p.nick}</span></span>)}</div>)}</div>
+      <div className="grid2">{[me, op].map((t) => <div className="card col" key={t} style={{ gap: 6 }}><b className="cut">{w.teams[t]!.name}</b><span className="sub sm">{w.teams[t]!.rank}º do mundo</span>{[...lineup(w, t)].sort(byPublic(w)).map((p) => <span key={p.id} className="row" style={{ gap: 8 }}><Face w={w} p={p} s={30} /><Seen r={ovrView(w, p)} /><span className="cut">{p.nick}</span></span>)}</div>)}</div>
       {rosterOf(w, me).length > 5 && <p className="sub sm">Jogam os cinco de maior OVR do elenco principal. Para mudar, ponha alguém no banco pela ficha do jogador.</p>}
       <div className="card"><h2>Seus mapas</h2>{w.pool.active.map((m) => <div key={m} className="row" style={{ marginTop: 8 }}><span style={{ width: 74 }}>{MAP_NAME[m]}</span><span className="grow"><Bar v={w.teams[me]!.maps[m]} /></span><span className="num" style={{ fontSize: 20, width: 26 }}>{Math.round(w.teams[me]!.maps[m])}</span><span className="sub sm" style={{ width: 56, textAlign: 'right' }}>eles {Math.round(w.teams[op]!.maps[m])}</span></div>)}</div>
       <button className="btn hot big wide" onClick={() => { beginSeries(w, ev, s); commit(); }}>Fazer o veto</button></div>;
@@ -81,7 +86,7 @@ function Between({ w, st, user, play, sim, exit, commit, each, setEach, ran, ski
   // estimativa em pedaços, para o toque continuar leve
   useEffect(() => { let live = true; (async () => { for (const o of opts) { await new Promise((r) => setTimeout(r)); if (!live) return; const v = eng.forecast(st, user, { buy, tactic: o.t }); setOdd((x) => ({ ...x, [key + o.id]: v })); } })(); return () => { live = false; }; }, [key, st.pauses[user]]); // eslint-disable-line
   const mo = eng.momentOf(st, user), d = ran && [st.score[user] - ran.mark[user], st.score[1 - user]! - ran.mark[1 - user]!];
-  return <div className="match"><div className="row sp"><button className="sub" style={{ minHeight: 40, fontWeight: 600 }} onClick={exit}>← Sair e salvar</button><button className="sub" style={{ minHeight: 40, fontWeight: 600 }} onClick={sim}>Simular o mapa</button></div>
+  return <div className="match"><div className="row sp"><button className="sub" style={{ minHeight: 44, fontWeight: 600 }} onClick={exit}>← Sair e salvar</button><button className="sub" style={{ minHeight: 44, fontWeight: 600 }} onClick={sim}>Simular o mapa</button></div>
     <Bug w={w} st={st} user={user} mid={`${n}`} sub="Round" /><Halves st={st} user={user} />
     {mo && !each && <div className="moment deal" role="status"><b style={{ fontSize: 19 }}>{mo.title}</b><br />{mo.text}</div>}
     <div className="split"><div className="col">

@@ -42,10 +42,10 @@ export function App() {
   const openClub = (c: ClubTab) => { setClub(c); setTab('clube'); setPlayer(null); };
   // uma cerimônia por vez, só na home e com o mundo parado
   const cer = !run && !show && tab === 'hoje' && player === null && !w.fired ? pending(w) : null;
-  return <div className="app">{show ? <Ceremony list={show} close={() => setShow(null)} /> : cer && <Ceremony key={cer.key} list={cer.list} close={() => { w.flags[cer.key] = 1; commit(); }} />}<main className={tab === 'hoje' && player === null ? 'wide' : ''}>
+  return <div className="app">{show ? <Ceremony list={show} close={() => setShow(null)} /> : cer && <Ceremony key={cer.key} list={cer.list} close={() => { w.flags[cer.key] = 1; commit(); }} />}<main inert={!!(show || cer)} className={tab === 'hoje' && player === null ? 'wide' : ''}>
     {player !== null && w.players[player] ? <PlayerPage w={w} id={player} back={() => setPlayer(null)} commit={commit} say={say} />
       : tab === 'hoje' ? <Today w={w} run={run} advance={advance} stop={() => { stop.current = true; }} play={() => setPlaying(true)} room={openClub} go={setPlayer} commit={commit} say={say} decide={(d, c) => { say(decide(w, d, c)); commit(); }} fresh={() => setFresh(true)} />
       : tab === 'clube' ? <Club w={w} tab={club} setTab={setClub} go={setPlayer} commit={commit} say={say} reveal={setShow} moved={() => { setTab('hoje'); setPlayer(null); commit(); }} />
       : tab === 'mapas' ? <Maps w={w} /> : <WorldTab w={w} go={setPlayer} />}
-  </main><nav className="nav" aria-label="Principal"><div style={{ ['--n' as string]: NAV.findIndex(([k]) => k === tab) }}>{NAV.map(([k, t]) => <button key={k} disabled={run} aria-current={k === tab ? 'page' : undefined} onClick={() => { setTab(k); setPlayer(null); }}>{t}</button>)}</div></nav>{msg}</div>;
+  </main><nav inert={!!(show || cer)} className="nav" aria-label="Principal"><div style={{ ['--n' as string]: NAV.findIndex(([k]) => k === tab) }}>{NAV.map(([k, t]) => <button key={k} disabled={run} aria-current={k === tab ? 'page' : undefined} onClick={() => { setTab(k); setPlayer(null); }}>{t}</button>)}</div></nav>{msg}</div>;
 }

@@ -6,7 +6,7 @@ import { lineup } from '../club';
 import { bracket, formatLabel, standings, tierLabel } from '../season';
 import { MAP_NAME } from '../data';
 import { winsOf } from '../world';
-import { ovrView, potView } from '../scout';
+import { byPublic, ovrView, potView } from '../scout';
 import { Credits } from './Credits';
 import { span } from './Club';
 import { Back, Face, Logo, Tabs, Who } from './bits';
@@ -27,11 +27,11 @@ function EventView({ w, ev, back, open }: { w: World; ev: GameEvent; back: () =>
     {ev.status === 'next' && <p className="card">Os convites saem no dia do começo, pelo ranking.</p>}
     {ev.placing.length > 0 && <section className="card"><h2>Colocação</h2>{ev.placing.slice(0, 5).map((p) => <div key={p.place} className="row sp" style={{ padding: '6px 0' }}><span>{p.place}</span><b className="r">{p.teams.map((t) => w.teams[t]?.name).join(', ')}</b></div>)}{ev.mvp && w.players[ev.mvp] && <p className="sub">MVP: {w.players[ev.mvp]!.nick}</p>}</section>}
     {br.map((b) => <section className="card" key={b.round}><h2>{b.round}</h2>{b.series.map((s) => <Line key={s.id} w={w} s={s} />)}</section>)}
-    {[...st].reverse().map((g) => <section className="card" key={g.stage}><h2>{g.stage}</h2><table><thead><tr><th scope="col">Time</th><th scope="col">V-D</th><th scope="col">Situação</th></tr></thead><tbody>{g.rows.map((r) => <tr key={r.team} className={`${r.team === w.userTeam ? 'me' : ''} ${r.status === 'out' ? 'out' : ''}`}><th scope="row"><button style={{ minHeight: 40, fontWeight: 600 }} onClick={() => open(r.team)}>{w.teams[r.team]?.name}</button></th><td>{r.w}-{r.l}</td><td>{r.status === 'through' ? 'Passou' : r.status === 'out' ? 'Caiu' : 'Vivo'}</td></tr>)}</tbody></table></section>)}
-    {rest.length > 0 && <details className="card"><summary style={{ minHeight: 32, fontWeight: 600 }}>Todos os jogos ({rest.length})</summary>{[...rest].reverse().map((s) => <Line key={s.id} w={w} s={s} />)}</details>}</div>;
+    {[...st].reverse().map((g) => <section className="card" key={g.stage}><h2>{g.stage}</h2><table><thead><tr><th scope="col">Time</th><th scope="col">V-D</th><th scope="col">Situação</th></tr></thead><tbody>{g.rows.map((r) => <tr key={r.team} className={`${r.team === w.userTeam ? 'me' : ''} ${r.status === 'out' ? 'out' : ''}`}><th scope="row"><button style={{ minHeight: 44, fontWeight: 600 }} onClick={() => open(r.team)}>{w.teams[r.team]?.name}</button></th><td>{r.w}-{r.l}</td><td>{r.status === 'through' ? 'Passou' : r.status === 'out' ? 'Caiu' : 'Vivo'}</td></tr>)}</tbody></table></section>)}
+    {rest.length > 0 && <details className="card"><summary style={{ minHeight: 44, lineHeight: '44px', fontWeight: 600 }}>Todos os jogos ({rest.length})</summary>{[...rest].reverse().map((s) => <Line key={s.id} w={w} s={s} />)}</details>}</div>;
 }
 function TeamView({ w, id, go, back }: { w: World; id: number; go: (id: number) => void; back: () => void }) {
   const t = w.teams[id]!;
-  return <div className="col"><Back on={back}>Voltar</Back><header className="row" style={{ gap: 14 }}><Logo t={t} s={72} /><div><h1>{t.name}</h1><p className="sub">{t.rank}º do mundo, {Math.round(t.points)} pontos</p></div></header><section className="card" style={{ padding: '6px 12px' }}><table><thead><tr><th scope="col">Jogador</th><th scope="col">OVR</th><th scope="col">Teto</th></tr></thead><tbody>{lineup(w, id).map((p) => <tr key={p.id}><th scope="row"><span className="row" style={{ gap: 8 }}><Face w={w} p={p} s={38} /><Who w={w} p={p} go={go} /></span></th><td className="nowrap">{span(ovrView(w, p))}</td><td className="nowrap">{span(potView(w, p))}</td></tr>)}</tbody></table></section>
+  return <div className="col"><Back on={back}>Voltar</Back><header className="row" style={{ gap: 14 }}><Logo t={t} s={72} /><div><h1>{t.name}</h1><p className="sub">{t.rank}º do mundo, {Math.round(t.points)} pontos</p></div></header><section className="card" style={{ padding: '6px 12px' }}><table><thead><tr><th scope="col">Jogador</th><th scope="col">OVR</th><th scope="col">Teto</th></tr></thead><tbody>{[...lineup(w, id)].sort(byPublic(w)).map((p) => <tr key={p.id}><th scope="row"><span className="row" style={{ gap: 8 }}><Face w={w} p={p} s={38} /><Who w={w} p={p} go={go} /></span></th><td className="nowrap">{span(ovrView(w, p))}</td><td className="nowrap">{span(potView(w, p))}</td></tr>)}</tbody></table></section>
     {t.trophies.length > 0 && <section className="card"><h2>Títulos</h2>{t.trophies.map((x, i) => <p key={i}>{fmtDay(x.day)}: {x.event}</p>)}</section>}</div>;
 }

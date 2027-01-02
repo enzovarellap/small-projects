@@ -92,7 +92,9 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: falhas-no-ar
-          path: palavras-cruzadas/e2e/falhas
+          path: |
+            palavras-cruzadas/e2e/falhas
+            cs2-manager/e2e/shots
           if-no-files-found: ignore
           retention-days: 7
       # Depois de tudo passar: no ensaio, o que fica no ar enquanto a volta não chega também é uma versão boa.

@@ -10,6 +10,11 @@ import { halfFor, type Half } from './when';
 
 const MIN_MAPS = 10, STAR = 1.1;
 const since = (w: World): number => +(w.flags['ca:since'] ?? w.day);
+/** Quem chega à academy no meio do semestre também conta. Titular rebaixado e promovido de novo, não. */
+export function trackKids(w: World): void {
+  const has = new Set(kidsOf(w)), old = new Set(String(w.flags['ca:old'] ?? '').split(',').map(Number)), add = academyOf(w, w.userTeam).filter((p) => !has.has(p.id) && !old.has(p.id));
+  if (add.length) w.flags['ca:kids'] = [...has, ...add.map((p) => p.id)].join(',');
+}
 const kidsOf = (w: World): number[] => String(w.flags['ca:kids'] ?? '').split(',').filter(Boolean).map(Number);
 /** Posição em que o time saiu do evento. */
 const posIn = (e: GameEvent, team: number): number => { let pos = 1; for (const p of e.placing) { if (p.teams.includes(team)) return pos; pos += p.teams.length; } return 99; };
@@ -45,12 +50,12 @@ type Made = [key: string, target: number, text: string] | null;
 /** Três metas para o time e o momento. Também guarda quem está na academy, para a meta de subir jogador. */
 export function goalsFor(w: World, rng: Rng, h: Half = halfFor(w)): Goal[] {
   const t = w.teams[w.userTeam]!, r = t.rank, kids = academyOf(w, t.id);
-  w.flags['ca:since'] = w.day; w.flags['ca:kids'] = kids.map((p) => p.id).join(',');
+  w.flags['ca:since'] = w.day; w.flags['ca:old'] = rosterOf(w, t.id).map((p) => p.id).join(','); w.flags['ca:kids'] = kids.map((p) => p.id).join(',');
   // Torneios que ainda dá para jogar inteiros. Em dezembro o calendário do ano seguinte não existe ainda: vale o padrão.
   const open = (tier: EventTier): number => { const next = w.events.filter((e) => e.status === 'next' && e.start >= w.day && e.end <= h.by); return next.length ? next.filter((e) => e.cal.tier === tier).length : tier === 'Major' ? 1 : tier === 'S' ? 8 : tier === 'A' ? 2 : 3; };
   const months = Math.max(1, Math.round((h.by - w.day) / 30)), tier: EventTier = r <= 16 ? 'S' : r <= 34 ? 'A' : 'B', label = tierLabel(tier);
   const art = h.key.endsWith('1') ? 'o semestre' : 'o ano';
-  const rank = (): Made => { const to = r <= 12 ? r + 2 : Math.round(r * 1.04); return ['rank', to, `Terminar ${art} entre os ${to} primeiros do ranking`]; };
+  const rank = (): Made => { const to = r <= 12 ? r + 2 : r > 90 ? r - 1 : Math.round(r * 1.04); return ['rank', to, `Terminar ${art} entre os ${to} primeiros do ranking`]; };
   const wins = (): Made => { const ev = open(tier), to = Math.max(2, Math.round(ev * (r <= 4 ? 3 : r <= 16 ? 1.8 : r <= 60 ? 1.8 : 1))); return ev ? ['wins', to, `Vencer ${to} séries`] : null; };
   const top8 = (): Made => (open(tier) > 1 && r > 8 ? [`top8:${tier}`, 1, `Ficar entre os 8 melhores de um torneio ${label}`] : null);
   const top4 = (): Made => (open(tier) > 1 && r <= 34 ? [`top4:${tier}`, 1, `Ficar entre os 4 melhores de um torneio ${label}`] : null);

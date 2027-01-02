@@ -3,6 +3,7 @@ import type { Rng } from '../core/rng';
 import { toIso } from '../core/date';
 import type { Player, World } from '../core/types';
 import { ageOn, valueOf } from '../players';
+import { publicView } from '../scout/view';
 import { academyOf, addNews, fillCpu, isLocked, pay, place, rosterOf, strength } from './base';
 import { buildDecision } from './decisions';
 import { restock } from './finance';
@@ -37,12 +38,14 @@ function deal(w: World, rng: Rng): void {
     && (fixed ? p.role === out.role : p.role !== 'AWP' && p.role !== 'IGL') && ageOn(p, w.day) < 33 && cost(p) <= t.money * 0.6 && (p.teamId === null || (!isLocked(w, p.teamId) && strength(w, p.teamId) < level + 1)));
   if (!pool.length) return;
   const p = rng.weighted(pool, (x) => (x.role === out.role ? 3 : 1) * (x.ovr - out.ovr) * (x.teamId === null ? 2 : 1)), from = p.teamId === null ? undefined : w.teams[p.teamId]!, price = cost(p);
+  // A notícia sai pelo valor público, arredondado: o preço real entrega o teto.
+  const seen = valueOf(publicView(w, p), w.day) * 1.25, step = seen >= 1e6 ? 1e5 : seen >= 1e5 ? 5e4 : 1e4, about = Math.max(step, Math.round(seen / step) * step);
   place(w, p, t.id, 'main', rng.int(1, 3) * 365); p.morale = Math.max(p.morale, 70);
   const loud = t.rank <= 30 || p.ovr >= 78;
   if (from) {
     pay(w, t.id, -price, ''); pay(w, from.id, price, '');
     // Quem sai entra na troca: os dois times seguem com cinco.
     place(w, out, from.id, 'main', rng.int(1, 2) * 365);
-    if (loud) addNews(w, 'transfer', `${t.name} compra ${p.nick} de ${from.name} por ${usd(price)}. ${out.nick} vai na troca.`, t.id);
+    if (loud) addNews(w, 'transfer', `${t.name} compra ${p.nick} de ${from.name} por cerca de ${usd(about)}. ${out.nick} vai na troca.`, t.id);
   } else { place(w, out, null, 'free'); if (loud) addNews(w, 'transfer', `${t.name} fecha com ${p.nick}. ${out.nick} fica livre.`, t.id); }
 }

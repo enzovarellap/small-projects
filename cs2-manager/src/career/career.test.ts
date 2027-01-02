@@ -43,6 +43,10 @@ describe('metas e emprego', () => {
     const w = game(2);
     for (const t of Object.values(w.teams)) { w.userTeam = t.id; const g = C.goalsFor(w, rngOf(w)); expect(g).toHaveLength(3); expect(g.map((x) => x.firm)).toEqual([true, false, false]); expect(new Set(g.map((x) => x.key)).size).toBe(3); for (const x of g) expect(x.by).toBe(toDay('2027-06-30')); }
   });
+  it('quem chega à academy no meio do semestre conta; rebaixado e promovido de novo, não', () => {
+    const w = game(3, 'MIBR'), kid = academyOf(w, w.userTeam)[0]!, old = rosterOf(w, w.userTeam).at(-1)!, now = () => w.goals[0]!.now, kids = String(w.flags['ca:kids']).split(',').filter((x) => x !== String(kid.id)).join(',');
+    w.flags['ca:kids'] = kids; w.goals = [goal({ key: 'kid', target: 9, by: toDay('2027-06-30') })]; old.squad = 'academy'; C.careerDay(w, rngOf(w)); old.squad = 'main'; C.careerDay(w, rngOf(w)); expect(now()).toBe(0); kid.squad = 'main'; C.careerDay(w, rngOf(w)); expect(now()).toBe(1);
+  });
   it('fecha uma vez só, na hora ou na virada', () => {
     const w = game(3, 'MIBR'), kid = academyOf(w, w.userTeam)[0]!;
     w.goals = [goal({ key: 'rank', target: 1, firm: true, by: toDay('2027-06-30') }), goal({ key: 'kid', by: toDay('2027-06-30') })];
@@ -84,7 +88,7 @@ describe('fim de temporada', () => {
     C.careerDay(w, rngOf(w)); expect(C.offTick(w, rngOf(w))).toBe(true); expect(C.offTick(w, rngOf(w))).toBe(false); expect(C.offDone(w, rngOf(w)).ok).toBe(true); expect(C.offDone(w, rngOf(w)).ok).toBe(false);
     w.day++; expect(C.offTick(w, rngOf(w))).toBe(true); const o = w.off!; expect(o.step).toBe('saidas'); expect(o.talks).toBe(2); expect(o.leavers.length).toBeGreaterThan(4);
     const ids = o.leavers.map((l) => l.id), talks = ids.slice(0, 3).map((id) => C.persuade(w, id, rngOf(w))); expect(talks.map((t) => t.ok)).toEqual([true, true, false]); expect(C.persuade(w, ids[0]!, rngOf(w)).ok).toBe(false);
-    const before = ids.length; C.offDone(w, rngOf(w)); const left = ids.filter((id) => w.players[id]!.teamId !== w.userTeam); expect(left.length).toBeGreaterThan(0); expect(left.length).toBeLessThanOrEqual(2); expect(before - left.length).toBeGreaterThan(2); expect(lineup(w, w.userTeam)).toHaveLength(5);
+    const before = ids.length; C.offDone(w, rngOf(w)); const left = ids.filter((id) => w.players[id]!.teamId !== w.userTeam); expect(left.length).toBeGreaterThan(0); expect(left.length).toBeLessThanOrEqual(2); expect(before - left.length).toBeGreaterThan(2); for (const id of ids) { const p = w.players[id]!, l = o.leavers.find((x) => x.id === id)!; if (p.teamId === w.userTeam && l.stays && l.why.startsWith('Contrato')) expect(p.contractEnd).toBeGreaterThan(w.day + 300); } expect(lineup(w, w.userTeam)).toHaveLength(5);
   });
   it('cada treino rende o que promete', () => {
     for (const c of C.CAMPS) {

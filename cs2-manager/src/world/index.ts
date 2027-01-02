@@ -7,6 +7,7 @@ import * as eng from '../engine';
 import * as ppl from '../players';
 import * as season from '../season';
 import * as career from '../career';
+import { offersFired } from '../career/jobs';
 import * as scout from '../scout';
 
 export interface NewGame { seed: number; manager: string; team?: string; create?: { name: string; tag: string; color: string; region: 'europe' | 'americas' | 'asia' } }
@@ -19,7 +20,12 @@ export function upgrade(raw: unknown): World {
   const w = raw as World & { v: number };
   if ((w.v as number) !== 1) return w as World;
   Object.assign(w, fresh2(), { v: 2 }); for (const t of Object.values(w.teams)) if (t.real) t.color = COLORS[t.name] ?? t.color; if (w.live && !w.live.pool) delete w.live;
-  career.startCareer(w as World, new Rng(w.rng)); return w as World;
+  const rng = new Rng(w.rng); career.startCareer(w, rng);
+  // O ano já jogado entra no histórico do técnico; quem foi demitido na versão antiga também recebe propostas.
+  const h = w.coach.history.at(-1), me = w.userTeam;
+  if (h) for (const e of w.events) if (e.year === h.year) for (const s of e.series) if (s.winner !== undefined && (s.a === me || s.b === me)) { if (s.winner === me) h.w++; else h.l++; }
+  if (w.fired) offersFired(w, rng);
+  return w;
 }
 
 export function newWorld(o: NewGame): World {

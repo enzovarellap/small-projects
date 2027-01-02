@@ -155,7 +155,7 @@ jobs:
       - if: matrix.parte == 'motor'
         run: npx vitest run src/engine
       - if: matrix.parte == 'regras'
-        run: npx vitest run src/data src/players src/club src/season
+        run: npx vitest run src/data src/players src/club src/season src/scout src/career
       - if: matrix.parte == 'mundo'
         run: npx vitest run src/world
       - if: matrix.parte == 'navegador'
