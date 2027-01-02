@@ -92,16 +92,53 @@ export interface GameEvent {
 }
 
 /** teams segue a ordem [a, b] da série; user = índice do usuário. state some entre um mapa e outro. */
-export interface LiveSeries { eventId: string; seriesId: number; user: 0 | 1; veto: VetoStep[]; maps: { map: MapId; pick: 0 | 1 | null }[]; results: MapResult[]; state?: MapState; fast: number }
+export interface LiveSeries { eventId: string; seriesId: number; user: 0 | 1; veto: VetoStep[]; maps: { map: MapId; pick: 0 | 1 | null }[]; results: MapResult[]; state?: MapState; fast: number; /** mapas do veto; o veto vai sendo preenchido */ pool: MapId[] }
+
+// ---------- olheiro ----------
+/** demo = ver partidas; trial = teste com o time; talk = conversa; visit = visita à sede */
+export type ScoutAct = 'demo' | 'trial' | 'talk' | 'visit';
+export type Promise3 = 'titular' | 'reserva' | 'academy';
+export interface Target {
+  /** id do jogador */ id: number; since: number; /** 0 a 100, interesse em vir para cá */ interest: number; /** outros times na disputa */ rivals: { team: number; interest: number }[];
+  /** ações marcadas para esta semana; rodam na segunda e valem até desmarcar */ plan: ScoutAct[];
+  offer?: { wage: number; years: 1 | 2 | 3; promise: Promise3; /** pago ao clube atual */ fee: number; day: number };
+  /** dia em que ele decide, se alguém ofereceu */ due?: number; /** mais novo primeiro */ log: { day: number; text: string }[];
+}
+export interface ScoutState {
+  /** horas gastas nesta semana */ used: number; targets: Target[]; /** id do jogador → nível do relatório, 0 a 4. Fica mesmo fora da lista */ know: Record<number, number>;
+  /** busca por desconhecidos numa região; termina em `left` segundas */ search?: { region: Team['region']; role?: Role; left: number };
+  /** o que aconteceu na última segunda, para a tela mostrar */ report: { day: number; text: string; player?: number; good?: boolean }[];
+}
+// ---------- carreira ----------
+/** Soma do que a árvore do técnico dá. Gravado pronto em coach.mods; os outros nós só leem. Tudo começa em 0. */
+export interface Mods { /** % */ trainXp: number; /** horas por semana */ scoutHours: number; /** 0 a 1: encurta a faixa do teto */ scoutSight: number; /** % no interesse ganho */ persuade: number; /** % a menos no salário pedido */ wageCut: number; /** pontos por mês de preparo de mapa */ mapPrep: number; /** multiplicador somado ao cond, ex. 0.01 */ gameday: number; /** energia extra por dia */ energy: number; /** moral extra por mês */ morale: number; /** % no patrocínio */ sponsor: number; /** % no xp do técnico */ coachXp: number }
+export interface Coach {
+  xp: number; level: number; points: number; /** chaves compradas na árvore */ nodes: string[]; mods: Mods; /** 0 a 100: confiança da diretoria */ trust: number;
+  w: number; l: number; titles: number; history: { year: number; team: string; from: number; to: number; titles: number; w: number; l: number }[];
+}
+export interface Goal { key: string; text: string; target: number; now: number; /** dia limite */ by: number; /** cobrada com mais peso */ firm: boolean; xp: number; status: 'active' | 'done' | 'failed' }
+export interface JobOffer { team: number; until: number; why: string }
+/** Fim de temporada, um passo por vez, entre o último torneio e o primeiro do ano novo */
+export type OffStep = 'premios' | 'saidas' | 'mercado' | 'treino';
+export interface OffState {
+  year: number; step: OffStep; /** dia em que o próximo passo começa */ next: number; /** true = esperando o usuário ver e seguir */ wait: boolean;
+  /** contratos do usuário em jogo */ leavers: { id: number; why: string; /** 0 a 1 */ risk: number; tried: boolean; stays?: boolean }[]; talks: number;
+  /** treino: OVR antes e depois */ gains: { id: number; before: number; after: number }[];
+}
+export interface YearBook {
+  year: number; top20: { id: number; nick: string; team: string; rating: number; maps: number; /** títulos no ano */ titles: number }[]; rookie?: { id: number; nick: string; team: string }; majors: { event: string; team: string; mvp?: string }[];
+  user: { team: string; from: number; to: number; w: number; l: number; titles: string[] };
+}
 
 // ---------- mundo ----------
 export interface News { day: number; text: string; kind: 'match' | 'event' | 'transfer' | 'map' | 'club' | 'player'; team?: number }
 export interface Choice { id: string; label: string; detail: string; /** texto curto do efeito, ex. "+4 no A" */ effect: string }
 export interface Decision { id: string; day: number; title: string; choices: Choice[]; /** dados do efeito */ data: Record<string, number | string> }
 export interface World {
-  v: 1; seed: number; rng: number[]; day: number; year: number; nextId: number; manager: string; userTeam: number;
+  v: 2; seed: number; rng: number[]; day: number; year: number; nextId: number; manager: string; userTeam: number;
   teams: Record<number, Team>; players: Record<number, Player>; events: GameEvent[]; /** mapas ativos e fora */ pool: { active: MapId[]; reserve: MapId[]; nextChange: number; log: { day: number; out: MapId; in: MapId }[] };
   decisions: Decision[]; news: News[]; /** caixa do usuário */ ledger: { day: number; what: string; amount: number }[];
   /** série do usuário em andamento */ live?: LiveSeries;
   /** chaves livres de um nó só, ex. flags.trainedOn */ flags: Record<string, number | string>; fired: boolean;
+  scout: ScoutState; coach: Coach; goals: Goal[]; offers: JobOffer[]; off?: OffState; books: YearBook[];
 }

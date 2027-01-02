@@ -12,7 +12,7 @@ const json = <T>(v: T): T => JSON.parse(JSON.stringify(v)) as T;
 const score = (s: MapState, a: number, b: number): void => { s.score = [a, b]; };
 
 describe('regras', () => {
-  it('exporta o contrato', () => { expect(Object.keys(api).sort()).toEqual(['WEAPONS', 'addLine', 'buyPreview', 'callPause', 'emptyLine', 'finishMap', 'forecast', 'lossBonus', 'newMap', 'playRound', 'predict', 'rating', 'sideOf', 'toResult', 'veto']); });
+  it('exporta o contrato', () => { expect(Object.keys(api).sort()).toEqual(['WEAPONS', 'addLine', 'buyPreview', 'callPause', 'clutchOf', 'emptyLine', 'finishMap', 'forecast', 'goalOf', 'lossBonus', 'momentOf', 'newMap', 'playRound', 'predict', 'rating', 'sideOf', 'toResult', 'veto', 'vetoApply', 'vetoChoice', 'vetoRank', 'vetoTurn']); });
   it('preços e prêmios reais', () => { expect([WEAPONS.ak47, WEAPONS.awp, WEAPONS.m4a1_silencer, WEAPONS.mac10].map((w) => [w!.name, w!.price, w!.award])).toEqual([['AK-47', 2700, 300], ['AWP', 4750, 100], ['M4A1-S', 2900, 300], ['MAC-10', 1050, 600]]); });
   it('dinheiro de fim de round', () => {
     expect(teamReward(true, 'T', 'elim', false, 1, true)).toBe(3250); expect(teamReward(true, 'CT', 'time', false, 1, true)).toBe(3250);

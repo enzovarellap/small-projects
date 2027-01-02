@@ -4,10 +4,14 @@ import { Rng } from '../core/rng';
 import type { CalendarEvent, EventTier, GameEvent, World } from '../core/types';
 import { createOrg, setupTeams } from './index';
 
+import { emptyCoach } from '../career';
+import { emptyScout } from '../scout';
+/** campos da v2 zerados */
+export const blank2 = () => ({ scout: emptyScout(), coach: emptyCoach(), goals: [], offers: [], books: [] });
 export const DAY = toDay('2027-01-04');
 export function world(user: number | 'new' = 'new', seed = 1): World {
   const rng = Rng.fromSeed(seed);
-  const w: World = { v: 1, seed, rng: rng.s, day: DAY, year: 2027, nextId: 1, manager: 'x', userTeam: 0, teams: {}, players: {}, events: [], pool: { active: ['de_mirage', 'de_inferno', 'de_nuke', 'de_dust2', 'de_ancient', 'de_anubis', 'de_cache'], reserve: ['de_overpass'], nextChange: 99999, log: [] }, decisions: [], news: [], ledger: [], flags: {}, fired: false };
+  const w: World = { v: 2, ...blank2(), seed, rng: rng.s, day: DAY, year: 2027, nextId: 1, manager: 'x', userTeam: 0, teams: {}, players: {}, events: [], pool: { active: ['de_mirage', 'de_inferno', 'de_nuke', 'de_dust2', 'de_ancient', 'de_anubis', 'de_cache'], reserve: ['de_overpass'], nextChange: 99999, log: [] }, decisions: [], news: [], ledger: [], flags: {}, fired: false };
   setupTeams(w, rng, DAY);
   w.userTeam = user === 'new' ? createOrg(w, 'Nova', 'NOVA', '#ff8800', 'americas', 150e3, rng) : Object.values(w.teams).find((t) => t.rank === user)!.id;
   return w;

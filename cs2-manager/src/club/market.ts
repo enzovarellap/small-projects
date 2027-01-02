@@ -2,6 +2,7 @@ import { usd } from '../core/money';
 import { Rng } from '../core/rng';
 import type { Attr, Player, Role, World } from '../core/types';
 import { ageOn, makeProspect, valueOf, wageOf } from '../players';
+import { publicView } from '../scout/view';
 import { academyOf, addNews, clamp, enlist, fillCpu, isLocked, LOCKED, MAX_ACADEMY, MAX_MAIN, no, OK, pay, place, type Res, rosterOf, round2, strength } from './base';
 
 const mainWage = (p: Player): number => wageOf(p.squad === 'academy' ? { ...p, squad: 'main' } : p);
@@ -54,7 +55,8 @@ export function buyPlayer(w: World, playerId: number, years: 1 | 2 | 3): Res {
 /** Melhor proposta de outro time, ou null. Serve para mostrar antes de vender. */
 export function bestOffer(w: World, p: Player): { team: number; price: number } | null {
   let best: { team: number; price: number } | null = null;
-  const base = valueOf(p, w.day) * clamp(0.7 + (p.contractEnd - w.day) / 900, 0.7, 1);
+  // o preço sai do que o mercado vê: a proposta não entrega o teto
+  const base = valueOf(publicView(w, p), w.day) * clamp(0.7 + (p.contractEnd - w.day) / 900, 0.7, 1);
   for (const t of Object.values(w.teams)) {
     if (t.id === w.userTeam || t.id === p.teamId || t.money * 0.8 < base * 0.8 || isLocked(w, t.id)) continue;
     const main = rosterOf(w, t.id), worst = main[Math.min(4, main.length - 1)]?.ovr ?? 50;
@@ -102,7 +104,7 @@ export function releasePlayer(w: World, playerId: number): Res {
 }
 /** Contrato curto pede um pouco mais por mês. */
 export const renewWage = (w: World, p: Player, years: number): number => {
-  const kid = p.squad === 'academy' && p.ovr < 70, ask = round2(kid ? wageOf(p) : mainWage(p) * (years === 1 ? 1.08 : years === 2 ? 1 : 0.95));
+  const kid = p.squad === 'academy' && p.ovr < 70, ask = round2(kid ? wageOf(p) : mainWage(p) * (years === 1 ? 1.08 : years === 2 ? 1 : 0.95) * (p.teamId === w.userTeam ? 1 - (w.coach?.mods?.wageCut ?? 0) / 100 : 1));
   // com contrato longe do fim ninguém aceita baixar o salário
   return p.contractEnd - w.day > 120 ? Math.max(p.salary, ask) : ask;
 };

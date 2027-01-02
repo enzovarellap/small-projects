@@ -1,5 +1,5 @@
 import type { World } from '../core/types';
-import { SAVE_V } from './index';
+import { SAVE_V, upgrade } from './index';
 /** Dois espaços alternados: se a gravação morrer no meio, o anterior continua inteiro. */
 const open = (): Promise<IDBDatabase> => new Promise((ok, no) => { const r = indexedDB.open('cs2-manager', 1); r.onupgradeneeded = () => r.result.createObjectStore('save'); r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); });
 interface Slot { n: number; json: string }
@@ -31,6 +31,6 @@ export async function load(): Promise<{ w: World | null; bad: boolean }> {
   const db = await open(); let all: Slot[];
   try { all = await new Promise((ok, no) => { const r = db.transaction('save').objectStore('save').getAll() as IDBRequest<Slot[]>; r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); }); } finally { db.close(); }
   all.sort((a, b) => b.n - a.n); n = all[0]?.n ?? 0;
-  for (const s of all) try { const w = JSON.parse(s.json) as World; if (w.v === SAVE_V && SHAPE.every((k) => w[k] && typeof w[k] === 'object') && w.teams[w.userTeam]) return { w, bad: false }; } catch { /* tenta o outro */ }
+  for (const s of all) try { const w = upgrade(JSON.parse(s.json)); if (w.v === SAVE_V && SHAPE.every((k) => w[k] && typeof w[k] === 'object') && w.teams[w.userTeam]) return { w, bad: false }; } catch { /* tenta o outro */ }
   return { w: null, bad: all.length > 0 };
 }

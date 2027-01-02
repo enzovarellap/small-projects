@@ -9,7 +9,7 @@ function Box({ r, z = 0, h, c }: { r: [number, number, number, number]; z?: numb
 }
 const Room = ({ r: [x, y, X, Y], f, w1, w2, h = 170 }: { r: [number, number, number, number]; f: string; w1: string; w2: string; h?: number }) => <><Pg a={[[x, y, 0], [X, y, 0], [X, y, h], [x, y, h]]} f={w1} /><Pg a={[[X, y, 0], [X, Y, 0], [X, Y, h], [X, y, h]]} f={w2} /><Pg a={rect(x, y, X, Y).map(([a, b]) => [a, b, 0])} f={f} /></>;
 const Desk = ({ x, y }: { x: number; y: number }) => <><Box r={[x, y + 20, x + 62, y + 46]} h={34} c={['#f0e3cf', '#8f7c64', '#ab967b']} /><Box r={[x + 8, y + 24, x + 54, y + 30]} z={34} h={34} c={['#0f2f3d', '#2e7f9c', '#0f2f3d']} /><Box r={[x + 18, y + 60, x + 46, y + 84]} h={36} c={['#d06a45', '#8a3d23', '#a94f31']} /></>;
-export type Room4 = 'elenco' | 'academy' | 'caixa' | 'mercado';
+export type Room4 = 'elenco' | 'academy' | 'caixa' | 'mercado' | 'tecnico';
 /** A sede: cada sala leva a uma parte do clube */
 export function Hq({ go, n, off }: { /** com o tempo correndo as salas não abrem */ off?: boolean; go: (r: Room4) => void; n: { team: number; kids: number } }) {
   const lab = (x: number, y: number, z: number, t: string, r: Room4) => { const [a, b] = q(x, y, z), W = t.length * 7.4 + 20; return <g key={r} role="button" tabIndex={off ? -1 : 0} aria-disabled={off} aria-label={`Ir para ${t}`} onClick={() => { if (!off) go(r); }} onKeyDown={(e) => { if (!off && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); go(r); } }}><rect x={a - W / 2 - 4} y={b - 24} width={W + 8} height={40} fill="transparent" style={{ fill: 'transparent' }} /><rect x={a - W / 2} y={b - 16} width={W} height="24" rx="8" fill="#0f2f3d" /><text x={a} y={b + 1} fontSize="14" fontWeight="600" textAnchor="middle" fill="#fff">{t}</text></g>; };

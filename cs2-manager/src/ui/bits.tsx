@@ -1,6 +1,7 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import { ovrTier, roleLabel, ageOn } from '../players';
 import type { MapData, Player, World } from '../core/types';
+import { LOGOS, PHOTOS } from '../data';
 export const Ovr = ({ v, s = 34 }: { v: number; s?: number }) => <span className={`ovr ${ovrTier(v)}`} style={{ ['--s' as string]: `${s}px` }}>{Math.round(v)}</span>;
 export const Tabs = <T extends string>({ on, set, items, label }: { on: T; set: (t: T) => void; items: [T, string][]; label: string }) => <div className="tabs" role="tablist" aria-label={label}>{items.map(([k, t]) => <button key={k} role="tab" aria-selected={k === on} onClick={() => set(k)}>{t}</button>)}</div>;
 export const pct = (v: number) => `${Math.round(v * 100)}%`;
@@ -25,4 +26,26 @@ export function MapPic({ m, flat = false, routes = [], label }: { m: MapData; fl
 export function Sure({ className, children, ask, onYes }: { className: string; children: ReactNode; ask: string; onYes: () => void }) {
   const [on, set] = useState(false); useEffect(() => { if (!on) return; const t = setTimeout(() => set(false), 5000); return () => clearTimeout(t); }, [on]);
   return <button className={on ? 'btn hot' : className} style={{ minHeight: 44 }} onClick={() => { if (on) { set(false); onYes(); } else set(true); }}>{on ? ask : children}</button>;
+}
+
+// ---------- logos e rostos ----------
+/** endereços que falharam nesta visita: não pede de novo */
+const dead = new Set<string>();
+/** logos pretos somem no fundo escuro; estes ganham placa clara */
+const ON_LIGHT = new Set(['FURIA', 'Envy', '100 Thieves', 'LAG', 'Omega']);
+type Id = { name: string; tag: string; color: string };
+const Shield = ({ t, s }: { t: Id; s: number }) => <svg width={s} height={s} viewBox="0 0 64 64" aria-hidden="true" style={{ flex: 'none' }}><path d="M32 3 57 11v20c0 15-10 25-25 30C17 56 7 46 7 31V11z" fill={t.color} /><path d="M32 3 57 11v20c0 15-10 25-25 30z" fill="#0f2f3d" opacity=".22" /><text x="32" y={t.tag.length > 3 ? 39 : 41} textAnchor="middle" fontFamily="var(--num)" fontWeight="800" fontSize={t.tag.length > 3 ? 21 : 27} fill={inkOn(t.color)}>{t.tag}</text></svg>;
+/** tinta legível sobre a cor do time */
+export const inkOn = (c: string): string => { const n = parseInt(c.slice(1), 16), l = (k: number) => { const v = ((n >> k) & 255) / 255; return v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; }; return .2126 * l(16) + .7152 * l(8) + .0722 * l(0) > .2 ? '#0f2f3d' : '#ffffff'; };
+/** Logo de verdade, vindo de fora do repo. Sem logo, ou sem rede, um escudo na cor do time. */
+export function Logo({ t, s = 32 }: { t: Id; s?: number }) {
+  const u = LOGOS[t.name], [bad, setBad] = useState(!u || dead.has(u)); useEffect(() => setBad(!u || dead.has(u)), [u]);
+  if (bad || !u) return <Shield t={t} s={s} />;
+  return <span className={ON_LIGHT.has(t.name) ? 'logo light' : 'logo'} style={{ width: s, height: s }}><img src={u} alt="" width={s} height={s} loading="lazy" decoding="async" referrerPolicy="no-referrer" onError={() => { dead.add(u); setBad(true); }} /></span>;
+}
+/** Foto de licença aberta quando existe; senão, a silhueta com a camisa do time. */
+export function Face({ w, p, s = 40 }: { w: World; p: Player; s?: number }) {
+  const f = p.real ? PHOTOS[p.nick] : undefined, u = f?.url, [bad, setBad] = useState(!u || dead.has(u)), c = (p.teamId && w.teams[p.teamId]?.color) || '#8fb3c1'; useEffect(() => setBad(!u || dead.has(u)), [u]);
+  if (f && u && !bad) { const W = s / f.box[2]; return <span className="face" style={{ width: s, height: s }}><img src={u} alt={`Foto de ${p.nick}`} style={{ width: W, left: s / 2 - f.box[0] * W, top: s / 2 - f.box[1] * W }} decoding="async" referrerPolicy="no-referrer" onError={() => { dead.add(u); setBad(true); }} /></span>; }
+  return <svg className="face" width={s} height={s} viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" fill="#26657c" /><path d="M8 64c0-14 10-21 24-21s24 7 24 21z" fill={c} /><path d="M27 36h10v9c0 3-10 3-10 0z" fill="#0f2f3d" /><ellipse cx="32" cy="26" rx="11" ry="13" fill="#0f2f3d" /><path d="M19 27c0-18 26-18 26 0" fill="none" stroke="#0f2f3d" strokeWidth="4" /><rect x="16" y="24" width="6" height="11" rx="3" fill={c} /><rect x="42" y="24" width="6" height="11" rx="3" fill={c} /></svg>;
 }

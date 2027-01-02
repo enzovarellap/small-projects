@@ -84,6 +84,10 @@ jobs:
         run: |
           testar() { node dynasty/e2e/run.mjs --url="${SITE}dynasty/"; }
           testar || testar
+      - name: Testa o cs2-manager no ar
+        run: |
+          testar() { node cs2-manager/e2e/run.mjs --url="${SITE}cs2-manager/"; }
+          testar || testar
       - if: failure()
         uses: actions/upload-artifact@v4
         with:

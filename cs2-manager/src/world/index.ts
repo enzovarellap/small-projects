@@ -1,30 +1,42 @@
 import { yearOf, toDay, weekday, toIso } from '../core/date';
 import { Rng } from '../core/rng';
 import type { Decision, GameEvent, LiveSeries, MapId, MapResult, MapState, MatchTeam, Orders, Player, RoundResult, Series, Side, StatLine, World } from '../core/types';
-import { MAP_NAME } from '../data';
+import { COLORS, MAP_NAME } from '../data';
 import * as club from '../club';
 import * as eng from '../engine';
 import * as ppl from '../players';
 import * as season from '../season';
+import * as career from '../career';
+import * as scout from '../scout';
 
 export interface NewGame { seed: number; manager: string; team?: string; create?: { name: string; tag: string; color: string; region: 'europe' | 'americas' | 'asia' } }
 export const START = toDay('2027-01-04');
-export const SAVE_V = 1;
+export const SAVE_V = 2;
+/** o que a v2 trouxe: olheiro, técnico, metas, propostas e livro do ano, tudo zerado */
+const fresh2 = (): Pick<World, 'scout' | 'coach' | 'goals' | 'offers' | 'books'> => ({ scout: scout.emptyScout(), coach: career.emptyCoach(), goals: [], offers: [], books: [] });
+/** Save da v1 abre na v2: o mundo continua igual e o que é novo começa do zero. Partida no meio volta para o veto. */
+export function upgrade(raw: unknown): World {
+  const w = raw as World & { v: number };
+  if ((w.v as number) !== 1) return w as World;
+  Object.assign(w, fresh2(), { v: 2 }); for (const t of Object.values(w.teams)) if (t.real) t.color = COLORS[t.name] ?? t.color; if (w.live && !w.live.pool) delete w.live;
+  career.startCareer(w as World, new Rng(w.rng)); return w as World;
+}
 
 export function newWorld(o: NewGame): World {
   const rng = Rng.fromSeed(o.seed);
-  const w: World = { v: 1, seed: o.seed, rng: rng.s, day: START, year: 2027, nextId: 1, manager: o.manager, userTeam: 0, teams: {}, players: {}, events: [], pool: season.initialPool(), decisions: [], news: [], ledger: [], flags: {}, fired: false };
+  const w: World = { v: 2, ...fresh2(), seed: o.seed, rng: rng.s, day: START, year: 2027, nextId: 1, manager: o.manager, userTeam: 0, teams: {}, players: {}, events: [], pool: season.initialPool(), decisions: [], news: [], ledger: [], flags: {}, fired: false };
   club.setupTeams(w, rng, START);
   if (o.create) w.userTeam = club.createOrg(w, o.create.name, o.create.tag, o.create.color, o.create.region, 150_000, rng);
   else w.userTeam = Object.values(w.teams).find((t) => t.name === o.team)?.id ?? Object.values(w.teams)[0]!.id;
   season.updateRanking(w);
   w.events = season.seasonEvents(2027).filter((e) => e.end >= START);
   club.addNews(w, 'club', `${w.teams[w.userTeam]!.name} começa o ano com você no comando.`, w.userTeam);
+  career.startCareer(w, rng);
   const d = club.makeDecision(w, rng); if (d && !w.decisions.includes(d)) w.decisions.push(d);
   return w;
 }
 
-const mTeam = (w: World, id: number, map: MapId): MatchTeam => { const t = w.teams[id]!; return { id, name: t.name, tag: t.tag, players: club.lineup(w, id).map(ppl.toMatchPlayer), mapSkill: t.maps[map] }; };
+const mTeam = (w: World, id: number, map: MapId): MatchTeam => { const t = w.teams[id]!, up = id === w.userTeam ? 1 + w.coach.mods.gameday : 1; return { id, name: t.name, tag: t.tag, players: club.lineup(w, id).map((p) => { const m = ppl.toMatchPlayer(p); m.cond *= up; return m; }), mapSkill: t.maps[map] }; };
 const avg = (p: Player[]) => p.reduce((a, x) => a + x.ovr, 0) / Math.max(1, p.length);
 /** chance de o time a ganhar um mapa do time b, média do pool */
 export const odds = (w: World, a: number, b: number): number => { const m = w.pool.active; return m.reduce((s, x) => s + eng.predict(mTeam(w, a, x), mTeam(w, b, x)), 0) / m.length; };
@@ -36,6 +48,7 @@ export type Step =
   | { kind: 'work' }                                   // ainda há jogo dos outros hoje
   | { kind: 'match'; ev: GameEvent; s: Series }        // é a vez do usuário
   | { kind: 'decision'; d: Decision }
+  | { kind: 'off' }                                    // fim de temporada espera você
   | { kind: 'day' }                                    // o dia virou
   | { kind: 'fired' };
 
@@ -60,6 +73,7 @@ export function step(w: World): Step {
     closeSeries(w, ev, s, rng); return { kind: 'work' };
   }
   if (mine) return { kind: 'match', ...mine };
+  if (w.off?.wait) return { kind: 'off' };
   if (w.decisions[0]) return { kind: 'decision', d: w.decisions[0] };
   endDay(w, rng); return w.fired ? { kind: 'fired' } : { kind: 'day' };
 }
@@ -91,6 +105,7 @@ function closeSeries(w: World, ev: GameEvent, s: Series, rng: Rng) {
     club.addNews(w, 'match', `${won ? 'Vitória' : 'Derrota'} por ${wins[me]} a ${wins[1 - me]} contra ${w.teams[o]!.name}. ${s.stage}, ${ev.cal.name}.`, w.userTeam);
     const T = w.teams[w.userTeam]!; T.fans = Math.max(0, Math.min(100, T.fans + (won ? 0.6 : -0.3)));
   }
+  career.careerSeries(w, ev, s);
   if (season.applySeries(ev, s, w, rng).finished) {
     for (const p of ev.placing) for (const t of p.teams) if (p.prize && w.teams[t]) club.prize(w, t, p.prize, `${ev.cal.name}: ${p.place}`);
     const c = ev.champion ? w.teams[ev.champion] : undefined, mvp = ev.mvp ? w.players[ev.mvp] : undefined;
@@ -103,7 +118,7 @@ function endDay(w: World, rng: Rng) {
   const five = new Set(Object.values(w.teams).flatMap((t) => club.lineup(w, t.id).map((p) => p.id)));
   for (const p of Object.values(w.players)) {
     const t = p.teamId ? w.teams[p.teamId] : undefined, mine = p.teamId === w.userTeam;
-    const ch = ppl.dailyTick(p, { training: t ? (p.squad === 'academy' ? t.facilities.academy : t.facilities.training) : 1, played: !!t && five.has(p.id) && w.flags[`played${t.id}`] === today, rest: mine && rest, day: today }, rng);
+    const ch = ppl.dailyTick(p, { training: t ? (p.squad === 'academy' ? t.facilities.academy : t.facilities.training) : 1, played: !!t && five.has(p.id) && w.flags[`played${t.id}`] === today, rest: mine && rest, day: today, ...(mine ? { boost: w.coach.mods.trainXp, energy: w.coach.mods.energy } : {}) }, rng);
     if (mine && ch?.up) club.addNews(w, 'player', `${p.nick} subiu em ${ppl.attrLabel[ch.up]}: ${p.attrs[ch.up]}.`);
   }
   w.day++;
@@ -118,11 +133,12 @@ function endDay(w: World, rng: Rng) {
     w.events = [...w.events.filter((e) => e.status !== 'done' || e.year >= w.year - 2).map(slim), ...season.seasonEvents(w.year)];
   }
   if (weekday(w.day) === 1) {
-    season.updateRanking(w); club.cpuMoves(w, rng);
+    season.updateRanking(w); club.cpuMoves(w, rng); scout.scoutMonday(w, rng);
     for (const e of w.events) if (e.status === 'done' && e.end < w.day - 21) slim(e);
   }
   for (const t of Object.values(w.teams)) club.ensureFive(w, t.id, rng);
   const r = season.rotatePool(w, rng); if (r) club.addNews(w, 'map', `${MAP_NAME[r.in]} entra no map pool e ${MAP_NAME[r.out]} sai.`);
+  career.careerDay(w, rng); career.offTick(w, rng);
   // uma decisão a cada três ou quatro dias; em dia de jogo, não
   if (!w.decisions.length && w.day >= +(w.flags.nextDecision ?? 0)) { const d = club.makeDecision(w, rng); if (d && !w.decisions.includes(d)) w.decisions.push(d); w.flags.nextDecision = w.day + rng.int(3, 4); }
 }
@@ -134,9 +150,24 @@ export function decide(w: World, id: string, choice: string): string { return cl
 // ---------- série do usuário ----------
 export const liveOf = (w: World): { ev: GameEvent; s: Series; l: LiveSeries } | null => { const l = w.live; if (!l) return null; const ev = w.events.find((e) => e.id === l.eventId)!; return { ev, s: ev.series.find((x) => x.id === l.seriesId)!, l }; };
 export function beginSeries(w: World, ev: GameEvent, s: Series): void {
-  const rng = new Rng(w.rng), veto = drawVeto(w, ev, s, rng);
-  w.live = { eventId: ev.id, seriesId: s.id, user: s.a === w.userTeam ? 0 : 1, veto, results: [], fast: 0, maps: veto.filter((v) => v.act !== 'ban').map((v) => ({ map: v.map, pick: v.act === 'decider' ? null : v.team })) };
+  w.live = { eventId: ev.id, seriesId: s.id, user: s.a === w.userTeam ? 0 : 1, veto: [], results: [], fast: 0, maps: [], pool: season.poolOf(ev, w) };
+  vetoCpu(w);
 }
+const skill = (w: World, id: number) => ({ skills: w.teams[id]!.maps });
+/** vez do usuário no veto; null = veto pronto */
+export function vetoNow(w: World): { act: 'ban' | 'pick'; left: MapId[]; /** do melhor para o pior, pelo analista */ tip: MapId[] } | null {
+  const { s, l } = liveOf(w)!, t = eng.vetoTurn(l.pool, s.bo, l.veto); if (!t) return null;
+  return { act: t.act === 'p' ? 'pick' : 'ban', left: t.left, tip: eng.vetoRank(skill(w, l.user ? s.b : s.a), skill(w, l.user ? s.a : s.b), t.left, t.act) };
+}
+/** o computador joga até chegar a vez do usuário ou o veto acabar */
+function vetoCpu(w: World): void {
+  const { s, l } = liveOf(w)!, rng = new Rng(w.rng), ids = [s.a, s.b];
+  for (let t = eng.vetoTurn(l.pool, s.bo, l.veto); t && t.team !== l.user; t = eng.vetoTurn(l.pool, s.bo, l.veto)) l.veto = eng.vetoApply(l.pool, s.bo, l.veto, eng.vetoChoice(skill(w, ids[t.team]!), skill(w, ids[1 - t.team]!), t.left, t.act, rng));
+  if (!eng.vetoTurn(l.pool, s.bo, l.veto)) l.maps = l.veto.filter((v) => v.act !== 'ban').map((v) => ({ map: v.map, pick: v.act === 'decider' ? null : v.team }));
+}
+export function vetoUser(w: World, map: MapId): void { const { s, l } = liveOf(w)!; l.veto = eng.vetoApply(l.pool, s.bo, l.veto, map); vetoCpu(w); }
+/** o analista faz o veto todo */
+export function vetoAuto(w: World): void { for (let t = vetoNow(w); t; t = vetoNow(w)) vetoUser(w, t.tip[0]!); }
 export const winsOf = (r: MapResult[]): [number, number] => [r.filter((x) => x.winner === 0).length, r.filter((x) => x.winner === 1).length];
 export const seriesOver = (w: World): boolean => { const L = liveOf(w); if (!L) return false; const [a, b] = winsOf(L.l.results), n = Math.ceil(L.s.bo / 2); return a >= n || b >= n; };
 export function beginMap(w: World): MapState {
@@ -145,6 +176,15 @@ export function beginMap(w: World): MapState {
 }
 export function playUserRound(w: World, o: Orders | undefined, replay: boolean): RoundResult {
   const l = w.live!; return eng.playRound(l.state!, l.user === 0 ? [o, undefined] : [undefined, o], { replay });
+}
+/** Joga sozinho até o próximo momento que pede uma ordem, um clutch do time ou o fim do mapa. */
+export function runToMoment(w: World): { rounds: number; clutch?: { r: RoundResult; id: number; vs: number; from: number } } {
+  const l = w.live!, st = l.state!; let rounds = 0;
+  while (st.winner === null && !eng.momentOf(st, l.user)) {
+    const r = eng.playRound(st, undefined, { replay: true }), c = eng.clutchOf(r, st.teams); rounds++;
+    if (c && c.team === l.user) return { rounds, clutch: { r, id: c.id, vs: c.vs, from: c.from } };
+  }
+  return { rounds };
 }
 export function simRestOfMap(w: World): void { eng.finishMap(w.live!.state!); }
 /** guarda o mapa acabado e libera o próximo */

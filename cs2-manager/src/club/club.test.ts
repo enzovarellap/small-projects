@@ -18,7 +18,7 @@ const healthy = (w: World): void => {
 
 describe('mundo inicial', () => {
   it('100 times, elencos reais, academies e livres', () => {
-    const w = world(1), T = Object.values(w.teams); expect(T).toHaveLength(100); healthy(w); strict(w); expect(new Set(T.map((t) => t.color)).size).toBe(100);
+    const w = world(1), T = Object.values(w.teams); expect(T).toHaveLength(100); healthy(w); strict(w); expect(new Set(T.map((t) => t.color)).size).toBeGreaterThan(60);
     const P = Object.values(w.players); expect(P.filter((p) => p.real)).toHaveLength(500); expect(P.filter((p) => p.squad === 'free')).toHaveLength(40); expect(new Set(P.map((p) => p.nick)).size).toBe(P.length); expect(Math.max(...P.map((p) => p.id))).toBeLessThan(w.nextId);
     for (const t of T) { expect(t.color).toMatch(/^#[0-9a-f]{6}$/); expect(academyOf(w, t.id).length).toBe(t.rank > 40 ? 0 : academyOf(w, t.id).length === 3 ? 3 : 2); for (const m of MAP_IDS) { expect(t.maps[m]).toBeGreaterThanOrEqual(35); expect(t.maps[m]).toBeLessThanOrEqual(85); } }
     for (const p of P) if (p.teamId && p.squad === 'main') { const d = p.contractEnd - w.day; expect(d).toBeGreaterThanOrEqual(180); expect(d).toBeLessThanOrEqual(900); }

@@ -11,11 +11,14 @@ npm run build && npm run test:e2e
 ```
 
 ## Nós
-`data` → `engine`, `players`, `season` → `club` → `world` → `ui`. O contrato é `src/core/types.ts`. A ordem está em `graph/graph.json`.
+`data` → `engine`, `players`, `season` → `club` → `scout`, `career` → `world` → `ui`. O contrato é `src/core/types.ts`. A ordem está em `graph/graph.json`.
 
 ## De onde vêm os dados
 - **Elencos:** [ranking oficial da Valve](https://github.com/ValveSoftware/counter-strike_regional_standings), 07/12/2026. Top 10 na ordem da HLTV de 21/12/2026. Recriar: `python3 tools/teams.py <clone>`.
 - **Nota, função e idade:** estimativa. `src/data/known.csv` é a tabela feita à mão. Quem não está lá sai do ranking do time e aparece com *.
+- **Nascimento e país:** autógrafos dos Majors em [ByMykel/CSGO-API](https://github.com/ByMykel/CSGO-API). Valem mais que a tabela à mão.
+- **Logos:** o repo guarda só endereços. Vêm de [lootmarket/esport-team-logos](https://github.com/lootmarket/esport-team-logos) e, quando falta, do adesivo do Major. Sem logo, um escudo desenhado. Recriar: `python3 -I tools/people.py <stickers.json> <lista de arquivos>` e `tools/colors.py` para as cores.
+- **Fotos:** só Wikimedia Commons, com autor e licença em Mundo > Créditos. Sem foto livre, silhueta.
 - **Mapas:** navmesh do CS2 pelo pacote `@cs2dak/map-assets` 1.0.3 (licença MIT, abaixo). Recriar: `CS2_GEO=<pacotes abertos> python3 tools/maps.py de_mirage`. A Cache vem do contorno do radar e é plana.
 - **Calendário:** anúncios públicos. Datas sem anúncio estão marcadas como `suposta`.
 - **Rating 3.0:** versão própria com os mesmos componentes. A fórmula da HLTV não é pública.

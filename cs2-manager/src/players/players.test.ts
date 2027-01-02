@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { KNOWN, TEAMS } from '../data';
+import { BORN, KNOWN, TEAMS } from '../data';
 import { toDay } from '../core/date';
 import { Rng } from '../core/rng';
 import { ATTRS, ROLES, type Player, type StatLine } from '../core/types';
@@ -28,8 +28,8 @@ describe('OVR e atributos', () => {
       const five = t.players.map((n) => playerFor(n, t.rank, rng, id++, D)); const before = five.map((p) => p.ovr); fillRoles(five);
       five.forEach((p, i) => {
         const k = KNOWN[p.nick]; expect(p.ovr).toBe(before[i]); expect(computeOvr(p.role, p.attrs)).toBe(p.ovr); expect(p.est).toBe(!k);
-        if (k) expect([p.ovr, p.pot, p.role, p.born, p.country]).toEqual([k.ovr, k.pot, k.role, k.born, k.country]);
-        else { expect(p.country).toBe(''); expect(ageOn(p, D)).toBeGreaterThanOrEqual(18); expect(ageOn(p, D)).toBeLessThanOrEqual(28); }
+        if (k) expect([p.ovr, p.pot, p.role, p.born, p.country]).toEqual([k.ovr, k.pot, k.role, BORN[p.nick]?.[0] ?? k.born, k.country]);
+        else if (BORN[p.nick]) { expect(p.born).toBe(BORN[p.nick]![0]); } else { expect(p.country).toBe(''); expect(ageOn(p, D)).toBeGreaterThanOrEqual(18); expect(ageOn(p, D)).toBeLessThanOrEqual(28); }
         for (const a of ATTRS) { expect(Number.isInteger(p.attrs[a])).toBe(true); expect(p.attrs[a]).toBeGreaterThanOrEqual(1); expect(p.attrs[a]).toBeLessThanOrEqual(99); }
         if (p.role === 'AWP') expect(p.attrs.awp).toBeGreaterThanOrEqual(p.ovr - 5); else if (p.ovr < 97) expect(p.attrs.awp).toBeLessThan(75);
       });

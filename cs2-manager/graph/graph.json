@@ -1,11 +1,61 @@
 {
   "nodes": {
-    "data":    { "needs": [],                            "validator": "src/data" },
-    "engine":  { "needs": ["data"],                      "validator": "src/engine" },
-    "players": { "needs": ["data"],                      "validator": "src/players" },
-    "season":  { "needs": ["data"],                      "validator": "src/season" },
-    "club":    { "needs": ["players"],                   "validator": "src/club" },
-    "world":   { "needs": ["engine", "season", "club"],  "validator": "src/world" },
-    "ui":      { "needs": ["world"],                     "validator": "e2e" }
+    "data": {
+      "needs": [],
+      "validator": "src/data"
+    },
+    "engine": {
+      "needs": [
+        "data"
+      ],
+      "validator": "src/engine"
+    },
+    "players": {
+      "needs": [
+        "data"
+      ],
+      "validator": "src/players"
+    },
+    "season": {
+      "needs": [
+        "data"
+      ],
+      "validator": "src/season"
+    },
+    "club": {
+      "needs": [
+        "players"
+      ],
+      "validator": "src/club"
+    },
+    "scout": {
+      "needs": [
+        "club"
+      ],
+      "validator": "src/scout"
+    },
+    "career": {
+      "needs": [
+        "club",
+        "season"
+      ],
+      "validator": "src/career"
+    },
+    "world": {
+      "needs": [
+        "engine",
+        "season",
+        "club",
+        "scout",
+        "career"
+      ],
+      "validator": "src/world"
+    },
+    "ui": {
+      "needs": [
+        "world"
+      ],
+      "validator": "e2e"
+    }
   }
 }

@@ -1,4 +1,5 @@
 /** Mundo de mentira para os testes: times com força fixa e placar sorteado. */
+import { blank2 } from '../club/fixture';
 import { toDay, weekday } from '../core/date';
 import { MAP_IDS, type GameEvent, type MapId, type MapResult, type Series, type StatLine, type Team, type World } from '../core/types';
 import { Rng } from '../core/rng';
@@ -26,7 +27,7 @@ export function fakeWorld(seed = 1): World {
   mk(USER, 'americas', 0);
   const day = toDay('2027-01-01');
   return {
-    v: 1, seed, rng: Rng.fromSeed(seed).s, day, year: 2027, nextId: 10_000, manager: 'x', userTeam: USER, teams, players,
+    v: 2, ...blank2(), seed, rng: Rng.fromSeed(seed).s, day, year: 2027, nextId: 10_000, manager: 'x', userTeam: USER, teams, players,
     events: seasonEvents(2027), pool: initialPool(), decisions: [], news: [], ledger: [], flags: {}, fired: false,
   };
 }

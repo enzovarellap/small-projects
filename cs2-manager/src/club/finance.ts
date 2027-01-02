@@ -1,6 +1,6 @@
 import type { Rng } from '../core/rng';
 import { MAP_IDS, type MapId, type Player, type Team, type World } from '../core/types';
-import { TEAMS } from '../data';
+import { COLORS, TEAMS } from '../data';
 import { ageOn, fillRoles, makeFreeAgent, makeProspect, playerFor, wageOf } from '../players';
 import { academyOf, addNews, clamp, curve, enlist, fillCpu, isLocked, lineup, pay, place, rosterOf, strength } from './base';
 
@@ -27,7 +27,7 @@ export function setupTeams(w: World, rng: Rng, day: number): void {
   TEAMS.forEach((d, i) => {
     const id = w.nextId++, r = d.rank, base = r <= 5 ? 5 : r <= 15 ? 4 : r <= 30 ? 3 : r <= 60 ? 2 : 1, near = (): number => Math.max(1, base - (rng.chance(0.3) ? 1 : 0));
     const t: Team = {
-      id, name: d.name, tag: d.tag, region: d.region, real: true, color: hex((i * 137.508) % 360, 0.55 + (i % 3) * 0.1, 0.5 + (i % 4) * 0.04), points: d.hltv, rank: r, results: [],
+      id, name: d.name, tag: d.tag, region: d.region, real: true, color: COLORS[d.name] ?? hex((i * 137.508) % 360, 0.55 + (i % 3) * 0.1, 0.5 + (i % 4) * 0.04), points: d.hltv, rank: r, results: [],
       maps: skills(rng, curve([[1, 72], [20, 64], [50, 57], [100, 47]], r), 35, 85), money: Math.round((curve(CASH, r) * (r === 1 ? 1 : rng.range(0.85, 1.15))) / 1000) * 1000, sponsor: 0,
       fans: Math.round(clamp(curve(FANS, r) + (r === 1 ? 0 : rng.normal(0, 4)), 2, 100)), facilities: { training: base, academy: near(), staff: near() }, trophies: [],
     };
@@ -53,14 +53,16 @@ export function createOrg(w: World, name: string, tag: string, color: string, re
 export function monthly(w: World, rng: Rng): void {
   for (const t of Object.values(w.teams)) {
     const b = monthlyBudget(w, t.id), user = t.id === w.userTeam;
-    pay(w, t.id, b.sponsor, 'Patrocínio'); pay(w, t.id, b.fans, 'Torcida'); pay(w, t.id, -b.salaries, 'Salários'); pay(w, t.id, -b.facilities, 'Estrutura');
+    const mods = user ? w.coach?.mods : undefined;
+    pay(w, t.id, b.sponsor * (1 + (mods?.sponsor ?? 0) / 100), 'Patrocínio'); pay(w, t.id, b.fans, 'Torcida'); pay(w, t.id, -b.salaries, 'Salários'); pay(w, t.id, -b.facilities, 'Estrutura');
     // O investidor cobre o rombo dos outros times; o do usuário não tem rede.
     if (!user) t.money = Math.max(t.money, 30e3);
     const goal = curve(SPONSOR, t.rank);
     t.sponsor = Math.round(t.sponsor + (goal - t.sponsor) * (goal > t.sponsor ? 0.15 : 0.02));
     t.fans = clamp(+(t.fans + (curve(FANS, t.rank) - t.fans) * 0.04).toFixed(2), 0, 100);
     const level = clamp(30 + t.facilities.staff * 4 + (strength(w, t.id) - 60) * 0.9, 30, 85);
-    for (const m of MAP_IDS) t.maps[m] = +(t.maps[m] + (level - t.maps[m]) * 0.06).toFixed(2);
+    for (const m of MAP_IDS) t.maps[m] = +clamp(t.maps[m] + (level - t.maps[m]) * 0.06 + (mods?.mapPrep ?? 0), 0, 99).toFixed(2);
+    if (mods?.morale) for (const p of rosterOf(w, t.id)) p.morale = clamp(p.morale + mods.morale, 0, 100);
   }
   contracts(w, rng);
   const cash = w.teams[w.userTeam]?.money ?? 0;
@@ -97,5 +99,6 @@ export function restock(w: World, rng: Rng): void {
   const free = Object.values(w.players).filter((p) => p.squad === 'free').sort((a, b) => a.ovr - b.ovr || a.id - b.id);
   for (let n = free.length; n < 35; n++) agent(w, rng, 55, 74);
   let extra = free.length - 80;
-  for (const p of free) { if (extra <= 0) break; if (!p.real && !p.season.maps && p.history.every((h) => !h.maps)) { delete w.players[p.id]; extra--; } }
+  const watched = new Set(w.scout?.targets.map((t) => t.id));
+  for (const p of free) { if (extra <= 0) break; if (watched.has(p.id)) continue; if (!p.real && !p.season.maps && p.history.every((h) => !h.maps)) { delete w.players[p.id]; extra--; } }
 }

@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import type { World } from '../core/types';
 import { academyOf, buyPlayer, canSell, demote, lineup, renewWage, setBench } from '../club';
-import { beginMap, beginSeries, closeMap, closeUserSeries, decide, newWorld, playUserRound, seriesOver, simRestOfMap, step } from './index';
+import { momentOf } from '../engine';
+import { beginMap, beginSeries, closeMap, closeUserSeries, decide, newWorld, playUserRound, seriesOver, runToMoment, simRestOfMap, step, upgrade, vetoAuto, vetoNow, vetoUser } from './index';
 const clone = (w: World): World => JSON.parse(JSON.stringify(w));
 import { auto } from './auto';
 describe('mundo', () => {
@@ -12,7 +13,7 @@ describe('mundo', () => {
   });
   it('salvar e abrir no meio do mapa dá o mesmo resultado', () => {
     const w = newWorld({ seed: 7, manager: 'x', team: 'Spirit' }); let s = step(w); for (let i = 0; i < 5000 && s.kind !== 'match'; i++) { if (s.kind === 'decision') decide(w, s.d.id, s.d.choices[0]!.id); s = step(w); }
-    if (s.kind !== 'match') throw Error('sem jogo'); beginSeries(w, s.ev, s.s); beginMap(w); for (let i = 0; i < 4; i++) playUserRound(w, undefined, true); const c = clone(w);
+    if (s.kind !== 'match') throw Error('sem jogo'); beginSeries(w, s.ev, s.s); vetoAuto(w); beginMap(w); for (let i = 0; i < 4; i++) playUserRound(w, undefined, true); const c = clone(w);
     for (const x of [w, c]) { simRestOfMap(x); closeMap(x); while (!seriesOver(x)) { beginMap(x); simRestOfMap(x); closeMap(x); } closeUserSeries(x); } expect(c).toEqual(w);
   });
   it('sem jogadores suficientes o time ainda entra com cinco', () => { const w = newWorld({ seed: 3, manager: 'x', team: 'MOUZ' }); for (const p of lineup(w, w.userTeam).slice(0, 3)) { p.teamId = null; p.squad = 'free'; } const end = w.day + 21; auto(w, (x) => x.day >= end); expect(lineup(w, w.userTeam)).toHaveLength(5); });
@@ -28,6 +29,17 @@ describe('mundo', () => {
     const w = newWorld({ seed: 3, manager: 'x', team: 'FURIA' }), top = lineup(w, w.userTeam)[0]!; for (const k of academyOf(w, w.userTeam)) { k.teamId = null; k.squad = 'free'; }
     expect(setBench(w, top.id, true).ok).toBe(false); const p = Object.values(w.players).find((x) => x.squad === 'free' && x.ovr < 70)!; expect(buyPlayer(w, p.id, 1).ok).toBe(true);
     expect(setBench(w, top.id, true).ok).toBe(true); const five = lineup(w, w.userTeam).map((x) => x.id); expect(five).toHaveLength(5); expect(five).not.toContain(top.id);
+  });
+  it('save da v1 abre na v2 com o novo zerado', () => {
+    const w = newWorld({ seed: 4, manager: 'x', team: 'FURIA' }), old = clone(w) as unknown as Record<string, unknown>; old.v = 1; for (const k of ['scout', 'coach', 'goals', 'offers', 'books']) delete old[k]; old.live = { eventId: 'x', results: [] };
+    const n = upgrade(old); expect(n.v).toBe(2); expect(n.live).toBeUndefined(); expect(n.coach.points + n.coach.nodes.length).toBe(w.coach.points + w.coach.nodes.length); expect(n.goals.length).toBeGreaterThan(0); expect(n.players).toEqual(w.players); auto(n, (x) => x.day >= w.day + 10); expect(upgrade(n)).toBe(n);
+  });
+  it('veto por turnos e paradas só nos momentos', () => {
+    const w = newWorld({ seed: 8, manager: 'x', team: 'MOUZ' }); let s = step(w); for (let i = 0; i < 5000 && s.kind !== 'match'; i++) { if (s.kind === 'decision') decide(w, s.d.id, s.d.choices[0]!.id); s = step(w); } if (s.kind !== 'match') throw Error('sem jogo');
+    beginSeries(w, s.ev, s.s); let mine = 0; for (let t = vetoNow(w); t; t = vetoNow(w)) { expect(t.tip).toHaveLength(t.left.length); vetoUser(w, t.left[0]!); mine++; } expect(mine).toBe(3); expect(w.live!.maps).toHaveLength(s.s.bo);
+    const st = beginMap(w); expect(momentOf(st, w.live!.user)?.key).toBe('pistol'); expect(runToMoment(w).rounds).toBe(0); let stops = 0;
+    while (st.winner === null) { playUserRound(w, undefined, true); const r = runToMoment(w); stops++; expect(stops).toBeLessThan(20); if (r.clutch) { expect(r.clutch.r.replay).toBeTruthy(); continue; } expect(st.winner !== null || !!momentOf(st, w.live!.user)).toBe(true); }
+    expect(JSON.stringify(w).includes('"frames"')).toBe(false);
   });
   it('ranking de partida não muda com o peso do elenco', () => { const w = newWorld({ seed: 9, manager: 'x', team: 'FURIA' }); const top = Object.values(w.teams).sort((a, b) => a.rank - b.rank).slice(0, 10).map((t) => t.name); console.log(top); expect(top[0]).toBe('FURIA'); expect(top[1]).toBe('MOUZ'); });
 });

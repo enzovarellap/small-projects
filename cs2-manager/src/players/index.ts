@@ -1,4 +1,4 @@
-import { KNOWN } from '../data';
+import { BORN, KNOWN } from '../data';
 import { toDay, yearOf } from '../core/date';
 import { ATTRS, type Attr, type Attrs, type MatchPlayer, type Player, type Role, type StatLine, type Team } from '../core/types';
 import { Rng } from '../core/rng';
@@ -71,11 +71,13 @@ const blank = (id: number, nick: string, role: Role): Player => ({
 const RANK_OVR = [[1, 84], [10, 80], [20, 77], [30, 75], [50, 70], [100, 62], [200, 55]] as const;
 export function playerFor(nick: string, teamRank: number, rng: Rng, id: number, day: number): Player {
   const k = Object.hasOwn(KNOWN, nick) ? KNOWN[nick] : undefined, p = blank(id, nick, k?.role ?? 'Rifle');
+  const real = Object.hasOwn(BORN, nick) ? BORN[nick] : undefined;
   let ovr: number;
-  if (k) { p.country = k.country; p.born = k.born; p.pot = k.pot; ovr = k.ovr; }
+  if (k) { p.country = k.country; p.born = real?.[0] ?? k.born; p.pot = k.pot; ovr = k.ovr; }
   else {
-    const age = rng.int(18, 28);
+    let age = rng.int(18, 28);
     p.est = true; p.born = bornFor(age, day);
+    if (real) { p.born = real[0]; p.country = real[1]; age = ageOn(p, day); }
     ovr = Math.round(curve(RANK_OVR, teamRank) + clamp(rng.normal(0, 2), -4, 4));
     p.pot = clamp(ovr + Math.round(clamp((24 - age) * 1.1 + rng.normal(0, 2), 0, 12)), ovr, 95);
   }
@@ -176,13 +178,13 @@ export function afterMap(p: Player, line: StatLine, ctx: { won: boolean; oppOvr:
   const gap = Math.max(0, p.pot - p.ovr);
   if (gap) grow(p, 0.002 * gap * curve(GROW, ageNow(p, ctx.day)) * quality * rng.range(0.7, 1.3), { open: 1 + Math.min(0.5, line.ok * 0.06), clutch: 1 + Math.min(0.5, line.clutch * 0.25) });
 }
-export function dailyTick(p: Player, ctx: { training: number; played: boolean; rest: boolean; day?: number }, rng: Rng): { up?: Attr; down?: Attr } | null {
-  p.energy = clamp(p.energy + (100 - p.energy) * (ctx.rest ? 0.3 : ctx.played ? 0.03 : 0.13), 0, 100);
+export function dailyTick(p: Player, ctx: { training: number; played: boolean; rest: boolean; day?: number; /** % a mais no treino e energia por dia, da árvore do técnico */ boost?: number; energy?: number }, rng: Rng): { up?: Attr; down?: Attr } | null {
+  p.energy = clamp(p.energy + (100 - p.energy) * (ctx.rest ? 0.3 : ctx.played ? 0.03 : 0.13) + (ctx.energy ?? 0), 0, 100);
   p.morale += (62 - p.morale) * 0.012 + (ctx.rest ? 0.15 : 0);
   p.form *= 0.985;
   const age = ageNow(p, ctx.day), lv = clamp(ctx.training, 1, 5), g = curve(GROW, age), gap = Math.max(0, p.pot - p.ovr);
   if (!ctx.rest && !ctx.played) {
-    const day = rng.range(0.5, 1.5) / 300, focus: Partial<Attrs> = {};
+    const day = (rng.range(0.5, 1.5) / 300) * (1 + (ctx.boost ?? 0) / 100), focus: Partial<Attrs> = {};
     if (p.focus) for (const k of ATTRS) focus[k] = k === p.focus ? 2.5 : 0.85;
     if (gap && g) grow(p, 0.24 * gap * g * (0.7 + 0.1 * lv) * day, focus);
     // No teto ou depois do auge, o foco ainda rende um pouco.

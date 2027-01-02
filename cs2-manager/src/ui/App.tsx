@@ -1,9 +1,11 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { World } from '../core/types';
+import { weekday } from '../core/date';
 import { decide, newWorld, step, type NewGame } from '../world';
 import { OtherTab, load, save } from '../world/save';
 import { Club, type ClubTab } from './Club';
 import { Maps } from './Maps';
+import { Ceremony, pending, type Slide } from './Ceremony';
 import { Match } from './Match';
 import { PlayerPage } from './PlayerPage';
 import { Start } from './Start';
@@ -13,7 +15,7 @@ type Tab = 'hoje' | 'clube' | 'mapas' | 'mundo';
 const NAV: [Tab, string][] = [['hoje', 'Hoje'], ['clube', 'Clube'], ['mapas', 'Mapas'], ['mundo', 'Mundo']];
 export function App() {
   const world = useRef<World | null>(null), [, bump] = useState(0), [ready, setReady] = useState(false), [tab, setTab] = useState<Tab>('hoje'), [club, setClub] = useState<ClubTab>('elenco');
-  const [playing, setPlaying] = useState(false), [player, setPlayer] = useState<number | null>(null), [fresh, setFresh] = useState(false), [toast, setToast] = useState(''), [run, setRun] = useState(false), [lost, setLost] = useState(''), [bad, setBad] = useState(false), stop = useRef(false);
+  const [playing, setPlaying] = useState(false), [player, setPlayer] = useState<number | null>(null), [fresh, setFresh] = useState(false), [toast, setToast] = useState(''), [run, setRun] = useState(false), [lost, setLost] = useState(''), [bad, setBad] = useState(false), [show, setShow] = useState<Slide[] | null>(null), stop = useRef(false);
   const say = useCallback((t: string) => setToast(t), []);
   useEffect(() => { if (!toast) return; const t = setTimeout(() => setToast(''), 3000); return () => clearTimeout(t); }, [toast]);
   const commit = useCallback(() => { bump((x) => x + 1); if (world.current) save(world.current).then(() => setLost(''), (e) => setLost(e instanceof OtherTab ? 'O jogo avançou em outra aba. Recarregue para continuar de lá.' : 'O jogo não está sendo salvo neste navegador. Deixe a aba aberta.')); }, []);
@@ -26,11 +28,11 @@ export function App() {
   if (!w || fresh) return <><Start onStart={start} bad={bad && !w} back={w ? () => setFresh(false) : undefined} />{msg}</>;
   if (playing) return <main><Match w={w} commit={commit} exit={() => { setPlaying(false); setTab('hoje'); bump((x) => x + 1); }} />{msg}</main>;
   /** roda até algo precisar de você */
-  const advance = async (oneDay: boolean) => {
+  const advance = async (how: 'week' | 'game' | 'day') => {
     setRun(true); stop.current = false; let t = performance.now();
     try { for (;;) {
-      const s = step(w); if (s.kind === 'match') break; if (s.kind === 'decision' || s.kind === 'fired') break;
-      if (s.kind === 'day' && (oneDay || stop.current)) break;
+      const s = step(w); if (s.kind === 'match') break; if (s.kind === 'decision' || s.kind === 'off' || s.kind === 'fired') break;
+      if (s.kind === 'day' && (how === 'day' || stop.current || (how === 'week' && weekday(w.day) === 1) || pending(w))) break;
       if (performance.now() - t > 40) { bump((x) => x + 1); await new Promise((r) => setTimeout(r)); t = performance.now(); }
     } commit(); } catch (e) {
       // o mundo pode ter parado no meio de um dia: volta ao último ponto gravado em vez de salvar isso
@@ -38,10 +40,12 @@ export function App() {
     } finally { setRun(false); bump((x) => x + 1); }
   };
   const openClub = (c: ClubTab) => { setClub(c); setTab('clube'); setPlayer(null); };
-  return <div className="app"><main className={tab === 'hoje' && player === null ? 'wide' : ''}>
+  // uma cerimônia por vez, só na home e com o mundo parado
+  const cer = !run && !show && tab === 'hoje' && player === null && !w.fired ? pending(w) : null;
+  return <div className="app">{show ? <Ceremony list={show} close={() => setShow(null)} /> : cer && <Ceremony key={cer.key} list={cer.list} close={() => { w.flags[cer.key] = 1; commit(); }} />}<main className={tab === 'hoje' && player === null ? 'wide' : ''}>
     {player !== null && w.players[player] ? <PlayerPage w={w} id={player} back={() => setPlayer(null)} commit={commit} say={say} />
-      : tab === 'hoje' ? <Today w={w} run={run} advance={advance} stop={() => { stop.current = true; }} play={() => setPlaying(true)} room={openClub} decide={(d, c) => { say(decide(w, d, c)); commit(); }} fresh={() => setFresh(true)} />
-      : tab === 'clube' ? <Club w={w} tab={club} setTab={setClub} go={setPlayer} commit={commit} say={say} />
+      : tab === 'hoje' ? <Today w={w} run={run} advance={advance} stop={() => { stop.current = true; }} play={() => setPlaying(true)} room={openClub} go={setPlayer} commit={commit} say={say} decide={(d, c) => { say(decide(w, d, c)); commit(); }} fresh={() => setFresh(true)} />
+      : tab === 'clube' ? <Club w={w} tab={club} setTab={setClub} go={setPlayer} commit={commit} say={say} reveal={setShow} moved={() => { setTab('hoje'); setPlayer(null); commit(); }} />
       : tab === 'mapas' ? <Maps w={w} /> : <WorldTab w={w} go={setPlayer} />}
-  </main><nav className="nav" aria-label="Principal"><div>{NAV.map(([k, t]) => <button key={k} disabled={run} aria-current={k === tab ? 'page' : undefined} onClick={() => { setTab(k); setPlayer(null); }}>{t}</button>)}</div></nav>{msg}</div>;
+  </main><nav className="nav" aria-label="Principal"><div style={{ ['--n' as string]: NAV.findIndex(([k]) => k === tab) }}>{NAV.map(([k, t]) => <button key={k} disabled={run} aria-current={k === tab ? 'page' : undefined} onClick={() => { setTab(k); setPlayer(null); }}>{t}</button>)}</div></nav>{msg}</div>;
 }
