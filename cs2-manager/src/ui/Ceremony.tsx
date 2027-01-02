@@ -29,7 +29,7 @@ function yearTop(w: World): Slide[] {
   for (let i = Math.min(4, L.length - 1); i >= 0; i--) { const x = L[i]!, t = teamOf(w, x.team), bg = i === 0 ? GOLD : t?.color ?? '#26657c';
     out.push({ bg, kicker: i === 0 ? `Melhor jogador de ${b.year}` : `${i + 1}º do mundo em ${b.year}`, title: x.nick, party: i === 0 ? ['#0f2f3d', '#ffffff', t?.color ?? '#ff8a5c'] : undefined, next: i > 1 ? `Quem é o ${i}º?` : i === 1 ? 'Abrir o envelope' : 'Seguir', art: <div className="row" style={{ gap: 18 }}><Man w={w} id={x.id} s={i === 0 ? 150 : 120} />{t && <Logo t={t} s={72} />}</div>, body: <p style={{ fontSize: 20 }}>{x.team}. Rating {dec(x.rating)} em {x.maps} mapas{x.titles ? `, ${x.titles} ${x.titles === 1 ? 'título' : 'títulos'}` : ''}.</p> }); }
   if (b.rookie) out.push({ bg: '#7ed39a', kicker: `Revelação de ${b.year}`, title: b.rookie.nick, art: <Man w={w} id={b.rookie.id} s={130} />, body: <p style={{ fontSize: 20 }}>{b.rookie.team}</p> });
-  const u = b.user, T = teamOf(w, u.team); out.push({ bg: T?.color ?? DARK, kicker: 'Seu ano', title: `${u.from}º para ${u.to}º`, art: T && <Logo t={T} s={104} />, body: <p style={{ fontSize: 20 }}>{u.w} vitórias e {u.l} derrotas.{u.titles.length ? ` Títulos: ${u.titles.join(', ')}.` : ' Nenhum título.'}</p> });
+  const u = b.user, T = teamOf(w, u.team); out.push({ bg: T?.color ?? DARK, kicker: 'Seu ano', title: `${u.from}º para ${u.to}º`, art: T && <Logo t={T} s={104} />, body: <p style={{ fontSize: 20 }}>{u.w} {u.w === 1 ? 'vitória' : 'vitórias'} e {u.l} {u.l === 1 ? 'derrota' : 'derrotas'}.{u.titles.length ? ` Títulos: ${u.titles.join(', ')}.` : ' Nenhum título.'}</p> });
   return out;
 }
 /** revelação da academy */
@@ -48,7 +48,7 @@ export function Ceremony({ list, close }: { list: Slide[]; close: () => void }) 
   const [i, setI] = useState(0), s = list[i]!, last = i === list.length - 1, go = () => (last ? close() : setI(i + 1)), ink = inkOn(s.bg), btn = useRef<HTMLButtonElement>(null);
   useEffect(() => { const was = document.activeElement as HTMLElement | null; return () => { if (was?.isConnected && was !== document.body) was.focus({ preventScroll: true }); }; }, []);
   useEffect(() => { btn.current?.focus({ preventScroll: true }); }, [i]);
-  useEffect(() => { const k = (e: KeyboardEvent) => { if (e.key === 'Escape') close(); }; addEventListener('keydown', k); return () => removeEventListener('keydown', k); });
+  useEffect(() => { const k = (e: KeyboardEvent) => { if (e.key === 'Escape') go(); }; addEventListener('keydown', k); return () => removeEventListener('keydown', k); });
   return <div className="cer" role="dialog" aria-modal="true" aria-label={s.kicker} style={{ background: s.bg, color: ink }}><div className="steps" aria-hidden="true">{list.map((_, k) => <i key={k} className={k <= i ? 'on' : ''} />)}</div>{s.party && <Confetti key={i} colors={s.party} />}
     <div key={i} className="body deal"><b style={{ fontSize: 18 }}>{s.kicker}</b>{s.art && <div className="pop">{s.art}</div>}<h1><Rise text={s.title} /></h1>{s.body}</div>
     <div className="foot">{!last && <button style={{ minHeight: 56, padding: '0 14px', textDecoration: 'underline' }} onClick={close}>Pular</button>}<button ref={btn} className="btn big grow" style={{ background: ink, color: ink === '#ffffff' ? '#0f2f3d' : '#ffffff' }} onClick={go}>{last ? 'Seguir' : s.next ?? 'Seguir'}</button></div></div>;

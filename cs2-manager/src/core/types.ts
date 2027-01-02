@@ -76,7 +76,7 @@ export interface MapState {
   score: [number, number]; half: [number, number][]; rounds: RoundResult[]; /** contador de derrotas */ loss: [number, number]; econ: Record<number, PlayerRound>;
   stats: Record<number, StatLine>; /** pausas que restam */ pauses: [number, number]; /** efeito da pausa no próximo round */ boost: [number, number]; winner: 0 | 1 | null;
 }
-export interface MapResult { map: MapId; score: [number, number]; winner: 0 | 1; stats: Record<number, StatLine>; /** quem escolheu o mapa; null = decisivo */ pick: 0 | 1 | null; /** 'T' ou 'C' = lado do time 0 no começo; depois um código por round, ver engine/match */ hist?: string }
+export interface MapResult { map: MapId; score: [number, number]; winner: 0 | 1; stats: Record<number, StatLine>; /** quem escolheu o mapa; null = decisivo */ pick: 0 | 1 | null; /** 'T' ou 'C' = lado do time 0 no começo; depois um código por round, ver engine/match */ hist?: string; /** quem jogou, na ordem da série */ five?: [number[], number[]] }
 export interface VetoStep { team: 0 | 1 | null; act: 'ban' | 'pick' | 'decider'; map: MapId }
 
 // ---------- temporada ----------

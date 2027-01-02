@@ -166,7 +166,7 @@ function endDay(w: World, rng: Rng) {
   if (!w.decisions.length && w.day >= +(w.flags.nextDecision ?? 0)) { const d = club.makeDecision(w, rng); if (d && !w.decisions.includes(d)) w.decisions.push(d); w.flags.nextDecision = w.day + rng.int(5, 8); }
 }
 /** evento velho guarda placar e colocação, sem a estatística de cada mapa */
-function slim(w: World, e: GameEvent): GameEvent { if (e.status === 'done') for (const s of e.series) { if ((s.a === w.userTeam || s.b === w.userTeam) && s.day > w.day - 200) continue; delete s.veto; for (const m of s.maps) m.stats = {}; } return e; }
+function slim(w: World, e: GameEvent): GameEvent { if (e.status === 'done') for (const s of e.series) { if ((s.a === w.userTeam || s.b === w.userTeam) && s.day > w.day - 200) continue; delete s.veto; for (const m of s.maps) { m.stats = {}; delete m.five; } } return e; }
 
 export function decide(w: World, id: string, choice: string): string { return club.applyDecision(w, id, choice, new Rng(w.rng)); }
 

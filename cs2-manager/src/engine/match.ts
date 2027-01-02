@@ -103,7 +103,7 @@ export function readHist(h: string): HistRound[] {
 const sideAt = (h: string, i: number, team: 0 | 1): 'T' | 'CT' => { const flip = i < 24 ? i >= 12 : Math.floor((i - 24 + 3) / 6) % 2 === 0; return (h[0] === 'T') !== flip === (team === 0) ? 'T' : 'CT'; };
 export function toResult(s: MapState, pick: 0 | 1 | null): MapResult {
   if (s.winner === null) throw new Error('mapa ainda em andamento');
-  return { map: s.map, score: [s.score[0], s.score[1]], winner: s.winner, stats: Object.fromEntries(Object.entries(s.stats).map(([k, v]) => [k, { ...v }])), pick, hist: histOf(s) };
+  return { map: s.map, score: [s.score[0], s.score[1]], winner: s.winner, stats: Object.fromEntries(Object.entries(s.stats).map(([k, v]) => [k, { ...v }])), pick, hist: histOf(s), five: [s.teams[0].players.map((p) => p.id), s.teams[1].players.map((p) => p.id)] };
 }
 
 const force = (t: MatchTeam): number => { let x = 0; for (const p of t.players) x += p.ovr * p.cond; return x / Math.max(1, t.players.length) + teamEdge(t); };
