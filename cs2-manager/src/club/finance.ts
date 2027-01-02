@@ -1,3 +1,4 @@
+import { usd } from '../core/money';
 import type { Rng } from '../core/rng';
 import { MAP_IDS, type MapId, type Player, type Team, type World } from '../core/types';
 import { COLORS, TEAMS } from '../data';
@@ -50,7 +51,20 @@ export function createOrg(w: World, name: string, tag: string, color: string, re
   return id;
 }
 
+/** Torcida que a posição no ranking sustenta. */
+export const fanGoal = (rank: number): number => curve(FANS, rank);
+/** Uma vez por ano o dono tira metade do que passa de doze meses de custo. */
+export function dividend(w: World): void {
+  for (const t of Object.values(w.teams)) {
+    const b = monthlyBudget(w, t.id), spare = t.money - 12 * (b.salaries + b.facilities) - 300e3; if (spare <= 0) continue;
+    const v = Math.round(spare / 2 / 1000) * 1000; pay(w, t.id, -v, 'Retirada dos donos');
+    if (t.id === w.userTeam) addNews(w, 'club', `Os donos retiram ${usd(v)} do caixa parado.`, t.id);
+  }
+}
 export function monthly(w: World, rng: Rng): void {
+  // Academy que joga no time de cima recebe como profissional.
+  const five = new Set(lineup(w, w.userTeam).map((p) => p.id));
+  for (const p of academyOf(w, w.userTeam)) if (five.has(p.id) && p.ovr >= 70) { const full = wageOf({ ...p, squad: 'main' }); if (p.salary < full) { p.salary = full; addNews(w, 'club', `${p.nick} joga no time principal e agora recebe salário de profissional.`, w.userTeam); } }
   for (const t of Object.values(w.teams)) {
     const b = monthlyBudget(w, t.id), user = t.id === w.userTeam;
     const mods = user ? w.coach?.mods : undefined;
@@ -58,9 +72,9 @@ export function monthly(w: World, rng: Rng): void {
     // O investidor cobre o rombo dos outros times; o do usuário não tem rede.
     if (!user) t.money = Math.max(t.money, 30e3);
     const goal = curve(SPONSOR, t.rank);
-    t.sponsor = Math.round(t.sponsor + (goal - t.sponsor) * (goal > t.sponsor ? 0.15 : 0.02));
-    t.fans = clamp(+(t.fans + (curve(FANS, t.rank) - t.fans) * 0.04).toFixed(2), 0, 100);
-    const level = clamp(30 + t.facilities.staff * 4 + (strength(w, t.id) - 60) * 0.9, 30, 85);
+    t.sponsor = Math.round(t.sponsor + (goal - t.sponsor) * (goal > t.sponsor ? 0.15 : 0.08));
+    t.fans = clamp(+(t.fans + (curve(FANS, t.rank) - t.fans) * 0.1).toFixed(2), 0, 100);
+    const level = clamp(26 + t.facilities.staff * 6 + (strength(w, t.id) - 60) * 0.9, 30, 85);
     for (const m of MAP_IDS) t.maps[m] = +clamp(t.maps[m] + (level - t.maps[m]) * 0.06 + (mods?.mapPrep ?? 0), 0, 99).toFixed(2);
     if (mods?.morale) for (const p of rosterOf(w, t.id)) p.morale = clamp(p.morale + mods.morale, 0, 100);
   }
@@ -100,5 +114,5 @@ export function restock(w: World, rng: Rng): void {
   for (let n = free.length; n < 35; n++) agent(w, rng, 55, 74);
   let extra = free.length - 80;
   const watched = new Set(w.scout?.targets.map((t) => t.id));
-  for (const p of free) { if (extra <= 0) break; if (watched.has(p.id)) continue; if (!p.real && !p.season.maps && p.history.every((h) => !h.maps)) { delete w.players[p.id]; extra--; } }
+  for (const p of free) { if (extra <= 0) break; if (watched.has(p.id) || ageOn(p, w.day) < 21) continue; if (!p.real && !p.season.maps && p.history.every((h) => !h.maps)) { delete w.players[p.id]; extra--; } }
 }

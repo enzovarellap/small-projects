@@ -20,9 +20,9 @@ const squad = (w: World, id: number, s: Player['squad']): Player[] => Object.val
 export const rosterOf = (w: World, teamId: number): Player[] => squad(w, teamId, 'main');
 export const academyOf = (w: World, teamId: number): Player[] => squad(w, teamId, 'academy');
 export const strength = (w: World, teamId: number): number => teamOvr([...rosterOf(w, teamId), ...academyOf(w, teamId)]);
-/** Time em evento S ou Major, ou com série do usuário aberta. */
+/** Time em qualquer torneio em andamento, ou com série do usuário aberta. */
 export const isLocked = (w: World, teamId: number): boolean =>
-  w.events.some((e) => e.status === 'live' && (e.cal.tier === 'S' || e.cal.tier === 'Major') && e.teams.includes(teamId)) || (!!w.live && teamId === w.userTeam);
+  w.events.some((e) => e.status === 'live' && e.teams.includes(teamId)) || (!!w.live && teamId === w.userTeam);
 
 /** Mais nova primeiro. */
 export function addNews(w: World, kind: News['kind'], text: string, team?: number): void {
@@ -56,14 +56,15 @@ export function enlist(w: World, make: () => Player): Player {
 export function ensureFive(w: World, teamId: number, rng: Rng): void {
   const t = w.teams[teamId]; if (!t) return;
   let main = 0, kids = 0;
-  for (const id in w.players) { const p = w.players[id]!; if (p.teamId === teamId) { if (p.squad === 'main') main++; else kids++; } }
+  for (const id in w.players) { const p = w.players[id]!; if (p.teamId === teamId && !isOut(w, p)) { if (p.squad === 'main') main++; else kids++; } }
   if (teamId !== w.userTeam) { if (main < 5) fillCpu(w, t, rng); return; }
   for (let n = main + kids; n < 5; n++) {
     const c = Object.values(w.players).filter((p) => p.squad === 'free' && !p.real && p.ovr <= 66).sort(byOvr)[0]
       ?? enlist(w, () => makeFreeAgent(rng, w.nextId, w.day, rng.int(55, 62), undefined, t.region));
     if (c.id === w.nextId) w.nextId++;
-    place(w, c, teamId, 'main', 180);
-    addNews(w, 'transfer', `${c.nick} assina por seis meses para completar o time.`, teamId);
+    const sub = rosterOf(w, teamId).length + academyOf(w, teamId).length >= 5;
+    place(w, c, teamId, 'main', sub ? 45 : 180);
+    addNews(w, 'transfer', sub ? `${c.nick} entra como substituto por 45 dias.` : `${c.nick} assina por seis meses para completar o time.`, teamId);
   }
 }
 export function fillCpu(w: World, t: Team, rng: Rng): void {
@@ -77,9 +78,11 @@ export function fillCpu(w: World, t: Team, rng: Rng): void {
     if (t.rank <= 30) addNews(w, 'transfer', `${p.nick} fecha com ${t.name}.`, t.id);
   }
 }
-/** Sempre cinco: os melhores do principal, depois a academy, o banco e, por fim, um livre. */
+/** Doente ou esgotado: fica fora da escalação. */
+export const isOut = (w: World, p: Player): boolean => !!p.out && p.out.until > w.day;
+/** Sempre cinco: os melhores do principal, depois o banco, a academy e, por fim, um livre. */
 export function lineup(w: World, teamId: number): Player[] {
-  const five = (): Player[] => { const m = rosterOf(w, teamId); return [...m.filter((p) => !p.bench), ...academyOf(w, teamId), ...m.filter((p) => p.bench)].slice(0, 5); };
+  const five = (): Player[] => { const m = rosterOf(w, teamId).filter((p) => !isOut(w, p)); return [...m.filter((p) => !p.bench), ...m.filter((p) => p.bench), ...academyOf(w, teamId).filter((p) => !isOut(w, p))].slice(0, 5); };
   const now = five(); if (now.length === 5) return now;
   ensureFive(w, teamId, new Rng(w.rng)); return five();
 }

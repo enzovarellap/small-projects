@@ -33,7 +33,9 @@ function build(id: MapId): Nav {
     adj[a[u]!++] = v; rLen[b[v]!] = d; rAdj[b[v]!++] = u; edge[u * n + v] = 1;
     if (d < 230) { los[u * n + v] = 1; los[v * n + u] = 1; } // vizinhos colados sempre se veem
   }
-  const nav: Nav = { n, x, y, z, los, expo, reach, start, adj, edge, dist: new Array(n), next: new Array(n), rStart, rAdj, rLen, routes: [], site: m.site, siteNodes: m.siteNodes, hold: m.hold, spawnT: m.spawn.T, spawnCT: m.spawn.CT, mid: [], post: new Map() };
+  // só planta dentro do bomb: a malha às vezes inclui a beirada vizinha
+  const inside = (s: Site): number[] => { const zone = m.zones.indexOf(`Bombsite${s}`), l = m.siteNodes[s].filter((i) => m.nodes[i]![3] === zone); return l.length >= 5 ? l : m.siteNodes[s]; };
+  const nav: Nav = { n, x, y, z, los, expo, reach, start, adj, edge, dist: new Array(n), next: new Array(n), rStart, rAdj, rLen, routes: [], site: m.site, siteNodes: { A: inside('A'), B: inside('B') }, hold: m.hold, spawnT: m.spawn.T, spawnCT: m.spawn.CT, mid: [], post: new Map() };
   for (const r of m.routes) {
     const cum = [0]; for (let i = 1; i < r.path.length; i++) cum.push(cum[i - 1]! + gap(nav, r.path[i - 1]!, r.path[i]!));
     const hs = m.hold[r.site], len = cum.at(-1)!; let safe = 1;
@@ -42,7 +44,7 @@ function build(id: MapId): Nav {
   }
   const dA = distTo(nav, m.site.A), dB = distTo(nav, m.site.B), far = distTo(nav, m.spawn.T[0]!);
   nav.mid = [...new Set([...m.hold.A, ...m.hold.B])].sort((p, q) => dA[p]! + dB[p]! - far[p]! * 0.1 - (dA[q]! + dB[q]! - far[q]! * 0.1)).slice(0, 4);
-  for (const s of ['A', 'B'] as const) for (const k of m.siteNodes[s]) {
+  for (const s of ['A', 'B'] as const) for (const k of nav.siteNodes[s]) {
     const d = distTo(nav, k), c: number[] = [];
     for (let i = 0; i < n; i++) if (i !== k && los[i * n + k] && d[i]! > 200 && d[i]! < 1500) c.push(i);
     nav.post.set(k, c.sort((p, q) => expo[p]! - expo[q]!));

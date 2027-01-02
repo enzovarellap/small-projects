@@ -75,7 +75,9 @@ export function buyTeam(s: MapState, team: 0 | 1, buy: Buy): Cart[] {
   const full = buy === 'full';
   for (const c of cs) {
     const needV = c.g.armor ? 0 : VEST, main = rifleOf(side, c.p);
-    if (isAwper(c.p) && arm(c, 'awp', needV)) { /* AWP na mão */ }
+    // com rifle na mão e colegas sem arma, o AWP espera: o rifle vale mais para o time
+    const poor = cs.filter((o) => o !== c && !armed(o.g) && o.g.money < price(rifleOf(side, o.p)) + VEST).length;
+    if (isAwper(c.p) && !(armed(c.g) && poor >= 2) && arm(c, 'awp', needV)) { /* AWP na mão */ }
     else if (!arm(c, main, needV) && !armed(c.g)) { if (!(isAwper(c.p) && !full && arm(c, 'ssg08', needV)) && !arm(c, mid, needV) && !arm(c, smg, needV)) arm(c, cheap, needV); }
     armor(c, 1);
   }
@@ -85,6 +87,12 @@ export function buyTeam(s: MapState, team: 0 | 1, buy: Buy): Cart[] {
     const w = rifleOf(side, c.p), rich = cs.filter((o) => o !== c && armed(o.g) && o.g.money >= price(w) + 300).sort((a, b) => b.g.money - a.g.money)[0];
     if (!rich || !pay(rich, price(w))) continue;
     c.g.weapon = w; armor(c, 1);
+  }
+  // AWP em grupo: um colega rico paga o AWP e fica com o rifle que o AWPer comprou
+  for (const c of cs) {
+    if (!isAwper(c.p) || !armed(c.g) || c.g.weapon === 'awp' || !cs.every((o) => armed(o.g))) continue;
+    const gap = price('awp') - price(c.g.weapon), rich = cs.filter((o) => o !== c && o.g.money >= gap + 500).sort((a, b) => b.g.money - a.g.money)[0];
+    if (rich && pay(rich, gap)) c.g.weapon = 'awp';
   }
   for (const c of cs) {
     const r = c.p.role;

@@ -3,7 +3,7 @@ import { toIso, weekday } from '../core/date';
 import { Rng } from '../core/rng';
 import { ATTRS, MAP_IDS, type Decision, type Player, type World } from '../core/types';
 import { MAP_NAME } from '../data';
-import { afterMap, ageOn, computeOvr, dailyTick, halfSeason, makeFreeAgent, wageOf } from '../players';
+import { afterMap, ageOn, computeOvr, dailyTick, halfSeason, makeFreeAgent, wageOf, xpRate } from '../players';
 import { academyOf, addNews, applyDecision, askingPrice, bestOffer, buildDecision, buyPlayer, cpuMoves, DECISION_KINDS, demote, ensureFive, lineup, makeDecision, marketList, monthly, monthlyBudget, prize, promote, releasePlayer, renew, rosterOf, scoutProspect, sellPlayer, setFocus, upgrade, wantsToJoin, type DecisionKind } from './index';
 import { DAY, event, world } from './fixture';
 
@@ -52,14 +52,14 @@ describe('mercado', () => {
     while (rosterOf(w, w.userTeam).length + academyOf(w, w.userTeam).length > 5) expect(releasePlayer(w, rosterOf(w, w.userTeam)[0]!.id).ok).toBe(true);
     expect(why(releasePlayer(w, rosterOf(w, w.userTeam)[0]!.id))).toMatch(/menos de cinco/); expect(why(sellPlayer(w, rosterOf(w, w.userTeam)[0]!.id))).toMatch(/menos de cinco/);
   });
-  it('evento S ou Major trava; B não', () => {
+  it('torneio em andamento trava o elenco, de qualquer nível', () => {
     const w = world(20), T = Object.values(w.teams), other = T.find((t) => t.rank === 50)!; const e = event(w, [other.id]); const p = rosterOf(w, other.id)[3]!; expect(why(buyPlayer(w, p.id, 1))).toBe('Elenco travado até o fim do evento');
     const mine = rosterOf(w, w.userTeam)[0]!; e.cal.tier = 'Major'; e.teams = [w.userTeam]; expect(why(sellPlayer(w, mine.id))).toMatch(/travado/); expect(why(releasePlayer(w, mine.id))).toMatch(/travado/); expect(why(buyPlayer(w, p.id, 1))).toMatch(/travado/);
-    mine.contractEnd = w.day; monthly(w, new Rng(w.rng)); expect(mine.teamId).toBe(w.userTeam); e.cal.tier = 'B'; expect(buyPlayer(w, p.id, 1).ok).toBe(true); monthly(w, new Rng(w.rng)); expect(mine.teamId).toBe(null);
+    mine.contractEnd = w.day; monthly(w, new Rng(w.rng)); expect(mine.teamId).toBe(w.userTeam); e.cal.tier = 'B'; expect(why(buyPlayer(w, p.id, 1))).toMatch(/travado/); e.status = 'done'; expect(buyPlayer(w, p.id, 1).ok).toBe(true); monthly(w, new Rng(w.rng)); expect(mine.teamId).toBe(null);
   });
   it('academy, foco, renovação e obra', () => {
     const w = world(20), t = me(w), k = academyOf(w, t.id)[0]!; expect(promote(w, k.id).ok).toBe(true); expect(k.squad).toBe('main'); expect(k.salary).toBe(wageOf(k)); expect(demote(w, k.id).ok).toBe(true); while (academyOf(w, t.id).length < 6) expect(scoutProspect(w).ok).toBe(true); expect(why(scoutProspect(w))).toMatch(/Academy cheia/);
-    const p = rosterOf(w, t.id).find((x) => x.contractEnd - w.day < 730 && x.ovr < 85)!, end = p.contractEnd; expect(renew(w, p.id, 2).ok).toBe(true); expect(p.contractEnd).toBe(end + 730); expect(setFocus(w, p.id, 'clutch').ok).toBe(true); expect(p.focus).toBe('clutch'); setFocus(w, p.id, null); expect('focus' in p).toBe(false);
+    const p = rosterOf(w, t.id).find((x) => x.contractEnd - w.day < 365 && x.ovr < 85)!, end = p.contractEnd; expect(renew(w, p.id, 2).ok).toBe(true); expect(p.contractEnd).toBe(end + 730); expect(why(renew(w, p.id, 3))).toMatch(/dois anos|três anos/); expect(setFocus(w, p.id, 'clutch').ok).toBe(true); expect(p.focus).toBe('clutch'); setFocus(w, p.id, null); expect('focus' in p).toBe(false);
     const lv = t.facilities.training; expect(upgrade(w, 'training').ok).toBe(true); expect(t.facilities.training).toBe(lv + 1); strict(w);
   });
   it('sem ninguém, o time ainda entra com cinco', () => { const w = world(); for (const p of Object.values(w.players)) if (p.teamId === w.userTeam || p.squad === 'free') delete w.players[p.id]; expect(lineup(w, w.userTeam)).toHaveLength(5); const c = Object.values(w.teams).find((t) => t.rank === 3)!; for (const p of rosterOf(w, c.id)) delete w.players[p.id]; ensureFive(w, c.id, new Rng(w.rng)); expect(rosterOf(w, c.id)).toHaveLength(5); strict(w); });
@@ -80,7 +80,7 @@ describe('caixa', () => {
 /** Mundo em que todo tipo de decisão cabe. */
 function ready(seed = 1, user: number | 'new' = 40): World {
   const w = world(user, seed), r = rosterOf(w, w.userTeam), foe = Object.values(w.teams).find((t) => t.rank === 10)!; me(w).money = 5e6; r[0]!.contractEnd = w.day + 40; r[1]!.morale = 30; if (r[2]!.role === 'AWP' || r[2]!.role === 'IGL') r[2]!.role = r[3]!.role; r[4]!.role = r[2]!.role; for (const p of r) p.ovr = computeOvr(p.role, p.attrs);
-  event(w, [w.userTeam, foe.id], 'A', 'next').series.push({ id: 1, eventId: 'ev', day: w.day + 2, stage: 'Grupo', round: 1, bo: 3, a: foe.id, b: w.userTeam, maps: [] }); return w;
+  const e = event(w, [w.userTeam, foe.id], 'A', 'next'); e.start = w.day + 2; e.end = w.day + 9; e.series.push({ id: 1, eventId: 'ev', day: w.day + 2, stage: 'Grupo', round: 1, bo: 3, a: foe.id, b: w.userTeam, maps: [] }); return w;
 }
 const snap = (w: World) => structuredClone({ t: me(w), p: w.players });
 const num = (s: string): number => Number(s.replace('+', '').replace(',', '.'));
@@ -97,7 +97,7 @@ function verify(w: World, before: ReturnType<typeof snap>, effect: string): void
     else if (map) near(t.maps[map] - before.t.maps[map], num(s.split(' ')[0]!));
     else if (m?.[2] === 'torcida') near(t.fans - before.t.fans, Math.max(-before.t.fans, num(m[1]!)));
     else if (m) { const k = ({ energia: 'energy', moral: 'morale', forma: 'form' } as const)[m[2] as 'moral'], one = nick(s), all = one ? [one] : m[3] === ' na academy' ? academyOf(w, t.id) : Object.values(before.p).filter((p) => p.teamId === t.id && p.squad === 'main').map((p) => w.players[p.id]!); expect(all.length).toBeGreaterThan(0); for (const p of all) sum.set(`${p.id}:${k}`, (sum.get(`${p.id}:${k}`) ?? 0) + num(m[1]!)); }
-    else if (x) { const one = nick(s), all = one ? [one] : x[3] === ' na academy' ? academyOf(w, t.id) : rosterOf(w, t.id); expect(all.length).toBeGreaterThan(0); for (const p of all) expect(ATTRS.some((a) => Math.abs((p.xp[a] ?? 0) - (before.p[p.id]!.xp[a] ?? 0) - num(x[1]!)) < 0.01), s).toBe(true); }
+    else if (x) { const one = nick(s), all = one ? [one] : x[3] === ' na academy' ? academyOf(w, t.id) : rosterOf(w, t.id); expect(all.length).toBeGreaterThan(0); for (const p of all) expect(ATTRS.some((a) => Math.abs((p.xp[a] ?? 0) - (before.p[p.id]!.xp[a] ?? 0) - num(x[1]!) * xpRate(p, w.day)) < 0.01), s).toBe(true); }
     else throw new Error(`efeito sem regra: ${s}`);
   }
   for (const [key, v] of sum) { const [id, k] = key.split(':') as [string, 'energy' | 'morale' | 'form'], a = before.p[+id]![k], lo = k === 'form' ? -5 : 0, hi = k === 'form' ? 5 : 100, extra = effect.includes('sobe') || /^\+\d anos?,/.test(effect) ? 15 : 0; expect(Math.abs(w.players[+id]![k] - Math.max(lo, Math.min(hi, a + v)))).toBeLessThan(0.01 + extra); }

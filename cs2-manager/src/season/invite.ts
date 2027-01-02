@@ -19,7 +19,7 @@ function freeTeams(ev: GameEvent, w: World): Team[] {
 /** O time do usuário não tem teto na faixa B: org nova sempre acha onde jogar. */
 function inWindow(t: Team, w: World, tier: 'A' | 'B'): boolean {
   const [lo, hi] = WINDOW[tier], rank = t.rank || 1e9;
-  return rank >= lo && (rank <= hi || (tier === 'B' && t.id === w.userTeam));
+  return rank >= (tier === 'B' && t.id === w.userTeam ? WINDOW.A[0] : lo) && (rank <= hi || (tier === 'B' && t.id === w.userTeam));
 }
 
 function majorField(free: Team[], size: number): Team[] {
@@ -38,6 +38,44 @@ function draw(from: Team[], n: number, rng: Rng, weight: (t: Team) => number): T
   }
   return out;
 }
+
+/** Dias entre o convite e o primeiro jogo. */
+const LEAD: Record<GameEvent['cal']['tier'], number> = { Major: 42, S: 42, A: 21, B: 10 };
+export const inviteDay = (ev: GameEvent): number => ev.start - LEAD[ev.cal.tier];
+/** Dos que jogavam no dia do convite, quantos ainda estão no time. Menos de três perde a vaga. */
+export const coreLeft = (w: World, ev: GameEvent, team: number): number => { const c = ev.core?.[team]; return c ? c.filter((id) => w.players[id]?.teamId === team).length : 5; };
+export const CORE = 3;
+function fiveOf(w: World): Record<number, number[]> {
+  const by: Record<number, { id: number; v: number }[]> = {};
+  for (const p of Object.values(w.players)) if (p.teamId !== null && p.squad !== 'free') (by[p.teamId] ??= []).push({ id: p.id, v: p.ovr + (p.squad === 'main' ? 100 : 0) - (p.bench ? 50 : 0) });
+  return Object.fromEntries(Object.entries(by).map(([t, l]) => [t, l.sort((a, b) => b.v - a.v || a.id - b.id).slice(0, 5).map((x) => x.id)]));
+}
+/** Manda os convites cujo dia chegou. Devolve os eventos que chamaram o time do usuário. */
+export function sendInvites(w: World, rng: Rng): GameEvent[] {
+  const due = w.events.filter((e) => e.status === 'next' && !e.teams.length && inviteDay(e) <= w.day);
+  if (!due.length) return [];
+  const five = fiveOf(w), out: GameEvent[] = [];
+  for (const e of due.sort((a, b) => inviteDay(a) - inviteDay(b) || a.start - b.start)) {
+    invite(e, w, rng); e.core = Object.fromEntries(e.teams.map((t) => [t, five[t] ?? []]));
+    if (e.teams.includes(w.userTeam)) out.push(e);
+  }
+  return out;
+}
+const seed = (w: World, e: GameEvent): void => { e.teams.sort((a, b) => (w.teams[a]!.rank || 1e9) - (w.teams[b]!.rank || 1e9) || a - b); };
+/** Troca um time pelo próximo do ranking que esteja livre. */
+function swapOut(w: World, e: GameEvent, team: number): number | undefined {
+  const old = w.teams[team]!, pool = freeTeams(e, w).filter((t) => !e.teams.includes(t.id) && t.id !== w.userTeam), near = pool.sort((a, b) => Math.abs(a.rank - old.rank) - Math.abs(b.rank - old.rank) || a.id - b.id)[0];
+  if (!near) return undefined;
+  e.teams = e.teams.map((t) => (t === team ? near.id : t)); if (e.core) { delete e.core[team]; } seed(w, e); return near.id;
+}
+/** Na estreia: quem trocou três ou mais jogadores desde o convite fica fora. */
+export function checkCore(w: World, e: GameEvent): { team: number; by: number }[] {
+  const out: { team: number; by: number }[] = [];
+  for (const t of [...e.teams]) if (coreLeft(w, e, t) < CORE) { const by = swapOut(w, e, t); if (by !== undefined) out.push({ team: t, by }); }
+  return out;
+}
+/** O usuário abre mão de um convite. */
+export function decline(w: World, id: string): boolean { const e = w.events.find((x) => x.id === id); return !!e && e.status === 'next' && e.teams.includes(w.userTeam) && swapOut(w, e, w.userTeam) !== undefined; }
 
 export function invite(ev: GameEvent, w: World, rng: Rng): void {
   if (ev.teams.length) return;
@@ -72,7 +110,7 @@ export function nextEventFor(w: World, teamId: number): GameEvent | null {
     if (ev.teams.length) { if (ev.teams.includes(teamId)) return ev; continue; }
     const free = freeTeams(ev, w), tier = ev.cal.tier, size = SIZE[ev.cal.format];
     if (!free.includes(team)) continue;
-    const fits = tier === 'Major' ? majorField(free, size).includes(team) : tier === 'S' ? free.indexOf(team) < size : inWindow(team, w, tier);
+    const fits = tier === 'Major' ? majorField(free, size).includes(team) : tier === 'S' ? free.indexOf(team) < size - 3 : inWindow(team, w, tier);
     if (fits) return ev;
   }
   return null;

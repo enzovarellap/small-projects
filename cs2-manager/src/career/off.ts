@@ -58,12 +58,20 @@ export function persuade(w: World, id: number, rng: Rng): Talk {
   p.salary = renewWage(w, p, 1); p.contractEnd = Math.max(w.day, p.contractEnd) + 365;
   return { ok: true, stays: true, text: `${p.nick} renova por um ano, com salário de ${usd(p.salary)} por mês.` };
 }
+/** Contrato no fim: você decide se quer renovar. */
+export function keepLeaver(w: World, id: number, keep: boolean): Res {
+  const l = w.off?.leavers.find((x) => x.id === id); if (!l || w.off!.step !== 'saidas' || !w.off!.wait) return no('As conversas já acabaram');
+  if (!l.why.startsWith('Contrato')) return no('Ele tem contrato: venda ou dispense pela página dele');
+  if (l.stays) return no('Ele já renovou');
+  l.keep = keep; return OK;
+}
 /** No máximo dois saem de graça por ano. Os insatisfeitos com contrato longo pedem para ser vendidos. */
 function goodbye(w: World, o: OffState, rng: Rng): void {
   let out = 0; const me = w.teams[w.userTeam]!;
   for (const l of o.leavers) {
     const p = w.players[l.id]; if (!p || p.teamId !== me.id || l.stays) continue;
     const ending = l.why.startsWith('Contrato'), renewed = ending && p.contractEnd - w.day > SOON;
+    if (l.keep === false && !renewed) { l.stays = false; delete w.flags[`in${p.id}`]; place(w, p, null, 'free'); addNews(w, 'transfer', `${p.nick} não renova com ${me.name} e fica livre.`, me.id); continue; }
     l.stays = renewed || !rng.chance(l.risk) || (ending && out >= 2);
     if (l.stays) {
       // Ficar com contrato no fim quer dizer renovar: sem isto ele sairia livre no dia 1º.

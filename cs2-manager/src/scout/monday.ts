@@ -1,9 +1,9 @@
 import { usd } from '../core/money';
 import type { Rng } from '../core/rng';
 import type { Player, ScoutAct, Target, World } from '../core/types';
-import { academyOf, addNews, clamp, enlist, fillCpu, lineup, MAX_ACADEMY, MAX_MAIN, pay, place, rosterOf } from '../club/base';
+import { academyOf, addNews, clamp, enlist, fillCpu, MAX_ACADEMY, MAX_MAIN, pay, place, rosterOf } from '../club/base';
 import { ageOn, makeFreeAgent, makeProspect } from '../players';
-import { ACT_COST, actBlock, clampInterest, dropTarget, hoursOf, logTo, REGION_LABEL, SEARCH_HOURS, sync, VISIT_GAP } from './board';
+import { ACT_COST, actBlock, clampInterest, removeTarget, hoursOf, logTo, REGION_LABEL, SEARCH_HOURS, sync, VISIT_GAP } from './board';
 import { anyLock, askOf, capOf, isKid, NEED, NOISE, rivalGoal, standing, suitors } from './interest';
 import { isUnknown, knowOf, potView, publicView } from './view';
 
@@ -24,6 +24,7 @@ export function scoutMonday(w: World, rng: Rng): void {
   for (const t of w.scout.targets) t.plan = t.plan.filter((a) => !actBlock(w, t, a));
   for (const id in w.scout.know) if (!w.players[id]) delete w.scout.know[id];
   for (const k in w.flags) if (k.startsWith('sc:at') && !w.scout.targets.some((t) => k === `sc:at${t.id}`)) delete w.flags[k];
+  for (const k in w.flags) if (k.startsWith('sc:was') && w.day - Number(String(w.flags[k]).split(':')[0]) >= 28) delete w.flags[k];
   for (const k in w.flags) if (k.startsWith('sc:visit') && w.day - Number(w.flags[k]) > VISIT_GAP) delete w.flags[k];
   sync(w);
 }
@@ -31,10 +32,10 @@ export function scoutMonday(w: World, rng: Rng): void {
 /** Alvo que foi para outro lugar sai da lista. */
 function gone(w: World, t: Target): void {
   const p = w.players[t.id], key = `sc:at${t.id}`, was = Number(w.flags[key] ?? 0);
-  if (!p) { dropTarget(w, t.id); say(w, 'Um jogador da sua lista largou o jogo.', undefined, false); return; }
-  if (p.teamId === w.userTeam) { dropTarget(w, t.id); return; }
+  if (!p) { removeTarget(w, t.id); say(w, 'Um jogador da sua lista largou o jogo.', undefined, false); return; }
+  if (p.teamId === w.userTeam) { removeTarget(w, t.id); return; }
   if ((p.teamId ?? 0) === was) return;
-  if (p.teamId !== null) { say(w, `${teamName(w, p.teamId)} levou ${p.nick}.`, p.id, false); dropTarget(w, t.id); return; }
+  if (p.teamId !== null) { if (!t.hidden) say(w, `${teamName(w, p.teamId)} levou ${p.nick}.`, p.id, false); removeTarget(w, t.id); return; }
   w.flags[key] = 0; t.interest = clampInterest(t.interest + 8); if (t.offer) t.offer.fee = 0;
   logTo(w, t, 'Ficou livre: não há mais multa.'); say(w, `${p.nick} ficou livre. Não há mais multa.`, p.id, true);
 }
@@ -54,6 +55,7 @@ function work(w: World, t: Target, left: number): number {
   const cap = capOf(w, publicView(w, p)), boost = 1 + clamp(w.coach?.mods?.persuade ?? 0, 0, 100) / 100, was = t.interest;
   const gain = done.reduce((s, a) => s + GAIN[a], 0) * boost;
   t.interest = gain ? clampInterest(was < cap ? Math.min(cap, was + gain * clamp((cap - was) / 22, 0.15, 1)) : was) : clampInterest(was - (t.offer ? 0.5 : 1.5));
+  if (done.includes('talk') || done.includes('visit')) t.open = true;
   if (done.includes('visit')) { w.flags[`sc:visit${p.id}`] = w.day; logTo(w, t, `Visitou a sede. Interesse subiu ${Math.round(t.interest - was)}.`); }
   return left;
 }
@@ -85,11 +87,16 @@ function decide(w: World, t: Target, rng: Rng): void {
     delete t.due; if (!t.offer) return;
     delete t.offer; t.interest = clampInterest(t.interest - 6); logTo(w, t, 'Recusou a proposta e segue pensando.'); say(w, `${p.nick} recusou sua proposta. O interesse ainda é baixo.`, p.id, false); return;
   }
+  // por pouco: o rival cobre a proposta e ele dá uma semana para responder
+  if (!user && t.offer && !t.counter && best && best.v - mine < 14 && mine >= NEED - 8 && !anyLock(w, p, best.team)) {
+    const wage = Math.round((t.offer.wage * rng.range(1.08, 1.25)) / 100) * 100; t.counter = { team: best.team, wage }; t.due = w.day + 7;
+    const text = `${teamName(w, best.team)} cobriu: ${usd(wage)} por mês. Ele decide na segunda.`; logTo(w, t, text); say(w, `${p.nick}: ${text}`, p.id, false); return;
+  }
   if (!user) {
     const r = w.teams[best!.team]!; if (anyLock(w, p, r.id)) { t.due = w.day + 7; return; }
-    steal(w, p, r.id, rng); say(w, `${p.nick} escolheu ${r.name}${t.offer ? ' e recusou você' : ''}.`, p.id, false); dropTarget(w, p.id); return;
+    steal(w, p, r.id, rng); if (!t.hidden) say(w, `${p.nick} escolheu ${r.name}${t.offer ? ' e recusou você' : ''}.`, p.id, false); removeTarget(w, p.id); return;
   }
-  const o = t.offer!, me = w.teams[w.userTeam]!, kid = o.promise === 'academy', late = w.day - o.day > 42, poor = me.money < o.fee + o.wage;
+  const o = t.offer!, me = w.teams[w.userTeam]!, kid = o.promise === 'academy', late = w.day - o.day > 42, poor = me.money < o.fee + o.wage + (o.bonus ?? 0);
   if (anyLock(w, p, me.id)) return wait('Quer vir, mas os elencos estão travados pelo evento. Assina depois.');
   const full = kid ? academyOf(w, me.id).length >= MAX_ACADEMY : rosterOf(w, me.id).length >= MAX_MAIN, old = kid && ageOn(p, w.day) > 20;
   if (full && !late && !old) return wait('Quer vir, mas não há vaga no elenco. Espera mais uma semana.');
@@ -102,13 +109,14 @@ function decide(w: World, t: Target, rng: Rng): void {
 function sign(w: World, p: Player, t: Target, rng: Rng): void {
   const o = t.offer!, me = w.teams[w.userTeam]!, from = p.teamId === null ? undefined : w.teams[p.teamId], hold = !from || isUnknown(w, p), wasMain = p.squad === 'main';
   pay(w, me.id, -o.fee, `Compra: ${p.nick}`); if (from) pay(w, from.id, o.fee, `Venda: ${p.nick}`);
+  if (o.bonus) pay(w, me.id, -o.bonus, `Luvas: ${p.nick}`);
   w.scout.know[p.id] = Math.max(knowOf(w, p), 2);
   place(w, p, me.id, o.promise === 'academy' ? 'academy' : 'main', o.years * 365, o.wage); p.morale = Math.max(p.morale, 70);
   // de graça ou desconhecido: só pode ser vendido depois de um ano
-  w.flags[`in${p.id}`] = w.day + (hold ? 305 : 0);
+  w.flags[`in${p.id}`] = w.day + (hold ? 305 : 0); if (o.fee) w.flags[`fee${p.id}`] = `${w.day}:${o.fee}`;
   if (o.promise === 'titular') w.flags[`sc:tit${p.id}`] = `${w.day}:0:0`;
   addNews(w, 'transfer', from ? `${me.name} compra ${p.nick} de ${from.name} por ${usd(o.fee)}.` : `${me.name} fecha com ${p.nick}, que estava livre.`, me.id);
-  say(w, `${p.nick} assinou com você: ${usd(o.wage)} por mês.`, p.id, true); dropTarget(w, p.id);
+  say(w, `${p.nick} assinou com você: ${usd(o.wage)} por mês.`, p.id, true); removeTarget(w, p.id);
   if (from && wasMain) fillCpu(w, from, rng);
 }
 /** O rival paga o mesmo preço público e respeita o tamanho do elenco. */
@@ -138,17 +146,20 @@ function search(w: World, rng: Rng): void {
   addNews(w, 'club', `O olheiro voltou da viagem (${REGION_LABEL[s.region]}) com ${names.length === 1 ? 'um nome' : `${names.length} nomes`}: ${names.join(', ')}.`, w.userTeam);
 }
 
-/** Titular prometido: conta as segundas entre os cinco e cobra depois de 60 dias. */
+/** Cada série do usuário conta para quem recebeu a promessa. */
+export function countPromise(w: World, played: Set<number>, maps: number): void {
+  for (const k in w.flags) if (k.startsWith('sc:tit')) { const [from = 0, seen = 0, all = 0] = String(w.flags[k]).split(':').map(Number); w.flags[k] = `${from}:${seen + (played.has(+k.slice(6)) ? maps : 0)}:${all + maps}`; }
+}
+/** Titular prometido: metade dos mapas em 60 dias. Sem mapa no período, o prazo espera. */
 export function checkPromises(w: World): void {
   const keys = Object.keys(w.flags).filter((k) => k.startsWith('sc:tit'));
   if (w.day - Number(w.flags['sc:broke'] ?? w.day) >= 365) delete w.flags['sc:broke'];
   if (!keys.length) return;
-  const five = new Set(lineup(w, w.userTeam).map((p) => p.id));
   for (const k of keys) {
     const p = w.players[+k.slice(6)]; if (!p || p.teamId !== w.userTeam) { delete w.flags[k]; continue; }
-    const [from = 0, seen = 0, all = 0] = String(w.flags[k]).split(':').map(Number), s = seen + (five.has(p.id) ? 1 : 0), a = all + 1;
-    if (w.day - from < 60) { w.flags[k] = `${from}:${s}:${a}`; continue; }
-    delete w.flags[k]; if (s * 2 >= a) continue;
+    const [from = 0, seen = 0, all = 0] = String(w.flags[k]).split(':').map(Number);
+    if (w.day - from < 60 || !all) continue;
+    delete w.flags[k]; if (seen * 2 >= all) continue;
     p.morale = clamp(p.morale - 30, 0, 100); w.flags['sc:broke'] = w.day;
     say(w, `${p.nick} esperava ser titular e perdeu a confiança em você.`, p.id, false); addNews(w, 'player', `${p.nick} reclama: prometeram vaga de titular e ela não veio.`, w.userTeam);
   }

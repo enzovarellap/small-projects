@@ -23,7 +23,7 @@ ROUTES=dict(
  de_inferno=[('meio','Meio','A','TSpawn Middle TopofMid BombsiteA'),('apps','Apartamentos','A','TSpawn Apartments Balcony BombsiteA'),('arco','Arco','A','TSpawn Middle Arch Library BombsiteA'),('banana','Banana','B','TSpawn TRamp Banana BombsiteB')],
  de_nuke=[('hut','Hut','A','TSpawn Lobby Hut BombsiteA'),('squeaky','Squeaky','A','TSpawn Lobby 324,-1286,-412 BombsiteA'),('fora','Fora e mini','A','TSpawn -480,-1481,-412 -41,-2150,-412 348,-1980,-412 Mini BombsiteA'),('ramp','Ramp','B','TSpawn Lobby Trophy Ramp BombsiteB'),('secret','Secret','B','TSpawn -480,-1481,-412 -41,-2150,-412 1188,-2320,-412 Secret Tunnels BombsiteB')],
  de_cache=[('maina','Main A','A','TSpawn OutsideA LongA AMain BombsiteA'),('squeaky','Squeaky','A','TSpawn OutsideA AHalls Squeaky BombsiteA'),('meioa','Meio pro A','A','TSpawn Garage Mid Highway BombsiteA'),('mainb','Main B','B','TSpawn OutsideB BHalls BMain BombsiteB'),('meiob','Meio pro B','B','TSpawn Garage Mid Connector BombsiteB')],
- de_train=[('ivy','Ivy','A','TSpawn Alley Ivy BombsiteA'),('tmain','Main A','A','TSpawn TMain BombsiteA'),('popdog','Popdog','A','TSpawn TSideUpper LongDog BombsiteA'),('fundo','Fundo do B','B','TSpawn TSideUpper -893,-866,-200 BombsiteB'),('conector','A e conector','B','TSpawn TMain BombsiteA Connector BombsiteB')],
+ de_train=[('ivy','Ivy','A','TSpawn Alley Ivy BombsiteA'),('tmain','Main A','A','TSpawn TMain BombsiteA'),('popdog','Popdog','A','TSpawn TSideUpper LongDog BombsiteA'),('fundo','Fundo do B','B','TSpawn TSideUpper -893,-866,-200 BombsiteB'),('alto','Alto do B','B','TSpawn TSideUpper -723,-1726,-152 BombsiteB')],
  de_cbble=[('longo','Longo A','A','TSpawn Courtyard -2750,773,0 LongA BombsiteA'),('rampa','Rampa A','A','TSpawn Courtyard Underpass ARamp BombsiteA'),('plataforma','Plataforma','B','TSpawn Crypt BHalls BPlatform BombsiteB'),('porta','Main B','B','TSpawn Crypt BHalls BMain BombsiteB'),('drop','Drop','B','TSpawn Crypt BHalls -809,-294,138 -802,-505,-28 BombsiteB')],
  de_dust2=[('longo','Longo','A','TSpawn OutsideLong LongDoors LongA BombsiteA'),('curto','Curto','A','TSpawn TopofMid Catwalk ShortStairs BombsiteA'),('tunel','Túnel','B','TSpawn OutsideTunnel UpperTunnel BombsiteB'),('meiob','Meio pro B','B','TSpawn TopofMid MidDoors BDoors BombsiteB')],
  de_ancient=[('main','Main A','A','TSpawn TSideUpper MainHall BombsiteA'),('donut','Donut','A','TSpawn Middle SideHall BombsiteA'),('ramp','Ramp B','B','TSpawn TSideLower Ramp BombsiteB'),('meiob','Meio pro B','B','TSpawn Middle TSideUpper SideEntrance BombsiteB')],
@@ -155,6 +155,7 @@ def main(m):
     near=lambda q:int(np.argmin((((X-np.array(q))*[1,1,2])**2).sum(1)));sp={};sn={}
     for k in('T','CT'): D,_=dij(near(spawn[k]));sp[k]=[int(i) for i in np.argsort(D)[:5]]
     for k in('A','B'): D,_=dij(near(site[k]));sn[k]=[int(i) for i in np.argsort(D) if D[i]<330]
+    if m=='de_train': sn={k:sorted(v,key=lambda i:int(see[i].sum())) for k,v in sn.items()} # aberto demais: planta primeiro no ponto menos exposto
     rt=[]
     for r,nome,s_,w in routes:
         pth=[sp['T'][0]]

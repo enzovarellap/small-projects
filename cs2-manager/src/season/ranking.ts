@@ -5,6 +5,8 @@ const TIER_PTS: Record<EventTier, number> = { Major: 500, S: 300, A: 90, B: 45 }
 
 /** Os pontos iniciais viram um resultado comum, para caducar junto com os outros. */
 export function ensureBase(w: World): void {
+  // Uma vez só: sem a marca, time parado um ano ganhava de novo os pontos que tinham caducado.
+  if (w.flags.base) return; w.flags.base = 1;
   for (const t of Object.values(w.teams)) if (!t.results.length && t.points > 0) t.results.push({ day: w.day, pts: t.points });
 }
 
@@ -39,5 +41,5 @@ export function updateRanking(w: World): void {
   });
   rows.sort((a, b) => b.raw - a.raw || (a.t.rank || 1e9) - (b.t.rank || 1e9) || a.t.id - b.t.id);
   const top = rows[0]?.raw || 1;
-  rows.forEach(({ t, raw }, i) => { t.rank = i + 1; t.points = Math.round((1000 * raw) / top); });
+  rows.forEach(({ t, raw }, i) => { t.prevRank = t.rank || i + 1; t.rank = i + 1; t.points = Math.round((1000 * raw) / top); });
 }

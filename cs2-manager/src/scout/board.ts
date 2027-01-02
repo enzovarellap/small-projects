@@ -1,9 +1,9 @@
 import { usd } from '../core/money';
 import type { Player, Promise3, Role, ScoutAct, Target, Team, World } from '../core/types';
-import { academyOf, clamp, MAX_ACADEMY, MAX_MAIN, no, OK, pay, type Res, rosterOf } from '../club/base';
+import { academyOf, clamp, MAX_ACADEMY, MAX_MAIN, no, OK, pay, type Res, rosterOf, round2 } from '../club/base';
 import { wantsToJoin } from '../club/market';
 import { ageOn } from '../players';
-import { askOf, regionOf, rivalGoal, suitors, userLure } from './interest';
+import { type Ask, askOf, regionOf, rivalGoal, suitors, userLure } from './interest';
 import { knowOf, mid, ovrView, publicView, roll } from './view';
 
 export const ACTS: readonly ScoutAct[] = ['demo', 'trial', 'talk', 'visit'];
@@ -24,26 +24,53 @@ export const hoursLeft = (w: World): number => Math.max(0, hoursOf(w) - plannedH
 /** `used` espelha o que está marcado, para qualquer tela ler. */
 export const sync = (w: World): void => { w.scout.used = plannedHours(w); };
 export const targetOf = (w: World, id: number): Target | undefined => w.scout.targets.find((t) => t.id === id);
+/** O que aparece na lista: disputa largada no meio segue fora da tela. */
+export const targetsOf = (w: World): Target[] => w.scout.targets.filter((t) => !t.hidden);
 export const logTo = (w: World, t: Target, text: string): void => { t.log.unshift({ day: w.day, text }); if (t.log.length > 10) t.log.length = 10; };
 const hours = (n: number): string => `${n} ${n === 1 ? 'hora' : 'horas'}`;
 
 export function addTarget(w: World, id: number): Res {
   const p = w.players[id]; if (!p) return no('Jogador não encontrado');
   if (p.teamId === w.userTeam) return no('Já está no seu time');
-  if (targetOf(w, id)) return no('Já está na sua lista');
-  if (w.scout.targets.length >= MAX_TARGETS) return no(`Lista cheia: o máximo é ${MAX_TARGETS}. Tire alguém antes`);
+  const old = targetOf(w, id); if (old && !old.hidden) return no('Já está na sua lista');
+  if (targetsOf(w).length >= MAX_TARGETS) return no(`Lista cheia: o máximo é ${MAX_TARGETS}. Tire alguém antes`);
+  if (old) { delete old.hidden; return OK; }
   const c = publicView(w, p), t: Target = { id, since: w.day, interest: Math.round(userLure(w, c) * 0.6), rivals: [], plan: [], log: [] };
   // quem já estava de olho: sorteio fixo, para não mudar ao tirar e pôr de novo
   for (const x of suitors(w, p, c)) { const goal = rivalGoal(w, x.id, c), r = roll(w.seed, id, x.id, 21); if (t.rivals.length < 2 && goal >= 45 && r < 0.12) t.rivals.push({ team: x.id, interest: clampInterest(goal * (0.6 + r * 2)) }); }
   t.rivals.sort((a, b) => b.interest - a.interest || a.team - b.team);
+  // tirar e pôr de novo não apaga o que já azedou
+  const was = String(w.flags[`sc:was${id}`] ?? '').split(':').map(Number); if (was.length === 2 && w.day - was[0]! < 28) t.interest = Math.min(t.interest, was[1]!);
   w.scout.targets.push(t);
   w.flags[`sc:at${id}`] = p.teamId ?? 0;
   return OK;
 }
-export function dropTarget(w: World, id: number): Res {
-  const i = w.scout.targets.findIndex((t) => t.id === id); if (i < 0) return no('Não está na sua lista');
+/** Tira de vez: assinou, foi para outro lugar ou a disputa acabou. */
+export function removeTarget(w: World, id: number): void {
+  const i = w.scout.targets.findIndex((t) => t.id === id); if (i < 0) return;
   w.scout.targets.splice(i, 1); delete w.flags[`sc:at${id}`]; sync(w);
-  return OK;
+}
+/** O usuário desiste. Com proposta ou decisão marcada, a disputa segue sem ele e pesa no interesse. */
+export function dropTarget(w: World, id: number): Res {
+  const t = targetOf(w, id), p = w.players[id]; if (!t || t.hidden) return no('Não está na sua lista');
+  if (t.offer) { delete t.offer; t.interest = Math.max(0, t.interest - 8); }
+  if (p && t.interest < Math.round(userLure(w, publicView(w, p)) * 0.6)) w.flags[`sc:was${id}`] = `${w.day}:${t.interest}`;
+  if (t.due !== undefined && t.rivals.length) { t.hidden = true; t.plan = []; sync(w); return OK; }
+  removeTarget(w, id); return OK;
+}
+/** Multa com o desconto já combinado. */
+export const feeOf = (w: World, t: Target, ask: Ask = askOf(w, w.players[t.id]!)): number => t.offer?.fee ?? (ask.fee ? round2(ask.fee * (t.deal ?? 1)) : 0);
+/** Pechincha: uma tentativa por alvo, com o jogador do seu lado. O sorteio é fixo, então repetir não ajuda. */
+export function bargain(w: World, id: number): { ok: true; won: boolean } | { ok: false; why: string } {
+  const t = targetOf(w, id), p = w.players[id], from = p && p.teamId !== null ? w.teams[p.teamId] : undefined, stop = (why: string): { ok: false; why: string } => ({ ok: false, why });
+  if (!t || !p) return stop('Não está na sua lista');
+  if (!from) return stop('Está livre, não há multa');
+  if (t.offer) return stop('A proposta já foi feita');
+  if (t.deal !== undefined) return stop('O clube já deu a palavra final');
+  if (t.interest < 40) return stop('Ele precisa querer vir: interesse de 40 ou mais');
+  const left = p.contractEnd - w.day, chance = 0.4 + (left < 365 ? 0.2 : 0) + (from.money < 200e3 ? 0.15 : 0) + (p.morale < 45 ? 0.1 : 0), won = roll(w.seed, id, from.id, w.year, 41) < chance;
+  t.deal = won ? (left < 365 ? 0.75 : 0.85) : 1.08; logTo(w, t, won ? `${from.name} aceitou baixar a multa.` : `${from.name} se irritou e subiu a multa.`);
+  return { ok: true, won };
 }
 /** Por que a ação não cabe agora, sem contar as horas. */
 export function actBlock(w: World, t: Target, act: ScoutAct): string | null {
@@ -71,20 +98,22 @@ export function roomFor(w: World, promise: Promise3, except?: number): Res {
   const have = (kid ? academyOf : rosterOf)(w, w.userTeam).length, max = kid ? MAX_ACADEMY : MAX_MAIN;
   return have + open < max ? OK : no(`${kid ? 'Academy cheia' : 'Elenco cheio'}${open ? ', contando as propostas abertas' : ''}: o máximo é ${max}`);
 }
-export function offer(w: World, id: number, o: { wage: number; years: 1 | 2 | 3; promise: Promise3 }): Res {
+export function offer(w: World, id: number, o: { wage: number; years: 1 | 2 | 3; promise: Promise3; bonus?: number }): Res {
   const t = targetOf(w, id), p = w.players[id]; if (!t || !p) return no('Não está na sua lista');
-  const c = publicView(w, p), ask = askOf(w, p, c), me = w.teams[w.userTeam]!, wage = Math.round(o.wage);
-  if (![1, 2, 3].includes(o.years) || !Number.isFinite(wage)) return no('Proposta inválida');
+  const c = publicView(w, p), ask = askOf(w, p, c), me = w.teams[w.userTeam]!, wage = Math.round(o.wage), bonus = Math.round(o.bonus ?? 0);
+  if (![1, 2, 3].includes(o.years) || !Number.isFinite(wage) || !(bonus >= 0)) return no('Proposta inválida');
   const will = wantsToJoin(w, c); if (!will.ok) return no(will.why);
   if (wage < ask.wage * 0.7) return no(`Salário baixo demais: ele pede ${usd(ask.wage)} por mês`);
   if (wage > ask.wage * 3) return no('A diretoria não aprova mais que o triplo do pedido');
+  if (bonus > ask.wage * 6) return no('A diretoria não aprova luvas de mais de seis salários');
   if (o.promise === 'academy' && ageOn(p, w.day) > 20) return no('A academy só aceita até 20 anos');
   if (o.promise === 'academy' && ovrView(w, p).lo >= 75) return no('Já é jogador de time principal');
   const room = roomFor(w, o.promise, id); if (!room.ok) return room;
-  const fee = t.offer?.fee ?? ask.fee;
-  if (fee + wage > me.money) return no(`Falta caixa: custa ${usd(fee + wage)} e você tem ${usd(me.money)}`);
+  // o dinheiro das outras propostas abertas já tem dono
+  const fee = feeOf(w, t, ask), held = w.scout.targets.reduce((s, x) => s + (x.id !== id && x.offer ? x.offer.fee + x.offer.wage + (x.offer.bonus ?? 0) : 0), 0), cost = fee + wage + bonus;
+  if (cost + held > me.money) return no(`Falta caixa: custa ${usd(cost)} e você tem ${usd(Math.max(0, me.money - held))}${held ? ' fora das outras propostas' : ''}`);
   const first = !t.offer;
-  t.offer = { wage, years: o.years, promise: o.promise, fee, day: t.offer?.day ?? w.day };
+  t.offer = { wage, years: o.years, promise: o.promise, fee, ...(bonus ? { bonus } : {}), day: t.offer?.day ?? w.day };
   t.due ??= w.day + 7 * (1 + Math.floor(roll(w.seed, id, w.day, 11) * 3));
   logTo(w, t, `${first ? 'Você ofereceu' : 'Você mudou a proposta para'} ${usd(wage)} por mês, ${o.years} ${o.years === 1 ? 'ano' : 'anos'}, ${PROMISE_LABEL[o.promise].toLowerCase()}.`);
   return OK;

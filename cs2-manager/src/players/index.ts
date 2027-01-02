@@ -143,14 +143,14 @@ export const ovrTier = (ovr: number): 'elite' | 'tier1' | 'tier2' | 'base' => (o
 export const teamOvr = (players: Player[]): number => { const o = players.map((p) => p.ovr).sort((a, b) => b - a).slice(0, 5); return o.length ? Math.round((o.reduce((s, v) => s + v, 0) / o.length) * 10) / 10 : 0; };
 
 /** Multiplicador do dia: forma, moral e energia. */
-export const condOf = (p: Player): number => clamp(1 + p.form * 0.008 + (p.morale - 60) * 0.0004 + (p.energy - 75) * 0.0008, 0.92, 1.08);
+export const condOf = (p: Player): number => clamp(1 + p.form * 0.008 + (p.morale - 60) * 0.0009 + (p.energy - 75) * 0.0008, 0.92, 1.08);
 export const toMatchPlayer = (p: Player): MatchPlayer => ({ id: p.id, nick: p.nick, role: p.role, attrs: { ...p.attrs }, ovr: p.ovr, cond: condOf(p) });
 
 // ---------- evolução ----------
 // Um ponto de xp vale um ponto de atributo.
 const GROW = [[16, 1], [20, 1], [22, 0.8], [24, 0.5], [26, 0.28], [28, 0.1], [29.5, 0]] as const;
 /** OVR perdido por ano */
-const FALL = [[28.5, 0], [30, 0.75], [32, 1.2], [34, 1.6], [37, 2.2], [42, 3]] as const;
+const FALL = [[28.5, 0], [30, 0.8], [32, 1.2], [34, 1.65], [37, 2.9], [42, 4]] as const;
 const FALL_BY: Attrs = at(1.6, 1, 1.4, 0.2, 0.6, 0, 1.4);
 /** Quem lidera cai mais tarde: conta como quatro anos mais novo na queda. */
 const fallAge = (p: Player, age: number): number => age - (p.role === 'IGL' ? 4 : 0);
@@ -178,6 +178,8 @@ export function afterMap(p: Player, line: StatLine, ctx: { won: boolean; oppOvr:
   const gap = Math.max(0, p.pot - p.ovr);
   if (gap) grow(p, 0.002 * gap * curve(GROW, ageNow(p, ctx.day)) * quality * rng.range(0.7, 1.3), { open: 1 + Math.min(0.5, line.ok * 0.06), clutch: 1 + Math.min(0.5, line.clutch * 0.25) });
 }
+/** Quanto um treino marcado rende na idade dele: jovem aprende, veterano só mantém. */
+export const xpRate = (p: Player, day: number): number => { const a = ageOn(p, day); return a < 22 ? 0.6 : a < 26 ? 0.4 : a < 29 ? 0.25 : 0.12; };
 export function dailyTick(p: Player, ctx: { training: number; played: boolean; rest: boolean; day?: number; /** % a mais no treino e energia por dia, da árvore do técnico */ boost?: number; energy?: number }, rng: Rng): { up?: Attr; down?: Attr } | null {
   p.energy = clamp(p.energy + (100 - p.energy) * (ctx.rest ? 0.3 : ctx.played ? 0.03 : 0.13) + (ctx.energy ?? 0), 0, 100);
   p.morale += (62 - p.morale) * 0.012 + (ctx.rest ? 0.15 : 0);
@@ -187,8 +189,6 @@ export function dailyTick(p: Player, ctx: { training: number; played: boolean; r
     const day = (rng.range(0.5, 1.5) / 300) * (1 + (ctx.boost ?? 0) / 100), focus: Partial<Attrs> = {};
     if (p.focus) for (const k of ATTRS) focus[k] = k === p.focus ? 2.5 : 0.85;
     if (gap && g) grow(p, 0.24 * gap * g * (0.7 + 0.1 * lv) * day, focus);
-    // No teto ou depois do auge, o foco ainda rende um pouco.
-    if (p.focus) addXp(p, p.focus, 1.2 * (0.7 + 0.1 * lv) * day);
   }
   const fall = curve(FALL, fallAge(p, age));
   if (fall) {

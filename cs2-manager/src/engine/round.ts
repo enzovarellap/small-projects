@@ -12,7 +12,7 @@ export const K = {
   head: 0.185, acc: 1, awp: 1.18, smoke: 150,
 };
 /** A malha não mostra caixas e cantos: quanto a posição de defesa protege em cada mapa (menor = mais coberta). */
-export const GRIP: Record<MapId, number> = { de_mirage: 1.22, de_inferno: 0.77, de_nuke: 1.12, de_dust2: 0.86, de_ancient: 0.82, de_anubis: 0.88, de_cache: 0.9, de_overpass: 0.92, de_train: 0.8, de_cbble: 1 };
+export const GRIP: Record<MapId, number> = { de_mirage: 1.22, de_inferno: 0.77, de_nuke: 1.12, de_dust2: 0.86, de_ancient: 0.82, de_anubis: 0.88, de_cache: 0.9, de_overpass: 0.92, de_train: 1.02, de_cbble: 1 };
 let grip = 1;
 const DT = 0.25, ROUND = 115, FUSE = 40, PLANT = 3.2;
 export interface Fighter { p: MatchPlayer; g: PlayerRound; /** soma à habilidade: mapa, pausa */ edge: number }
@@ -341,6 +341,13 @@ function execute(): void {
 const mainOf = (): number => { if (V.routes[mainR]!.site === site) return mainR; for (let i = 0; i < 10; i++) if (live(i) && isT(i) && routeOf(i).site === site) return rt[i]!; return V.routes.findIndex((r) => r.site === site); };
 function thinkT(): void {
   if (planted >= 0) { postT(); return; }
+  if (planter >= 0) return; // ninguém muda de bomb com a bomba sendo plantada
+  if (saving) return;
+  // sem chance de virar: guarda a arma boa para o próximo round
+  if (!saveAsked && T > 75 && nT <= 2 && nCT - nT >= 2) {
+    saveAsked = true; let gun4 = false; for (let i = 0; i < 10; i++) if (live(i) && isT(i) && G(i).tier >= 3) gun4 = true;
+    if (gun4 && rng.chance(0.55)) { saving = true; for (let i = 0; i < 10; i++) if (live(i) && isT(i)) { phase[i] = 7; setGoal(i, V.spawnT[i % 5]!, 1); } return; }
+  }
   if (!committed && (T >= commitAt || (nT - nCT >= 2 && T > 15) || nT <= 2)) commit();
   // capitão bom muda o lado quando a entrada dá errado e ainda há tempo
   if (committed && utilDone && T < 72 && nT >= 2 && nT <= 3 && nCT - nT >= 1 && !regroup && T - lastKill > 2 && rng.chance(0.12 * smart)) { regroup = true; site = site === 'A' ? 'B' : 'A'; choosePlant(); fixedSite = true; utilDone = false; for (let i = 0; i < 10; i++) if (live(i) && isT(i)) phase[i] = 0; commit(); }
@@ -359,7 +366,7 @@ function thinkT(): void {
     } else if (ph === 5) { if (T > goAt[i]!) { phase[i] = 3; setGoal(i, spot[i]!); } }
   }
 }
-let regroup = false;
+let regroup = false, saving = false, saveAsked = false;
 /** Anda nó a nó pela rota; roda em todo tick para a corrida não parar. */
 function runT(i: number): void {
   const ph = phase[i]!;
@@ -456,7 +463,7 @@ function retake(): void {
   if (retakeGo === 0) { retakeGo = T + Math.min(Math.max(0, eta - 3.5) + 1, Math.max(0, left - need - 9)); for (let i = 0; i < 10; i++) if (live(i) && !isT(i) && target[i]! < 0) { if (toss(i, 1, plantN, Math.max(0, retakeGo - T))) break; } }
   for (let i = 0; i < 10; i++) {
     if (!live(i) || isT(i) || mode[i] === 3) continue;
-    const hopeless = nT > 0 && ((nCT === 1 && nT >= 3) || (nCT === 2 && nT >= 4) || (nCT === 1 && nT === 2 && left < 15)) && target[i]! < 0 && D[node[i]!]! > 500 && rng.chance(0.3 - sClutch[i]! / 500);
+    const hopeless = nT > 0 && ((nCT === 1 && nT >= 3) || (nCT === 2 && nT >= 4) || (nCT <= 2 && nT > nCT && left < 20 && !kitted) || (nCT === 1 && nT === 2 && left < 15)) && target[i]! < 0 && D[node[i]!]! > 500 && rng.chance(0.4 - sClutch[i]! / 500);
     if (hopeless || (D[node[i]!]! / 225 + (kit[i] ? 5 : 10) > left + 0.3 && defuser !== i && target[i]! < 0)) { mode[i] = 3; let b = -1, n = V.spawnCT[i % 5]!; for (const q of [...V.spawnCT, ...V.hold.A, ...V.hold.B]) if (D[q]! > b && D[q]! < 4200) { b = D[q]!; n = q; } setGoal(i, n); watch[i] = plantN; continue; }
     if (mode[i] !== 2) { mode[i] = 2; }
     if (T < retakeGo && D[node[i]!]! < 850) setGoal(i, U[i]!); else setGoal(i, plantN);
@@ -516,7 +523,7 @@ export function simRound(map: MapId, fs: Fighter[], sideOf0: Side, tT: Tactic, t
   for (const a of [lost, contact, seenT, killAt, diedAt, lastAllyDeath]) a.fill(-99);
   kast.fill(0); alive.fill(0); moving.fill(0); walk.fill(0); mode.fill(0); phase.fill(0); pi.fill(0); stageN.fill(-1); killedBy.fill(-1); victimOf.fill(-1); blindBy.fill(-1); target.fill(-1); watch.fill(-1); goal.fill(-1); holdN.fill(-1); spot.fill(-1); home.fill(0);
   smC = frC = airC = drC = 0; nT = nCT = 5; hpT = hpCT = 500; eqT = eqCT = 0; bomb = bombN = planted = planter = defuser = openK = openD = clutchT = clutchC = -1; plantSite = null; plantedAt = retakeGo = actEnd = lastKill = goT = commitAt = 0;
-  committed = utilDone = regroup = fixedSite = false;
+  committed = utilDone = regroup = fixedSite = saving = saveAsked = false;
   const Ts: number[] = [], Cs: number[] = [];
   for (let i = 0; i < 10; i++) {
     const { p, g } = F[i]!, t = (i < 5) === (sideOf0 === 'T'), k = i % 5, c = p.cond, at = p.attrs;

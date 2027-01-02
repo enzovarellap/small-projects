@@ -38,13 +38,19 @@ export const userLure = (w: World, c: Player): number => clamp(lure(w, w.userTea
 /** Conversa e visita só levam até aqui. */
 export const capOf = (w: World, c: Player): number => clamp(userLure(w, c) + 24, 10, 100);
 
-type Terms = Pick<NonNullable<Target['offer']>, 'wage' | 'years' | 'promise'>;
+/** O que pesa mais para ele. Fixo por jogador; aparece depois de uma conversa ou do relatório 2. */
+export type Wish = 'dinheiro' | 'titulos' | 'vaga' | 'casa';
+export const WISH_LABEL: Record<Wish, string> = { dinheiro: 'Salário', titulos: 'Títulos', vaga: 'Ser titular', casa: 'Jogar na região dele' };
+export const wishOf = (w: World, p: Player): Wish => { const r = roll(w.seed, p.id, 31); return r < 0.3 ? 'dinheiro' : r < 0.55 ? 'titulos' : r < 0.8 ? 'vaga' : 'casa'; };
+type Terms = Pick<NonNullable<Target['offer']>, 'wage' | 'years' | 'promise' | 'bonus'>;
 /** Pontos que a proposta soma na decisão. */
 export function offerPull(w: World, p: Player, o: Terms, c = publicView(w, p), ask = askOf(w, p, c).wage): number {
   const age = ageOn(p, w.day), kid = isKid(w, c), lied = w.day - Number(w.flags['sc:broke'] ?? -9999) < 365;
   const money = clamp((o.wage / ask - 1) * 40, -30, 18), years = o.years === 3 ? (age >= 26 ? 4 : -1) : o.years === 1 ? (age >= 26 ? -4 : 0) : 1;
   const role = o.promise === 'titular' ? (wouldStart(w, c) || kid ? 9 : 3) * (lied ? 0.3 : 1) : o.promise === 'academy' ? (kid ? 3 : -15) : wouldStart(w, c) ? -6 : 0;
-  return money + years + role;
+  const want = wishOf(w, p), me = w.teams[w.userTeam]!, luvas = Math.min(8, ((o.bonus ?? 0) / ask) * 2.5);
+  const extra = want === 'dinheiro' ? (money + luvas) * 0.4 : want === 'vaga' ? role * 0.5 : want === 'titulos' ? clamp((40 - me.rank) / 8, -6, 5) : regionOf(w, c) === me.region ? 4 : -4;
+  return money + years + role + luvas + extra;
 }
 /** Interesse já com a proposta: é o que decide. Sem proposta, só o interesse. */
 export const standing = (w: World, t: Target): number => { const p = w.players[t.id]; return p && t.offer ? clamp(t.interest + offerPull(w, p, t.offer), 0, 100) : t.interest; };

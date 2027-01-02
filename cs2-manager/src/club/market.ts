@@ -57,11 +57,13 @@ export function bestOffer(w: World, p: Player): { team: number; price: number } 
   let best: { team: number; price: number } | null = null;
   // o preço sai do que o mercado vê: a proposta não entrega o teto
   const base = valueOf(publicView(w, p), w.day) * clamp(0.7 + (p.contractEnd - w.day) / 900, 0.7, 1);
+  // recém-comprado não vira lucro rápido com contrato esticado
+  const [when = -999, paid = 0] = String(w.flags[`fee${p.id}`] ?? '').split(':').map(Number), cap = w.flags[`fee${p.id}`] && p.teamId === w.userTeam && w.day - when < 180 ? paid * 1.1 : Infinity;
   for (const t of Object.values(w.teams)) {
     if (t.id === w.userTeam || t.id === p.teamId || t.money * 0.8 < base * 0.8 || isLocked(w, t.id)) continue;
     const main = rosterOf(w, t.id), worst = main[Math.min(4, main.length - 1)]?.ovr ?? 50;
     if (p.ovr <= worst || p.ovr > worst + 22) continue;
-    const price = round2(Math.min(t.money * 0.8, base * clamp(0.8 + (p.ovr - worst) * 0.025, 0.8, 1.1)));
+    const price = round2(Math.min(cap, t.money * 0.8, base * clamp(0.8 + (p.ovr - worst) * 0.025, 0.8, 1.1)));
     if (!best || price > best.price) best = { team: t.id, price };
   }
   return best;
@@ -83,7 +85,7 @@ export function sellTo(w: World, p: Player, team: number, price: number): Res {
   pay(w, me.id, price, `Venda: ${p.nick}`); pay(w, team, -price, `Compra: ${p.nick}`);
   const main = rosterOf(w, team), out = main.length >= 6 ? main.at(-1) : undefined;
   if (out) place(w, out, null, 'free');
-  place(w, p, team, 'main', 730); delete w.flags[`in${p.id}`];
+  place(w, p, team, 'main', 730); delete w.flags[`in${p.id}`]; delete w.flags[`fee${p.id}`];
   addNews(w, 'transfer', `${t.name} compra ${p.nick} de ${me.name} por ${usd(price)}.`, me.id);
   return OK;
 }
@@ -98,7 +100,7 @@ export const releaseFee = (w: World, p: Player): number => Math.round(p.salary *
 export function releasePlayer(w: World, playerId: number): Res {
   const p = mine(w, playerId); if (!p) return no(NOT_MINE);
   const c = canLeave(w); if (!c.ok) return c;
-  pay(w, w.userTeam, -releaseFee(w, p), `Multa: ${p.nick}`); place(w, p, null, 'free'); delete w.flags[`in${p.id}`];
+  pay(w, w.userTeam, -releaseFee(w, p), `Multa: ${p.nick}`); place(w, p, null, 'free'); delete w.flags[`in${p.id}`]; delete w.flags[`fee${p.id}`];
   addNews(w, 'transfer', `${p.nick} sai de ${w.teams[w.userTeam]!.name} e fica livre.`, w.userTeam);
   return OK;
 }
@@ -111,12 +113,17 @@ export const renewWage = (w: World, p: Player, years: number): number => {
 export function canRenew(w: World, p: Player): Res {
   if (p.teamId !== w.userTeam) return no(NOT_MINE);
   if (p.contractEnd - w.day > 730) return no('Ainda tem mais de dois anos de contrato');
+  const l = w.off?.leavers.find((x) => x.id === p.id);
+  if (w.off?.step === 'saidas' && w.off.wait && l && !l.stays) return no(l.tried ? 'Já conversaram e ele ainda quer sair' : 'Está de saída: converse com ele na tela de saídas');
   if (p.morale < 30) return no('Moral baixa: não quer renovar agora');
   return p.ovr >= 80 && above(w, p) > 12 ? no('Quer um time mais forte') : OK;
 }
+/** Anos que ainda cabem: nenhum contrato passa de três anos. */
+export const maxRenew = (w: World, p: Player): number => Math.max(0, Math.floor((1095 - Math.max(0, p.contractEnd - w.day)) / 365));
 export function renew(w: World, playerId: number, years: 1 | 2 | 3): Res {
   const p = mine(w, playerId); if (!p) return no(NOT_MINE);
   const c = canRenew(w, p); if (!c.ok) return c;
+  if (years > maxRenew(w, p)) return no('O contrato não pode passar de três anos');
   p.salary = renewWage(w, p, years); p.contractEnd = Math.max(w.day, p.contractEnd) + years * 365; p.morale = clamp(p.morale + 5, 0, 100);
   addNews(w, 'transfer', `${p.nick} renova por mais ${years} ${years === 1 ? 'ano' : 'anos'}.`, w.userTeam);
   return OK;
@@ -146,7 +153,7 @@ export function setBench(w: World, playerId: number, on: boolean): Res {
   if (w.live) return no('Espere a partida acabar');
   if (p.squad !== 'main') return no('Só vale para o time principal');
   if (!on) { delete p.bench; return OK; }
-  if (rosterOf(w, w.userTeam).filter((x) => !x.bench && x.id !== p.id).length + academyOf(w, w.userTeam).length < 5) return no('Falta reserva para entrar no lugar');
+  if (rosterOf(w, w.userTeam).filter((x) => !x.bench && x.id !== p.id).length < 5) return no('Falta reserva no principal. Contrate ou suba alguém da academy');
   p.bench = true; p.morale = clamp(p.morale - 3, 0, 100);
   return OK;
 }
@@ -176,4 +183,9 @@ export function upgrade(w: World, what: 'training' | 'academy' | 'staff'): Res {
   pay(w, t.id, -cost, `Obra: ${UP_NAME[what]}`); t.facilities[what]++;
   addNews(w, 'club', `${UP_NAME[what]} chega ao nível ${t.facilities[what]}.`, t.id);
   return OK;
+}
+/** Fecha um nível: corta o custo do mês, sem devolver a obra. */
+export function downgrade(w: World, what: 'training' | 'academy' | 'staff'): Res {
+  const t = w.teams[w.userTeam]!; if (t.facilities[what] <= 1) return no('Já está no nível mínimo');
+  t.facilities[what]--; addNews(w, 'club', `${UP_NAME[what]} desce para o nível ${t.facilities[what]}.`, t.id); return OK;
 }

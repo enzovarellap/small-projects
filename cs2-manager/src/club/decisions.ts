@@ -1,10 +1,10 @@
 import { usd } from '../core/money';
 import type { Rng } from '../core/rng';
-import { ATTRS, MAP_IDS, ROLES, type Attr, type Choice, type Decision, type MapId, type Player, type Role, type World } from '../core/types';
+import { MAP_IDS, ROLES, type Attr, type Choice, type Decision, type MapId, type Player, type Role, type World } from '../core/types';
 import { MAP_NAME } from '../data';
-import { ageOn, attrLabel, computeOvr, roleLabel, wageOf } from '../players';
+import { ageOn, attrLabel, computeOvr, roleLabel, wageOf, xpRate } from '../players';
 import { academyOf, clamp, isLocked, LOCKED, MAX_MAIN, pay, rosterOf, round2 } from './base';
-import { bestOffer, canRenew, canSell, promote, renew, renewWage, sellTo } from './market';
+import { bestOffer, canRenew, maxRenew, canSell, promote, renew, renewWage, sellTo } from './market';
 
 // Cada efeito é "op:args". O mesmo texto gera o rótulo e a ação, então a tela não pode prometer outra coisa.
 //   money:n  sponsor:n  fans:n  map:id:n  energy|morale|form:quem:n  xp:quem:attr:n
@@ -44,7 +44,7 @@ function run(w: World, fx: string, title: string): string | undefined {
     case 'map': t.maps[a as MapId] = clamp(t.maps[a as MapId] + +b, 0, 99); return;
     case 'energy': case 'morale': for (const x of who(w, a)) x[op] = clamp(x[op] + +b, 0, 100); return;
     case 'form': for (const x of who(w, a)) x.form = clamp(x.form + +b, -5, 5); return;
-    case 'xp': for (const x of who(w, a)) x.xp[b as Attr] = (x.xp[b as Attr] ?? 0) + +c; return;
+    case 'xp': for (const x of who(w, a)) x.xp[b as Attr] = clamp((x.xp[b as Attr] ?? 0) + +c * xpRate(x, w.day), -3, 3); return;
     case 'focus': for (const x of who(w, a)) x.focus = b as Attr; return;
     case 'role': for (const x of who(w, a)) { x.role = b as Role; x.ovr = computeOvr(x.role, x.attrs); x.pot = Math.max(x.pot, x.ovr); } return;
     case 'salary': for (const x of who(w, a)) x.salary = +b; return;
@@ -72,7 +72,6 @@ function rival(w: World): { id: number; name: string; days: number } | null {
   return best;
 }
 const mean = (p: Player[], k: 'energy' | 'morale'): number => p.reduce((s, x) => s + x[k], 0) / Math.max(1, p.length);
-const weakest = (p: Player): Attr => ATTRS.filter((k) => k !== 'awp' || p.role === 'AWP').sort((a, b) => p.attrs[a] - p.attrs[b])[0]!;
 
 const KINDS = {
   prep: { every: 3, w: (c: Ctx) => { const r = rival(c.w); return r ? (r.days <= 5 ? 12 : 4) : 0; }, make: ({ w, rng, staff, weak }: Ctx): Draft | null => {
@@ -84,17 +83,12 @@ const KINDS = {
       ['Chegar descansado', 'Dia livre antes do jogo.', ['energy:all:12', 'morale:all:3'], 'O time tirou o dia para descansar.'],
     ] };
   } },
-  rest: { every: 7, w: (c: Ctx) => (mean(c.five, 'energy') < 75 ? 8 : 2), make: ({ five }: Ctx): Draft => ({ title: mean(five, 'energy') < 75 ? 'O time está cansado. O que fazer hoje?' : 'O dia está livre. O que fazer?', opts: [
-    ['Folga geral', 'Ninguém liga o PC.', ['energy:all:15', 'morale:all:3', 'form:all:-0.3'], 'Folga dada. O time volta mais leve.'],
-    ['Treino leve', 'Mira e conversa.', ['energy:all:4', 'xp:all:fire:0.1'], 'Treino curto e bem feito.'],
-    ['Treino pesado', 'Dez horas de servidor.', ['energy:all:-14', 'xp:all:fire:0.3', 'xp:all:trade:0.2'], 'Treino longo. O time sentiu, mas evoluiu.'],
-  ] }) },
   roles: { every: 40, w: () => 4, make: ({ five, rng, weak }: Ctx): Draft | null => {
     const pairs = five.flatMap((a, i) => five.slice(i + 1).filter((b) => b.role === a.role).map((b) => [a, b] as const)); if (!pairs.length) return null;
     const [a, b] = rng.pick(pairs), to = ROLES.filter((r) => r !== a.role && r !== 'AWP' && r !== 'IGL').sort((x, y) => computeOvr(y, b.attrs) - computeOvr(x, b.attrs))[0]!;
     return { title: `${a.nick} e ${b.nick} jogam na mesma função. Como resolver?`, data: { player: a.id, other: b.id }, opts: [
       [`Prioridade para ${a.nick}`, `${b.nick} cede espaço no mapa.`, [`morale:${a.id}:8`, `morale:${b.id}:-8`], `${a.nick} fica com as posições principais.`],
-      [`${b.nick} muda de função`, `Passa a jogar de ${roleLabel[to]}.`, [`role:${b.id}:${to}`, `morale:${b.id}:-3`], `${b.nick} agora joga de ${roleLabel[to]}.`],
+      [`${b.nick} muda de função`, `Passa a jogar de ${roleLabel[to]}.`, [`role:${b.id}:${to}`, `morale:${b.id}:-3`, `form:${b.id}:-1.5`], `${b.nick} agora joga de ${roleLabel[to]}.`],
       ['Dividir por mapa', 'Cada um manda em alguns mapas. Dá trabalho.', [`map:${weak}:-2`, `morale:${a.id}:2`, `morale:${b.id}:2`], 'Os dois vão revezar a função.'],
     ] };
   } },
@@ -149,7 +143,7 @@ const KINDS = {
     const left = Math.max(0, p.contractEnd - w.day);
     return { title: `O contrato de ${p.nick} acaba em ${left} ${left === 1 ? 'dia' : 'dias'}. Renova?`, data: { player: p.id }, opts: [
       ['Renovar por 1 ano', 'Salário maior, menos risco.', [`renew:${p.id}:1`], `${p.nick} renova por um ano.`],
-      ['Renovar por 3 anos', 'Salário menor, compromisso longo.', [`renew:${p.id}:3`], `${p.nick} renova por três anos.`],
+      ['Renovar por 2 anos', 'Salário menor, compromisso longo.', [`renew:${p.id}:${Math.min(2, maxRenew(w, p))}`], `${p.nick} renova por dois anos.`],
       ['Esperar', 'Pode sair de graça no fim.', [`morale:${p.id}:-5`], `A conversa com ${p.nick} ficou para depois.`],
     ] };
   } },
@@ -158,15 +152,6 @@ const KINDS = {
     ['Trocar só os monitores', 'Resolve o pior.', [`money:${-round2(u * 0.7)}`, 'form:all:0.3'], 'Monitores novos na sede.'],
     ['Aguentar mais um pouco', 'O dinheiro fica no caixa.', ['morale:all:-4'], 'Os PCs antigos ficam por mais um tempo.'],
   ] }) },
-  scrim: { every: 9, w: () => 5, make: ({ w, rng }: Ctx): Draft | null => {
-    const me = w.teams[w.userTeam]!, c = Object.values(w.teams).filter((t) => t.id !== me.id && t.rank < me.rank + 15 && t.rank >= me.rank - 30); if (!c.length) return null;
-    const t = rng.pick(c), map = rng.pick(w.pool.active);
-    return { title: `${t.name} chama para um treino em ${MAP_NAME[map]}. Aceita?`, data: { map, team: t.id }, opts: [
-      ['Jogar sério', 'Mostra suas jogadas e aprende mais.', [`map:${map}:3`, 'xp:all:trade:0.2', 'energy:all:-7'], `Treino forte contra ${t.name}.`],
-      ['Testar jogadas novas', 'Menos mapa, mais utilitária.', [`map:${map}:1`, 'xp:all:util:0.3', 'energy:all:-5'], `O time testou jogadas contra ${t.name}.`],
-      ['Recusar', 'Treino fechado e mais calmo.', ['energy:all:4'], `O treino com ${t.name} não aconteceu.`],
-    ] };
-  } },
   showmatch: { every: 30, w: () => 2, make: ({ u }: Ctx): Draft => ({ title: 'Convite para um jogo de exibição. Vai?', opts: [
     ['Ir pelo cachê', 'Viagem rápida.', [`money:${u * 2}`, 'energy:all:-10'], 'Jogo feito e cachê no caixa.'],
     ['Doar o cachê', 'Mesma viagem, outra imagem.', ['fans:3', 'morale:all:4', 'energy:all:-10'], 'O cachê foi doado, e a torcida aplaudiu.'],
@@ -177,16 +162,8 @@ const KINDS = {
     ['Um dia por semana', 'Meio-termo.', ['fans:1', 'energy:all:-2'], 'Live só uma vez por semana.'],
     ['Sem live', 'Só treino até o próximo jogo.', ['form:all:0.4', 'morale:all:-4'], 'Sem live por enquanto.'],
   ] }) },
-  drill: { every: 10, w: () => 4, make: ({ five, rng }: Ctx): Draft | null => {
-    const p = five.length ? rng.pick(five) : undefined; if (!p) return null; const a = weakest(p);
-    return { title: `Onde focar o treino individual de ${p.nick}?`, data: { player: p.id }, opts: [
-      [`Corrigir ${attrLabel[a]}`, `Hoje está em ${p.attrs[a]}, o ponto mais fraco.`, [`focus:${p.id}:${a}`, `xp:${p.id}:${a}:0.4`, `energy:${p.id}:-5`], `${p.nick} vai focar em ${attrLabel[a]}.`],
-      ['Afiar a mira', `Poder de fogo está em ${p.attrs.fire}.`, [`focus:${p.id}:fire`, `xp:${p.id}:fire:0.3`, `energy:${p.id}:-5`], `${p.nick} vai focar em poder de fogo.`],
-      ['Treinar com o grupo', 'Sem foco individual hoje.', [`morale:${p.id}:3`, 'xp:all:trade:0.1'], `${p.nick} treinou com o grupo.`],
-    ] };
-  } },
-  travel: { every: 14, w: (c: Ctx) => (c.w.events.some((e) => e.status !== 'done' && e.start - c.w.day <= 10 && e.teams.includes(c.w.userTeam)) ? 7 : 0), make: ({ w, u }: Ctx): Draft | null => {
-    const e = w.events.find((x) => x.status !== 'done' && x.start - w.day <= 10 && x.teams.includes(w.userTeam)); if (!e) return null;
+  travel: { every: 14, w: (c: Ctx) => (c.w.events.some((e) => e.status === 'next' && e.start - c.w.day >= 1 && e.start - c.w.day <= 10 && e.teams.includes(c.w.userTeam)) ? 7 : 0), make: ({ w, u }: Ctx): Draft | null => {
+    const e = w.events.find((x) => x.status === 'next' && x.start - w.day >= 1 && x.start - w.day <= 10 && x.teams.includes(w.userTeam)); if (!e) return null;
     return { title: `Como cuidar da logística de ${e.cal.name}?`, opts: [
       ['Chegar antes', 'Mais dias para dormir e treinar no local.', [`money:${-u}`, 'energy:all:10', 'form:all:0.3'], 'O time se instalou com folga.'],
       ['Plano normal', 'Chega na véspera.', [`money:${-round2(u * 0.3)}`, 'energy:all:3'], 'Tudo dentro do plano.'],
@@ -196,7 +173,7 @@ const KINDS = {
   talk: { every: 12, w: (c: Ctx) => (c.five.some((p) => p.morale < 50) ? 7 : 0), make: ({ five }: Ctx): Draft | null => {
     const p = [...five].sort((a, b) => a.morale - b.morale)[0]; if (!p || p.morale >= 50) return null; const raise = round2(p.salary * 1.1);
     return { title: `${p.nick} está com a moral em ${Math.round(p.morale)}. Como agir?`, data: { player: p.id }, opts: [
-      ['Conversar a sós', 'Ouvir e ajustar o papel no time.', [`morale:${p.id}:10`, 'energy:all:-2'], `A conversa com ${p.nick} foi boa.`],
+      ['Conversar a sós', 'Ouvir e ajustar o papel no time.', [`morale:${p.id}:7`, 'energy:all:-3'], `A conversa com ${p.nick} foi boa.`],
       ['Dar aumento', 'Custa todo mês.', [`salary:${p.id}:${raise}`, `morale:${p.id}:18`], `${p.nick} recebe aumento.`],
       ['Cobrar resultado', 'Pode acordar ou afundar.', [`form:${p.id}:0.8`, `morale:${p.id}:-6`], `${p.nick} ouviu a cobrança.`],
     ] };
@@ -210,13 +187,6 @@ const KINDS = {
     ['Edição limitada', 'Preço alto, estoque pequeno.', [`money:${round2(u * 1.5)}`, 'fans:-2'], 'A edição limitada acabou rápido.'],
     ['Preço popular', 'Quase sem lucro, mais camisa na rua.', [`money:${round2(u * 0.3)}`, 'fans:2'], 'Muita gente comprou a camisa nova.'],
   ] }) },
-  pool: { every: 20, w: () => 4, make: ({ w, weak, staff }: Ctx): Draft | null => {
-    const maps = w.teams[w.userTeam]!.maps, top = [...w.pool.active].sort((a, b) => maps[b] - maps[a])[0]!; if (top === weak) return null;
-    return { title: 'Qual mapa puxar nos treinos da semana?', data: { map: weak, top }, opts: [
-      [`Levantar ${MAP_NAME[weak]}`, `Hoje está em ${Math.round(maps[weak])}, o pior.`, [`map:${weak}:${3 + staff}`, `map:${top}:-1`], `A semana foi de ${MAP_NAME[weak]}.`],
-      [`Afiar ${MAP_NAME[top]}`, `Hoje está em ${Math.round(maps[top])}, o melhor.`, [`map:${top}:${1 + staff}`, `map:${weak}:-1`], `A semana foi de ${MAP_NAME[top]}.`],
-    ] };
-  } },
 } satisfies Record<string, { every: number; w: (c: Ctx) => number; make: (c: Ctx) => Draft | null }>;
 export type DecisionKind = keyof typeof KINDS;
 export const DECISION_KINDS = Object.keys(KINDS) as DecisionKind[];
@@ -237,8 +207,11 @@ export function buildDecision(w: World, kind: DecisionKind, rng: Rng): Decision 
 /** Sorteia a decisão do dia. Quem chama põe em w.decisions. */
 export function makeDecision(w: World, rng: Rng): Decision | null {
   if (!w.teams[w.userTeam]) return null;
-  const c = ctxOf(w, rng), open = new Set(w.decisions.map((d) => d.data.kind));
-  let left = DECISION_KINDS.filter((k) => !open.has(k) && w.day - Number(w.flags[`dec.${k}`] ?? -999) >= KINDS[k].every && KINDS[k].w(c) > 0);
+  const mine = w.events.filter((e) => e.status === 'live' && e.teams.includes(w.userTeam)), busy = mine.some((e) => e.series.some((s) => s.winner === undefined && (s.a === w.userTeam || s.b === w.userTeam)));
+  // dia de jogo é só jogo; no meio do torneio, só o que cabe no hotel
+  if (mine.some((e) => e.series.some((s) => s.day === w.day && (s.a === w.userTeam || s.b === w.userTeam)))) return null;
+  const c = ctxOf(w, rng), fit = (k: DecisionKind): boolean => !busy || ['prep', 'media', 'talk', 'psych', 'contract'].includes(k), open = new Set(w.decisions.map((d) => d.data.kind));
+  let left = DECISION_KINDS.filter((k) => fit(k) && !open.has(k) && w.day - Number(w.flags[`dec.${k}`] ?? -999) >= KINDS[k].every && KINDS[k].w(c) > 0);
   while (left.length) { const k = rng.weighted(left, (x) => KINDS[x].w(c)), d = buildDecision(w, k, rng); if (d) return d; left = left.filter((x) => x !== k); }
   return null;
 }

@@ -19,6 +19,8 @@ function fame(w: World, p: Player): Level {
   if (t && t.id === w.userTeam) return p.squad === 'main' ? 3 : 2;
   return !p.real ? 0 : t && p.squad === 'main' && t.rank <= 30 ? 2 : 1;
 }
+/** O que o mercado sabe: igual para todo mundo, mesmo quando o jogador é seu. */
+const fameOut = (w: World, p: Player): Level => { const t = p.teamId === null ? undefined : w.teams[p.teamId]; return !p.real ? 0 : t && p.squad === 'main' && t.rank <= 30 ? 2 : 1; };
 /** 0 a 4: quanto se sabe do jogador. */
 export const knowOf = (w: World, p: Player): Level => clamp(Math.floor(Math.max(w.scout.know[p.id] ?? 0, fame(w, p))), 0, 4) as Level;
 
@@ -71,7 +73,7 @@ export function potView(w: World, p: Player): PotView {
 }
 /** Como o mercado vê o jogador, sem o olheiro do usuário. Preço, salário e rivais usam só isto: nenhum deles entrega o teto. */
 export function publicView(w: World, p: Player): Player {
-  const k = fame(w, p), ovr = mid(ovrAt(w, p, k));
+  const k = fameOut(w, p), ovr = mid(ovrAt(w, p, k));
   return { ...p, ovr, pot: Math.max(ovr, mid(potAt(w, p, k, 0))) };
 }
 /** Ordem de força sem entregar o OVR de quem só aparece em faixa. */

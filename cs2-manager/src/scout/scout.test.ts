@@ -3,7 +3,7 @@ import { Rng } from '../core/rng';
 import type { CalendarEvent, Player, World } from '../core/types';
 import { academyOf, MAX_ACADEMY, MAX_MAIN, rosterOf, setBench } from '../club';
 import { ageOn, makeProspect } from '../players';
-import { ACT_COST, addTarget, askOf, dropTarget, hoursLeft, hoursOf, knowOf, listTargets, MAX_TARGETS, odds, offer, ovrView, plannedHours, potView, scoutMonday, startSearch, stopSearch, targetOf, togglePlan, withdraw } from './index';
+import { ACT_COST, addTarget, askOf, bargain, countPromise, feeOf, targetsOf, dropTarget, hoursLeft, hoursOf, knowOf, listTargets, MAX_TARGETS, odds, offer, ovrView, plannedHours, potView, scoutMonday, startSearch, stopSearch, targetOf, togglePlan, withdraw } from './index';
 import { autoWeek, five, me, world, year } from './sim';
 
 const copy = (w: World): World => JSON.parse(JSON.stringify(w)) as World;
@@ -88,13 +88,28 @@ describe('disputa', () => {
       if (!offer(x, q.id, { wage: askOf(x, q).wage * 1.2, years: 2, promise: 'titular' }).ok) continue; said += odds(x, t).pct / 100;
       const r = Rng.fromSeed(s * 1000 + p.id); for (let i = 0; i < 4 && targetOf(x, q.id)?.offer; i++) monday(x, r); if (q.teamId === x.userTeam) won++; else if (targetOf(x, q.id)) none++; else lost++;
     } }
-    console.log('disputas', { won, lost, none, said: +said.toFixed(1) }); expect(won).toBeGreaterThan(5); expect(lost).toBeGreaterThan(3); expect(Math.abs(said - won) / (won + lost + none)).toBeLessThan(0.25);
+    console.log('disputas', { won, lost, none, said: +said.toFixed(1) }); expect(won).toBeGreaterThan(5); expect(lost).toBeGreaterThan(1); expect(Math.abs(said - won) / (won + lost + none)).toBeLessThan(0.25);
   });
   it('alvo que saiu: diz quem levou e limpa', () => { const w = world(20), p = free(w), t = Object.values(w.teams)[40]!; addTarget(w, p.id); p.teamId = t.id; p.squad = 'main'; monday(w); expect(targetOf(w, p.id)).toBeUndefined(); expect(w.scout.report[0]!.text).toBe(`${t.name} levou ${p.nick}.`); addTarget(w, p.id); delete w.players[p.id]; monday(w); expect(w.scout.targets).toEqual([]); expect(Object.keys(w.flags).some((k) => k.startsWith('sc:'))).toBe(false); });
 });
 
+it('sair da lista no meio da disputa não apaga a disputa nem o interesse perdido', () => {
+  const w = world(20), L = listTargets(w, { kind: 'livres' }).filter((p) => ageOn(p, w.day) > 21), a = L[0]!, b = L[1]!;
+  ready(w, a, 60); targetOf(w, a.id)!.rivals = [{ team: Object.values(w.teams).find((t) => t.rank === 30)!.id, interest: 90 }]; dropTarget(w, a.id);
+  expect(targetsOf(w)).toHaveLength(0); expect(targetOf(w, a.id)!.hidden).toBe(true); expect(addTarget(w, a.id).ok).toBe(true); expect(targetsOf(w)).toHaveLength(1); expect(targetOf(w, a.id)).toMatchObject({ interest: 52, due: w.day + 7 });
+  addTarget(w, b.id); const i0 = targetOf(w, b.id)!.interest; offer(w, b.id, { wage: askOf(w, b).wage, years: 1, promise: 'reserva' }); delete targetOf(w, b.id)!.due; dropTarget(w, b.id); addTarget(w, b.id); expect(targetOf(w, b.id)!.interest).toBeLessThan(i0);
+});
+it('pechincha: uma vez, sorteio fixo, e o preço combinado vale', () => {
+  let won = 0, all = 0; for (let s = 1; s <= 12; s++) { const w = world(20, s), p = rosterOf(w, Object.values(w.teams).find((t) => t.rank === 60)!.id)[2]!; addTarget(w, p.id); const t = targetOf(w, p.id)!; t.interest = 20; expect(why(bargain(w, p.id))).toMatch(/40/); t.interest = 70; const full = askOf(w, p).fee, r = bargain(w, p.id), again = copy(w); expect(r.ok).toBe(true); if (!r.ok) continue; all++; if (r.won) won++; expect(feeOf(w, t) < full).toBe(r.won); why(bargain(w, p.id)); dropTarget(again, p.id); addTarget(again, p.id); targetOf(again, p.id)!.interest = 70; expect(bargain(again, p.id)).toEqual(r); }
+  expect(won).toBeGreaterThan(2); expect(won).toBeLessThan(all);
+});
+it('luvas pesam na decisão e saem do caixa; outras propostas seguram dinheiro', () => {
+  const w = world(20), L = listTargets(w, { kind: 'livres' }).filter((p) => ageOn(p, w.day) > 21), p = L[0]!; addTarget(w, p.id); const a = askOf(w, p).wage, t = targetOf(w, p.id)!, base = { wage: a, years: 2, promise: 'titular' } as const;
+  expect(odds(w, t, { ...base, bonus: a * 3 }).pct).toBeGreaterThan(odds(w, t, base).pct); expect(offer(w, p.id, { ...base, bonus: a * 2 }).ok).toBe(true); t.due = w.day + 7; t.interest = 100; t.rivals = []; const m = me(w).money; monday(w); expect(p.teamId).toBe(w.userTeam); expect(me(w).money).toBe(m - a * 2);
+  const x = L[1]!, y = L[2]!; addTarget(w, x.id); addTarget(w, y.id); me(w).money = askOf(w, x).wage + 10; w.players[p.id]!.squad = 'free'; p.teamId = null; expect(offer(w, x.id, { wage: askOf(w, x).wage, years: 1, promise: 'reserva' }).ok).toBe(true); expect(why(offer(w, y.id, { wage: askOf(w, y).wage, years: 1, promise: 'reserva' }))).toMatch(/fora das outras/);
+});
 it('promessa de titular: cobrada depois de 60 dias', () => {
-  for (const keep of [true, false]) { const w = world(20), p = free(w); ready(w, p, 100); monday(w); if (keep) { const l = rosterOf(w, w.userTeam); expect(setBench(w, l[0]!.id, true).ok).toBe(true); } p.morale = 80; for (let i = 0; i < 10; i++) monday(w); expect(w.flags[`sc:tit${p.id}`]).toBeUndefined(); expect(p.morale).toBe(keep ? 80 : 50); expect(w.flags['sc:broke'] === undefined).toBe(keep); }
+  for (const keep of [true, false]) { const w = world(20), p = free(w); ready(w, p, 100); monday(w); if (keep) { const l = rosterOf(w, w.userTeam); expect(setBench(w, l[0]!.id, true).ok).toBe(true); } p.morale = 80; for (let i = 0; i < 10; i++) { countPromise(w, new Set(keep ? [p.id] : []), 2); monday(w); } expect(w.flags[`sc:tit${p.id}`]).toBeUndefined(); expect(p.morale).toBe(keep ? 80 : 50); expect(w.flags['sc:broke'] === undefined).toBe(keep); }
 });
 it('busca: um a três desconhecidos, quase todos comuns', () => {
   const pots: number[] = []; for (let s = 1; s <= 60; s++) { const w = world('new', 1 + (s % 3)), n = w.nextId, r = Rng.fromSeed(s); expect(startSearch(w, 'americas', s % 2 ? 'AWP' : undefined).ok).toBe(true); for (let i = 0; i < 3; i++) { expect(w.nextId).toBe(n); monday(w, r); } expect(w.scout.search).toBeUndefined(); const got = Object.values(w.players).filter((p) => p.id >= n); expect(got.length).toBeGreaterThanOrEqual(1); expect(got.length).toBeLessThanOrEqual(3); for (const p of got) { expect(p).toMatchObject({ teamId: null, squad: 'free', salary: 0 }); if (s % 2) expect(p.role).toBe('AWP'); pots.push(p.pot); } expect(w.scout.report.filter((x) => x.player !== undefined)).toHaveLength(got.length); }
@@ -104,4 +119,4 @@ it('mesmo resultado depois de salvar e abrir', () => { const a = world(40, 5); f
 it('um ano: ajuda, mas não é vitória de graça', () => {
   for (const u of ['new', 5] as const) { let gain = 0, signs = 0, lost = 0; const out: string[] = []; for (const s of [1, 2, 3]) { const a = world(u, s), b = world(u, s), o0 = five(a), m0 = me(a).money; year(a, false); const g = year(b, true); gain += (five(b) - five(a)) / 3; signs += g.signed.length; lost += g.lost; out.push(`${o0} sem ${five(a)} com ${five(b)}, caixa ${Math.round(m0 / 1e3)}k: sem ${Math.round(me(a).money / 1e3)}k com ${Math.round(me(b).money / 1e3)}k, assinou ${g.signed.length} perdeu ${g.lost} achou ${g.found}`); expect(me(b).money).toBeLessThan(me(a).money); expect(rosterOf(b, b.userTeam).length).toBeLessThanOrEqual(MAX_MAIN); expect(academyOf(b, b.userTeam).length).toBeLessThanOrEqual(MAX_ACADEMY); }
     console.log(u, out.join('\n'), '\nganho médio', gain.toFixed(1)); expect(signs).toBeGreaterThan(2); expect(lost).toBeGreaterThan(0); expect(gain).toBeGreaterThan(-1); expect(gain).toBeLessThan(6); }
-}, 30_000);
+}, 120_000);

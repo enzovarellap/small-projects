@@ -151,11 +151,20 @@ function finish(ev: GameEvent, w: World, final: Series): void {
   ev.status = 'done';
   ev.champion = final.winner!;
   const mvp = bestOf(ev, w, ev.champion);
-  if (mvp !== undefined) ev.mvp = mvp;
+  if (mvp !== undefined) { ev.mvp = mvp; medal(w, mvp, 'mvp'); }
+  ev.evp = evps(ev, w, mvp); for (const id of ev.evp) medal(w, id, 'evp');
+  delete ev.core;
   awardPoints(ev, w, final.day);
   w.teams[ev.champion]?.trophies.push({ day: final.day, event: ev.cal.name, tier: ev.cal.tier });
 }
 
+const medal = (w: World, id: number, k: 'mvp' | 'evp'): void => { const p = w.players[id]; if (p) (p.medals ??= { mvp: 0, evp: 0 })[k]++; };
+/** Até cinco dos quatro melhores times, com rating 1,15 ou mais no torneio. */
+function evps(ev: GameEvent, w: World, mvp?: number): number[] {
+  const top = new Set(ev.placing.flatMap((p) => p.teams).slice(0, 4)), sum = new Map<number, { rounds: number; rsum: number }>();
+  for (const s of ev.series) for (const m of s.maps) for (const [id, l] of Object.entries(m.stats)) { const x = sum.get(+id) ?? { rounds: 0, rsum: 0 }; x.rounds += l.rounds; x.rsum += l.rsum; sum.set(+id, x); }
+  return [...sum].filter(([id, x]) => id !== mvp && x.rounds >= 60 && top.has(w.players[id]?.teamId ?? -1) && x.rsum / x.rounds >= 1.15).sort((a, b) => b[1].rsum / b[1].rounds - a[1].rsum / a[1].rounds || a[0] - b[0]).slice(0, 5).map(([id]) => id);
+}
 function bestOf(ev: GameEvent, w: World, team: number): number | undefined {
   const sum = new Map<number, { rounds: number; rsum: number }>();
   for (const s of ev.series) {

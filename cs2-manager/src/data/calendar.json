@@ -24,4 +24,12 @@
 {"id": "cct-5", "name": "CCT Novembro", "city": "Online", "start": "2027-11-01", "end": "2027-11-14", "tier": "B", "format": "swiss16", "prize": 50000, "dates": "suposta"},
 {"id": "cct-6", "name": "CCT Julho", "city": "Online", "start": "2027-06-24", "end": "2027-07-04", "tier": "B", "format": "swiss16", "prize": 50000, "dates": "suposta"},
 {"id": "challenger-5", "name": "ESL Challenger de Julho", "city": "Valência", "start": "2027-07-08", "end": "2027-07-18", "tier": "A", "format": "groups16", "prize": 100000, "dates": "suposta"},
-{"id": "cct-7", "name": "CCT Agosto", "city": "Online", "start": "2027-07-21", "end": "2027-08-01", "tier": "B", "format": "swiss16", "prize": 50000, "dates": "suposta"}]
+{"id": "cct-7", "name": "CCT Agosto", "city": "Online", "start": "2027-07-21", "end": "2027-08-01", "tier": "B", "format": "swiss16", "prize": 50000, "dates": "suposta"},
+{"id": "cct-8", "name": "CCT Fevereiro", "city": "Online", "start": "2027-02-01", "end": "2027-02-09", "tier": "B", "format": "swiss16", "prize": 25000, "dates": "suposta"},
+{"id": "cct-9", "name": "CCT Março", "city": "Online", "start": "2027-02-22", "end": "2027-03-03", "tier": "B", "format": "swiss16", "prize": 25000, "dates": "suposta"},
+{"id": "cct-10", "name": "CCT Challenger", "city": "Online", "start": "2027-03-22", "end": "2027-04-02", "tier": "B", "format": "swiss16", "prize": 25000, "dates": "suposta"},
+{"id": "cct-11", "name": "CCT Abril", "city": "Online", "start": "2027-04-27", "end": "2027-05-06", "tier": "B", "format": "swiss16", "prize": 25000, "dates": "suposta"},
+{"id": "cct-12", "name": "CCT Agosto Aberto", "city": "Online", "start": "2027-08-08", "end": "2027-08-16", "tier": "B", "format": "swiss16", "prize": 25000, "dates": "suposta"},
+{"id": "cct-13", "name": "CCT Aberto de Setembro", "city": "Online", "start": "2027-09-01", "end": "2027-09-10", "tier": "B", "format": "swiss16", "prize": 25000, "dates": "suposta"},
+{"id": "cct-14", "name": "CCT Outubro", "city": "Online", "start": "2027-10-18", "end": "2027-10-28", "tier": "B", "format": "swiss16", "prize": 25000, "dates": "suposta"},
+{"id": "cct-15", "name": "CCT Final de Ano", "city": "Online", "start": "2027-11-17", "end": "2027-11-28", "tier": "B", "format": "swiss16", "prize": 25000, "dates": "suposta"}]

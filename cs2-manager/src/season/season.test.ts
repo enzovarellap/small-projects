@@ -255,7 +255,7 @@ describe('ano inteiro', () => {
       expect(spearman(w)).toBeGreaterThan(0.7);
       expect(count(top(w, 10), (t) => t.id <= 15)).toBeGreaterThanOrEqual(7);
     }
-    expect(w.events).toHaveLength(81);
+    expect(w.events).toHaveLength(105);
     expect(w.pool.log.length).toBeGreaterThanOrEqual(4);
   });
 

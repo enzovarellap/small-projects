@@ -10,7 +10,7 @@ import { halfOver, seasonDone, seasonYear, stint } from './when';
 export { BRANCHES, buyNode, canBuy, emptyCoach, levelInfo, NODE, NODES, zeroMods, type Branch, type TreeNode } from './tree';
 export { goalsFor, goalView } from './goals';
 export { takeJob } from './jobs';
-export { CAMPS, campDone, campMaps, campOf, OFF_STEPS, offDeadline, offDone, offTick, persuade, persuadeChance, setCamp, type Camp, type Talk } from './off';
+export { CAMPS, campDone, campMaps, campOf, keepLeaver, OFF_STEPS, offDeadline, offDone, offTick, persuade, persuadeChance, setCamp, type Camp, type Talk } from './off';
 export { topPlayers, type TopRow } from './top';
 export { seasonYear } from './when';
 
