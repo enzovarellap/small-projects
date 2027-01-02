@@ -3,7 +3,7 @@ import { createRequire } from 'node:module';
 import { createServer } from 'node:http';
 import { existsSync, mkdirSync, readFileSync } from 'node:fs';
 import { extname, join, resolve } from 'node:path';
-const require = createRequire(import.meta.url); let pw; for (const m of ['playwright', '@playwright/test', '../../palavras-cruzadas/node_modules/@playwright/test']) { try { pw = require(m); break; } catch { /* próximo */ } }
+const require = createRequire(import.meta.url); let pw; for (const m of ['playwright', '@playwright/test', '../../palavras-cruzadas/node_modules/playwright']) { try { pw = require(m); break; } catch { /* próximo */ } }
 const opt = (k) => process.argv.find((a) => a.startsWith(`--${k}=`))?.slice(k.length + 3), arg = opt('dist'), live = opt('url'), dist = resolve(arg ?? 'dist'), shots = join(import.meta.dirname, 'shots'); mkdirSync(shots, { recursive: true });
 if (!live && !existsSync(join(dist, 'index.html'))) { console.error('Rode npm run build antes.'); process.exit(2); }
 const TYPE = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.webp': 'image/webp', '.woff2': 'font/woff2', '.woff': 'font/woff' };
