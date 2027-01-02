@@ -1,7 +1,8 @@
 """Gera src/data/maps/<id>.json e public/maps/<id>{,_2d}.webp.
-Entrada: $CS2_GEO com os pacotes npm @cs2dak/map-assets (MIT) e @cs2-toolkit/assets abertos em pastas.
-  CS2_GEO=/caminho python3 tools/maps.py de_mirage
-Cada nó é um grupo de áreas vizinhas do navmesh real (~130 unidades). A Cache não tem navmesh aqui: sai do radar, plana."""
+Entrada: $CS2_GEO com o pacote npm @cs2dak/map-assets (MIT) aberto em pasta e, para Nuke, Cache, Train e Cobblestone,
+os anexos navs.zip (em rel/nav), geometry.zip (em rel/mesh) e callouts.json de um release de github.com/pnxenopoulos/awpy-data.
+  CS2_GEO=/caminho PYTHONPATH=<pasta com o pacote awpy> python3 tools/maps.py de_mirage
+Cada nó é um grupo de áreas vizinhas do navmesh real (~130 unidades). Nos quatro mapas acima a vista sai das paredes reais do jogo."""
 import sys,json,heapq,glob,os,base64
 from render import *
 GEO=os.environ.get('CS2_GEO','.');HERE=os.path.dirname(os.path.abspath(__file__))+'/..'
@@ -13,23 +14,21 @@ PAL=dict(de_mirage=dict(SAND),
  de_ancient=pal('#9fae8a','#dde2c4','#55704f','#8aa87d','#344a34','#66755a','#b0643c','#713d22','#a8301c'),
  de_anubis=pal('#8dbab8','#f3e6c8','#c49a62','#e9c48e','#83602f','#8a7a55','#3d6f8c','#234558','#b5331d'),
  de_overpass=pal('#a9b59c','#e6e6d2','#7f9a6a','#afc698','#4c6040','#6d7862','#3f6f94','#26465e','#b5331d'),
+ de_train=pal('#a79f94','#e9e1d2','#6f5a4c','#a98c76','#43352c','#6d6258','#9c4a32','#5b2a1c','#1c4f7a'),
+ de_cbble=pal('#a8a48f','#ebe3c9','#6f7a86','#a3aebb','#434c57','#77725f','#7a5b3a','#4a3722','#b5331d'),
  de_cache=pal('#b9c0b4','#cfd6ca','#7d8a7a','#abb8a6','#4d584b','#6e786b','#c9892f','#835516','#b5331d'))
-CACHE_ROUTES=[('maina','Main A','A',[(1000,455),(820,300),(560,200),(330,262)]),('meioa','Meio pro A','A',[(1000,455),(760,505),(560,500),(400,400),(330,262)]),('mainb','Main B','B',[(1000,455),(900,700),(640,860),(352,812)]),('meiob','Meio pro B','B',[(1000,455),(760,505),(560,500),(400,620),(352,812)])]
 # id, nome na tela, bomb, callouts por onde passa
 ROUTES=dict(
  de_mirage=[('ramp','Ramp','A','TSpawn TRamp BombsiteA'),('palace','Palace','A','TSpawn PalaceInterior BombsiteA'),('conector','Meio e conector','A','TSpawn TopofMid Connector BombsiteA'),('apps','Apartamentos','B','TSpawn House Apartments BombsiteB'),('short','Meio e short','B','TSpawn TopofMid Catwalk BombsiteB')],
  de_inferno=[('meio','Meio','A','TSpawn Middle TopofMid BombsiteA'),('apps','Apartamentos','A','TSpawn Apartments Balcony BombsiteA'),('arco','Arco','A','TSpawn Middle Arch Library BombsiteA'),('banana','Banana','B','TSpawn TRamp Banana BombsiteB')],
- de_nuke=[('hut','Hut','A','TSpawn Lobby Hut BombsiteA'),('squeaky','Squeaky','A','TSpawn Lobby Squeaky BombsiteA'),('fora','Fora e main','A','TSpawn Outside Garage BombsiteA'),('ramp','Ramp','B','TSpawn Lobby Trophy Ramp BombsiteB'),('secret','Secret','B','TSpawn Outside Secret BombsiteB')],
+ de_nuke=[('hut','Hut','A','TSpawn Lobby Hut BombsiteA'),('squeaky','Squeaky','A','TSpawn Lobby 324,-1286,-412 BombsiteA'),('fora','Fora e mini','A','TSpawn -480,-1481,-412 -41,-2150,-412 348,-1980,-412 Mini BombsiteA'),('ramp','Ramp','B','TSpawn Lobby Trophy Ramp BombsiteB'),('secret','Secret','B','TSpawn -480,-1481,-412 -41,-2150,-412 1188,-2320,-412 Secret Tunnels BombsiteB')],
+ de_cache=[('maina','Main A','A','TSpawn OutsideA LongA AMain BombsiteA'),('squeaky','Squeaky','A','TSpawn OutsideA AHalls Squeaky BombsiteA'),('meioa','Meio pro A','A','TSpawn Garage Mid Highway BombsiteA'),('mainb','Main B','B','TSpawn OutsideB BHalls BMain BombsiteB'),('meiob','Meio pro B','B','TSpawn Garage Mid Connector BombsiteB')],
+ de_train=[('ivy','Ivy','A','TSpawn Alley Ivy BombsiteA'),('tmain','Main A','A','TSpawn TMain BombsiteA'),('popdog','Popdog','A','TSpawn TSideUpper LongDog BombsiteA'),('fundo','Fundo do B','B','TSpawn TSideUpper -893,-866,-200 BombsiteB'),('conector','A e conector','B','TSpawn TMain BombsiteA Connector BombsiteB')],
+ de_cbble=[('longo','Longo A','A','TSpawn Courtyard -2750,773,0 LongA BombsiteA'),('rampa','Rampa A','A','TSpawn Courtyard Underpass ARamp BombsiteA'),('plataforma','Plataforma','B','TSpawn Crypt BHalls BPlatform BombsiteB'),('porta','Main B','B','TSpawn Crypt BHalls BMain BombsiteB'),('drop','Drop','B','TSpawn Crypt BHalls -809,-294,138 -802,-505,-28 BombsiteB')],
  de_dust2=[('longo','Longo','A','TSpawn OutsideLong LongDoors LongA BombsiteA'),('curto','Curto','A','TSpawn TopofMid Catwalk ShortStairs BombsiteA'),('tunel','Túnel','B','TSpawn OutsideTunnel UpperTunnel BombsiteB'),('meiob','Meio pro B','B','TSpawn TopofMid MidDoors BDoors BombsiteB')],
  de_ancient=[('main','Main A','A','TSpawn TSideUpper MainHall BombsiteA'),('donut','Donut','A','TSpawn Middle SideHall BombsiteA'),('ramp','Ramp B','B','TSpawn TSideLower Ramp BombsiteB'),('meiob','Meio pro B','B','TSpawn Middle TSideUpper SideEntrance BombsiteB')],
  de_anubis=[('main','Main A','A','TSpawn Main BombsiteA'),('meio','Meio e conector','A','TSpawn Bridge Middle Walkway BombsiteA'),('mainb','Main B','B','TSpawn OutsideLong Ruins BombsiteB'),('meiob','Meio pro B','B','TSpawn Bridge Middle PalaceInterior BombsiteB')],
  de_overpass=[('parque','Parque','A','TSpawn LowerPark UpperPark BombsiteA'),('banheiro','Banheiro','A','TSpawn Playground Restroom BombsiteA'),('canal','Monster','B','TSpawn Canal Pipe BombsiteB'),('obra','Obra','B','TSpawn Tunnels Construction BombsiteB')])
-pxc=lambda x,y:(-2000+x*5.5,3250-y*5.5)
-def cache():
-    a=np.array(Image.open(glob.glob(GEO+'/cs2-toolkit_assets/package/files/maps/de_cache/*.png')[0]).convert('RGBA'));A=a[...,3]>140
-    k=N.zoom(A.astype(float),5.5/S,order=1)>.5;k=np.pad(k,35);H,W=k.shape;w=N.binary_opening(k,iterations=1);l,n=N.label(w);w=l==np.bincount(l.ravel())[1:].argmax()+1
-    w=N.binary_closing(w,iterations=2);l,n=N.label(~w);sz=np.bincount(l.ravel());box=(~w)&(sz[l]*64<150*190)
-    return dict(x0=-2000-35*S,y1=3250+35*S,W=W,H=H,walk=w,near=np.zeros((H,W),np.float32),box=box,dist=N.distance_transform_edt(~w)*S)
 def cluster(C,adj,ok,R):
     """sementes espaçadas por distância no chão; cada área vai para a semente mais próxima"""
     own={};seeds=[]
@@ -67,6 +66,40 @@ def sight(X,L,G):
         under=((z<eye)&(z>eye-520)).any(0);slab=((z>eye-22)&(z<eye+70)).any(0)
         bits[i,i+1:]=(under&~slab).all(1)
     return bits|bits.T|np.eye(n,dtype=bool)
+# a Cobblestone não tem nome para a base CT: fica atrás do bomb A
+CTS=dict(de_cbble=(-2200,-1950,0))
+SPLIT=dict(de_nuke=-495) # altura que separa os dois andares
+BIG=1.3 # o de baixo é menor: sai ampliado
+def fitin(U,D,q=10):
+    """canto à direita onde o andar de baixo cabe sem encostar no de cima, na menor moldura"""
+    from scipy import ndimage as nd
+    a=nd.binary_dilation(np.pad(np.array(U)[::q,::q,3]>0,((0,140),(0,140))),iterations=3);d=np.array(D)[::q,::q,3]>0;best=None
+    for y in range(a.shape[0]-d.shape[0]):
+        for x in range(U.width//q//2,a.shape[1]-d.shape[1]):
+            k=max(x*q+D.width,U.width,(y*q+D.height)*1.05,U.height*1.05)
+            if (best is None or (k,x+y)<best[0]) and not (a[y:y+d.shape[0],x:x+d.shape[1]]&d).any(): best=((k,x+y),x*q,y*q)
+    return best[1:]
+def rays(m,X,grp,C):
+    """quem vê quem, por raios contra as paredes do jogo, da altura dos olhos. Cada nó testa três pontos do seu chão e dois terços das linhas têm de passar: uma fresta não é ângulo"""
+    from awpy import VisibilityChecker
+    from pathlib import Path
+    V=VisibilityChecker(Path(AWPY+f'mesh/{m}.mesh'));n=len(X);eye=np.array([0,0,62.]);Q=[]
+    for x,g in zip(X,grp):
+        q=[x];o=sorted(g,key=lambda i:-np.linalg.norm(C[i]-x))
+        for i in o:
+            if len(q)<3 and 40<np.linalg.norm(C[i]-x)<130 and abs(C[i][2]-x[2])<40 and all(np.linalg.norm(C[i]-k)>60 for k in q): q.append(C[i])
+        while len(q)<3: q.append(x)
+        Q.append(np.array(q)+eye)
+    Q=np.array(Q);i,j=np.triu_indices(n,1);hit=np.zeros(len(i));mid=None
+    for a in range(3):
+        for b in range(3):
+            v=np.array(V.is_visible_many(Q[i,a],Q[j,b]).to_list());hit+=v
+            if a==b==0: mid=v
+    see=np.eye(n,dtype=bool);k=hit>=6;see[i[k],j[k]]=see[j[k],i[k]]=True;return see
+def zoned(X,z):
+    """nó sem nome pega o do vizinho com nome mais perto"""
+    X=np.array(X);k=[i for i,v in enumerate(z) if v]
+    return [v or z[k[int(np.argmin((((X[k]-x)*[1,1,1.5])**2).sum(1)))]] for v,x in zip(z,X)]
 def walk(X,L,G,R):
     o=set()
     for i in range(len(X)):
@@ -77,43 +110,33 @@ def walk(X,L,G,R):
             if (np.nanmin(np.where(np.isnan(z),9e9,abs(z-q[:,2])),axis=0)<34).all(): o.add((i,int(j)))
     return o
 def main(m):
-    flat=m=='de_cache';p=PAL[m]
-    if flat:
-        G=cache();g=20 # malha regular sobre o radar
-        pts=[];ix={}
-        for gy in range(0,G['H'],g):
-            for gx in range(0,G['W'],g):
-                c=G['walk'][gy:gy+g,gx:gx+g]
-                if c.mean()>.3:
-                    yy,xx=np.nonzero(c);k=np.argmin((yy-g/2)**2+(xx-g/2)**2);ix[gx//g,gy//g]=len(pts);pts.append([G['x0']+(gx+xx[k])*S,G['y1']-(gy+yy[k])*S,0])
-        X=np.array(pts,float);L=np.where(N.binary_dilation(G['walk'],iterations=1),0,np.nan)[None].astype(np.float32);see=sight(X,L,G);E=set()
-        for (a,b),i in ix.items():
-            for dx in(-1,0,1):
-                for dy in(-1,0,1):
-                    j=ix.get((a+dx,b+dy))
-                    if j is not None and j!=i and see[i,j]: E.add((i,j))
-        names=['']*len(X);site=dict(A=(*pxc(330,262),0),B=(*pxc(352,812),0));spawn=dict(T=(*pxc(1000,455),0),CT=(*pxc(165,520),0))
-        routes=[(r,t_,s,[(*pxc(*q),0) for q in w]) for r,t_,s,w in CACHE_ROUTES]
+    p=PAL[m];new=m in NEW
+    A,P=load(m);C=np.array([q.mean(0) for q in P]);ok=set(keep(A));ids={a['id']:i for i,a in enumerate(A)}
+    adj=[[ids[x] for x in a['neighbors'] if x in ids and ids[x] in ok] for a in A];G=grid(m);s=sites(m)
+    if m in SPLIT: GU,GD=grid(m,zmin=SPLIT[m]),grid(m,zmax=SPLIT[m])
+    seeds,own=cluster(C,adj,ok,135);grp=[[] for _ in seeds]
+    for i,k in own.items(): grp[k].append(i)
+    ar=[abs(np.cross(q[1]-q[0],q[-1]-q[0])[2])+1 for q in P];X=[]
+    for gr in grp:
+        c=np.average(C[gr],axis=0,weights=[ar[i] for i in gr]);X.append(C[min(gr,key=lambda i:np.linalg.norm(C[i]-c))])
+    X=np.array(X);E={(own[i],own[j]) for i in ok for j in adj[i] if own[i]!=own[j]}
+    L=layers(A,P,ok,G);see=rays(m,X,grp,C) if new else sight(X,L,G)
+    if new: names=zoned(X,[A[min(gr,key=lambda i:np.linalg.norm(C[i]-x))]['zone'] for gr,x in zip(grp,X)])
     else:
-        A,P=load(m);C=np.array([q.mean(0) for q in P]);ok=set(keep(A));ids={a['id']:i for i,a in enumerate(A)}
-        adj=[[ids[x] for x in a['neighbors'] if x in ids and ids[x] in ok] for a in A];G=grid(m);s=sites(m)
-        seeds,own=cluster(C,adj,ok,135);grp=[[] for _ in seeds]
-        for i,k in own.items(): grp[k].append(i)
-        ar=[abs(np.cross(q[1]-q[0],q[-1]-q[0])[2])+1 for q in P];X=[]
-        for gr in grp:
-            c=np.average(C[gr],axis=0,weights=[ar[i] for i in gr]);X.append(C[min(gr,key=lambda i:np.linalg.norm(C[i]-c))])
-        X=np.array(X);E={(own[i],own[j]) for i in ok for j in adj[i] if own[i]!=own[j]}
-        L=layers(A,P,ok,G);see=sight(X,L,G)
-        g=json.load(open(R+f'callout-grid/{m}.json'));cz=np.array([[float(v) for v in k.split(',')] for k in g['cells']]);cv=[g['vocabulary'][v[0]] for v in g['cells'].values()]
-        # rótulo = callout da célula mais próxima; coordenadas do grid são do mundo (mesma conta de sites())
-        names=[cv[int(np.argmin((((cz-x)*[1,1,1.5])**2).sum(1)))] for x in X]
-        site=dict(A=s['BombsiteA'],B=s['BombsiteB']);spawn=dict(T=s['TSpawn'],CT=s.get('CTSpawn') or (s.get('BackofA') if m=='de_overpass' else s['BombsiteA']))
-        for _,_,_,w in ROUTES[m]:
-            for z in w.split():
-                if z not in s: print('SEM CALLOUT',m,z)
-        routes=[(r,t_,b,[s[z] for z in w.split() if z in s]) for r,t_,b,w in ROUTES[m]]
+      g=json.load(open(R+f'callout-grid/{m}.json'));cz=np.array([[float(v) for v in k.split(',')] for k in g['cells']]);cv=[g['vocabulary'][v[0]] for v in g['cells'].values()]
+      # rótulo = callout da célula mais próxima; coordenadas do grid são do mundo (mesma conta de sites())
+      names=[cv[int(np.argmin((((cz-x)*[1,1,1.5])**2).sum(1)))] for x in X]
+    site=dict(A=s['BombsiteA'],B=s['BombsiteB']);spawn=dict(T=s['TSpawn'],CT=s.get('CTSpawn') or CTS.get(m) or (s.get('BackofA') if m=='de_overpass' else s['BombsiteA']))
+    for _,_,_,w in ROUTES[m]:
+        for z in w.split():
+            if z not in s and ',' not in z: print('SEM CALLOUT',m,z)
+    routes=[(r,t_,b,[s[z] if z in s else [float(v) for v in z.split(',')] for z in w.split() if z in s or ',' in z]) for r,t_,b,w in ROUTES[m]]
     # atalhos: pares próximos com chão contínuo em linha reta, para a corrida não fazer zigue-zague
     E|=walk(X,L,G,420)
+    # quedas: a malha não liga beirada a chão. Até 200 unidades, perto e à vista, dá para pular; é só de ida
+    if new:
+        for i in range(len(X)):
+            d=X-X[i];E|={(i,int(j)) for j in np.nonzero((np.linalg.norm(d[:,:2],axis=1)<175)&(d[:,2]<-60)&(d[:,2]>-200)&see[i])[0]}
     n=len(X);out=[[] for _ in range(n)]
     for i,j in E: out[i].append((float(np.linalg.norm(X[j]-X[i])),j))
     def dij(s,rev=False):
@@ -159,10 +182,18 @@ def main(m):
         hold[k]=H
     zoneN=sorted(set(names));im=[]
     for k in('A','B'): p.setdefault('sites',[]).append((site[k][0],site[k][1],110))
+    def mat(pj,dx=0,dy=0):
+        o=np.array(pj(0,0,0));q=[[(pj(4000,0,0)[i]-o[i])/4000,(pj(0,4000,0)[i]-o[i])/4000,(pj(0,0,1000)[i]-o[i])/1000,o[i]+(dx,dy)[i]] for i in(0,1)]
+        return [[round(float(v),6) for v in r] for r in q]
     for suf,kw in(('',{}),('_2d',dict(rot=0,tilt=1))):
-        pic,pj,_=render(m,HERE+'/public/maps/'+m+suf,p,width=1400,G=G,**kw)
-        o=np.array(pj(0,0,0));m_=[[(pj(4000,0,0)[i]-o[i])/4000,(pj(0,4000,0)[i]-o[i])/4000,(pj(0,0,1000)[i]-o[i])/1000,o[i]] for i in(0,1)]
-        im.append(dict(w=pic.width,h=pic.height,m=[[round(float(v),6) for v in q] for q in m_]))
-    b=np.packbits(see.ravel());J=dict(id=m,flat=flat,zones=zoneN,nodes=[[round(float(v)) for v in x]+[zoneN.index(z)] for x,z in zip(X,names)],edges=[v for e in E for v in e],los=base64.b64encode(b.tobytes()).decode(),site={k:near(site[k]) for k in site},siteNodes=sn,spawn=sp,routes=rt,hold=hold,img3=im[0],img2=im[1])
+        out=HERE+'/public/maps/'+m+suf
+        if m not in SPLIT:
+            pic,pj,_=render(m,out,p,width=1400,G=G,**kw);im.append(dict(w=pic.width,h=pic.height,m=mat(pj)));continue
+        # os dois andares lado a lado, sem se tocar
+        cut=SPLIT[m];q=dict(p);st=q['sites'];side=[z for z in(0,1) if site['AB'[z]][2]>=cut]
+        U,pu,_=render(m,None,q|dict(sites=[st[z] for z in side]),width=1400,G=GU,**kw);D,pd,_=render(m,None,q|dict(sites=[st[z] for z in(0,1) if z not in side]),G=GD,sc=pu.sc*BIG,**kw)
+        dx,dy=fitin(U,D);w=max(U.width,dx+D.width);h=max(U.height,dy+D.height);pic=Image.new('RGBA',(w,h));pic.paste(U,(0,0));pic.alpha_composite(D,(dx,dy));pic.save(out+'.webp',quality=82,method=5)
+        im.append(dict(w=w,h=h,m=mat(pu),low=dict(z=cut,m=mat(pd,dx,dy),up=[0,0,U.width,U.height],box=[dx,dy,D.width,D.height])))
+    b=np.packbits(see.ravel());J=dict(id=m,flat=False,zones=zoneN,nodes=[[round(float(v)) for v in x]+[zoneN.index(z)] for x,z in zip(X,names)],edges=[v for e in E for v in e],los=base64.b64encode(b.tobytes()).decode(),site={k:near(site[k]) for k in site},siteNodes=sn,spawn=sp,routes=rt,hold=hold,img3=im[0],img2=im[1])
     f=HERE+f'/src/data/maps/{m}.json';json.dump(J,open(f,'w'),separators=(',',':'));print(m,'nós',n,'arestas',len(E),'visão %.1f%%'%(see.mean()*100),os.path.getsize(f)//1024,'KB',[(r['id'],r['site'],round(r['len']/250,1)) for r in rt])
 main(sys.argv[1])

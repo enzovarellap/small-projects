@@ -7,9 +7,9 @@ describe('momentos', () => {
   it('poucas paradas, sempre pistol e ponto do mapa; clutch com um vivo contra dois ou mais', () => {
     let stops = 0, maps = 0, cl = 0;
     for (let i = 0; i < 60; i++) {
-      const s = newMap(testTeam(1, 78), testTeam(2, 78), MAP_IDS[i % 7]!, i + 1, 'T'), seen: string[] = [];
+      const s = newMap(testTeam(1, 78), testTeam(2, 78), MAP_IDS[i % 10]!, i + 1, 'T'), seen: string[] = [];
       while (s.winner === null) { const m = momentOf(s, 0); if (m) seen.push(m.key); const r = playRound(s), c = clutchOf(r, s.teams); if (c) { cl++; expect(c.vs).toBeGreaterThan(1); expect(r.winner).toBe(c.team); } }
-      expect(seen[0]).toBe('pistol'); expect(seen.some((k) => k === 'mp' || k === 'danger')).toBe(true); stops += seen.length; maps++;
+      expect(seen[0]).toBe('pistol'); expect(s.score.includes(0) || seen.some((k) => k === 'mp' || k === 'danger')).toBe(true); /* em 12 a 0 a parada é o pistol */ stops += seen.length; maps++;
     }
     console.log('paradas por mapa', stops / maps, 'clutches por mapa', cl / maps); expect(stops / maps).toBeLessThan(8); expect(cl / maps).toBeLessThan(5);
   });

@@ -1,8 +1,6 @@
 import type { MapId, Site } from '../core/types';
 import { MAPS } from '../data';
 
-/** Alcance de visão: o contorno do radar da Cache não tem caixas nem paredes baixas, então a vista é limitada. */
-export const SIGHT: Partial<Record<MapId, number>> = { de_cache: 1000 };
 export interface NavRoute { id: string; site: Site; path: number[]; /** comprimento até cada nó */ cum: number[]; /** último índice ainda fora da vista das posições de defesa */ safe: number }
 export interface Nav {
   n: number; x: Float32Array; y: Float32Array; z: Float32Array; los: Uint8Array; /** quantos nós cada nó vê */ expo: Float32Array; /** distância média de visão */ reach: Float32Array;
@@ -11,6 +9,8 @@ export interface Nav {
   routes: NavRoute[]; site: Record<Site, number>; siteNodes: Record<Site, number[]>; hold: Record<Site, number[]>; spawnT: number[]; spawnCT: number[];
   /** posição entre os dois bombs, para quem roda */ mid: number[]; /** nós que veem cada nó de bomb, menos expostos primeiro */ post: Map<number, number[]>;
 }
+/** Teto de alcance da vista. Na Train todos os ângulos do bomb A se cruzam; sem teto o round acaba antes do plantio. */
+export const SIGHT: Partial<Record<MapId, number>> = { de_train: 600 };
 const cache: Partial<Record<MapId, Nav>> = {};
 export function navOf(id: MapId): Nav { return (cache[id] ??= build(id)); }
 

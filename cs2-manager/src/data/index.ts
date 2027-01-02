@@ -8,8 +8,9 @@ import photos from './photos.json';
 import known from './known.csv?raw';
 import mirage from './maps/de_mirage.json'; import inferno from './maps/de_inferno.json'; import nuke from './maps/de_nuke.json'; import dust2 from './maps/de_dust2.json';
 import ancient from './maps/de_ancient.json'; import anubis from './maps/de_anubis.json'; import cache from './maps/de_cache.json'; import overpass from './maps/de_overpass.json';
-export const MAPS = { de_mirage: mirage, de_inferno: inferno, de_nuke: nuke, de_dust2: dust2, de_ancient: ancient, de_anubis: anubis, de_cache: cache, de_overpass: overpass } as unknown as Record<MapId, MapData>;
-export const MAP_NAME: Record<MapId, string> = { de_mirage: 'Mirage', de_inferno: 'Inferno', de_nuke: 'Nuke', de_dust2: 'Dust II', de_ancient: 'Ancient', de_anubis: 'Anubis', de_cache: 'Cache', de_overpass: 'Overpass' };
+import train from './maps/de_train.json'; import cbble from './maps/de_cbble.json';
+export const MAPS = { de_mirage: mirage, de_inferno: inferno, de_nuke: nuke, de_dust2: dust2, de_ancient: ancient, de_anubis: anubis, de_cache: cache, de_overpass: overpass, de_train: train, de_cbble: cbble } as unknown as Record<MapId, MapData>;
+export const MAP_NAME: Record<MapId, string> = { de_mirage: 'Mirage', de_inferno: 'Inferno', de_nuke: 'Nuke', de_dust2: 'Dust II', de_ancient: 'Ancient', de_anubis: 'Anubis', de_cache: 'Cache', de_overpass: 'Overpass', de_train: 'Train', de_cbble: 'Cobblestone' };
 export const CALENDAR = calendar as CalendarEvent[];
 export interface TeamSeed { name: string; tag: string; region: 'europe' | 'americas' | 'asia'; vrs: number; hltv: number; rank: number; players: string[] }
 export const TEAMS = teams as TeamSeed[];

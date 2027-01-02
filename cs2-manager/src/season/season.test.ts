@@ -207,7 +207,7 @@ describe('rotação de mapas', () => {
       expect(weekday(w.day)).toBe(1);
       const r = rotatePool(w, rng)!;
       expect(r.out).not.toBe(prev);
-      expect(w.pool.active).toContain(r.in); expect(w.pool.active).not.toContain(r.out); expect(w.pool.reserve).toEqual([r.out]);
+      expect(w.pool.active).toContain(r.in); expect(w.pool.active).not.toContain(r.out); expect(w.pool.reserve).toContain(r.out); expect(w.pool.reserve).toHaveLength(3);
       expect(new Set(w.pool.active).size).toBe(7);
       expect(w.pool.log.at(-1)).toEqual({ day: w.day, ...r });
       expect(w.pool.nextChange - w.day).toBe(182);

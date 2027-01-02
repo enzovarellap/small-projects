@@ -72,7 +72,7 @@ describe('regras', () => {
   it('pausa: quatro por mapa, uma por round, maior depois de derrotas', () => {
     const s = fresh(5); expect(callPause(s, 0)).toBe(true); expect(callPause(s, 0)).toBe(false); const b = s.boost[0]; playRound(s); expect(s.boost).toEqual([0, 0]);
     for (let i = 0; i < 3; i++) { expect(callPause(s, 0)).toBe(true); playRound(s); } expect(callPause(s, 0)).toBe(false); expect(s.pauses).toEqual([0, 4]);
-    const z = fresh(6, 'de_nuke', 60, 90); for (let i = 0; i < 4; i++) playRound(z); callPause(z, 0); expect(z.boost[0]).toBeGreaterThan(b);
+    const z = fresh(6, 'de_nuke', 60, 90); while (z.rounds.slice(-2).filter((r) => r.winner === 1).length < 2) playRound(z); callPause(z, 0); expect(z.boost[0]).toBeGreaterThan(b);
   });
 });
 

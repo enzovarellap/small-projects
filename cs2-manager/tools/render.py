@@ -3,10 +3,32 @@ import json,sys,os,numpy as np
 from PIL import Image,ImageDraw
 from scipy import ndimage as N
 R=os.environ.get('CS2_GEO','.')+'/cs2dak_map-assets/package/';S=8 # 1 célula = 8 unidades do jogo
+AWPY=os.environ.get('CS2_GEO','.')+'/rel/' # anexos do release do awpy-data: nav/, mesh/ e callouts.json
+NEW={'de_nuke','de_cache','de_train','de_cbble'} # mapas que já saem da malha e das paredes do CS2
+# telhado e topo de objeto: ninguém joga ali e tapam a vista de dentro
+DROP=dict(de_nuke={'Roof','HutRoof','Crane','Silo'},de_cache={'MidRoof'},de_train=set(),de_cbble=set())
+_L={}
+def hull(m):
+    c=json.load(open(AWPY+'callouts.json'));c=c.get('maps',c)[m];H=[(h['name'],np.array(h['planes'])) for h in c]
+    def f(p):
+        for n,q in H:
+            if (q[:,:3]@p-q[:,3]<=8).all(): return n
+        return ''
+    return f
 def load(m):
-    d=json.load(open(R+f'map-nav/{m}.nav.json'));A=d['areas']
-    P=[np.array([[c['x'],c['y'],c['z']] for c in a['corners']]) for a in A]
-    return A,P
+    if m in _L: return _L[m]
+    if m in NEW:
+        from awpy import NavMesh
+        from pathlib import Path
+        n=NavMesh(Path(AWPY+f'nav/{m}.nav'));f=hull(m);A=[];P=[]
+        for i in n.areas['area_id'].to_list():
+            a=n.area(i);p=np.array(a['corners'],float);c=p.mean(0);z=f(c+[0,0,30])
+            if z in DROP[m] or (m=='de_nuke' and z=='' and c[2]>-330): continue
+            A.append(dict(id=i,neighbors=list(n.neighbors(i)),zone=z));P.append(p)
+    else:
+        d=json.load(open(R+f'map-nav/{m}.nav.json'));A=d['areas']
+        P=[np.array([[c['x'],c['y'],c['z']] for c in a['corners']]) for a in A]
+    _L[m]=A,P;return A,P
 def keep(A): # maior componente conexa: tira telhados soltos
     idx={a['id']:i for i,a in enumerate(A)};adj=[[] for _ in A]
     for i,a in enumerate(A):
@@ -22,13 +44,13 @@ def keep(A): # maior componente conexa: tira telhados soltos
                 if seen[v]<0: seen[v]=s;st.append(v)
         if len(c)>len(best): best=c
     return best
-def grid(m,zmax=None):
+def grid(m,zmax=None,zmin=None):
     A,P=load(m);ids=keep(A);allp=np.vstack([P[i] for i in ids]);pad=260
     x0,y1=allp[:,0].min()-pad,allp[:,1].max()+pad;W=int((allp[:,0].max()+pad-x0)/S);H=int((y1-allp[:,1].min()+pad)/S)
     F=np.full((H,W),np.nan,np.float32)
     for i in sorted(ids,key=lambda i:P[i][:,2].mean()):
         p=P[i];z=p[:,2].mean()
-        if zmax is not None and z>zmax: continue
+        if zmax is not None and z>=zmax or zmin is not None and z<zmin: continue
         im=Image.new('L',(W,H));ImageDraw.Draw(im).polygon([((q[0]-x0)/S,(y1-q[1])/S) for q in p],fill=1,outline=1)
         k=np.array(im)>0
         # plano inclinado para rampas e escadas
@@ -38,17 +60,30 @@ def grid(m,zmax=None):
     ix=N.distance_transform_edt(~w,return_distances=False,return_indices=True);near=F[ix[0],ix[1]]
     near=N.median_filter(near,3);lab,n=N.label(~w2);sz=np.bincount(lab.ravel());box=(~w2)&(sz[lab]*S*S<150*190) # furo pequeno = caixa/carro/pilar
     dist=N.distance_transform_edt(~w2)*S
-    return dict(x0=x0,y1=y1,W=W,H=H,walk=w2,near=near,box=box,dist=dist)
+    return dict(x0=x0,y1=y1,W=W,H=H,walk=w2,near=near,box=box,dist=dist,thin=thin(m,w2,near,x0,y1) if m in NEW else None)
+def thin(m,w,near,x0,y1):
+    """parede fina entre duas salas: raio curto de célula a célula, na altura do peito, contra a geometria do jogo"""
+    from awpy import VisibilityChecker
+    from pathlib import Path
+    V=VisibilityChecker(Path(AWPY+f'mesh/{m}.mesh'));out=np.zeros_like(w);z=N.minimum_filter(near,3)
+    for dx,dy in((2,0),(0,2)):
+        yy,xx=np.nonzero(w);k=(xx+dx<w.shape[1])&(yy+dy<w.shape[0]);yy,xx=yy[k],xx[k];k=w[yy+dy,xx+dx]&(abs(near[yy,xx]-near[yy+dy,xx+dx])<30);yy,xx=yy[k],xx[k]
+        q=lambda X,Y,h:np.c_[x0+X*S,y1-Y*S,near[yy,xx]+h].astype(float)
+        # fechada no peito e acima da cabeça: caixa e mureta não contam
+        hit=~np.array(V.is_visible_many(q(xx,yy,52),q(xx+dx,yy+dy,52)).to_list())&~np.array(V.is_visible_many(q(xx,yy,84),q(xx+dx,yy+dy,84)).to_list())
+        out[yy[hit]+dy//2,xx[hit]+dx//2]=True
+    l,n=N.label(out,np.ones((3,3)));sz=np.bincount(l.ravel());return N.binary_dilation(out&(sz[l]>6))
 def field(G,wall=92,crate=50):
     w,near,box,dist=G['walk'],G['near'],G['box'],G['dist'];base=np.nanmin(near)
     bl,bn=N.label(box);med=np.r_[0,N.median(near,bl,range(1,bn+1))] if bn else np.zeros(1)
     sm=N.gaussian_filter(N.median_filter(near,9),22)
     h=np.where(w,near,np.where(box,med[bl]+crate,np.maximum(sm+wall,N.grey_dilation(np.where(w,near,-9e3),5)+34)));kind=np.where(w,0,np.where(box,2,1))
+    if G.get('thin') is not None: t=G['thin']&w;h=np.where(t,near+74,h);kind=np.where(t,1,kind)
     rim=150 # espessura do prédio em volta; buracos internos são cheios
     lab,_=N.label(~w&~box);out=(lab==lab[0,0])&(dist>rim);h=np.where(out,base-90,h);kind=np.where(out,3,kind)
     return h.astype(np.float32),kind,base
 hexc=lambda s:np.array([int(s[i:i+2],16) for i in(1,3,5)],float)
-def render(m,out,pal,rot=-14,tilt=.72,width=1000,wall=92,zmax=None,G=None):
+def render(m,out,pal,rot=-14,tilt=.72,width=1000,wall=92,zmax=None,G=None,sc=None):
     G=G or grid(m,zmax);h,kind,base=field(G,wall);a=np.deg2rad(rot)
     # gira a grade e varre de trás para a frente, guardando o ponto mais alto por coluna (voxel space)
     H,W=h.shape;ca,sa=np.cos(a),np.sin(a);cx,cy=W/2,H/2;RW=int(abs(W*ca)+abs(H*sa))+4;RH=int(abs(W*sa)+abs(H*ca))+4
@@ -80,15 +115,21 @@ def render(m,out,pal,rot=-14,tilt=.72,width=1000,wall=92,zmax=None,G=None):
         shade=np.clip(1-(rr-yT[None])/(150*zs)*.35,.6,1)
         px=np.where(topm[...,None],col[r][None],fc[r][None]*shade[...,None])
         seg=img[lo:hi];seg[mask]=np.concatenate([px,np.full(px.shape[:2]+(1,),255.)],2)[mask]
-    im=Image.fromarray(np.clip(img,0,255).astype(np.uint8),'RGBA');bb=im.getbbox();im=im.crop(bb);sc=width/im.width;im=im.resize((width,int(im.height*sc)),Image.LANCZOS)
-    im.save(out+'.webp',quality=82,method=5)
+    im=Image.fromarray(np.clip(img,0,255).astype(np.uint8),'RGBA');bb=im.getbbox();im=im.crop(bb);sc=sc or width/im.width;im=im.resize((int(im.width*sc),int(im.height*sc)),Image.LANCZOS)
+    if out: im.save(out+'.webp',quality=82,method=5)
     def proj(wx,wy,wz=None):
         gx,gy=(wx-G['x0'])/S-cx,(G['y1']-wy)/S-cy;X_=gx*ca-gy*sa;Y_=gx*sa+gy*ca
         if wz is None: wz=float(h[int(np.clip(gy+cy,0,H-1)),int(np.clip(gx+cx,0,W-1))])
         return [round(((X_+RW/2)*ss-bb[0])*sc,1),round((((Y_+RH/2)*ss)*tilt+top-wz*zs-bb[1])*sc,1)]
-    return im,proj,G
+    proj.sc=sc;return im,proj,G
 SAND=dict(floorLo='#d9bb86',floorHi='#f6e6c2',roof='#b98a5b',rim='#e0b483',face='#85593a',faceF='#8f6c43',box='#4f8a86',faceB='#2d5b58',site='#b5331d')
 def sites(m):
+    if m in NEW:
+        A,P=load(m);ok=set(keep(A));o={}
+        for i,a in enumerate(A):
+            if i in ok and a['zone']: o.setdefault(a['zone'],[]).append(P[i].mean(0))
+        # a área mais perto do centro: o meio da zona pode cair dentro de uma parede
+        return {k:[float(x) for x in min(v,key=lambda p:np.linalg.norm(p-np.mean(v,0)))] for k,v in o.items()}
     c=json.load(open(R+f'callout-grid/{m}.json'));V=c['vocabulary'];o={}
     for k,v in c['cells'].items():
         o.setdefault(V[v[0]] if v[0]<len(V) else '?',[]).append([float(q) for q in k.split(',')]+[v[2]])

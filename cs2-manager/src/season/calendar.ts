@@ -41,7 +41,7 @@ const HALF = 182;
 
 export const initialPool = (): World['pool'] => ({
   active: ['de_ancient', 'de_anubis', 'de_cache', 'de_dust2', 'de_inferno', 'de_mirage', 'de_nuke'],
-  reserve: ['de_overpass'], nextChange: toDay('2027-07-05'), log: [],
+  reserve: ['de_overpass', 'de_train', 'de_cbble'], nextChange: toDay('2027-07-05'), log: [],
 });
 
 export function rotatePool(w: World, rng: Rng): { out: MapId; in: MapId } | null {

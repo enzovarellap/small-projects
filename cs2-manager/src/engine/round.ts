@@ -12,7 +12,7 @@ export const K = {
   head: 0.185, acc: 1, awp: 1.18, smoke: 150,
 };
 /** A malha não mostra caixas e cantos: quanto a posição de defesa protege em cada mapa (menor = mais coberta). */
-export const GRIP: Record<MapId, number> = { de_mirage: 1.12, de_inferno: 0.77, de_nuke: 1.02, de_dust2: 0.9, de_ancient: 0.82, de_anubis: 1.05, de_cache: 0.84, de_overpass: 0.94 };
+export const GRIP: Record<MapId, number> = { de_mirage: 1.22, de_inferno: 0.77, de_nuke: 1.12, de_dust2: 0.86, de_ancient: 0.82, de_anubis: 0.88, de_cache: 0.9, de_overpass: 0.92, de_train: 0.8, de_cbble: 1 };
 let grip = 1;
 const DT = 0.25, ROUND = 115, FUSE = 40, PLANT = 3.2;
 export interface Fighter { p: MatchPlayer; g: PlayerRound; /** soma à habilidade: mapa, pausa */ edge: number }
@@ -265,7 +265,8 @@ const routeOf = (i: number): NavRoute => V.routes[rt[i]!]!;
 function stages(r: NavRoute, back = 0): number[] {
   const key = r.id + back, got = stageCache.get(V)?.[key]; if (got) return got;
   const c = r.path[Math.max(1, r.safe - back)]!, D = distTo(V, c), hs = V.hold[r.site], out: number[] = [];
-  for (let n = 0; n < V.n; n++) if (D[n]! < 650 && !hs.some((h) => V.los[h * V.n + n])) out.push(n);
+  const E = distTo(V, V.site[r.site]), lim = E[c]! - 120; // nunca já dentro do bomb
+  for (let n = 0; n < V.n; n++) if (D[n]! < 650 && E[n]! > lim && !hs.some((h) => V.los[h * V.n + n])) out.push(n);
   out.sort((a, b) => D[a]! - D[b]!); const pickd: number[] = [c]; for (const n of out) if (pickd.length < 6 && pickd.every((q) => gap(V, q, n) > 85)) pickd.push(n);
   let m = stageCache.get(V); if (!m) { m = {}; stageCache.set(V, m); } m[key] = pickd; return pickd;
 }
@@ -273,7 +274,7 @@ const stageCache = new WeakMap<Nav, Record<string, number[]>>();
 function toStage(i: number, r: number, back = 0): void {
   rt[i] = r; phase[i] = 0; const st = stages(V.routes[r]!, back); let used = 0;
   for (const n of st) { let taken = false; for (let j = 0; j < 10; j++) if (j !== i && live(j) && isT(j) && stageN[j] === n) taken = true; if (!taken) break; used++; }
-  stageN[i] = st[Math.min(used, st.length - 1)]!; setGoal(i, stageN[i]!); const ro = V.routes[r]!; watch[i] = ro.path[Math.min(ro.path.length - 1, ro.safe + 2)]!;
+  stageN[i] = st[Math.min(used, st.length - 1)]!; const ro = V.routes[r]!; if (T < 1 && back === 0 && ro.safe > 3) { phase[i] = 1; pi[i] = 2; setGoal(i, ro.path[2]!); } else setGoal(i, stageN[i]!); watch[i] = ro.path[Math.min(ro.path.length - 1, ro.safe + 2)]!;
 }
 const pickRoute = (ok: (r: NavRoute) => boolean): number => { const ix = V.routes.map((_, i) => i).filter((i) => ok(V.routes[i]!)); return rng.weighted(ix, (i) => 1 / Math.sqrt(V.routes[i]!.cum.at(-1)!)); };
 function planT(list: number[]): void {
@@ -350,6 +351,7 @@ function thinkT(): void {
     if (!live(i) || !isT(i)) continue;
     if (i === fetch) { setGoal(i, bombN); continue; }
     const ph = phase[i]!;
+    if (ph === 1) continue; // ainda a caminho, pela rota escolhida
     if (ph < 2) {
       const r = routeOf(i); if (tac.kind === 'default' && !committed && there(i)) { if (peek[i]! > 0 && T > peek[i]!) { peek[i] = 0; setGoal(i, stageN[i]!, 1); } else if (peek[i] === 0 && T > 16 && rng.chance(0.03)) { peek[i] = T + 2.2; setGoal(i, r.path[Math.min(r.safe + 1, r.path.length - 1)]!, 1); } }
       else if (peek[i] === 0) setGoal(i, stageN[i]!, T > 12 && distTo(V, stageN[i]!)[node[i]!]! < 500 ? 1 : 0);
@@ -361,6 +363,12 @@ let regroup = false;
 /** Anda nó a nó pela rota; roda em todo tick para a corrida não parar. */
 function runT(i: number): void {
   const ph = phase[i]!;
+  if (ph === 1) {
+    if (bomb < 0 && goal[i] === bombN && !there(i)) return;
+    const r = routeOf(i); if (pi[i]! >= r.safe) { phase[i] = 0; setGoal(i, stageN[i]!); return; }
+    setGoal(i, r.path[pi[i]!]!); if (distTo(V, goal[i]!)[node[i]!]! < 90 || there(i)) { pi[i]!++; setGoal(i, r.path[pi[i]!]!); }
+    return;
+  }
   if (ph === 2) {
     if (T < goAt[i]! || (bomb < 0 && goal[i] === bombN && !there(i))) return;
     const r = routeOf(i); if (tac.kind === 'rush' && !utilDone && pi[i]! >= r.safe) execute();

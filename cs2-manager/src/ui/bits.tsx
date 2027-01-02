@@ -1,6 +1,6 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import { ovrTier, roleLabel, ageOn } from '../players';
-import type { MapData, Player, World } from '../core/types';
+import type { MapData, MapView, Player, World } from '../core/types';
 import { LOGOS, PHOTOS } from '../data';
 export const Ovr = ({ v, s = 34 }: { v: number; s?: number }) => <span className={`ovr ${ovrTier(v)}`} style={{ ['--s' as string]: `${s}px` }}>{Math.round(v)}</span>;
 export const Tabs = <T extends string>({ on, set, items, label }: { on: T; set: (t: T) => void; items: [T, string][]; label: string }) => <div className="tabs" role="tablist" aria-label={label}>{items.map(([k, t]) => <button key={k} role="tab" aria-selected={k === on} onClick={() => set(k)}>{t}</button>)}</div>;
@@ -11,15 +11,20 @@ export const rat = (p: Player) => (p.season.rounds ? p.season.rsum / p.season.ro
 export const Bar = ({ v, c, thin }: { v: number; c?: string; thin?: boolean }) => <span className={thin ? 'bar thin' : 'bar'} style={{ display: 'block' }}><i style={{ width: `${Math.max(0, Math.min(100, v))}%`, background: c }} /></span>;
 export const Who = ({ w, p, go, extra }: { w: World; p: Player; go: (id: number) => void; extra?: ReactNode }) => <button className="link" onClick={() => go(p.id)}>{p.nick}<span className="sub sm">{roleLabel[p.role]}, {ageOn(p, w.day)} anos{p.est ? '*' : ''}{extra}</span></button>;
 export const Back = ({ on, children }: { on: () => void; children: ReactNode }) => <button className="sub" style={{ minHeight: 44, fontWeight: 600 }} onClick={on}>← {children}</button>;
+/** o ponto está no andar de baixo? Só a Nuke tem dois */
+export const isLow = (v: MapView, n: readonly number[]): boolean => !!v.low && n[2]! < v.low.z;
 /** ponto do mundo → pixel da imagem */
-export const px = (m: MapData, flat: boolean, n: number[]): [number, number] => { const v = (flat ? m.img2 : m.img3).m; return [v[0][0]! * n[0]! + v[0][1]! * n[1]! + v[0][2]! * n[2]! + v[0][3]!, v[1][0]! * n[0]! + v[1][1]! * n[1]! + v[1][2]! * n[2]! + v[1][3]!]; };
+export const px = (m: MapData, flat: boolean, n: number[]): [number, number] => { const V = flat ? m.img2 : m.img3, v = isLow(V, n) ? V.low!.m : V.m; return [v[0][0]! * n[0]! + v[0][1]! * n[1]! + v[0][2]! * n[2]! + v[0][3]!, v[1][0]! * n[0]! + v[1][1]! * n[1]! + v[1][2]! * n[2]! + v[1][3]!]; };
 export const mapSrc = (id: string, flat = false) => `./maps/${id}${flat ? '_2d' : ''}.webp`;
+export type Floor = 'up' | 'low';
+export const FLOORS: [Floor, string][] = [['up', 'Cima'], ['low', 'Baixo']];
 /** Imagem do mapa com as rotas pedidas desenhadas por cima */
-export function MapPic({ m, flat = false, routes = [], label }: { m: MapData; flat?: boolean; routes?: string[]; label: string }) {
-  const v = flat ? m.img2 : m.img3;
-  return <div className="mapbox" role="img" aria-label={label}><img src={mapSrc(m.id, flat)} width={v.w} height={v.h} alt="" /><svg viewBox={`0 0 ${v.w} ${v.h}`} fill="none" aria-hidden="true">
-    {(['A', 'B'] as const).map((s) => { const [x, y] = px(m, flat, m.nodes[m.site[s]]!); return <g key={s}><circle cx={x} cy={y} r="30" fill="#0f2f3d" /><text x={x} y={y + 14} fontSize="40" fontWeight="700" textAnchor="middle" fill="#fff">{s}</text></g>; })}
-    {m.routes.filter((r) => routes.includes(r.id)).map((r) => { const p = r.path.map((i) => px(m, flat, m.nodes[i]!)), d = 'M' + p.map((q) => q.map((c) => c.toFixed(0)).join(' ')).join('L'), e = p.at(-1)!, z = p.at(-2)!, a = Math.atan2(e[1] - z[1], e[0] - z[0]), k = (t: number) => `${e[0] - 42 * Math.cos(a + t)} ${e[1] - 42 * Math.sin(a + t)}`, h = `M${k(.5)}L${e.join(' ')}L${k(-.5)}`; return <g key={r.id} strokeLinecap="round" strokeLinejoin="round"><path d={d + h} stroke="#0f2f3d" strokeWidth="28" /><path d={d + h} stroke="#ff8a5c" strokeWidth="15" /><circle cx={p[0]![0]} cy={p[0]![1]} r="22" fill="#ffc14a" stroke="#0f2f3d" strokeWidth="9" /></g>; })}
+export function MapPic({ m, flat = false, routes = [], label, floor }: { m: MapData; flat?: boolean; routes?: string[]; label: string; /** mostra um andar só */ floor?: Floor }) {
+  const v = flat ? m.img2 : m.img3, box = (floor && v.low && { up: v.low.up, low: v.low.box }[floor]) || [0, 0, v.w, v.h], on = (n: number[]) => !floor || !v.low || (floor === 'low') === isLow(v, n);
+  return <div className="mapbox" role="img" aria-label={label} style={{ aspectRatio: `${box[2]} / ${box[3]}` }}><svg viewBox={box.join(' ')} fill="none" aria-hidden="true"><image href={mapSrc(m.id, flat)} width={v.w} height={v.h} />
+    {!floor && v.low && FLOORS.map(([k, t]) => { const b = k === 'up' ? v.low!.up : v.low!.box; return <text key={k} x={b[0]! + (k === 'up' ? 20 : b[2]! - 20)} y={b[1]! + (k === 'up' ? 60 : b[3]! - 20)} textAnchor={k === 'up' ? 'start' : 'end'} fontSize="52" fontWeight="700" fill="#fff">{t}</text>; })}
+    {(['A', 'B'] as const).filter((s) => on(m.nodes[m.site[s]]!)).map((s) => { const [x, y] = px(m, flat, m.nodes[m.site[s]]!); return <g key={s}><circle cx={x} cy={y} r="30" fill="#0f2f3d" /><text x={x} y={y + 14} fontSize="40" fontWeight="700" textAnchor="middle" fill="#fff">{s}</text></g>; })}
+    {m.routes.filter((r) => routes.includes(r.id)).map((r) => { const P = r.path.map((i) => m.nodes[i]!), p = P.map((n) => px(m, flat, n)), pt = (q: number[]) => q.map((c) => c.toFixed(0)).join(' '), cut = P.findIndex((n, i) => i > 0 && isLow(v, n) !== isLow(v, P[i - 1]!)), d = p.map((q, i) => `${i && (i !== cut) ? 'L' : 'M'}${pt(q)}`).join(''), e = p.at(-1)!, z = p.at(-2)!, a = Math.atan2(e[1] - z[1], e[0] - z[0]), k = (t: number) => `${e[0] - 42 * Math.cos(a + t)} ${e[1] - 42 * Math.sin(a + t)}`, h = `M${k(.5)}L${e.join(' ')}L${k(-.5)}`; return <g key={r.id} strokeLinecap="round" strokeLinejoin="round"><path d={d + h} stroke="#0f2f3d" strokeWidth="28" /><path d={d + h} stroke="#ff8a5c" strokeWidth="15" />{cut > 0 && !floor && <path d={`M${pt(p[cut - 1]!)}L${pt(p[cut]!)}`} stroke="#ff8a5c" strokeWidth="7" strokeDasharray="4 20" />}{cut > 0 && [cut - 1, cut].map((i) => <circle key={i} cx={p[i]![0]} cy={p[i]![1]} r="17" fill="#fff" stroke="#0f2f3d" strokeWidth="8" />)}<circle cx={p[0]![0]} cy={p[0]![1]} r="22" fill="#ffc14a" stroke="#0f2f3d" strokeWidth="9" /></g>; })}
   </svg></div>;
 }
 /** Pede um segundo toque antes de algo sem volta. confirm() não funciona dentro de moldura. */

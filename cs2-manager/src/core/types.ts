@@ -3,11 +3,11 @@ import type { Rng } from './rng';
 export type { Rng };
 
 // ---------- mapas ----------
-export const MAP_IDS = ['de_mirage','de_inferno','de_nuke','de_dust2','de_ancient','de_anubis','de_cache','de_overpass'] as const;
+export const MAP_IDS = ['de_mirage','de_inferno','de_nuke','de_dust2','de_ancient','de_anubis','de_cache','de_overpass','de_train','de_cbble'] as const;
 export type MapId = (typeof MAP_IDS)[number];
 export type Site = 'A' | 'B';
 export type Side = 'T' | 'CT';
-export interface MapView { w: number; h: number; /** px = m[0]·(x,y,z,1); py = m[1]·(x,y,z,1) */ m: [number[], number[]] }
+export interface MapView { w: number; h: number; /** px = m[0]·(x,y,z,1); py = m[1]·(x,y,z,1) */ m: [number[], number[]]; /** andar de baixo, desenhado à parte: vale para z < low.z. up e box: x, y, largura e altura de cada andar na imagem */ low?: { z: number; m: [number[], number[]]; up: number[]; box: number[] } }
 export interface MapRoute { id: string; name: string; site: Site; /** índices de nó, da base T ao bomb */ path: number[]; len: number }
 /** src/data/maps/<id>.json, gerado por tools/maps.py */
 export interface MapData {

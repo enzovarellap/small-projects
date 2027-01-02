@@ -1,5 +1,6 @@
 import { yearOf, toDay, weekday, toIso } from '../core/date';
 import { Rng } from '../core/rng';
+import { MAP_IDS } from '../core/types';
 import type { Decision, GameEvent, LiveSeries, MapId, MapResult, MapState, MatchTeam, Orders, Player, RoundResult, Series, Side, StatLine, World } from '../core/types';
 import { COLORS, MAP_NAME } from '../data';
 import * as club from '../club';
@@ -16,7 +17,15 @@ export const SAVE_V = 2;
 /** o que a v2 trouxe: olheiro, técnico, metas, propostas e livro do ano, tudo zerado */
 const fresh2 = (): Pick<World, 'scout' | 'coach' | 'goals' | 'offers' | 'books'> => ({ scout: scout.emptyScout(), coach: career.emptyCoach(), goals: [], offers: [], books: [] });
 /** Save da v1 abre na v2: o mundo continua igual e o que é novo começa do zero. Partida no meio volta para o veto. */
-export function upgrade(raw: unknown): World {
+/** Saves de antes da Train e da Cobblestone: os times ganham preparo nelas, perto da própria média, e elas entram na reserva. */
+function newMaps(w: World): World {
+  const late = MAP_IDS.filter((m) => !w.pool?.active?.includes(m) && !w.pool?.reserve?.includes(m)); if (!w.pool?.reserve || !w.teams) return w;
+  w.pool.reserve.push(...late);
+  for (const t of Object.values(w.teams)) { const had = Object.values(t.maps), mid = had.reduce((a, b) => a + b, 0) / Math.max(1, had.length); MAP_IDS.forEach((m, i) => { t.maps[m] ??= Math.round(Math.max(5, Math.min(95, mid - 5 + ((t.id * 7 + i * 13) % 17) - 8))); }); }
+  return w;
+}
+export function upgrade(raw: unknown): World { return newMaps(toV2(raw)); }
+function toV2(raw: unknown): World {
   const w = raw as World & { v: number };
   if ((w.v as number) !== 1) return w as World;
   Object.assign(w, fresh2(), { v: 2 }); for (const t of Object.values(w.teams)) if (t.real) t.color = COLORS[t.name] ?? t.color; if (w.live && !w.live.pool) delete w.live;
